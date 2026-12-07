@@ -11,26 +11,18 @@ runs:
       shell: bash
       run: pnpm coverage --affected
 
-    - name: Discover coverage reports
+    - name: Check for rules-engine report
       id: discover
       shell: bash
       run: |
-        files=""
-        flags=""
-        while IFS= read -r path; do
-          flag=$(basename "$(dirname "$(dirname "$path")")")
-          files="${files:+$files,}$path"
-          flags="${flags:+$flags,}$flag"
-        done < <(find packages -maxdepth 3 -path '*/coverage/lcov.info' | sort)
-        echo "Discovered coverage files: ${files:-<none>}"
-        echo "Derived Codecov flags:     ${flags:-<none>}"
-        echo "files=$files" >> "$GITHUB_OUTPUT"
-        echo "flags=$flags" >> "$GITHUB_OUTPUT"
+        if [ -f packages/rules-engine/coverage/lcov.info ]; then
+          echo "found=true" >> "$GITHUB_OUTPUT"
+        fi
 
     - name: Upload to Codecov
-      if: steps.discover.outputs.files != ''
+      if: steps.discover.outputs.found == 'true'
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
-        files: ${{ steps.discover.outputs.files }}
-        flags: ${{ steps.discover.outputs.flags }}
+        files: packages/rules-engine/coverage/lcov.info
+        flags: rules-engine
         fail_ci_if_error: false

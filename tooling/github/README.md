@@ -11,10 +11,10 @@ tooling/github/
 ├── setup/                  # Common: pnpm + Node + frozen-lockfile install
 └── ci/
     ├── generate-types/     # payload generate:types + git diff --exit-code
-    ├── lint/               # pnpm lint, boundaries, catalog:check
+    ├── lint/               # pnpm lint, boundaries
     ├── typecheck/          # pnpm typecheck --affected
     ├── test/               # pnpm test --affected
-    ├── coverage/           # pnpm coverage --affected + dynamic Codecov upload
+    ├── coverage/           # pnpm coverage --affected + rules-engine Codecov upload
     └── e2e/                # Playwright against a built apps/web
 ```
 
@@ -37,24 +37,22 @@ types are committed; CI is the gate that keeps them honest.
 
 ## `ci/lint/`
 
-Three checks in one job:
+Two checks in one job:
 
 - `pnpm lint` — Biome (via ultracite) across the repo.
 - `pnpm boundaries` — Turborepo's `turbo boundaries`, catching imports of
   packages **not declared** in a `package.json`. Complements Biome's
   `noRestrictedImports` directional rules.
-- `pnpm catalog:check` — fails if any committed `package.json` pins a
-  literal version for a dependency listed in `pnpm-workspace.yaml`'s
-  `catalog:`.
 
 ## `ci/typecheck/`, `ci/test/`, `ci/coverage/`
 
 All three call `--affected` so they only re-run packages whose source (or
 dependency source) changed since the merge base. `SKIP_ENV_VALIDATION=true`
 is set for the typecheck job so steps that touch the Payload config don't
-need real credentials. The coverage job discovers `packages/*/coverage/lcov.info`
-dynamically and uploads each as a Codecov flag derived from the package
-directory name — adding a new package never requires editing this action.
+need real credentials. The coverage job uploads only
+`packages/rules-engine/coverage/lcov.info`, under the `rules-engine` flag. It is
+the only package with a `coverage` script (ADR 0003), and the upload is skipped
+when `--affected` didn't run it.
 
 ## `ci/e2e/`
 

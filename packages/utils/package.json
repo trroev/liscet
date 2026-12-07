@@ -7,16 +7,14 @@
     "./*": "./src/*/index.ts"
   },
   "scripts": {
-    "coverage": "vitest run --coverage",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
     "@repo/types": "workspace:*",
-    "@vitest/coverage-v8": "catalog:",
+    "@repo/vitest-config": "workspace:*",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

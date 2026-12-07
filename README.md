@@ -174,9 +174,8 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 | `pnpm format:fix` | Auto-fix formatting |
 | `pnpm typecheck` | Type-check all packages |
 | `pnpm test` | Run test suite |
-| `pnpm coverage` | Run tests with coverage |
+| `pnpm coverage` | Run `rules-engine` tests with coverage |
 | `pnpm boundaries` | `turbo boundaries` — undeclared-dep check |
-| `pnpm catalog:check` | Fail if a `package.json` pins a catalogued dep |
 | `pnpm generate:types` | Regenerate Payload-generated TS types |
 
 ---
@@ -198,7 +197,7 @@ Post pages are statically rendered and revalidated on demand via a Payload `afte
 - Clean lockfile (`pnpm install --frozen-lockfile`)
 - Fresh Payload types (`payload generate:types` + `git diff --exit-code`)
 - Lint, type-check, tests, and a successful build
-- Codecov upload — patch coverage gate at 80% (configured in `codecov.yml`)
+- Codecov upload for `packages/rules-engine` only, with an 80% patch coverage gate (configured in `codecov.yml`)
 
 `SKIP_ENV_VALIDATION=true` is set for the steps that touch the Payload config so they don't require real credentials. See [`tooling/github/README.md`](./tooling/github/README.md) for per-action detail.
 
