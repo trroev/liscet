@@ -1,7 +1,7 @@
 "use client"
 
 import { RiCloseLine, RiMenuLine } from "@remixicon/react"
-import type { SignedInAuth } from "@repo/types/HeaderAuth"
+import type { SignedInAuth } from "@repo/chrome/types/HeaderAuth"
 import { Dialog } from "@repo/ui/components/Dialog"
 import { cn } from "@repo/ui/utils/cn"
 import Link from "next/link"

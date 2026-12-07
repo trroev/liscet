@@ -195,7 +195,7 @@ export const Tokens = () => (
         <p className="text-body text-text-secondary">
           Reference page for all tokens defined in{" "}
           <code className="text-body-sm">
-            packages/tailwind/src/tailwind.theme.css
+            apps/web/src/styles/tailwind.theme.css
           </code>
           .
         </p>

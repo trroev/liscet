@@ -18,8 +18,6 @@ const nextConfig: NextConfig = {
     "@repo/chrome",
     "@repo/env",
     "@repo/payload",
-    "@repo/tailwind",
-    "@repo/types",
     "@repo/ui",
     "@repo/utils",
   ],

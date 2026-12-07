@@ -2,11 +2,11 @@
 
 import "@testing-library/jest-dom/vitest"
 
-import type { ActionResult } from "@repo/types/ActionResult"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { act, cleanup, renderHook } from "@testing-library/react"
 import type { ReactNode } from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import type { ActionResult } from "./action-result"
 import { useActionForm } from "./use-action-form"
 
 afterEach(() => {

@@ -1,5 +1,5 @@
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 import type { LicenseSummaryView } from "../../lib/types"
 import { LicenseProgressCard } from "./license-progress-card"
 

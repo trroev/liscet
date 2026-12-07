@@ -5,7 +5,7 @@ const { captureException, scopeSentry } = vi.hoisted(() => ({
   captureException: vi.fn(),
   scopeSentry: vi.fn(),
 }))
-vi.mock("@repo/observability", () => ({ captureException, scopeSentry }))
+vi.mock("@repo/logger/observability", () => ({ captureException, scopeSentry }))
 vi.mock("@repo/logger", () => ({
   createLogger: () => ({
     withError: () => ({ error: vi.fn() }),

@@ -1,4 +1,4 @@
-import { captureException } from "@repo/observability"
+import { captureException } from "@repo/logger/observability"
 import { createAuthClient } from "better-auth/react"
 import { friendlyAuthMessage, GENERIC_AUTH_ERROR_MESSAGE } from "./errors"
 import type { SocialProvider } from "./social-providers"

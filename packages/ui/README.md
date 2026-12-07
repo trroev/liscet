@@ -23,6 +23,7 @@ Plus shared helpers:
 | `@repo/ui/utils/tv` | `tv(...)` — `tailwind-variants` pre-configured |
 | `@repo/ui/utils/twMergeConfig` | Shared `tailwind-merge` config |
 | `@repo/ui/test/axe`, `@repo/ui/test/setup` | Vitest test helpers for component packages |
+| `@repo/ui/storybook/preview` | `preview` — the CSF-factories Storybook preview every story calls `preview.meta()` on (dev-time only) |
 
 ## Usage
 

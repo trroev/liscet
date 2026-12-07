@@ -5,7 +5,7 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
-describe("@repo/observability", () => {
+describe("@repo/logger/observability", () => {
   it("forwards to the Sentry SDK when it is initialized", async () => {
     const captureException = vi.fn(() => "event-1")
     const setUser = vi.fn()

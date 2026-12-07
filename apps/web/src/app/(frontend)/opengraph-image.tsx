@@ -6,7 +6,7 @@ export const contentType = "image/png"
 
 /**
  * Light-theme semantic token values from
- * `packages/tailwind/src/tailwind.theme.css`, resolved to sRGB hex because
+ * `apps/web/src/styles/tailwind.theme.css`, resolved to sRGB hex because
  * Satori (the engine behind `next/og`) cannot read CSS custom properties or
  * Tailwind classes. Keys mirror the `--color-*` semantic token names so each
  * value stays traceable to its source token.

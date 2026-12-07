@@ -1,7 +1,7 @@
-import { preview } from "@repo/storybook-config/preview"
 import { Button } from "@repo/ui/components/Button"
 import { Field } from "@repo/ui/components/Field"
 import { Input } from "@repo/ui/components/Input"
+import { preview } from "@repo/ui/storybook/preview"
 import { type FormEvent, useState } from "react"
 
 import { FormError as Component } from "./form-error"

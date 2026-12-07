@@ -1,6 +1,11 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "stream",
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "tsconfig.library.json",
+    "vitest.shared.ts"
+  ],
   "globalEnv": [
     "BASE_URL",
     "BETTER_AUTH_SECRET",

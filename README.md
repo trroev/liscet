@@ -124,11 +124,7 @@ liscet/
 │   ├── logger/               # Structured logger (pino via LogLayer)
 │   ├── payload/              # Payload collections, hooks, adapters
 │   ├── rules-engine/         # Pure CE-credit evaluation + state rule sets
-│   ├── storybook-config/     # Shared Storybook preview
-│   ├── tailwind/             # Tailwind v4 preset + design tokens
-│   ├── testing/              # Vitest config, MSW handlers, factories
-│   ├── tsconfig/             # Shared TypeScript configs
-│   ├── types/                # Shared TypeScript types
+│   ├── testing/              # MSW handlers, factories, render helpers
 │   ├── ui/                   # Base UI–wrapped component library
 │   └── utils/                # Pure helpers
 ├── tooling/
@@ -143,14 +139,14 @@ liscet/
 Per-package READMEs:
 
 - Apps — [`web`](./apps/web/README.md), [`storybook`](./apps/storybook/README.md), [`e2e`](./apps/e2e/README.md)
-- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`payload`](./packages/payload/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`storybook-config`](./packages/storybook-config/README.md), [`tailwind`](./packages/tailwind/README.md), [`testing`](./packages/testing/README.md), [`tsconfig`](./packages/tsconfig/README.md), [`types`](./packages/types/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
+- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`payload`](./packages/payload/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`testing`](./packages/testing/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
 - CI — [`tooling/github`](./tooling/github/README.md)
 
 ### Import boundaries
 
 Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biome.json`:
 
-- `packages/{utils,types,env,logger}` may not import from `packages/{ui,chrome,payload,auth}`
+- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,payload,auth}`
 - `packages/ui` may not import from `packages/{chrome,payload}` or any app
 - `packages/chrome` may not import from any app
 - `apps/web/src/features/**` may not import via the `~/features/*` alias at all (cross-feature imports are banned, and intra-feature imports must use relative paths) and may not import from `~/app/**`

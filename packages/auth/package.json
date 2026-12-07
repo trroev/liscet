@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@repo/env": "workspace:*",
-    "@repo/observability": "workspace:*",
+    "@repo/logger": "workspace:*",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",
     "pg": "catalog:",
@@ -31,8 +31,6 @@
     "react": "catalog:peers"
   },
   "devDependencies": {
-    "@repo/tsconfig": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
     "@types/node": "catalog:",
     "@types/pg": "catalog:",
     "@types/react": "catalog:",

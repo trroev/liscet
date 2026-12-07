@@ -30,7 +30,7 @@
   },
   "prettier.enable": false,
   "tailwindCSS.classFunctions": ["tw", "clsx", "tw\\.[a-z-]+", "tv", "cn"],
-  "tailwindCSS.experimental.configFile": "./packages/tailwind/src/tailwind.css",
+  "tailwindCSS.experimental.configFile": "./apps/web/src/styles/tailwind.css",
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.preferences.importModuleSpecifier": "non-relative",
   "js/ts.preferences.importModuleSpecifierEnding": "minimal"

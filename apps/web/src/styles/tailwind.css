@@ -7,7 +7,7 @@
   Storybook) are silently missing. Auto-detection heuristics still apply:
   .gitignore'd paths and node_modules are excluded.
 */
-@import "tailwindcss" source("../../..");
+@import "tailwindcss" source("../../../..");
 @import "./tailwind.theme.css";
 @import "./tailwind.utilities.css";
 

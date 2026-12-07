@@ -1,4 +1,4 @@
-@import "@repo/tailwind";
+@import "../styles/tailwind.css";
 
 body[data-focus-mode="true"] > header,
 body[data-focus-mode="true"] > footer {

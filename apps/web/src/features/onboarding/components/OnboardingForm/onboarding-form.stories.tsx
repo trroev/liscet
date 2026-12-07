@@ -1,4 +1,4 @@
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import type {
   CheckSlugAvailabilityResult,

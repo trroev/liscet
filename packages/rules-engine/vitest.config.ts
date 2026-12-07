@@ -1,5 +1,6 @@
-import { sharedConfig } from "@repo/vitest-config"
 import { mergeConfig } from "vitest/config"
+// @boundaries-ignore the shared Vitest config lives at the repo root
+import { sharedConfig } from "../../vitest.shared"
 
 export default mergeConfig(sharedConfig, {
   test: {
