@@ -21,11 +21,28 @@ const baseEnvOptions = {
   skipValidation: boolean
 }
 
+/**
+ * Normalizes `process.env.BASE_URL` to an absolute origin.
+ *
+ * On a Vercel preview the deployment's own URL wins over `BASE_URL`: Next.js
+ * loads the committed `.env.production` at runtime, so `BASE_URL` there is the
+ * production origin, and previews must point auth and links at themselves.
+ */
 const resolveBaseUrl = (): void => {
   const resolved = match({
     base: process.env.BASE_URL,
     vercel: process.env.VERCEL_URL,
+    branch: process.env.VERCEL_BRANCH_URL,
+    vercelEnv: process.env.VERCEL_ENV,
   })
+    .with(
+      { vercelEnv: "preview", branch: P.string },
+      ({ branch }) => `https://${branch}`
+    )
+    .with(
+      { vercelEnv: "preview", vercel: P.string },
+      ({ vercel }) => `https://${vercel}`
+    )
     .with({ base: P.string.startsWith("http") }, ({ base }) => base)
     .with(
       { base: P.string },
