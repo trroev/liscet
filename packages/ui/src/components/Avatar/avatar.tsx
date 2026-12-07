@@ -2,12 +2,8 @@
 
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar"
 import { cn } from "@repo/ui/utils/cn"
-import {
-  AVATAR_PX,
-  type AvatarSize,
-  type AvatarVariants,
-  avatar,
-} from "./avatar.variants"
+import type { AvatarSize, AvatarVariants } from "./avatar.variants"
+import { AVATAR_PX, avatar } from "./avatar.variants"
 
 export type AvatarProps = React.ComponentProps<typeof BaseAvatar.Root> &
   AvatarVariants & {
@@ -29,11 +25,11 @@ export const Avatar = ({
 }: AvatarProps) => {
   const resolvedSize: AvatarSize = size ?? "md"
   const px = AVATAR_PX[resolvedSize]
-  const applyTransform = (px: number): string | null => {
+  const applyTransform = (width: number): string | null => {
     if (!src) {
       return null
     }
-    return transformSrc ? transformSrc({ url: src, px }) : src
+    return transformSrc ? transformSrc({ url: src, px: width }) : src
   }
   const src1x = applyTransform(px)
   const src2x = applyTransform(px * 2)

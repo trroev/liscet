@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { expect } from "@playwright/test"
 
-const CREATE_ACCOUNT_BUTTON = /create account/i
+const CREATE_ACCOUNT_BUTTON = /create account/iu
 
 export type SignUpCredentials = {
   readonly name: string

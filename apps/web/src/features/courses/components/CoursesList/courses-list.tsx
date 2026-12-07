@@ -14,8 +14,8 @@ export const CoursesList = ({
 }: CoursesListProps): React.JSX.Element => {
   if (courses.length === 0) {
     return (
-      <div className="space-y-3 rounded-lg border border-border border-dashed bg-surface p-6">
-        <p className="font-sans text-body-sm text-text-secondary">
+      <div className="border-border bg-surface space-y-3 rounded-lg border border-dashed p-6">
+        <p className="text-body-sm text-text-secondary font-sans">
           You haven&apos;t logged any courses yet.
         </p>
         <Button

@@ -24,7 +24,7 @@ export const LicensesView = ({
 
   if (data.licenses.length === 0) {
     return (
-      <p className="rounded-lg border border-border border-dashed bg-surface p-6 font-sans text-body-sm text-text-secondary">
+      <p className="border-border bg-surface text-body-sm text-text-secondary rounded-lg border border-dashed p-6 font-sans">
         You don&apos;t have any licenses yet.
       </p>
     )

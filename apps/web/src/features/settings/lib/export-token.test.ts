@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { signExportToken, verifyExportToken } from "./export-token"
 
 vi.mock("server-only", () => ({}))
 
 vi.mock("@repo/env/auth", () => ({
   env: { BETTER_AUTH_SECRET: "test-secret" },
 }))
-
-import { signExportToken, verifyExportToken } from "./export-token"
 
 const futureExpiry = (): number => Date.now() + 60_000
 

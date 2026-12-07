@@ -8,32 +8,32 @@ type PublicPage = {
 }
 
 const HEADER_PAGES = [
-  { label: "About", pattern: /\/about$/, heading: "About Liscet" },
-  { label: "Contact", pattern: /\/contact$/, heading: "Contact" },
+  { label: "About", pattern: /\/about$/u, heading: "About Liscet" },
+  { label: "Contact", pattern: /\/contact$/u, heading: "Contact" },
 ] as const satisfies ReadonlyArray<PublicPage>
 
 const FOOTER_PAGES = [
   {
     label: "Disclaimer",
-    pattern: /\/legal\/disclaimer$/,
+    pattern: /\/legal\/disclaimer$/u,
     heading: "Disclaimer",
   },
-  { label: "Privacy", pattern: /\/legal\/privacy$/, heading: "Privacy" },
+  { label: "Privacy", pattern: /\/legal\/privacy$/u, heading: "Privacy" },
 ] as const satisfies ReadonlyArray<PublicPage>
 
-const ABOUT_URL = /\/about$/
+const ABOUT_URL = /\/about$/u
 
 const MOBILE_VIEWPORT = { width: 390, height: 844 } as const
 
-const SIGN_IN = /sign in/i
-const SIGN_IN_URL = /\/sign-in$/
-const DISALLOW_ALL = /^Disallow: \/$/m
-const SITEMAP_DIRECTIVE = /^Sitemap:/im
-const PRICING = /pricing/i
+const SIGN_IN = /sign in/iu
+const SIGN_IN_URL = /\/sign-in$/u
+const DISALLOW_ALL = /^Disallow: \/$/mu
+const SITEMAP_DIRECTIVE = /^Sitemap:/imu
+const PRICING = /pricing/iu
 const SUPPORT_EMAIL = "support@liscet.com"
-const TRACKING_COPY = /helps you track your CE Hours/i
+const TRACKING_COPY = /helps you track your CE Hours/iu
 const COMPLIANCE_COPY =
-  /remain responsible for verifying your compliance with your state board/i
+  /remain responsible for verifying your compliance with your state board/iu
 
 test.describe("marketing navigation", () => {
   test("navigates to each marketing page from the desktop header", async ({

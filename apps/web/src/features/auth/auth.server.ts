@@ -5,10 +5,8 @@ import { getPayload } from "payload"
 import { match } from "ts-pattern"
 import { getPayloadUserByBetterAuthId } from "~/lib/queries/payload-user-by-better-auth-id"
 import config from "~/payload.config"
-import {
-  buildPractitionerSyncData,
-  type PractitionerSyncSource,
-} from "./lib/build-practitioner-sync-data"
+import type { PractitionerSyncSource } from "./lib/build-practitioner-sync-data"
+import { buildPractitionerSyncData } from "./lib/build-practitioner-sync-data"
 
 type LinkableUser = Readonly<PractitionerSyncSource & { id: string }>
 

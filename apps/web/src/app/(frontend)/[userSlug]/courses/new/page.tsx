@@ -21,7 +21,7 @@ export default async function LogCoursePage({
         <h1 className="font-display text-heading-lg text-text-primary">
           Log a course
         </h1>
-        <p className="font-sans text-body-sm text-text-muted">
+        <p className="text-body-sm text-text-muted font-sans">
           Record a continuing-education course. Credits update on your dashboard
           once saved.
         </p>

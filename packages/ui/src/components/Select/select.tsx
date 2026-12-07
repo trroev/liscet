@@ -39,9 +39,9 @@ export const Select = ({
           aria-invalid={error ? "true" : undefined}
           aria-label={ariaLabel}
           className={cn(
-            "flex h-10 w-full items-center justify-between rounded-md border bg-surface px-3 py-2 font-sans text-body text-text-primary",
+            "bg-surface text-body text-text-primary flex h-10 w-full items-center justify-between rounded-md border px-3 py-2 font-sans",
             "data-placeholder:text-text-muted",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
             "disabled:cursor-not-allowed disabled:opacity-50",
             error
               ? "border-destructive focus-visible:ring-destructive"
@@ -52,13 +52,13 @@ export const Select = ({
         >
           <BaseSelect.Value>
             {(value: string | null) => {
-              if (value == null || value === "") {
+              if (!value) {
                 return <span className="text-text-muted">{placeholder}</span>
               }
               return options.find((o) => o.value === value)?.label ?? value
             }}
           </BaseSelect.Value>
-          <BaseSelect.Icon className="ml-2 text-text-muted">
+          <BaseSelect.Icon className="text-text-muted ml-2">
             <RiArrowDownSLine aria-hidden="true" size={14} />
           </BaseSelect.Icon>
         </BaseSelect.Trigger>
@@ -68,7 +68,7 @@ export const Select = ({
             className="z-50 outline-none"
             sideOffset={4}
           >
-            <BaseSelect.Popup className="max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto rounded-md border border-border bg-surface py-1 shadow-md">
+            <BaseSelect.Popup className="border-border bg-surface max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto rounded-md border py-1 shadow-md">
               {options.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
                   {option.label}
@@ -78,15 +78,15 @@ export const Select = ({
           </BaseSelect.Positioner>
         </BaseSelect.Portal>
       </BaseSelect.Root>
-      {error && (
+      {error ? (
         <span
-          className="mt-1 block font-sans text-body-sm text-destructive"
+          className="text-body-sm text-destructive mt-1 block font-sans"
           id={errorId}
           role="alert"
         >
           {error}
         </span>
-      )}
+      ) : null}
     </div>
   )
 }
@@ -100,7 +100,7 @@ const SelectItem = ({
 }) => (
   <BaseSelect.Item
     className={cn(
-      "flex cursor-default select-none items-center justify-between px-3 py-2 font-sans text-body text-text-primary outline-none",
+      "text-body text-text-primary flex cursor-default items-center justify-between px-3 py-2 font-sans outline-none select-none",
       "data-highlighted:bg-background data-highlighted:text-text-primary",
       "data-selected:bg-accent data-selected:text-accent-foreground"
     )}

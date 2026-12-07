@@ -1,7 +1,7 @@
 export const Welcome = () => (
-  <main className="mx-auto max-w-3xl space-y-6 p-8 text-text-primary">
+  <main className="text-text-primary mx-auto max-w-3xl space-y-6 p-8">
     <header className="space-y-2">
-      <p className="text-label text-text-muted uppercase tracking-widest">
+      <p className="text-label text-text-muted tracking-widest uppercase">
         Mise Design System
       </p>
       <h1 className="font-display text-heading-xl">UI Primitives</h1>
@@ -13,7 +13,7 @@ export const Welcome = () => (
     </header>
     <section className="space-y-2">
       <h2 className="font-display text-heading-md">Conventions</h2>
-      <ul className="list-disc space-y-1 pl-6 text-body text-text-secondary">
+      <ul className="text-body text-text-secondary list-disc space-y-1 pl-6">
         <li>
           Components are headless Base UI primitives styled with Tailwind v4
           semantic tokens.

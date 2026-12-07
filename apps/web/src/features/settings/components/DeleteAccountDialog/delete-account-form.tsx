@@ -9,10 +9,8 @@ import { toast } from "@repo/ui/components/Toast"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
 import { useActionForm } from "~/lib/use-action-form"
-import {
-  type DeleteAccountData,
-  deleteAccount,
-} from "../../actions/delete-account"
+import type { DeleteAccountData } from "../../actions/delete-account"
+import { deleteAccount } from "../../actions/delete-account"
 
 const deleteAccountSchema = z.object({
   password: z.string().min(1, "Password is required."),

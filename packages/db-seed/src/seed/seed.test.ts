@@ -4,7 +4,7 @@ import type { Payload } from "payload"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { seed } from "./index"
 
-const PRODUCTION_ABORT_PATTERN = /must not run in production/i
+const PRODUCTION_ABORT_PATTERN = /must not run in production/iu
 
 type Doc = { readonly id: string; readonly collection?: string }
 type Store = Map<string, Array<Doc & Record<string, unknown>>>
@@ -54,7 +54,9 @@ const buildPayload = ({
     if (where === undefined) {
       return true
     }
-    const and = (where.and as ReadonlyArray<Record<string, unknown>>) ?? [where]
+    const and = (where.and as
+      | ReadonlyArray<Record<string, unknown>>
+      | undefined) ?? [where]
     for (const clause of and) {
       for (const [field, condition] of Object.entries(clause)) {
         const equalsValue = (condition as { equals?: unknown }).equals

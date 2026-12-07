@@ -1,7 +1,7 @@
 import { match, P } from "ts-pattern"
 import { z } from "zod"
 
-const TRAILING_SLASH = /\/$/
+const TRAILING_SLASH = /\/$/u
 
 const NODE_ENVS = [
   "development",

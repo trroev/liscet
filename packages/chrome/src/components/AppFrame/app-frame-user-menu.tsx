@@ -18,11 +18,11 @@ export const AppFrameUserMenu = ({
     <Menu.Trigger
       aria-label={`Account menu for ${auth.displayName}`}
       className={
-        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-surface-raised/60"
+        "hover:bg-surface-raised/60 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left"
       }
     >
       <Avatar alt="" initials={auth.initials} size="sm" src={auth.avatarUrl} />
-      <span className="truncate text-body-sm text-text-primary">
+      <span className="text-body-sm text-text-primary truncate">
         {auth.displayName}
       </span>
     </Menu.Trigger>

@@ -25,7 +25,7 @@ export default async function LicensesPage({
         <h1 className="font-display text-heading-lg text-text-primary">
           Licenses
         </h1>
-        <p className="font-sans text-body-sm text-text-muted">
+        <p className="text-body-sm text-text-muted font-sans">
           Your professional licenses and renewal deadlines.
         </p>
       </header>

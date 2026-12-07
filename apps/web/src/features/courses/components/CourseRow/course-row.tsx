@@ -18,8 +18,8 @@ type DetailProps = {
 
 const Detail = ({ label, value }: DetailProps): React.JSX.Element => (
   <div className="space-y-1">
-    <dt className="font-sans text-body-sm text-text-muted">{label}</dt>
-    <dd className="font-sans text-body text-text-primary tabular-nums">
+    <dt className="text-body-sm text-text-muted font-sans">{label}</dt>
+    <dd className="text-body text-text-primary font-sans tabular-nums">
       {value}
     </dd>
   </div>
@@ -30,18 +30,18 @@ const CreditRow = ({
 }: {
   credit: CourseCreditView
 }): React.JSX.Element => (
-  <li className="space-y-1 rounded-md border border-border bg-surface-raised px-3 py-2">
+  <li className="border-border bg-surface-raised space-y-1 rounded-md border px-3 py-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="font-sans text-body-sm text-text-primary">
+      <span className="text-body-sm text-text-primary font-sans">
         {credit.licenseLabel}
         {credit.licenseNumber ? ` · #${credit.licenseNumber}` : ""}
       </span>
-      <span className="font-sans text-body-sm text-text-secondary tabular-nums">
+      <span className="text-body-sm text-text-secondary font-sans tabular-nums">
         {formatHours(credit.creditedHours)}
       </span>
     </div>
     {credit.creditedCategories.length > 0 ? (
-      <p className="font-sans text-caption text-text-muted">
+      <p className="text-caption text-text-muted font-sans">
         {credit.creditedCategories.join(", ")}
       </p>
     ) : null}
@@ -49,14 +49,14 @@ const CreditRow = ({
 )
 
 export const CourseRow = ({ course }: CourseRowProps): React.JSX.Element => (
-  <section className="space-y-5 rounded-lg border border-border bg-surface p-5 sm:p-6">
+  <section className="border-border bg-surface space-y-5 rounded-lg border p-5 sm:p-6">
     <header className="flex flex-wrap-reverse items-end justify-between gap-x-4 gap-y-2">
       <div className="space-y-1">
         <h2 className="font-display text-heading-md text-text-primary">
           {course.title}
         </h2>
         {course.provider ? (
-          <p className="font-sans text-body-sm text-text-muted">
+          <p className="text-body-sm text-text-muted font-sans">
             {course.provider}
           </p>
         ) : null}
@@ -71,7 +71,7 @@ export const CourseRow = ({ course }: CourseRowProps): React.JSX.Element => (
 
     {course.credits.length > 0 ? (
       <div className="space-y-2">
-        <p className="font-sans text-body-sm text-text-muted">Credited to</p>
+        <p className="text-body-sm text-text-muted font-sans">Credited to</p>
         <ul className="space-y-2">
           {course.credits.map((credit) => (
             <CreditRow credit={credit} key={credit.id} />

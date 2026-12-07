@@ -18,12 +18,12 @@ export const CategoryProgressRow = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-sans text-body-sm text-text-secondary">
+        <span className="text-body-sm text-text-secondary font-sans">
           {label}
         </span>
         <span
           className={cn(
-            "flex items-center gap-1 font-sans text-body-sm tabular-nums",
+            "text-body-sm flex items-center gap-1 font-sans tabular-nums",
             isMet ? "text-text-muted" : "text-warning"
           )}
         >
@@ -32,7 +32,7 @@ export const CategoryProgressRow = ({
           {!isMet && <span className="sr-only">{shortfall} hours short</span>}
         </span>
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-border">
+      <div className="bg-border h-1.5 w-full overflow-hidden rounded-full">
         <div
           className={cn(
             "h-full rounded-full",

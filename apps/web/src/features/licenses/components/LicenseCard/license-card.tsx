@@ -20,8 +20,8 @@ type DetailProps = {
 
 const Detail = ({ label, value }: DetailProps): React.JSX.Element => (
   <div className="space-y-1">
-    <dt className="font-sans text-body-sm text-text-muted">{label}</dt>
-    <dd className="font-sans text-body text-text-primary tabular-nums">
+    <dt className="text-body-sm text-text-muted font-sans">{label}</dt>
+    <dd className="text-body text-text-primary font-sans tabular-nums">
       {value}
     </dd>
   </div>
@@ -35,13 +35,13 @@ export const LicenseCard = ({
   const urgency = renewalUrgency(new Date(license.expiresAt), today)
 
   return (
-    <section className="space-y-5 rounded-lg border border-border bg-surface p-5 sm:p-6">
+    <section className="border-border bg-surface space-y-5 rounded-lg border p-5 sm:p-6">
       <header className="flex flex-wrap-reverse items-end justify-between gap-x-4 gap-y-2">
         <div className="space-y-1">
           <h2 className="font-display text-heading-md text-text-primary">
             {formatLicenseLabel(license)}
           </h2>
-          <p className="font-sans text-body-sm text-text-muted">
+          <p className="text-body-sm text-text-muted font-sans">
             License #{license.licenseNumber}
           </p>
         </div>

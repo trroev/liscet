@@ -23,7 +23,7 @@ const Panel = ({
 }: {
   children: React.ReactNode
 }): React.JSX.Element => (
-  <section className="space-y-5 rounded-lg border border-border bg-surface p-5 sm:p-6">
+  <section className="border-border bg-surface space-y-5 rounded-lg border p-5 sm:p-6">
     {children}
   </section>
 )
@@ -42,18 +42,18 @@ export const LicenseProgressCard = ({
           <h2 className="font-display text-heading-md text-text-primary">
             {title}
           </h2>
-          <p className="font-sans text-body-sm text-text-muted">
+          <p className="text-body-sm text-text-muted font-sans">
             License #{view.licenseNumber}
           </p>
         </header>
-        <p className="font-sans text-body-sm text-text-muted">
+        <p className="text-body-sm text-text-muted font-sans">
           Progress tracking for this license isn&apos;t available yet.
         </p>
       </Panel>
     )
   }
 
-  const summary = view.summary
+  const { summary } = view
   const renewsAt = new Date(summary.renewsAt)
   const urgency = renewalUrgency(renewsAt, today)
   const ratio =
@@ -72,14 +72,14 @@ export const LicenseProgressCard = ({
           <h2 className="font-display text-heading-md text-text-primary">
             {title}
           </h2>
-          <p className="font-sans text-body-sm text-text-muted">
+          <p className="text-body-sm text-text-muted font-sans">
             License #{view.licenseNumber}
           </p>
         </div>
         <Badge variant={summary.isComplete ? "success" : "muted"}>
-          {summary.isComplete && (
+          {summary.isComplete ? (
             <RiCheckLine aria-hidden="true" className="mr-1" size={12} />
-          )}
+          ) : null}
           {summary.isComplete ? "Complete" : "In progress"}
         </Badge>
       </header>
@@ -93,10 +93,10 @@ export const LicenseProgressCard = ({
             value={ratio}
           />
           <div>
-            <p className="font-sans text-body text-text-primary tabular-nums">
+            <p className="text-body text-text-primary font-sans tabular-nums">
               {summary.totalCreditedHours} / {summary.requiredHours} hrs
             </p>
-            <p className="font-sans text-body-sm text-text-muted">
+            <p className="text-body-sm text-text-muted font-sans">
               Renews {renewsAt.toLocaleDateString()}
             </p>
           </div>
@@ -120,7 +120,7 @@ export const LicenseProgressCard = ({
 
           {summary.specialRequirementProgress.length > 0 && (
             <div className="space-y-4">
-              <h3 className="font-sans text-body-sm text-text-secondary uppercase tracking-wide">
+              <h3 className="text-body-sm text-text-secondary font-sans tracking-wide uppercase">
                 Special requirements
               </h3>
               {summary.specialRequirementProgress.map((requirement) => (
@@ -151,7 +151,7 @@ export const LicenseProgressCard = ({
         <>
           <Separator />
           <div className="space-y-3">
-            <p className="font-sans text-body-sm text-text-secondary">
+            <p className="text-body-sm text-text-secondary font-sans">
               No courses logged yet. Log your first course to start tracking
               progress toward this license&apos;s requirements.
             </p>

@@ -1,7 +1,5 @@
-import {
-  BaseTransport,
-  type LogLayerTransportParams,
-} from "@loglayer/transport"
+import type { LogLayerTransportParams } from "@loglayer/transport"
+import { BaseTransport } from "@loglayer/transport"
 import type { LogLevelType } from "loglayer"
 import { describe, expect, it } from "vitest"
 import { buildCreateLogger, buildRootLogger } from "./build"
@@ -78,7 +76,7 @@ describe("buildRootLogger", () => {
       })
       .info("login attempt")
 
-    const entry = transport.entries[0]
+    const [entry] = transport.entries
     expect(entry).toBeDefined()
     const data = entry?.data ?? {}
     expect(data.userId).toBe("u1")
@@ -96,7 +94,7 @@ describe("buildRootLogger", () => {
     const { transport, root } = makeRig("info")
     root.withMetadata({ orderId: 42 }).info("order placed")
 
-    const entry = transport.entries[0]
+    const [entry] = transport.entries
     expect(entry).toBeDefined()
     const serialized = JSON.parse(
       JSON.stringify({
@@ -117,7 +115,7 @@ describe("buildCreateLogger", () => {
     const log = createLogger({ name: "payload.revalidate-post" })
     log.info("revalidating")
 
-    const entry = transport.entries[0]
+    const [entry] = transport.entries
     expect(entry).toBeDefined()
     expect(entry?.data?.name).toBe("payload.revalidate-post")
   })
@@ -140,7 +138,7 @@ describe("buildCreateLogger", () => {
       .withMetadata({ apiKey: "k-1", password: "p-1", safe: "ok" })
       .info("custom redact")
 
-    const entry = transport.entries[0]
+    const [entry] = transport.entries
     expect(entry?.data?.apiKey).toBe("[REDACTED]")
     expect(entry?.data?.password).toBe("[REDACTED]")
     expect(entry?.data?.safe).toBe("ok")

@@ -1,11 +1,8 @@
 import type { User } from "@repo/auth"
 import { SessionProvider } from "@repo/auth/session"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import {
-  type RenderOptions,
-  type RenderResult,
-  render,
-} from "@testing-library/react"
+import type { RenderOptions, RenderResult } from "@testing-library/react"
+import { render } from "@testing-library/react"
 import type { ComponentType, ReactElement, ReactNode } from "react"
 
 export { default as userEvent } from "@testing-library/user-event"

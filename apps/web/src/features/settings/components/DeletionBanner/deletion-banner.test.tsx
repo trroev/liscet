@@ -1,10 +1,10 @@
-// @vitest-environment jsdom
-
 import "@testing-library/jest-dom/vitest"
-
 import { userEvent } from "@repo/testing/render"
 import { cleanup, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { DeletionBanner } from "./deletion-banner"
+
+// @vitest-environment jsdom
 
 const { cancelAccountDeletion, nav } = vi.hoisted(() => ({
   cancelAccountDeletion: vi.fn(),
@@ -19,9 +19,7 @@ vi.mock("../../actions/cancel-account-deletion", () => ({
   cancelAccountDeletion,
 }))
 
-import { DeletionBanner } from "./deletion-banner"
-
-const SCHEDULED_DATE_TEXT = /scheduled for permanent deletion on July 1, 2026/
+const SCHEDULED_DATE_TEXT = /scheduled for permanent deletion on July 1, 2026/u
 
 describe("DeletionBanner", () => {
   beforeEach(() => {

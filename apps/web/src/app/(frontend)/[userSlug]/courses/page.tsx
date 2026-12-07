@@ -27,7 +27,7 @@ export default async function CoursesPage({
           <h1 className="font-display text-heading-lg text-text-primary">
             Courses
           </h1>
-          <p className="font-sans text-body-sm text-text-muted">
+          <p className="text-body-sm text-text-muted font-sans">
             Your logged continuing-education courses and the credits they
             earned.
           </p>

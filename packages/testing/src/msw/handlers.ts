@@ -1,5 +1,6 @@
 import type { User } from "@repo/auth"
-import { HttpResponse, http, type JsonBodyType } from "msw"
+import type { JsonBodyType } from "msw"
+import { HttpResponse, http } from "msw"
 import type { SetupServer } from "msw/node"
 
 const AUTH_BASE = "/api/auth"

@@ -1,18 +1,16 @@
-// @vitest-environment jsdom
-
 import "@testing-library/jest-dom/vitest"
-
 import { userEvent } from "@repo/testing/render"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { CertificateDownload } from "./certificate-download"
+
+// @vitest-environment jsdom
 
 const { getCertificateUrl } = vi.hoisted(() => ({
   getCertificateUrl: vi.fn(),
 }))
 
 vi.mock("../../actions/get-certificate-url", () => ({ getCertificateUrl }))
-
-import { CertificateDownload } from "./certificate-download"
 
 describe("CertificateDownload", () => {
   beforeEach(() => {

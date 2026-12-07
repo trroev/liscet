@@ -16,9 +16,9 @@ export const DetailPanel = ({ className }: DetailPanelProps) => {
       aria-hidden={!isOpen}
       aria-label="Details"
       className={cn(
-        "shrink-0 overflow-hidden bg-background transition-[width] duration-200",
+        "bg-background shrink-0 overflow-hidden transition-[width] duration-200",
         "max-md:fixed max-md:inset-y-0 max-md:right-0 max-md:z-40 max-md:shadow-lg",
-        isOpen ? "w-80 max-w-[85vw] border-border border-l" : "w-0",
+        isOpen ? "border-border w-80 max-w-[85vw] border-l" : "w-0",
         className
       )}
     >

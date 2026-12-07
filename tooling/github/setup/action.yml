@@ -1,5 +1,5 @@
-name: 'Setup and install'
-description: 'Common setup steps for CI jobs'
+name: "Setup and install"
+description: "Common setup steps for CI jobs"
 
 runs:
   using: composite
@@ -18,8 +18,8 @@ runs:
     # the correct, contention-free speedup.
     - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
-        node-version-file: '.nvmrc'
-        cache: 'pnpm'
+        node-version-file: ".nvmrc"
+        cache: "pnpm"
         check-latest: true
 
     - name: Install dependencies

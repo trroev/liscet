@@ -103,7 +103,7 @@ export async function reconcileCredits({
           ],
         },
       })
-      const found = match.docs[0]
+      const [found] = match.docs
       if (found) {
         updated += 1
         if (!dryRun) {

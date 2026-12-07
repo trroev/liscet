@@ -1,7 +1,8 @@
-import { tv, type VariantProps } from "@repo/ui/utils/tv"
+import type { VariantProps } from "@repo/ui/utils/tv"
+import { tv } from "@repo/ui/utils/tv"
 
 export const skeleton = tv({
-  base: "block animate-pulse rounded-sm bg-surface",
+  base: "bg-surface block animate-pulse rounded-sm",
   variants: {
     variant: {
       block: "h-24 w-full",

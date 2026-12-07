@@ -1,10 +1,10 @@
-// @vitest-environment jsdom
-
 import "@testing-library/jest-dom/vitest"
-
 import { userEvent } from "@repo/testing/render"
 import { cleanup, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { DataExportRow } from "./data-export-row"
+
+// @vitest-environment jsdom
 
 const { requestDataExport, success } = vi.hoisted(() => ({
   requestDataExport: vi.fn(),
@@ -18,8 +18,6 @@ vi.mock("../../actions/request-data-export", () => ({
 vi.mock("@repo/ui/components/Toast", () => ({
   toast: { success },
 }))
-
-import { DataExportRow } from "./data-export-row"
 
 describe("DataExportRow", () => {
   beforeEach(() => {

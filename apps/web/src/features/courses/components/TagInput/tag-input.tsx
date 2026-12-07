@@ -3,7 +3,8 @@
 import { RiCloseLine } from "@remixicon/react"
 import { Badge } from "@repo/ui/components/Badge"
 import { Input } from "@repo/ui/components/Input"
-import { type KeyboardEvent, useState } from "react"
+import type { KeyboardEvent } from "react"
+import { useState } from "react"
 
 export type TagInputProps = {
   id?: string
@@ -68,7 +69,7 @@ export const TagInput = ({
                 <span className="normal-case">{tag}</span>
                 <button
                   aria-label={`Remove ${tag}`}
-                  className="ml-1 inline-flex cursor-pointer items-center text-text-muted hover:text-text-primary"
+                  className="text-text-muted hover:text-text-primary ml-1 inline-flex cursor-pointer items-center"
                   onClick={() => removeTag(tag)}
                   type="button"
                 >

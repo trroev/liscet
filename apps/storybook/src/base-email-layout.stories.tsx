@@ -2,7 +2,8 @@ import { Img } from "@react-email/components"
 import { render } from "@react-email/render"
 import { BaseLayout } from "@repo/emails/layouts/BaseLayout"
 import { preview } from "@repo/ui/storybook/preview"
-import { type ReactElement, useEffect, useState } from "react"
+import type { ReactElement } from "react"
+import { useEffect, useState } from "react"
 
 // Self-contained wordmark so the logo slot renders without a network fetch in
 // the Storybook iframe. Real emails point `logo` at a hosted image.
@@ -46,7 +47,14 @@ const EmailFrame = ({ email }: { email: ReactElement }): ReactElement => {
     }
   }, [email])
 
-  return <iframe srcDoc={markup} style={frameStyle} title="Email preview" />
+  return (
+    <iframe
+      sandbox=""
+      srcDoc={markup}
+      style={frameStyle}
+      title="Email preview"
+    />
+  )
 }
 
 type BaseLayoutPreviewProps = {

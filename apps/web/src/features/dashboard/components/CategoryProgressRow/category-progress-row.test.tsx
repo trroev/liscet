@@ -7,7 +7,7 @@ import { cleanup, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { CategoryProgressRow } from "./category-progress-row"
 
-const HOURS_SHORT_RE = /hours short/
+const HOURS_SHORT_RE = /hours short/u
 
 afterEach(() => {
   cleanup()

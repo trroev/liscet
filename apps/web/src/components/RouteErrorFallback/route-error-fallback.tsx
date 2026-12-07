@@ -26,11 +26,11 @@ export const RouteErrorFallback = ({
       <h1 className="font-display text-heading-xl text-text-primary">
         {title}
       </h1>
-      <p className="max-w-prose font-sans text-body text-text-muted">
+      <p className="text-body text-text-muted max-w-prose font-sans">
         {description}
       </p>
       {error.digest ? (
-        <p className="font-sans text-caption text-text-muted uppercase tracking-widest">
+        <p className="text-caption text-text-muted font-sans tracking-widest uppercase">
           Reference: {error.digest}
         </p>
       ) : null}

@@ -1,4 +1,4 @@
-const WHITESPACE_RE = /\s+/
+const WHITESPACE_RE = /\s+/u
 
 export const buildInitials = (source: string): string =>
   source

@@ -12,12 +12,12 @@
     "./social-providers": "./src/social-providers.ts"
   },
   "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "db:generate": "pnpm dlx @better-auth/cli generate --config ./src/index.ts --output ./src/schema.ts",
-    "db:push": "drizzle-kit push",
     "db:migrate": "drizzle-kit migrate",
-    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
+    "db:push": "drizzle-kit push",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@repo/env": "workspace:*",
@@ -27,9 +27,6 @@
     "pg": "catalog:",
     "ts-pattern": "catalog:"
   },
-  "peerDependencies": {
-    "react": "catalog:peers"
-  },
   "devDependencies": {
     "@types/node": "catalog:",
     "@types/pg": "catalog:",
@@ -38,5 +35,8 @@
     "react": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:peers"
   }
 }

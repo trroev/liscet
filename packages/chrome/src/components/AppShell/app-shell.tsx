@@ -4,7 +4,8 @@ import type React from "react"
 import { MobileAuth } from "../MobileAuth"
 import { UserMenu } from "../UserMenu"
 import { SiteFooter } from "./site-footer"
-import { type MarketingNavLink, SiteHeader } from "./site-header.client"
+import type { MarketingNavLink } from "./site-header.client"
+import { SiteHeader } from "./site-header.client"
 
 export type AppShellProps = {
   auth: HeaderAuth

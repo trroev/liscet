@@ -1,7 +1,5 @@
-import {
-  AppShell,
-  type MarketingNavLink,
-} from "@repo/chrome/components/AppShell"
+import type { MarketingNavLink } from "@repo/chrome/components/AppShell"
+import { AppShell } from "@repo/chrome/components/AppShell"
 import type React from "react"
 import { NotFoundView } from "~/components/NotFoundView"
 import { ThemeToggle } from "~/features/settings/components/ThemeToggle"

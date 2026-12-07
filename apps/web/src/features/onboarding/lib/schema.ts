@@ -1,8 +1,6 @@
 import { z } from "zod"
-import {
-  LICENSE_OPTION_VALUES,
-  type LicenseOptionValue,
-} from "./license-options"
+import type { LicenseOptionValue } from "./license-options"
+import { LICENSE_OPTION_VALUES } from "./license-options"
 
 export const onboardingFields = {
   expiresAt: z.iso.date("Enter a valid expiration date."),

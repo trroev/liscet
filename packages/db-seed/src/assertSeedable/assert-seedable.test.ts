@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { assertSeedable } from "./index"
 
-const PRODUCTION_ABORT_PATTERN = /must not run in production/i
+const PRODUCTION_ABORT_PATTERN = /must not run in production/iu
 
 describe("assertSeedable", () => {
   afterEach(() => {

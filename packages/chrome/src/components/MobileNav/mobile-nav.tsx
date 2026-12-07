@@ -40,7 +40,7 @@ export const MobileNav = ({
         >
           <NavigationMenu.Popup
             className={cn(
-              "flex size-full flex-col bg-background p-6",
+              "bg-background flex size-full flex-col p-6",
               "transition-[opacity,translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
               "data-starting-style:-translate-y-16 data-starting-style:opacity-0",
               "data-ending-style:-translate-y-16 data-ending-style:opacity-0",

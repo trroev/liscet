@@ -12,10 +12,10 @@ import { useEffect, useRef, useState } from "react"
 import { match } from "ts-pattern"
 import { z } from "zod"
 import { useActionForm } from "~/lib/use-action-form"
+import type { LicenseOptionValue } from "../../lib/license-options"
 import {
   LICENSE_OPTION_VALUES,
   LICENSE_OPTIONS,
-  type LicenseOptionValue,
 } from "../../lib/license-options"
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
@@ -215,7 +215,7 @@ export const OnboardingFormView = ({
               <h1 className="font-display text-heading-md text-text-primary">
                 Choose your URL
               </h1>
-              <p className="font-sans text-body-sm text-text-muted">
+              <p className="text-body-sm text-text-muted font-sans">
                 This becomes your account's home — every screen lives under it,
                 like{" "}
                 <span className="text-text-secondary">
@@ -230,7 +230,7 @@ export const OnboardingFormView = ({
               <h1 className="font-display text-heading-md text-text-primary">
                 Select your license
               </h1>
-              <p className="font-sans text-body-sm text-text-muted">
+              <p className="text-body-sm text-text-muted font-sans">
                 Pick the state and license type you'll be tracking CEUs for.
               </p>
             </div>
@@ -240,7 +240,7 @@ export const OnboardingFormView = ({
               <h1 className="font-display text-heading-md text-text-primary">
                 License details
               </h1>
-              <p className="font-sans text-body-sm text-text-muted">
+              <p className="text-body-sm text-text-muted font-sans">
                 Enter your license number and its issue and expiration dates.
               </p>
             </div>
@@ -431,11 +431,11 @@ export const OnboardingFormView = ({
           )}
         </div>
 
-        <p className="font-sans text-body-sm text-text-muted">
+        <p className="text-body-sm text-text-muted font-sans">
           Liscet helps you track CEUs. You are responsible for verifying
           compliance with your state board. See our{" "}
           <Link
-            className="underline hover:text-text-primary"
+            className="hover:text-text-primary underline"
             href="/legal/disclaimer"
           >
             disclaimer
@@ -457,7 +457,7 @@ const StepProgress = ({
   total,
 }: StepProgressProps): React.JSX.Element => (
   <div className="space-y-2">
-    <p className="font-sans text-body-sm text-text-muted">
+    <p className="text-body-sm text-text-muted font-sans">
       Step {current} of {total}
     </p>
     <div aria-hidden="true" className="flex gap-1.5">
@@ -466,8 +466,8 @@ const StepProgress = ({
           <span
             className={
               stepIndex <= current
-                ? "h-1 flex-1 rounded-full bg-accent"
-                : "h-1 flex-1 rounded-full bg-border"
+                ? "bg-accent h-1 flex-1 rounded-full"
+                : "bg-border h-1 flex-1 rounded-full"
             }
             key={stepIndex}
           />
@@ -490,25 +490,25 @@ const SlugStatusLine = ({
     .with({ kind: "idle" }, () => null)
     .with({ kind: "format-error" }, () => null)
     .with({ kind: "checking" }, () => (
-      <p aria-live="polite" className="font-sans text-body-sm text-text-muted">
+      <p aria-live="polite" className="text-body-sm text-text-muted font-sans">
         Checking availability…
       </p>
     ))
     .with({ kind: "available" }, () => (
-      <p aria-live="polite" className="font-sans text-body-sm text-text-muted">
+      <p aria-live="polite" className="text-body-sm text-text-muted font-sans">
         Available.
       </p>
     ))
     .with({ kind: "unavailable" }, ({ reason, suggestion }) => (
       <p
         aria-live="polite"
-        className="font-sans text-body-sm text-destructive"
+        className="text-body-sm text-destructive font-sans"
         role="alert"
       >
         {reason === "reserved"
           ? "That slug is reserved."
           : "That slug is taken."}
-        {suggestion && (
+        {suggestion ? (
           <>
             {" Try "}
             <button
@@ -520,7 +520,7 @@ const SlugStatusLine = ({
             </button>
             .
           </>
-        )}
+        ) : null}
       </p>
     ))
     .exhaustive()

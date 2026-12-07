@@ -1,4 +1,5 @@
-import { tv, type VariantProps } from "@repo/ui/utils/tv"
+import type { VariantProps } from "@repo/ui/utils/tv"
+import { tv } from "@repo/ui/utils/tv"
 
 export const AVATAR_PX = {
   sm: 32,
@@ -10,13 +11,13 @@ export type AvatarSize = keyof typeof AVATAR_PX
 
 export const avatar = tv({
   base: [
-    "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-accent align-middle text-accent-foreground",
+    "bg-accent text-accent-foreground relative inline-flex shrink-0 items-center justify-center overflow-hidden align-middle select-none",
   ],
   variants: {
     size: {
-      sm: "size-8 text-body-sm",
-      md: "size-12 text-body",
-      lg: "size-24 font-display text-heading-md",
+      sm: "text-body-sm size-8",
+      md: "text-body size-12",
+      lg: "font-display text-heading-md size-24",
     },
     shape: {
       circle: "rounded-full",

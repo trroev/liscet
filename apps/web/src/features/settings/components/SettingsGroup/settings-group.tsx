@@ -23,7 +23,7 @@ export const SettingsGroup = ({
     </h2>
     <div
       className={cn(
-        "divide-y divide-border rounded-lg border bg-surface px-4",
+        "divide-border bg-surface divide-y rounded-lg border px-4",
         tone === "destructive" ? "border-destructive" : "border-border"
       )}
     >

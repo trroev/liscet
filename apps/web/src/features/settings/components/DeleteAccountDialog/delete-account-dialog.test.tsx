@@ -1,10 +1,10 @@
-// @vitest-environment jsdom
-
 import "@testing-library/jest-dom/vitest"
-
 import { renderWithProviders, userEvent } from "@repo/testing/render"
 import { cleanup, screen, waitFor, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { DeleteAccountDialog } from "./delete-account-dialog"
+
+// @vitest-environment jsdom
 
 const { deleteAccount, nav } = vi.hoisted(() => ({
   deleteAccount: vi.fn(),
@@ -18,8 +18,6 @@ vi.mock("next/navigation", () => ({
 vi.mock("../../actions/delete-account", () => ({
   deleteAccount,
 }))
-
-import { DeleteAccountDialog } from "./delete-account-dialog"
 
 const openDialog = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.click(screen.getByRole("button", { name: "Delete account" }))

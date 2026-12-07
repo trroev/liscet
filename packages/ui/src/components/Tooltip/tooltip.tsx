@@ -40,7 +40,7 @@ export const Tooltip = ({
       <BaseTooltip.Positioner side={side} sideOffset={sideOffset}>
         <BaseTooltip.Popup
           className={cn(
-            "z-50 rounded-md border border-border bg-surface px-2 py-1 font-sans text-body-sm text-text-primary shadow-md",
+            "border-border bg-surface text-body-sm text-text-primary z-50 rounded-md border px-2 py-1 font-sans shadow-md",
             "data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
             "transition-opacity duration-150",
             className

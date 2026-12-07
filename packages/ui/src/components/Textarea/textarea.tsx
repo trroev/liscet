@@ -14,9 +14,9 @@ export const Textarea = ({ className, error, id, ...props }: TextareaProps) => {
         aria-describedby={errorId}
         aria-invalid={error ? "true" : undefined}
         className={cn(
-          "flex min-h-24 w-full rounded-md border bg-surface px-3 py-2 font-sans text-body text-text-primary",
+          "bg-surface text-body text-text-primary flex min-h-24 w-full rounded-md border px-3 py-2 font-sans",
           "placeholder:text-text-muted",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
           "disabled:cursor-not-allowed disabled:opacity-50",
           error
             ? "border-destructive focus-visible:ring-destructive"
@@ -26,15 +26,15 @@ export const Textarea = ({ className, error, id, ...props }: TextareaProps) => {
         id={id}
         {...props}
       />
-      {error && (
+      {error ? (
         <span
-          className="mt-1 block font-sans text-body-sm text-destructive"
+          className="text-body-sm text-destructive mt-1 block font-sans"
           id={errorId}
           role="alert"
         >
           {error}
         </span>
-      )}
+      ) : null}
     </>
   )
 }

@@ -51,7 +51,9 @@
     border-radius: 5px;
   }
   * {
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement; unsupported browsers keep their default scrollbar */
     scrollbar-color: var(--color-border) transparent;
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement; unsupported browsers keep their default scrollbar */
     scrollbar-width: thin;
   }
 }

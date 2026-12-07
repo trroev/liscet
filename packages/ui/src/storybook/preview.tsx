@@ -1,5 +1,6 @@
 import { withThemeByDataAttribute } from "@storybook/addon-themes"
-import { type Decorator, definePreview } from "@storybook/nextjs-vite"
+import type { Decorator } from "@storybook/nextjs-vite"
+import { definePreview } from "@storybook/nextjs-vite"
 
 const withFontSans: Decorator = (Story) => (
   <div className="font-sans">
@@ -13,8 +14,8 @@ export const preview = definePreview({
     layout: "centered",
     controls: {
       matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
+        color: /(?:background|color)$/iu,
+        date: /Date$/iu,
       },
     },
     a11y: { test: "todo" },

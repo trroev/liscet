@@ -8,22 +8,22 @@
     "./*": "./src/*/index.ts"
   },
   "scripts": {
+    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@repo/logger": "workspace:*",
     "@repo/payload": "workspace:*"
-  },
-  "peerDependencies": {
-    "better-auth": "catalog:",
-    "payload": "catalog:"
   },
   "devDependencies": {
     "better-auth": "catalog:",
     "payload": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "better-auth": "catalog:",
+    "payload": "catalog:"
   }
 }

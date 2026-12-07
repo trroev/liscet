@@ -6,7 +6,7 @@ import { SettingsPage } from "../page-objects/settings-page"
 import { SignUpPage } from "../page-objects/sign-up-page"
 import { SiteHeader } from "../page-objects/site-header"
 
-const SIGN_OUT_BUTTON = /sign out/i
+const SIGN_OUT_BUTTON = /sign out/iu
 const LICENSE_OPTION_LABEL = "California — LCSW"
 
 const uniqueSlug = (): string => `e2e-user-${randomBytes(3).toString("hex")}`

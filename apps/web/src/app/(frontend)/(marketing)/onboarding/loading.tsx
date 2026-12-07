@@ -9,7 +9,7 @@ export default function OnboardingLoading() {
     >
       <RiLoader4Line
         aria-hidden="true"
-        className="size-10 animate-spin text-accent"
+        className="text-accent size-10 animate-spin"
       />
       <span className="sr-only">Loading</span>
     </div>
