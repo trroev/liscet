@@ -8,7 +8,15 @@ export default mergeConfig(sharedConfig, {
       provider: "v8",
       reporter: ["text", "html", "lcov"],
       include: ["src/**/*.ts"],
-      exclude: ["src/**/*.test.ts", "src/**/index.ts"],
+      exclude: [
+        "src/**/*.test.ts",
+        "src/index.ts",
+        "src/evaluators/index.ts",
+        "src/types/index.ts",
+        "src/types/CourseCreditResult/index.ts",
+        "src/types/EvaluatedCourse/index.ts",
+        "src/types/ProgressSummary/index.ts",
+      ],
     },
   },
 })
