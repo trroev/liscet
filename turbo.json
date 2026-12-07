@@ -30,9 +30,7 @@
     "SENTRY_AUTH_TOKEN",
     "SENTRY_ORG",
     "SENTRY_PROJECT",
-    "VERCEL_URL",
-    "VIRUS_SCAN_API_KEY",
-    "VIRUS_SCAN_URL"
+    "VERCEL_URL"
   ],
   "globalPassThroughEnv": [
     "BLOB_PRIVATE_STORE_ID",

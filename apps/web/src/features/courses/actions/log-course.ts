@@ -2,7 +2,6 @@
 
 import "server-only"
 
-import { scanUploadedFile } from "@repo/payload/hooks/virusScan"
 import { authedAction } from "~/lib/authed-action"
 import { uploadCertificateBlob } from "../lib/certificate-blob"
 import { certificateFileSchema } from "../lib/certificate-upload"
@@ -46,26 +45,6 @@ export const logCourse = authedAction<FormData, LogCourseResult>(
       const buffer = Buffer.from(await file.arrayBuffer())
       const filename = file.name || "certificate"
       const contentType = file.type || "application/octet-stream"
-
-      let verdict: { clean: boolean }
-      try {
-        verdict = await scanUploadedFile({
-          data: buffer,
-          filename,
-          mimetype: contentType,
-        })
-      } catch {
-        return {
-          status: "error",
-          message: "Could not verify the certificate file. Please try again.",
-        }
-      }
-      if (!verdict.clean) {
-        return {
-          status: "error",
-          message: "This certificate file failed a virus scan.",
-        }
-      }
 
       const { pathname } = await uploadCertificateBlob({
         buffer,

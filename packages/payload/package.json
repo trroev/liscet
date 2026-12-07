@@ -26,7 +26,6 @@
     "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
   },
   "dependencies": {
-    "@better-fetch/fetch": "catalog:",
     "@payloadcms/db-postgres": "catalog:",
     "@payloadcms/plugin-seo": "catalog:",
     "@payloadcms/richtext-lexical": "catalog:",
@@ -38,8 +37,7 @@
     "@repo/ui": "workspace:*",
     "@vercel/blob": "catalog:",
     "lexical": "0.41.0",
-    "ts-pattern": "catalog:",
-    "zod": "catalog:"
+    "ts-pattern": "catalog:"
   },
   "peerDependencies": {
     "next": "catalog:peers",
