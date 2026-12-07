@@ -8,11 +8,16 @@ coverage:
 
 flag_management:
   default_rules:
-    carryforward: true
-    statuses:
-      - type: patch
-        target: 80%
-        threshold: 0%
+    carryforward: false
+  individual_flags:
+    - name: rules-engine
+      paths:
+        - packages/rules-engine/
+      carryforward: true
+      statuses:
+        - type: patch
+          target: 80%
+          threshold: 0%
 
 comment:
   layout: "reach, diff, flags, files"
