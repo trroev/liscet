@@ -140,7 +140,6 @@ export interface Admin {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -266,7 +265,6 @@ export interface Media {
    * Pathname of the private Vercel Blob for certificate docs; empty for adapter-managed public media.
    */
   blobPathname?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -457,7 +455,6 @@ export interface AdminsSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
-  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -535,7 +532,6 @@ export interface MediaSelect<T extends boolean = true> {
   _order?: T;
   alt?: T;
   blobPathname?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

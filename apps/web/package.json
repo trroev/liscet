@@ -1,24 +1,23 @@
 {
   "name": "web",
   "version": "0.1.0",
-  "type": "module",
   "private": true,
-  "portless": "liscet",
+  "type": "module",
   "scripts": {
     "build": "NODE_ENV=production pnpm with-env next build",
+    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "dev": "portless run pnpm with-env next dev --turbopack",
-    "start": "pnpm with-env next start",
-    "typecheck": "next typegen && tsc --noEmit",
-    "with-env": "dotenvx run --convention=nextjs --",
-    "generate:types": "pnpm with-env payload generate:types",
     "generate:importmap": "pnpm with-env payload generate:importmap",
+    "generate:types": "BLOB_READ_WRITE_TOKEN=disabled pnpm with-env payload generate:types",
+    "postinstall": "if [ -z \"$CI\" ] && [ -f .env.keys ]; then pnpm generate:types && pnpm generate:importmap; fi",
     "migrate": "pnpm with-env payload migrate",
     "migrate:create": "pnpm with-env payload migrate:create",
     "rules:reevaluate": "pnpm with-env payload run src/scripts/reevaluate.ts --",
     "seed": "pnpm with-env payload run src/scripts/seed.ts --",
+    "start": "pnpm with-env next start",
     "test": "vitest run",
-    "postinstall": "if [ -z \"$CI\" ] && [ -f .env.keys ]; then pnpm generate:types && pnpm generate:importmap; fi",
-    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
+    "typecheck": "next typegen && tsc --noEmit",
+    "with-env": "dotenvx run --convention=nextjs --"
   },
   "dependencies": {
     "@date-fns/tz": "catalog:",
@@ -72,5 +71,6 @@
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
-  }
+  },
+  "portless": "liscet"
 }
