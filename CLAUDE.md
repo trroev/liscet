@@ -130,7 +130,9 @@ const { data, error } = await betterFetch("/api/widget", {
 // `data` is typed as `z.infer<typeof widgetSchema>` when `error` is null.
 ```
 
-Pass `throw: false` to branch on the returned `{ data, error }` tuple rather than try/catch. Log failures once at the call site through `@repo/logger` — there is no shared `onError` hook. The two Payload `afterChange` hooks in `packages/payload/src/hooks/revalidate{Post,Homepage}` are the in-repo example, including the `retry` / `timeout` pattern used for fire-and-forget server-to-server calls.
+Pass `throw: false` to branch on the returned `{ data, error }` tuple rather than try/catch. Log failures once at the call site through `@repo/logger` — there is no shared `onError` hook. For fire-and-forget server-to-server calls, set `retry` and `timeout` explicitly.
+
+No package depends on it today. Add it where needed with `pnpm add @better-fetch/fetch --filter <package>`; the version is pinned in the `pnpm-workspace.yaml` catalog, so `catalogMode: prefer` writes a `catalog:` reference.
 
 Use Better Fetch when you want typed response validation, a `{ data, error }` tuple, or built-in retry/timeout. Use plain `fetch` when you don't.
 
