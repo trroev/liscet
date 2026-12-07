@@ -21,8 +21,7 @@ export default async function UserSlugLayout({
   const { user, slug } = await requireViewer({ onboarded: true })
 
   const auth = buildSignedInAuth({
-    displayName: user.displayName ?? user.email,
-    avatar: user.avatar,
+    displayName: user.displayName || user.email,
     imageUrl: user.imageUrl,
   })
 

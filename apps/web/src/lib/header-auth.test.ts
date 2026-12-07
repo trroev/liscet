@@ -15,7 +15,7 @@ const { resolveHeaderAuth } = await import("./header-auth")
 
 const stubViewer = (
   session: { id: string; name?: string; email: string },
-  user: { avatar?: unknown; imageUrl?: unknown } | null
+  user: { imageUrl?: unknown } | null
 ): void => {
   viewer.mockResolvedValueOnce({ session, user })
 }
@@ -33,16 +33,16 @@ describe("resolveHeaderAuth", () => {
     expect(result).toEqual({ status: "anonymous" })
   })
 
-  it("returns signed-in using the session name and the Payload user's avatar", async () => {
+  it("returns signed-in using the session name and the OAuth image", async () => {
     stubViewer(
       { email: "ada@example.com", id: "ba-1", name: "Ada Lovelace" },
-      { avatar: { url: "https://cdn.example.com/ada.png" } }
+      { imageUrl: "https://lh3.googleusercontent.com/ada.png" }
     )
 
     const result = await resolveHeaderAuth()
 
     expect(result).toMatchObject({
-      avatarUrl: "https://cdn.example.com/ada.png",
+      avatarUrl: "https://lh3.googleusercontent.com/ada.png",
       displayName: "Ada Lovelace",
       initials: "AL",
       status: "signed-in",
@@ -50,41 +50,10 @@ describe("resolveHeaderAuth", () => {
     expect(warn).not.toHaveBeenCalled()
   })
 
-  it("prefers the uploaded avatar over the OAuth imageUrl when both exist", async () => {
+  it("degrades to initials when there is no OAuth image", async () => {
     stubViewer(
       { email: "ada@example.com", id: "ba-1", name: "Ada Lovelace" },
-      {
-        avatar: { url: "https://cdn.example.com/upload.png" },
-        imageUrl: "https://lh3.googleusercontent.com/ada.png",
-      }
-    )
-
-    const result = await resolveHeaderAuth()
-
-    expect(result).toMatchObject({
-      avatarUrl: "https://cdn.example.com/upload.png",
-      status: "signed-in",
-    })
-  })
-
-  it("falls back to the OAuth imageUrl when no avatar is uploaded", async () => {
-    stubViewer(
-      { email: "ada@example.com", id: "ba-1", name: "Ada Lovelace" },
-      { avatar: null, imageUrl: "https://lh3.googleusercontent.com/ada.png" }
-    )
-
-    const result = await resolveHeaderAuth()
-
-    expect(result).toMatchObject({
-      avatarUrl: "https://lh3.googleusercontent.com/ada.png",
-      status: "signed-in",
-    })
-  })
-
-  it("degrades to initials when neither an avatar nor an imageUrl exists", async () => {
-    stubViewer(
-      { email: "ada@example.com", id: "ba-1", name: "Ada Lovelace" },
-      { avatar: null, imageUrl: null }
+      { imageUrl: null }
     )
 
     const result = await resolveHeaderAuth()

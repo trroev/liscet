@@ -10,46 +10,25 @@ import { viewer } from "~/lib/queries/current-viewer"
 
 const log = createLogger({ name: "lib.header-auth" })
 
-type ResolveAvatarUrlInput = {
-  avatar: User["avatar"]
-  imageUrl: User["imageUrl"]
-}
-
-/**
- * Resolves the avatar URL for the chrome, preferring the uploaded
- * `users.avatar` relationship (a populated `Media` doc, an unpopulated id
- * string, or null/undefined) and falling back to the OAuth `users.imageUrl`
- * when no upload resolves. Degrades to null when neither exists.
- */
-const resolveAvatarUrl = ({
-  avatar,
-  imageUrl,
-}: ResolveAvatarUrlInput): string | null =>
-  match(avatar)
-    .with(P.nullish, P.string, () => imageUrl ?? null)
-    .otherwise((media) => media.url ?? imageUrl ?? null)
-
 export type BuildSignedInAuthInput = {
   displayName: string
-  avatar: User["avatar"]
   imageUrl: User["imageUrl"]
 }
 
 /**
- * Builds the `SignedInAuth` chrome state from a display name, avatar field, and
- * OAuth image URL, wiring the shared sign-out action. Callers supply the
- * display name because its canonical source differs (better-auth session vs
- * Payload user).
+ * Builds the `SignedInAuth` chrome state from a display name and the OAuth
+ * profile image, wiring the shared sign-out action. Without an image the chrome
+ * shows initials. Callers supply the display name because its canonical source
+ * differs (better-auth session vs Payload user).
  */
 export const buildSignedInAuth = ({
   displayName,
-  avatar,
   imageUrl,
 }: BuildSignedInAuthInput): SignedInAuth => ({
   status: "signed-in",
   displayName,
   initials: buildInitials(displayName),
-  avatarUrl: resolveAvatarUrl({ avatar, imageUrl }),
+  avatarUrl: imageUrl ?? null,
   onSignOut: async () => {
     "use server"
     await signOutAction()
@@ -59,11 +38,11 @@ export const buildSignedInAuth = ({
 /**
  * Resolves `HeaderAuth` for the public chrome (marketing and legal shells):
  * anonymous when no session exists, otherwise signed-in using the session's
- * display name and the Payload user's avatar.
+ * display name and the Payload user's OAuth image.
  *
  * Contract for "session present, Payload user null": the viewer is treated as
  * `signed-in`. A valid better-auth session *is* an authenticated identity; the
- * Payload user only supplies the avatar, which degrades to initials when
+ * Payload user only supplies the OAuth image, which degrades to initials when
  * absent. The sync hook (`auth.server.ts`) is awaited inside the sign-up flow,
  * so a missing Payload user is an invariant violation (the hook threw and was
  * swallowed to Sentry, or the user was unsynced/soft-deleted) rather than a
@@ -83,13 +62,9 @@ export const resolveHeaderAuth = async (): Promise<HeaderAuth> => {
         .warn(
           "better-auth session has no matching Payload user; rendering signed-in with a degraded avatar"
         )
-      return buildSignedInAuth({ displayName, avatar: null, imageUrl: null })
+      return buildSignedInAuth({ displayName, imageUrl: null })
     })
     .otherwise((user) =>
-      buildSignedInAuth({
-        displayName,
-        avatar: user.avatar,
-        imageUrl: user.imageUrl,
-      })
+      buildSignedInAuth({ displayName, imageUrl: user.imageUrl })
     )
 }

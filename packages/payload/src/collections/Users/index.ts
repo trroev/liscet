@@ -4,9 +4,7 @@ import {
   isReservedUserSlug,
 } from "@repo/payload/fields/reservedSlugs"
 import { cascadeDeleteUser } from "@repo/payload/hooks/cascadeDeleteUser"
-import type { CollectionConfig, FieldAccess } from "payload"
-
-const isAdminField: FieldAccess = ({ req: { user } }) => Boolean(user)
+import type { CollectionConfig } from "payload"
 
 const validateUserSlug = createSlugValidator({ isReserved: isReservedUserSlug })
 
@@ -46,7 +44,7 @@ export const Users: CollectionConfig = {
     {
       admin: {
         description:
-          "External avatar URL carried over from an OAuth provider (e.g. the Google profile picture). Null for email/password accounts, which use the uploaded avatar relation instead.",
+          "Profile image URL carried over from an OAuth provider (e.g. the Google profile picture). Null for email/password accounts, which show initials instead.",
         readOnly: true,
       },
       name: "imageUrl",
@@ -70,22 +68,6 @@ export const Users: CollectionConfig = {
       },
       name: "timezone",
       type: "text",
-    },
-    {
-      access: {
-        create: isAdminField,
-        update: isAdminField,
-      },
-      admin: {
-        description:
-          "Avatar image. Written by the uploadAvatar server action (overrides access) or by admins.",
-      },
-      filterOptions: {
-        mimeType: { in: ["image/jpeg", "image/png", "image/webp"] },
-      },
-      name: "avatar",
-      relationTo: "media",
-      type: "upload",
     },
     {
       admin: {
