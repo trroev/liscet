@@ -11,7 +11,7 @@ Domain terms are defined in [`GLOSSARY.md`](./GLOSSARY.md), and architecture dec
 | Concern | Choice |
 |---|---|
 | Framework | Next.js 16 (App Router) |
-| CMS | PayloadCMS 3 (embedded) + `@payloadcms/plugin-seo` + live preview |
+| Backend | PayloadCMS 3 (embedded); public pages are MDX via `@next/mdx` |
 | Database | Postgres (local Docker or hosted, e.g. Neon) |
 | Auth | better-auth |
 | Images | Cloudinary (optional, custom Payload storage adapter) |

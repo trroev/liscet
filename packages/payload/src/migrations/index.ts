@@ -16,6 +16,7 @@ import * as migration_20260617_141532_homepage_global from './20260617_141532_ho
 import * as migration_20260617_150342_pages from './20260617_150342_pages';
 import * as migration_20260910_155609_imageUrl_on_users from './20260910_155609_imageUrl_on_users';
 import * as migration_20261207_164027_drop_avatar_on_users from './20261207_164027_drop_avatar_on_users';
+import * as migration_20261207_165731_drop_pages_and_homepage from './20261207_165731_drop_pages_and_homepage';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261207_164027_drop_avatar_on_users.up,
     down: migration_20261207_164027_drop_avatar_on_users.down,
-    name: '20261207_164027_drop_avatar_on_users'
+    name: '20261207_164027_drop_avatar_on_users',
+  },
+  {
+    up: migration_20261207_165731_drop_pages_and_homepage.up,
+    down: migration_20261207_165731_drop_pages_and_homepage.down,
+    name: '20261207_165731_drop_pages_and_homepage'
   },
 ];

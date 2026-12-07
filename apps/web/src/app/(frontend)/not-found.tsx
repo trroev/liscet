@@ -9,7 +9,6 @@ import { resolveHeaderAuth } from "~/lib/header-auth"
 
 const MARKETING_NAV_LINKS = [
   { href: "/about", label: "About" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
 ] as const satisfies ReadonlyArray<MarketingNavLink>
 

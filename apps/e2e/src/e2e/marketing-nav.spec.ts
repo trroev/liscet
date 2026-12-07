@@ -1,13 +1,39 @@
 import { expect, test } from "@playwright/test"
 import { SiteHeader } from "../page-objects/site-header"
 
-const MARKETING_LINKS = [
-  { label: "About", pattern: /\/about$/ },
-  { label: "Pricing", pattern: /\/pricing$/ },
-  { label: "Contact", pattern: /\/contact$/ },
-] as const satisfies ReadonlyArray<{ label: string; pattern: RegExp }>
+type PublicPage = {
+  readonly label: string
+  readonly pattern: RegExp
+  readonly heading: string
+}
+
+const HEADER_PAGES = [
+  { label: "About", pattern: /\/about$/, heading: "About Liscet" },
+  { label: "Contact", pattern: /\/contact$/, heading: "Contact" },
+] as const satisfies ReadonlyArray<PublicPage>
+
+const FOOTER_PAGES = [
+  {
+    label: "Disclaimer",
+    pattern: /\/legal\/disclaimer$/,
+    heading: "Disclaimer",
+  },
+  { label: "Privacy", pattern: /\/legal\/privacy$/, heading: "Privacy" },
+] as const satisfies ReadonlyArray<PublicPage>
+
+const ABOUT_URL = /\/about$/
 
 const MOBILE_VIEWPORT = { width: 390, height: 844 } as const
+
+const SIGN_IN = /sign in/i
+const SIGN_IN_URL = /\/sign-in$/
+const DISALLOW_ALL = /^Disallow: \/$/m
+const SITEMAP_DIRECTIVE = /^Sitemap:/im
+const PRICING = /pricing/i
+const SUPPORT_EMAIL = "support@liscet.com"
+const TRACKING_COPY = /helps you track your CE Hours/i
+const COMPLIANCE_COPY =
+  /remain responsible for verifying your compliance with your state board/i
 
 test.describe("marketing navigation", () => {
   test("navigates to each marketing page from the desktop header", async ({
@@ -15,10 +41,26 @@ test.describe("marketing navigation", () => {
   }) => {
     const header = new SiteHeader(page)
 
-    for (const { label, pattern } of MARKETING_LINKS) {
+    for (const { label, pattern, heading } of HEADER_PAGES) {
       await page.goto("/")
       await header.clickNavLink(label)
       await expect(page).toHaveURL(pattern)
+      await expect(
+        page.getByRole("heading", { level: 1, name: heading })
+      ).toBeVisible()
+    }
+  })
+
+  test("navigates to each legal page from the footer", async ({ page }) => {
+    const footer = page.getByRole("navigation", { name: "Legal" })
+
+    for (const { label, pattern, heading } of FOOTER_PAGES) {
+      await page.goto("/")
+      await footer.getByRole("link", { name: label }).click()
+      await expect(page).toHaveURL(pattern)
+      await expect(
+        page.getByRole("heading", { level: 1, name: heading })
+      ).toBeVisible()
     }
   })
 
@@ -30,6 +72,54 @@ test.describe("marketing navigation", () => {
     await header.openMobileMenu()
     await header.clickNavLink("About")
 
-    await expect(page).toHaveURL(MARKETING_LINKS[0].pattern)
+    await expect(page).toHaveURL(ABOUT_URL)
+  })
+
+  test("links the landing page to sign-in", async ({ page }) => {
+    await page.goto("/")
+
+    await page.getByRole("main").getByRole("link", { name: SIGN_IN }).click()
+
+    await expect(page).toHaveURL(SIGN_IN_URL)
+  })
+
+  test("offers a mailto link and no form on the contact page", async ({
+    page,
+  }) => {
+    await page.goto("/contact")
+
+    await expect(
+      page.getByRole("link", { name: SUPPORT_EMAIL })
+    ).toHaveAttribute("href", `mailto:${SUPPORT_EMAIL}`)
+    await expect(page.getByRole("main").locator("form")).toHaveCount(0)
+  })
+
+  test("keeps the compliance disclaimer", async ({ page }) => {
+    await page.goto("/legal/disclaimer")
+
+    await expect(page.getByRole("main")).toContainText(TRACKING_COPY)
+    await expect(page.getByRole("main")).toContainText(COMPLIANCE_COPY)
+  })
+
+  test("serves no pricing page", async ({ page }) => {
+    await page.goto("/pricing")
+
+    await expect(page.getByRole("heading", { name: PRICING })).toHaveCount(0)
+  })
+})
+
+test.describe("search indexing", () => {
+  test("robots.txt disallows all crawling", async ({ request }) => {
+    const response = await request.get("/robots.txt")
+    const body = await response.text()
+
+    expect(body).toMatch(DISALLOW_ALL)
+    expect(body).not.toMatch(SITEMAP_DIRECTIVE)
+  })
+
+  test("serves no sitemap", async ({ request }) => {
+    const response = await request.get("/sitemap.xml")
+
+    expect(await response.text()).not.toContain("<urlset")
   })
 })
