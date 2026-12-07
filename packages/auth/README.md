@@ -1,6 +1,6 @@
 # `@repo/auth`
 
-[better-auth](https://www.better-auth.com) configuration for the starter. Wraps
+[better-auth](https://www.better-auth.com) configuration for Liscet. Wraps
 the server-side `betterAuth(...)` factory, exposes a typed React client with a
 friendlier `{ status, ... }` result shape, and ships a thin `SessionProvider` /
 `useSession` pair seeded by the server.

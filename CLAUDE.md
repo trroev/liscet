@@ -4,7 +4,7 @@
 
 Liscet is a continuing-education (CEU) credit tracker for licensed practitioners: it records licenses and their renewal cycles, logs courses with certificate PDFs, surfaces upcoming deadlines, and sends renewal reminders. It is **not** a substitute for verifying compliance with a practitioner's state board (see `/legal/disclaimer`).
 
-This repo is a **product application**, not a starter — it was forked from the `next-payload-starter` template (`~/Developer/Personal/next-payload-starter`), which is where the reusable tooling, conventions, and architecture decisions are maintained. Changes meant to benefit every downstream project belong upstream in the starter; changes here are liscet-specific.
+Liscet is a standalone product (ADR 0003): tooling, conventions and architecture decisions are owned here. Record a significant decision as an ADR in `docs/adr/`. Read `GLOSSARY.md` before naming a domain concept, `docs/design.md` before building or restyling UI, and `packages/rules-engine/README.md` before touching credit evaluation or a Rule Set.
 
 **Stack:** Next.js 16 (App Router) + PayloadCMS 3 (embedded) · Postgres (Neon, Drizzle adapter — migrations required) · better-auth · Tailwind v4 · Base UI · TanStack Form · Turborepo + pnpm workspaces · Biome · Vitest · Storybook
 

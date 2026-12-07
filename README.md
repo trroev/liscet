@@ -1,8 +1,8 @@
-# next-payload-starter
+# Liscet
 
-A Turborepo monorepo starter for content-driven web apps. Bundles Next.js 16, PayloadCMS 3, better-auth, Postgres, Tailwind v4, Vitest, Storybook, and Biome — all wired up with the conventions, import boundaries, and CI scaffolding that make a fresh project usable in minutes instead of weeks.
+Liscet helps licensed practitioners stay on track to renew: it records their licenses and renewal cycles, logs completed courses with certificate PDFs, shows progress in CE hours against each state's requirements, and sends renewal reminders. It is not a substitute for verifying compliance with the state board.
 
-The `posts` collection and `/posts` routes are a deliberately skeletal example demonstrating the feature-folder layout — adapt or replace per project.
+Domain terms are defined in [`GLOSSARY.md`](./GLOSSARY.md), and architecture decisions are recorded in [`docs/adr/`](./docs/adr/).
 
 ---
 
@@ -29,11 +29,7 @@ The `posts` collection and `/posts` routes are a deliberately skeletal example d
 
 ## Getting started
 
-Spin up a new repo from this template:
-
 ```sh
-gh repo create my-app --template trroev/next-payload-starter --public
-cd my-app
 pnpm install
 docker compose up -d postgres          # local Postgres on :5432
 pnpm dev                               # first run trusts a local CA (sudo); app at https://liscet.localhost
@@ -116,7 +112,7 @@ pnpm --filter @repo/auth exec drizzle-kit generate # Better Auth
 ## Repository structure
 
 ```
-next-payload-starter/
+liscet/
 ├── apps/
 │   ├── web/                  # Next.js 16 + PayloadCMS — the deployable
 │   ├── storybook/            # Component workshop
@@ -127,6 +123,7 @@ next-payload-starter/
 │   ├── env/                  # Per-subsystem env validation
 │   ├── logger/               # Structured logger (pino via LogLayer)
 │   ├── payload/              # Payload collections, hooks, adapters
+│   ├── rules-engine/         # Pure CE-credit evaluation + state rule sets
 │   ├── storybook-config/     # Shared Storybook preview
 │   ├── tailwind/             # Tailwind v4 preset + design tokens
 │   ├── testing/              # Vitest config, MSW handlers, factories
@@ -137,14 +134,16 @@ next-payload-starter/
 ├── tooling/
 │   └── github/               # Composite GitHub Actions
 └── docs/
-    ├── north-star.md
-    └── decisions/            # Investigation outcomes (#27, #28, #29, …)
+    ├── adr/                  # Architecture decision records
+    ├── rule-sets/            # Human-readable state CE requirements
+    ├── design.md             # Design direction
+    └── observability.md
 ```
 
 Per-package READMEs:
 
 - Apps — [`web`](./apps/web/README.md), [`storybook`](./apps/storybook/README.md), [`e2e`](./apps/e2e/README.md)
-- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`payload`](./packages/payload/README.md), [`storybook-config`](./packages/storybook-config/README.md), [`tailwind`](./packages/tailwind/README.md), [`testing`](./packages/testing/README.md), [`tsconfig`](./packages/tsconfig/README.md), [`types`](./packages/types/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
+- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`payload`](./packages/payload/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`storybook-config`](./packages/storybook-config/README.md), [`tailwind`](./packages/tailwind/README.md), [`testing`](./packages/testing/README.md), [`tsconfig`](./packages/tsconfig/README.md), [`types`](./packages/types/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
 - CI — [`tooling/github`](./tooling/github/README.md)
 
 ### Import boundaries
@@ -203,9 +202,9 @@ Post pages are statically rendered and revalidated on demand via a Payload `afte
 
 ### Remote caching (optional)
 
-CI and local builds can share a Turborepo cache via [Vercel Remote Cache](https://turborepo.com/docs/core-concepts/remote-caching). It's **off by default** — the template ships without a Vercel project, so `ci.yml` reads `TURBO_TOKEN` / `TURBO_TEAM` that don't exist yet and turbo simply logs `Remote caching disabled` and falls back to local caching. CI still passes.
+CI and local builds can share a Turborepo cache via [Vercel Remote Cache](https://turborepo.com/docs/core-concepts/remote-caching). It's **off** until `TURBO_TOKEN` / `TURBO_TEAM` are set: `ci.yml` reads them, and while they're missing turbo simply logs `Remote caching disabled` and falls back to local caching. CI still passes.
 
-To enable it in your fork:
+To enable it:
 
 1. Get your Vercel **team slug** (Vercel → Settings → General) — this is `TURBO_TEAM`. A team is enough; you don't need a deployed project.
 2. Create a token: `npx turbo login && npx turbo link`, or Vercel → Account Settings → Tokens.
