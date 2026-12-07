@@ -1,4 +1,4 @@
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 
 import { ProgressCircle as Component } from "./progress-circle"
 

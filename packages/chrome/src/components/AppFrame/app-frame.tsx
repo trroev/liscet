@@ -3,7 +3,7 @@ import {
   DetailPanelProvider,
   DetailPanelTrigger,
 } from "@repo/chrome/components/DetailPanel"
-import type { SignedInAuth } from "@repo/types/HeaderAuth"
+import type { SignedInAuth } from "@repo/chrome/types/HeaderAuth"
 import Link from "next/link"
 import type React from "react"
 import { AppFrameMobileNav } from "./app-frame-mobile-nav"

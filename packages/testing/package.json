@@ -28,8 +28,6 @@
     "vitest": "catalog:"
   },
   "devDependencies": {
-    "@repo/tsconfig": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
     "@testing-library/user-event": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

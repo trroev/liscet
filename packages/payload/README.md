@@ -7,7 +7,7 @@ storage adapter wired to the `media` collection. Generated TS types
 `pnpm generate:types` from `apps/web` after editing collections.
 
 **Layer position:** mid. Imports from foundation packages (`@repo/env`,
-`@repo/logger`, `@repo/utils`, `@repo/types`); no imports from `ui` / `chrome` /
+`@repo/logger`, `@repo/utils`); no imports from `ui` / `chrome` /
 apps.
 
 ## Exports

@@ -101,7 +101,6 @@
         "packages/ui/**",
         "packages/chrome/**",
         "packages/utils/**",
-        "packages/types/**",
         "packages/logger/**",
         "packages/rules-engine/**",
         "packages/db-seed/**",
@@ -127,7 +126,6 @@
     {
       "includes": [
         "packages/utils/**",
-        "packages/types/**",
         "packages/env/**",
         "packages/logger/**"
       ],
@@ -149,7 +147,7 @@
                       "@repo/auth",
                       "@repo/auth/**"
                     ],
-                    "message": "Foundation packages (utils, types, env, logger) must not import from higher layers (ui, chrome, payload, auth). Move shared code down the stack instead."
+                    "message": "Foundation packages (utils, env, logger) must not import from higher layers (ui, chrome, payload, auth). Move shared code down the stack instead."
                   }
                 ]
               }
@@ -281,7 +279,7 @@
                       "@repo/auth",
                       "@repo/auth/**"
                     ],
-                    "message": "@repo/rules-engine is pure TypeScript — no Payload, no Next, no React, no UI/chrome/payload/auth workspace packages. Only @repo/{utils,types,env,logger} foundation packages may be imported."
+                    "message": "@repo/rules-engine is pure TypeScript — no Payload, no Next, no React, no UI/chrome/payload/auth workspace packages. Only @repo/{utils,env,logger} foundation packages may be imported."
                   }
                 ]
               }

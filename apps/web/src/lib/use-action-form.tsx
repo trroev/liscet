@@ -1,9 +1,9 @@
 "use client"
 
-import type { ActionResult } from "@repo/types/ActionResult"
 import { type QueryKey, useQueryClient } from "@tanstack/react-query"
 import { useCallback, useState } from "react"
 import { match } from "ts-pattern"
+import type { ActionResult } from "./action-result"
 
 type ActionError<TResult> = Extract<TResult, { status: "error" }>
 

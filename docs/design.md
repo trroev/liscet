@@ -11,7 +11,7 @@ Liscet is designed in code. There is no Figma: Storybook and the running app are
 - **Restraint is the aesthetic.** No gradients and no illustrations. Borders separate things, not shadows: surfaces stop at `shadow-sm`, and only floating layers (tooltips, toasts, dialogs) go higher. Whitespace is generous.
 - **High information density.** Small base type, tight line height, generous horizontal padding. Lists and tables show many rows without scrolling.
 - **Two type sizes per screen, three at most.**
-- **One accent colour**, a bluish indigo kept clear of every status hue. Its scale is defined once in [`packages/tailwind/src/tailwind.theme.css`](../packages/tailwind/src/tailwind.theme.css); use the semantic tokens, never raw scale values.
+- **One accent colour**, a bluish indigo kept clear of every status hue. Its scale is defined once in [`apps/web/src/styles/tailwind.theme.css`](../apps/web/src/styles/tailwind.theme.css); use the semantic tokens, never raw scale values.
 - **Status colours mean status.** `success`, `warning`, `info` and `destructive` appear in compact, low-chroma pills and alerts, never as decoration.
 - **Hover-revealed row actions.** Edit, delete and similar controls appear on hover; default rows are quiet.
 

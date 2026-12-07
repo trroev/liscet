@@ -1,5 +1,5 @@
-import { preview } from "@repo/storybook-config/preview"
 import { Label } from "@repo/ui/components/Label"
+import { preview } from "@repo/ui/storybook/preview"
 
 import { Checkbox as Component } from "./checkbox"
 

@@ -1,8 +1,8 @@
 import "server-only"
 
+import type { HeaderAuth, SignedInAuth } from "@repo/chrome/types/HeaderAuth"
 import { createLogger } from "@repo/logger"
 import type { User } from "@repo/payload/payload-types"
-import type { HeaderAuth, SignedInAuth } from "@repo/types/HeaderAuth"
 import { match, P } from "ts-pattern"
 import { signOutAction } from "~/features/auth/actions/sign-out"
 import { buildInitials } from "~/lib/build-initials"

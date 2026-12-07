@@ -1,5 +1,5 @@
 import { createLogger } from "@repo/logger"
-import { captureException, scopeSentry } from "@repo/observability"
+import { captureException, scopeSentry } from "@repo/logger/observability"
 import { recreditScope } from "@repo/payload/evaluation"
 import type { Course, License } from "@repo/payload/payload-types"
 import type { CollectionAfterChangeHook } from "payload"

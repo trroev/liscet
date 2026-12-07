@@ -11,7 +11,7 @@ vi.mock("~/payload.config", () => ({ default: {} }))
 vi.mock("payload", () => ({ getPayload }))
 vi.mock("~/lib/queries/current-viewer", () => ({ viewer }))
 vi.mock("@sentry/nextjs", () => ({ captureException }))
-vi.mock("@repo/observability", () => ({ scopeSentry }))
+vi.mock("@repo/logger/observability", () => ({ scopeSentry }))
 vi.mock("next/navigation", () => ({ unstable_rethrow: vi.fn() }))
 
 const { authedAction } = await import("./authed-action")

@@ -3,7 +3,7 @@ import {
   type CategoryShortfall,
   CategoryShortfallEmail,
 } from "@repo/emails/templates/CategoryShortfall"
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 import { type ReactElement, useEffect, useState } from "react"
 
 const frameStyle = {

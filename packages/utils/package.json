@@ -12,9 +12,6 @@
     "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
   },
   "devDependencies": {
-    "@repo/tsconfig": "workspace:*",
-    "@repo/types": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

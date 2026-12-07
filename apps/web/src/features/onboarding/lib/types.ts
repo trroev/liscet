@@ -1,4 +1,4 @@
-import type { ActionResult } from "@repo/types/ActionResult"
+import type { ActionResult } from "~/lib/action-result"
 import type { LicenseOptionValue } from "./license-options"
 
 export type SlugAvailabilityReason = "format" | "reserved" | "taken"

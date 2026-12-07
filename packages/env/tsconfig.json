@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/tsconfig/library.json",
+  "extends": "../../tsconfig.library.json",
   "compilerOptions": {
     "types": ["node"]
   },

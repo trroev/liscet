@@ -1,8 +1,8 @@
 import "server-only"
 
-import type { ActionResult } from "@repo/types/ActionResult"
 import { captureException } from "@sentry/nextjs"
 import { unstable_rethrow } from "next/navigation"
+import type { ActionResult } from "./action-result"
 
 export const INTERNAL_ERROR_RESULT = {
   code: "INTERNAL_ERROR",

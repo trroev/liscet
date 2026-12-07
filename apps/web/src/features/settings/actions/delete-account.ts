@@ -2,10 +2,10 @@
 
 import "server-only"
 
-import type { ActionResult } from "@repo/types/ActionResult"
 import { revalidatePath } from "next/cache"
 import { match } from "ts-pattern"
 import { z } from "zod"
+import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
 import { verifyUserPassword } from "~/lib/queries/verify-user-password"
 import { setUserDeletedAt } from "../api/set-user-deleted-at"

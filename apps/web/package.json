@@ -34,11 +34,8 @@
     "@repo/emails": "workspace:*",
     "@repo/env": "workspace:*",
     "@repo/logger": "workspace:*",
-    "@repo/observability": "workspace:*",
     "@repo/payload": "workspace:*",
     "@repo/rules-engine": "workspace:*",
-    "@repo/tailwind": "workspace:*",
-    "@repo/types": "workspace:*",
     "@repo/ui": "workspace:*",
     "@repo/utils": "workspace:*",
     "@sentry/nextjs": "catalog:",
@@ -60,10 +57,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@repo/storybook-config": "workspace:*",
     "@repo/testing": "workspace:*",
-    "@repo/tsconfig": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
     "@tailwindcss/postcss": "^4.2.4",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",

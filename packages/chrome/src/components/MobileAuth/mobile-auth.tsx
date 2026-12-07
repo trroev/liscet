@@ -1,4 +1,4 @@
-import type { HeaderAuth } from "@repo/types/HeaderAuth"
+import type { HeaderAuth } from "@repo/chrome/types/HeaderAuth"
 import { NavigationMenu } from "@repo/ui/components/NavigationMenu"
 import { cn } from "@repo/ui/utils/cn"
 import Link from "next/link"

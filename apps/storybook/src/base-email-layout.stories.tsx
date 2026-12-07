@@ -1,7 +1,7 @@
 import { Img } from "@react-email/components"
 import { render } from "@react-email/render"
 import { BaseLayout } from "@repo/emails/layouts/BaseLayout"
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 import { type ReactElement, useEffect, useState } from "react"
 
 // Self-contained wordmark so the logo slot renders without a network fetch in

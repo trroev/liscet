@@ -1,6 +1,6 @@
 "use client"
 
-import { scopeSentry } from "@repo/observability"
+import { scopeSentry } from "@repo/logger/observability"
 import { useEffect } from "react"
 
 type SentryUserProps = {

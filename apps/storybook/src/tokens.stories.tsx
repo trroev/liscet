@@ -1,4 +1,4 @@
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 
 import { Tokens as Component, SpacingProbe } from "./tokens"
 

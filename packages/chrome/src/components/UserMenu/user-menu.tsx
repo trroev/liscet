@@ -1,6 +1,6 @@
 "use client"
 
-import type { SignedInAuth } from "@repo/types/HeaderAuth"
+import type { SignedInAuth } from "@repo/chrome/types/HeaderAuth"
 import { Avatar } from "@repo/ui/components/Avatar"
 import { Menu } from "@repo/ui/components/Menu"
 import Link from "next/link"

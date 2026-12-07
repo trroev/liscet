@@ -21,8 +21,6 @@
     "payload": "catalog:"
   },
   "devDependencies": {
-    "@repo/tsconfig": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
     "better-auth": "catalog:",
     "payload": "catalog:",
     "typescript": "catalog:",

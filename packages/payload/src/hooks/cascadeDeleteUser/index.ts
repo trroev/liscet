@@ -1,4 +1,4 @@
-import { scopeSentry } from "@repo/observability"
+import { scopeSentry } from "@repo/logger/observability"
 import type { CollectionBeforeDeleteHook } from "payload"
 
 // FKs are ON DELETE set null, so child rows must be deleted explicitly here

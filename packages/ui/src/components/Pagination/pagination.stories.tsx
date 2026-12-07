@@ -1,4 +1,4 @@
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 import { useState } from "react"
 import { action } from "storybook/actions"
 

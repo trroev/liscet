@@ -1,4 +1,4 @@
-import type { HeaderAuth } from "@repo/types/HeaderAuth"
+import type { HeaderAuth } from "@repo/chrome/types/HeaderAuth"
 import Link from "next/link"
 import type React from "react"
 import { MobileAuth } from "../MobileAuth"

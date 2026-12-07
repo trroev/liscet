@@ -11,5 +11,14 @@ These controls protect against risks that come from having many contributors, wh
 
 ## Consequences
 
+- `turbo boundaries` rejects any import that leaves its package, so a config package with TypeScript consumers in other packages cannot land in `apps/web` or the root as-is. The fold (#163) settled as follows:
+  - `tsconfig` → root `tsconfig.base.json` / `tsconfig.library.json` (JSON `extends` is not boundary-checked). The Next.js options are inlined into `apps/web/tsconfig.json`.
+  - `vitest-config` → root `vitest.shared.ts`. Each package imports it under a `// @boundaries-ignore` comment. `@repo/testing` can't hold it because testing → auth → testing would be a cycle.
+  - `tailwind` → `apps/web/src/styles/`. Storybook loads it from there.
+  - `types` → `ActionResult` into `apps/web/src/lib`, and `HeaderAuth` into `@repo/chrome/types/HeaderAuth`, since chrome renders it.
+  - `storybook-config` → `@repo/ui/storybook/preview`, because ui's own stories need it and ui can't import an app.
+  - `observability` → `@repo/logger/observability`, because `auth` and `payload` call it.
+  - The root files are in `turbo.json` `globalDependencies` so that editing them still busts the cache.
+
 - The review-ruleset bypass for Renovate described in ADR 0001 no longer applies. Renovate automerge is gated only by CI.
 - Biome, env validation, `@repo/logger`, E2E, migration discipline and `rules-engine` as an isolated package are kept deliberately. They pay off even for one maintainer.

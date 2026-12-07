@@ -1,4 +1,4 @@
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 
 import { Textarea as Component } from "./textarea"
 

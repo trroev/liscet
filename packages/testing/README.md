@@ -3,8 +3,7 @@
 Runtime [Vitest](https://vitest.dev) test helpers — MSW handlers, fixture
 factories, and a `renderWithProviders` helper that wraps components in
 `SessionProvider` from [`@repo/auth`](../auth/README.md). The shared Vitest
-config lives in the dependency-free [`@repo/vitest-config`](../vitest-config/README.md)
-leaf package, not here.
+config lives in the root `vitest.shared.ts`, not here.
 
 **Layer position:** dev-time tooling. May import from `@repo/auth` (to wire
 `SessionProvider`); not consumed by any production runtime.

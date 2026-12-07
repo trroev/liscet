@@ -1,5 +1,5 @@
 import { RiArrowRightLine } from "@remixicon/react"
-import { preview } from "@repo/storybook-config/preview"
+import { preview } from "@repo/ui/storybook/preview"
 import { action } from "storybook/actions"
 
 import { Button as Component } from "./button"

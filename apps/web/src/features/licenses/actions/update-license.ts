@@ -2,9 +2,9 @@
 
 import "server-only"
 
-import { scopeSentry } from "@repo/observability"
-import type { ActionResult } from "@repo/types/ActionResult"
+import { scopeSentry } from "@repo/logger/observability"
 import { z } from "zod"
+import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
 import { isRenewalCycleMonths } from "../lib/renewal-cycle"
 import { toLicenseView } from "../lib/to-license-view"

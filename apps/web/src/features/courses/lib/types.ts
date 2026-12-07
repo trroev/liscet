@@ -1,5 +1,5 @@
 import type { Course } from "@repo/payload/payload-types"
-import type { ActionResult } from "@repo/types/ActionResult"
+import type { ActionResult } from "~/lib/action-result"
 import type { LogCourseValues } from "./schema"
 
 export type LogCourseInput = LogCourseValues & {

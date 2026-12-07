@@ -1,6 +1,6 @@
 import "server-only"
 
-import { scopeSentry } from "@repo/observability"
+import { scopeSentry } from "@repo/logger/observability"
 import type { User } from "@repo/payload/payload-types"
 import { getPayload, type Payload } from "payload"
 import type { z } from "zod"

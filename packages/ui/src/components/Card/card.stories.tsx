@@ -1,5 +1,5 @@
-import { preview } from "@repo/storybook-config/preview"
 import { Badge } from "@repo/ui/components/Badge"
+import { preview } from "@repo/ui/storybook/preview"
 
 import { Card as Component } from "./card"
 

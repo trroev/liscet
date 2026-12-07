@@ -16,15 +16,12 @@
     "@remixicon/react": "catalog:",
     "@repo/chrome": "workspace:*",
     "@repo/emails": "workspace:*",
-    "@repo/storybook-config": "workspace:*",
-    "@repo/tailwind": "workspace:*",
     "@repo/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
     "storybook": "catalog:"
   },
   "devDependencies": {
-    "@repo/tsconfig": "workspace:*",
     "@storybook/addon-a11y": "^10.3.6",
     "@storybook/addon-designs": "catalog:",
     "@storybook/addon-themes": "catalog:",

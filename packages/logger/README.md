@@ -11,6 +11,7 @@ Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://logla
 | Subpath | Owns |
 |---|---|
 | `@repo/logger` | `logger` (shared singleton), `createLogger(options)` — server (`default`) and browser builds expose the identical surface |
+| `@repo/logger/observability` | `captureException(err)`, `scopeSentry({ practitionerId, license })` — Sentry helpers that no-op when the SDK isn't initialized (e.g. under `payload run`) |
 
 ## Usage
 
