@@ -1,7 +1,6 @@
 import { canReadOwnMedia } from "@repo/payload/access/canReadOwnMedia"
 import type { CollectionConfig } from "payload"
 import { deleteMediaBlob } from "../../hooks/deleteMediaBlob"
-import { virusScan } from "../../hooks/virusScan"
 
 export const Media: CollectionConfig = {
   access: {
@@ -24,7 +23,6 @@ export const Media: CollectionConfig = {
     },
   ],
   hooks: {
-    beforeChange: [virusScan],
     beforeDelete: [deleteMediaBlob],
   },
   labels: {
