@@ -1,6 +1,6 @@
 # `@repo/payload`
 
-Embedded [PayloadCMS 3](https://payloadcms.com) configuration for the starter:
+Embedded [PayloadCMS 3](https://payloadcms.com) configuration for Liscet:
 collections, access control, hooks, the Payload config factory, and a Cloudinary
 storage adapter wired to the `media` collection. Generated TS types
 (`src/types/payload-types.ts`) are committed; regenerate with
@@ -41,7 +41,7 @@ reference for Better Fetch's retry/timeout pattern; see
 Media defaults to **Payload's built-in local-disk storage**. With no
 configuration, uploads to the `media` collection land in `apps/web/media/`
 (ignored by git) and are served by Payload's static handler. This is the
-zero-configuration path a fresh fork gets.
+zero-configuration local path.
 
 ### Opting into Cloudinary
 
