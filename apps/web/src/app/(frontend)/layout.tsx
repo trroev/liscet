@@ -4,8 +4,6 @@ import { Toaster } from "@repo/ui/components/Toast"
 import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
 import type React from "react"
-import { FeedbackButton } from "~/components/FeedbackButton"
-import { PostHogProvider } from "~/components/PostHogProvider"
 import { QueryProvider } from "~/components/QueryProvider"
 import { SentryUser } from "~/components/SentryUser"
 import { geist, geistMono } from "~/fonts"
@@ -56,14 +54,7 @@ export default async function FrontendLayout({
           <SessionProvider initialUser={current?.session ?? null}>
             <QueryProvider>
               <SentryUser practitionerId={current?.user?.id ?? null} />
-              {current ? (
-                <PostHogProvider>
-                  {children}
-                  <FeedbackButton />
-                </PostHogProvider>
-              ) : (
-                children
-              )}
+              {children}
             </QueryProvider>
           </SessionProvider>
           <Toaster />
