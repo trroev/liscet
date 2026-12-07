@@ -5,6 +5,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { drizzle } from "drizzle-orm/node-postgres"
 import { Pool } from "pg"
 import { account, session, user, verification } from "./schema"
+import { parseSignupAllowlist, signupAllowlist } from "./signup-allowlist"
 
 const schema = { account, session, user, verification }
 
@@ -33,6 +34,12 @@ export function createAuth(
     },
     account: { accountLinking: { enabled: true } },
     ...extraOptions,
+    plugins: [
+      signupAllowlist({
+        allowlist: parseSignupAllowlist(env.SIGNUP_ALLOWLIST),
+      }),
+      ...(extraOptions?.plugins ?? []),
+    ],
   })
 }
 

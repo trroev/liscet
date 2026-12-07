@@ -3,6 +3,29 @@ import { randomBytes } from "node:crypto"
 const DEFAULT_BASE_URL = "http://localhost:3000"
 
 /**
+ * The most attempts any one test gets: the first run plus CI's single retry.
+ * `playwright.config.ts` derives `retries` from it.
+ */
+export const E2E_MAX_ATTEMPTS = 2
+
+/**
+ * The address a test signs up with on a given attempt (Playwright's
+ * `testInfo.retry`). Each run gets a fresh database, but a retry reuses it, so
+ * every attempt needs its own address to avoid "account already exists".
+ */
+export const e2eSignupEmail = (retry: number): string =>
+  `e2e-${retry}@example.test`
+
+/**
+ * The `SIGNUP_ALLOWLIST` for the web server under test (ADR 0004): one
+ * address per attempt.
+ */
+export const E2E_SIGNUP_ALLOWLIST = Array.from(
+  { length: E2E_MAX_ATTEMPTS },
+  (_, retry) => e2eSignupEmail(retry)
+).join(",")
+
+/**
  * Environment-variable names the harness uses to carry per-run state from
  * config evaluation through `globalSetup` and into `globalTeardown`. Centralised
  * so the setup and teardown sides cannot drift apart.

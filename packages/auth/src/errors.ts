@@ -1,6 +1,9 @@
 export const GENERIC_AUTH_ERROR_MESSAGE =
   "Something went wrong. Please try again."
 
+const SIGNUP_NOT_ALLOWED_MESSAGE =
+  "Sign-up is invite-only, and this email isn't on the list."
+
 /**
  * Accepts any `string` (codes that arrive at runtime from better-auth or the
  * query string) while rejecting a string literal that is not one of the known
@@ -48,6 +51,7 @@ const FRIENDLY_AUTH_MESSAGES = {
     "An account with that email already exists.",
   PASSWORD_TOO_SHORT: "Password must be at least 8 characters.",
   INVALID_EMAIL: "Enter a valid email address.",
+  SIGNUP_NOT_ALLOWED: SIGNUP_NOT_ALLOWED_MESSAGE,
 } as const satisfies Record<string, string>
 
 export const friendlyAuthMessage: FriendlyMessageLookup<
@@ -68,6 +72,7 @@ const FRIENDLY_OAUTH_MESSAGES = {
     "An account with that email already exists. Sign in with your password to continue.",
   email_not_found: "That account did not share an email address with us.",
   signup_disabled: "New sign-ups are currently disabled.",
+  signup_not_allowed: SIGNUP_NOT_ALLOWED_MESSAGE,
   invalid_code: "Sign-in expired. Please try again.",
   no_code: "Sign-in expired. Please try again.",
   state_mismatch: "Sign-in expired. Please try again.",

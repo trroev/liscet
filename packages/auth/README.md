@@ -46,8 +46,15 @@ import { SessionProvider } from "@repo/auth/session"
 
 - `DATABASE_URL` is validated by [`@repo/env/database`](../env/README.md) and
   `BETTER_AUTH_SECRET` / `BETTER_AUTH_URL` / `GOOGLE_CLIENT_ID` /
-  `GOOGLE_CLIENT_SECRET` by [`@repo/env/auth`](../env/README.md).
+  `GOOGLE_CLIENT_SECRET` / `SIGNUP_ALLOWLIST` by
+  [`@repo/env/auth`](../env/README.md).
   Importing this package eagerly opens a Postgres pool — Node-only.
+- Sign-up is closed to the comma-separated `SIGNUP_ALLOWLIST` (ADR 0004).
+  `createAuth` always installs the `signupAllowlist` plugin, whose
+  `user.create.before` hook rejects any other email, case-insensitively, with
+  `SIGNUP_NOT_ALLOWED`. It covers email/password sign-up and a first Google
+  sign-in, which comes back as `?error=signup_not_allowed`. Existing users
+  are never re-checked. A missing or blank list closes sign-up to everyone.
 - Google is the only social provider. `account.accountLinking` is enabled
   **without** `trustedProviders`: better-auth links an OAuth account to an
   existing email/password user only when the provider reports a **verified**

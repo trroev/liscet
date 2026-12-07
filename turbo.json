@@ -30,6 +30,7 @@
     "SENTRY_AUTH_TOKEN",
     "SENTRY_ORG",
     "SENTRY_PROJECT",
+    "SIGNUP_ALLOWLIST",
     "VERCEL_URL"
   ],
   "globalPassThroughEnv": [
