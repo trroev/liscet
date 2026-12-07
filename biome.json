@@ -19,6 +19,14 @@
       "semicolons": "asNeeded"
     }
   },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
   "linter": {
     "rules": {
       "style": {
@@ -35,6 +43,10 @@
           }
         },
         "noDefaultExport": "error"
+      },
+      "performance": {
+        "noJsxPropsBind": "off",
+        "noAwaitInLoops": "off"
       }
     }
   },
