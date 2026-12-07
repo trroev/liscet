@@ -114,6 +114,8 @@ const childLog = log.child().withContext({ requestId })
 
 Built on [LogLayer](https://loglayer.dev). Isomorphic via the package's `.` export conditions: the server build (`default`) uses pino (JSON in prod, pino-pretty in dev) with the level from `@repo/env/logger`; the browser build (`browser`) uses a `ConsoleTransport` and derives its level from `process.env.NODE_ENV` (never importing pino or `@repo/env`, which would throw on the client). The `logger`/`createLogger` API and default redaction are identical in both. `.withContext()` mutates its receiver; use `createLogger({ context })` or `.child()` to get a scoped logger that does not leak back onto the long-lived root. Default redact paths cover `password`, `token`, `authorization`, `cookie`, `set-cookie`, `secret` (top level and one nested level); pass `createLogger({ redact: ["apiKey"] })` to add more. Level defaults: `info` in prod, `debug` in dev.
 
+Error reporting lives beside it at `@repo/logger/observability`: `captureException(err)` and `scopeSentry({ practitionerId, license })`. Use these instead of calling `@sentry/nextjs` directly, so identity and license context are attached in one place. They no-op when the SDK isn't initialized (e.g. under `payload run`). This subpath is the only part of `@repo/logger` that loads Sentry. Importing `@repo/logger` itself doesn't.
+
 ### HTTP / fetch
 [Better Fetch](https://better-fetch.vercel.app/docs) is the repo's recommended HTTP client — a typed `fetch` wrapper with Standard Schema runtime validation via `output`. Recommended, not enforced: plain `fetch` is acceptable for calls that don't need typed responses. There is no global-`fetch` ban.
 
