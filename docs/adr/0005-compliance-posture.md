@@ -1,0 +1,3 @@
+# Compliance posture: practitioner PII only, never PHI
+
+Liscet stores practitioner PII (name, email, license details, certificate files) and never client data, so HIPAA does not apply. Keeping it that way is a design constraint: no free-form note fields, and no field that could hold client-identifying information. Collect only what the product needs: no date of birth, phone number or address. CCPA and GDPR principles are honoured for every Practitioner, wherever they are. Every surface that shows progress (product, disclaimer page, renewal emails) carries the disclaimer that Liscet helps track CEUs and that the Practitioner remains responsible for verifying compliance with their state board.
