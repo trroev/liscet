@@ -2,7 +2,11 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defineConfig, devices } from "@playwright/test"
 import { provisionTestDatabase } from "./src/fixtures/provision-db"
-import { getOrInitTestEnv } from "./src/fixtures/test-env"
+import {
+  E2E_MAX_ATTEMPTS,
+  E2E_SIGNUP_ALLOWLIST,
+  getOrInitTestEnv,
+} from "./src/fixtures/test-env"
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -26,6 +30,7 @@ const webServerEnv: Record<string, string> = {
   DATABASE_URL: dbUri,
   PAYLOAD_MIGRATING: "true",
   BASE_URL: baseUrl,
+  SIGNUP_ALLOWLIST: E2E_SIGNUP_ALLOWLIST,
 }
 
 const isCi = !!process.env.CI
@@ -35,7 +40,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   forbidOnly: isCi,
-  retries: isCi ? 1 : 0,
+  retries: isCi ? E2E_MAX_ATTEMPTS - 1 : 0,
   reporter: isCi ? [["github"], ["list"]] : "list",
   globalSetup: path.resolve(dirname, "global-setup.ts"),
   globalTeardown: path.resolve(dirname, "global-teardown.ts"),

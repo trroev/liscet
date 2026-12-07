@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto"
 import { expect, test } from "@playwright/test"
+import { e2eSignupEmail } from "../fixtures/test-env"
 import { OnboardingPage } from "../page-objects/onboarding-page"
 import { SettingsPage } from "../page-objects/settings-page"
 import { SignUpPage } from "../page-objects/sign-up-page"
@@ -8,17 +9,14 @@ import { SiteHeader } from "../page-objects/site-header"
 const SIGN_OUT_BUTTON = /sign out/i
 const LICENSE_OPTION_LABEL = "California — LCSW"
 
-const uniqueEmail = (): string =>
-  `e2e-${Date.now()}-${randomBytes(3).toString("hex")}@example.test`
-
 const uniqueSlug = (): string => `e2e-user-${randomBytes(3).toString("hex")}`
 
 const isoDate = (date: Date): string => date.toISOString().slice(0, 10)
 
 test("auth lifecycle: sign-up, onboarding, account settings, sign-out", async ({
   page,
-}) => {
-  const email = uniqueEmail()
+}, testInfo) => {
+  const email = e2eSignupEmail(testInfo.retry)
   const password = "Passw0rd!Passw0rd"
   const name = "E2E User"
 
