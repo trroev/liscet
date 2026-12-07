@@ -33,7 +33,7 @@ permissions:
 
 jobs:
   generate-types:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Generate Types
     timeout-minutes: 10
     steps:
@@ -43,7 +43,7 @@ jobs:
         uses: ./tooling/github/ci/generate-types
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Lint
     timeout-minutes: 10
     steps:
@@ -53,7 +53,7 @@ jobs:
         uses: ./tooling/github/ci/lint
 
   typecheck:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Typecheck
     timeout-minutes: 10
     steps:
@@ -65,7 +65,7 @@ jobs:
         uses: ./tooling/github/ci/typecheck
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Test
     timeout-minutes: 10
     steps:
@@ -77,7 +77,7 @@ jobs:
         uses: ./tooling/github/ci/test
 
   coverage:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Coverage
     timeout-minutes: 10
     steps:
@@ -89,7 +89,7 @@ jobs:
         uses: ./tooling/github/ci/coverage
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: E2E
     timeout-minutes: 20
     services:
