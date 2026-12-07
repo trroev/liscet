@@ -7,6 +7,7 @@ export type SiteFooterProps = {
 
 const LEGAL_LINKS = [
   { href: "/legal/disclaimer", label: "Disclaimer" },
+  { href: "/legal/privacy", label: "Privacy" },
 ] as const
 
 export const SiteFooter = ({ className }: SiteFooterProps) => (

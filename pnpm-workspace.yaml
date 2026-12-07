@@ -6,8 +6,6 @@ catalog:
   '@better-fetch/fetch': 1.1.21
   '@date-fns/tz': ^1.5.0
   '@payloadcms/db-postgres': ^3.85.0
-  '@payloadcms/plugin-seo': ^3.85.0
-  '@payloadcms/richtext-lexical': 3.85.0
   '@payloadcms/storage-vercel-blob': 3.85.0
   '@remixicon/react': ^4.9.0
   '@sentry/nextjs': ^10.53.1

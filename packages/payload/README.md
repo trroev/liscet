@@ -15,7 +15,7 @@ apps.
 | Subpath | Owns |
 |---|---|
 | `@repo/payload` | `createPayloadConfig`, `cloudinaryAdapter`, collection slugs |
-| `@repo/payload/hooks/*` | Collection `afterChange` hooks (`revalidatePost`, `revalidateHomepage`) |
+| `@repo/payload/hooks/*` | Collection hooks (credit evaluation, cascade deletes, Blob cleanup) |
 
 ## ISR revalidation
 

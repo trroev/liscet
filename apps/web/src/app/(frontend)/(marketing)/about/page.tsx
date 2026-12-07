@@ -1,31 +1,18 @@
-import { RichText } from "@repo/payload/components/RichText"
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
 import type React from "react"
 import { MarketingPage } from "~/features/marketing/components/MarketingPage"
-import { getPublishedPage } from "~/lib/queries/pages"
+import About from "~/features/marketing/content/about.mdx"
 
-const SLUG = "about"
-
-export async function generateMetadata(): Promise<Metadata> {
-  const page = await getPublishedPage({ slug: SLUG })
-  if (page === undefined) {
-    return {}
-  }
-  return {
-    title: page.meta?.title ?? page.title,
-    description: page.meta?.description ?? undefined,
-  }
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Liscet keeps your licenses, renewal dates and CE Hours in one place, so you always know where you stand.",
 }
 
-export default async function AboutPage(): Promise<React.JSX.Element> {
-  const page = await getPublishedPage({ slug: SLUG })
-  if (page === undefined) {
-    notFound()
-  }
+export default function AboutPage(): React.JSX.Element {
   return (
-    <MarketingPage title={page.title}>
-      <RichText data={page.body} />
+    <MarketingPage>
+      <About />
     </MarketingPage>
   )
 }

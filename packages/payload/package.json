@@ -9,10 +9,8 @@
     "./adapters/*": "./src/adapters/*/index.ts",
     "./blocks/*": "./src/blocks/*/index.ts",
     "./collections/*": "./src/collections/*/index.ts",
-    "./components/*": "./src/components/*/index.ts",
     "./evaluation": "./src/evaluation/index.ts",
     "./fields/*": "./src/fields/*/index.ts",
-    "./globals/*": "./src/globals/*/index.ts",
     "./helpers/*": "./src/helpers/*/index.ts",
     "./hooks/*": "./src/hooks/*/index.ts",
     "./hooks/evaluateCourseCredits/*": "./src/hooks/evaluateCourseCredits/*.ts",
@@ -27,16 +25,12 @@
   },
   "dependencies": {
     "@payloadcms/db-postgres": "catalog:",
-    "@payloadcms/plugin-seo": "catalog:",
-    "@payloadcms/richtext-lexical": "catalog:",
     "@payloadcms/storage-vercel-blob": "catalog:",
     "@repo/env": "workspace:*",
     "@repo/logger": "workspace:*",
     "@repo/observability": "workspace:*",
     "@repo/rules-engine": "workspace:*",
-    "@repo/ui": "workspace:*",
     "@vercel/blob": "catalog:",
-    "lexical": "0.41.0",
     "ts-pattern": "catalog:"
   },
   "peerDependencies": {
