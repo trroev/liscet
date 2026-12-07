@@ -1,5 +1,9 @@
 import { env } from "@repo/env/app"
-import { captureRouterTransitionStart, init } from "@sentry/nextjs"
+import {
+  captureRouterTransitionStart,
+  init,
+  replayIntegration,
+} from "@sentry/nextjs"
 
 if (env.NEXT_PUBLIC_SENTRY_DSN) {
   init({
@@ -9,6 +13,13 @@ if (env.NEXT_PUBLIC_SENTRY_DSN) {
     tracesSampleRate: env.NODE_ENV === "production" ? 0.1 : 1,
     replaysOnErrorSampleRate: 1,
     replaysSessionSampleRate: 0,
+    integrations: [
+      replayIntegration({
+        maskAllText: true,
+        maskAllInputs: true,
+        blockAllMedia: true,
+      }),
+    ],
     beforeSend: (event) => {
       if (event.request?.headers) {
         const { Authorization, Cookie, authorization, cookie, ...rest } =

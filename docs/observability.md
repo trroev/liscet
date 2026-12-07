@@ -1,14 +1,15 @@
 # Observability
 
-The app is instrumented with three tools: **Sentry** for error tracking, **Axiom** for structured logs via the Vercel log drain, and **PostHog** for product analytics, session replay, and in-app feedback.
+The app is instrumented with two tools: **Sentry** for error tracking and error-only session replay, and **Axiom** for structured logs via the Vercel log drain. There is no product analytics and no in-app feedback widget (ADR 0004).
 
 ## Sentry
 
 - Wired via `@sentry/nextjs` through `apps/web/next.config.ts` (`withSentryConfig`) plus the Next.js instrumentation hooks:
-  - `apps/web/instrumentation.ts` — `register()` loads `sentry.server.config.ts` / `sentry.edge.config.ts` per `NEXT_RUNTIME`; exports `onRequestError` for server-render errors.
-  - `apps/web/instrumentation-client.ts` — browser `init()` plus `onRouterTransitionStart` for client-boundary capture.
+  - `apps/web/src/instrumentation.ts` — `register()` loads `sentry.server.config.ts` / `sentry.edge.config.ts` per `NEXT_RUNTIME`; exports `onRequestError` for server-render errors.
+  - `apps/web/src/instrumentation-client.ts` — browser `init()` plus `onRouterTransitionStart` for client-boundary capture.
   - `apps/web/src/app/global-error.tsx` — `captureException` for the client error boundary.
 - Source maps upload only in CI: `next.config.ts` sets `silent: !process.env.CI`, and the upload requires `SENTRY_AUTH_TOKEN` / `SENTRY_ORG` / `SENTRY_PROJECT`, which are present in CI and absent in dev.
+- **Session Replay is error-only.** `apps/web/src/instrumentation-client.ts` registers `replayIntegration()` with `replaysSessionSampleRate: 0` and `replaysOnErrorSampleRate: 1`: no session is recorded up front, but when an error is captured Sentry uploads the buffered replay of what led up to it. Masking is privacy-first (`maskAllText`, `maskAllInputs`, `blockAllMedia`), so rendered text and input values (certificate filenames included) are masked. Page and request URLs are still recorded, so keep identifiers and filenames out of URLs. Replay runs for every visitor, signed in or not.
 - `~/components/SentryUser` calls `setUser({ id })` from the better-auth session. **Follow-up:** once the `users` collection mirror is live, switch this to `setUser({ id: practitionerId })` and add `setContext('license', { state, licenseType })` in every server action and Payload hook.
 
 ### Environment
@@ -46,13 +47,3 @@ Surfaces error/fatal logs from the rules engine (`@repo/rules-engine`, sub-logge
 ```
 
 Pin both as saved queries in the Axiom dashboard on day one.
-
-## PostHog
-
-- `~/components/PostHogProvider` initializes `posthog-js` and wraps the authenticated tree. It is mounted in `apps/web/src/app/(frontend)/layout.tsx` **only when a session exists** — marketing/anonymous traffic gets no PostHog (there is no separate `(app)` route group yet; gating by session is the equivalent).
-- Privacy-first masking by default: `session_recording.maskAllInputs: true` masks every input value (including file-upload inputs where certificate filenames appear), and `maskTextSelector: "[data-ph-mask]"` redacts any element tagged `data-ph-mask`. Tag certificate filename elements with `data-ph-mask` when that UI lands.
-- `~/components/FeedbackButton` is the in-app feedback widget, rendered in the authenticated layout. It captures submissions as a `survey sent` event.
-
-### Environment
-
-`packages/env/src/app.ts` validates `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` (defaults to `https://us.i.posthog.com`).
