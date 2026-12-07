@@ -33,5 +33,6 @@ export default withSentryConfig(withPayload(withMDX(nextConfig)), {
   silent: !process.env.CI,
   widenClientFileUpload: true,
   sourcemaps: { deleteSourcemapsAfterUpload: true },
+  tunnelRoute: true,
   telemetry: false,
 })
