@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("@repo/env/blob", () => ({
-  env: { BLOB_READ_WRITE_TOKEN: "test-token" },
+  env: { BLOB_PRIVATE_READ_WRITE_TOKEN: "test-token" },
 }))
 
 const { del } = vi.hoisted(() => ({
