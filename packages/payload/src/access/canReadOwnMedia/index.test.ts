@@ -26,7 +26,7 @@ describe("canReadOwnMedia", () => {
     expect(result).toBe(true)
   })
 
-  it("limits a practitioner to their own certificate and avatar media", async () => {
+  it("limits a practitioner to their own certificate media", async () => {
     const find = vi.fn(async () => ({
       docs: [
         { certificate: "media-1" },
@@ -38,11 +38,11 @@ describe("canReadOwnMedia", () => {
     const result = await canReadOwnMedia(
       makeArgs({
         find,
-        user: { avatar: "avatar-1", collection: "users", id: "user-1" },
+        user: { collection: "users", id: "user-1" },
       })
     )
 
-    expect(result).toEqual({ id: { in: ["media-1", "media-2", "avatar-1"] } })
+    expect(result).toEqual({ id: { in: ["media-1", "media-2"] } })
     expect(find).toHaveBeenCalledWith(
       expect.objectContaining({
         collection: "courses",

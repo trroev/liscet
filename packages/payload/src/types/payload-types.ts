@@ -241,7 +241,7 @@ export interface User {
   betterAuthId?: string | null;
   displayName?: string | null;
   /**
-   * External avatar URL carried over from an OAuth provider (e.g. the Google profile picture). Null for email/password accounts, which use the uploaded avatar relation instead.
+   * Profile image URL carried over from an OAuth provider (e.g. the Google profile picture). Null for email/password accounts, which show initials instead.
    */
   imageUrl?: string | null;
   /**
@@ -252,10 +252,6 @@ export interface User {
    * IANA timezone string (e.g. America/New_York) for display.
    */
   timezone?: string | null;
-  /**
-   * Avatar image. Written by the uploadAvatar server action (overrides access) or by admins.
-   */
-  avatar?: (string | null) | Media;
   /**
    * Soft-delete marker set when the practitioner requests account deletion. Hard delete happens 30 days later via cron (#36); cleared if the practitioner cancels.
    */
@@ -650,7 +646,6 @@ export interface UsersSelect<T extends boolean = true> {
   imageUrl?: T;
   slug?: T;
   timezone?: T;
-  avatar?: T;
   deletedAt?: T;
   updatedAt?: T;
   createdAt?: T;

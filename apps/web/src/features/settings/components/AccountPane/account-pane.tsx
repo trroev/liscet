@@ -1,6 +1,6 @@
+import { Avatar } from "@repo/ui/components/Avatar"
 import type React from "react"
 import { formatLongDate } from "../../lib/format-long-date"
-import { AvatarManager } from "../AvatarManager"
 import { DataExportRow } from "../DataExportRow"
 import { DeleteAccountDialog } from "../DeleteAccountDialog"
 import { DeletionBanner } from "../DeletionBanner"
@@ -11,8 +11,8 @@ export type AccountPaneProps = {
   avatarUrl: string | null
   deletedAt: Date | null
   email: string
+  initials: string
   memberSince: Date
-  providerImageUrl: string | null
   signOutSlot: React.ReactNode
 }
 
@@ -20,8 +20,8 @@ export const AccountPane = ({
   avatarUrl,
   deletedAt,
   email,
+  initials,
   memberSince,
-  providerImageUrl,
   signOutSlot,
 }: AccountPaneProps) => (
   <div className="space-y-10">
@@ -29,10 +29,11 @@ export const AccountPane = ({
 
     <SettingsGroup title="Profile">
       <div className="py-4">
-        <AvatarManager
-          avatarUrl={avatarUrl}
-          email={email}
-          providerImageUrl={providerImageUrl}
+        <Avatar
+          alt="Profile photo"
+          initials={initials}
+          size="lg"
+          src={avatarUrl}
         />
       </div>
       <SettingsRow label="Email">
