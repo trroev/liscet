@@ -44,13 +44,6 @@
   "engines": {
     "node": ">=24"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@sentry/cli",
-      "esbuild",
-      "sharp"
-    ]
-  },
   "lint-staged": {
     "*.{ts,tsx,json}": "pnpm exec biome check --write --no-errors-on-unmatched"
   }
