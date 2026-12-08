@@ -2,13 +2,14 @@
 
 import "server-only"
 
+import { db } from "@repo/db/client"
+import { setDeletedAt } from "@repo/db/practitioner"
 import { revalidatePath } from "next/cache"
 import { match } from "ts-pattern"
 import { z } from "zod"
 import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
 import { verifyUserPassword } from "~/lib/queries/verify-user-password"
-import { setUserDeletedAt } from "../api/set-user-deleted-at"
 
 const deleteAccountSchema = z.object({
   password: z.string().min(1, "Password is required."),
@@ -44,13 +45,13 @@ export const deleteAccount = authedAction(
       return { status: "error", message: passwordError }
     }
 
-    const deletedAt = new Date().toISOString()
-    await setUserDeletedAt({ userId: user.id, deletedAt })
+    const deletedAt = new Date()
+    await setDeletedAt({ db, deletedAt, practitionerId: user.id })
 
     if (user.slug) {
       revalidatePath(`/${user.slug}/settings/account`)
     }
 
-    return { status: "success", data: { deletedAt } }
+    return { status: "success", data: { deletedAt: deletedAt.toISOString() } }
   }
 )
