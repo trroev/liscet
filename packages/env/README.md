@@ -10,7 +10,7 @@ Per-subsystem environment validation built on [`@t3-oss/env-nextjs`](https://env
 |---|---|
 | `@repo/env/app` | `BASE_URL` (required), `REVALIDATION_SECRET`, Sentry keys, `NODE_ENV` |
 | `@repo/env/auth` | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SIGNUP_ALLOWLIST` |
-| `@repo/env/blob` | `BLOB_PRIVATE_READ_WRITE_TOKEN`, `BLOB_READ_WRITE_TOKEN`, `BLOB_SIGNED_URL_TTL_SECONDS` |
+| `@repo/env/blob` | `BLOB_PRIVATE_READ_WRITE_TOKEN`, `BLOB_SIGNED_URL_TTL_SECONDS` |
 | `@repo/env/database` | `DATABASE_URL` (Postgres connection string, required) |
 | `@repo/env/email` | `RESEND_API_KEY`, `RESEND_FROM_ADDRESS`, `RESEND_WEBHOOK_SECRET` |
 | `@repo/env/fetch` | `BASE_URL` (optional) |

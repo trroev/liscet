@@ -6,11 +6,10 @@ import { del, issueSignedToken, presignUrl, put } from "@vercel/blob"
 /**
  * Uploads certificate bytes as a PRIVATE Vercel Blob. Private blobs are not
  * reachable via their raw URL — they can only be read through a short-lived
- * presigned URL (see {@link presignCertificateUrl}). The Payload storage adapter
- * cannot write private blobs (it is public-only) and targets the public Blob
- * store, so certificates are uploaded through the `@vercel/blob` SDK directly
- * against the private store (`BLOB_PRIVATE_READ_WRITE_TOKEN`) and the returned
- * pathname is stored on the media doc.
+ * presigned URL (see {@link presignCertificateUrl}). Certificates are uploaded
+ * with the `@vercel/blob` SDK against the private store
+ * (`BLOB_PRIVATE_READ_WRITE_TOKEN`), and the returned pathname is stored on the
+ * media row.
  */
 export const uploadCertificateBlob = async ({
   buffer,

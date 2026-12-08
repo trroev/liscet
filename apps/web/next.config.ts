@@ -4,14 +4,6 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["liscet.localhost", "*.liscet.localhost"],
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "*.public.blob.vercel-storage.com",
-      },
-    ],
-  },
   transpilePackages: [
     "@repo/auth",
     "@repo/chrome",
