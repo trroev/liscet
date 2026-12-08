@@ -6,11 +6,12 @@ import type { Course } from "@repo/db/types/Course"
 import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
 import type { License } from "@repo/db/types/License"
 import type { Practitioner } from "@repo/db/types/Practitioner"
+import { groupCreditsByCourse } from "~/lib/group-credits-by-course"
 
 type ExportedCourseCredit = Readonly<{
   licenseId: string
   creditedCeHours: number
-  creditedSubjectCategories: Array<string>
+  creditedSubjectCategories: ReadonlyArray<string>
   approvingBody: string | null
   ruleSetKey: string
   ruleSetVersion: number
@@ -24,7 +25,7 @@ type ExportedCourse = Readonly<{
   completedOn: string
   ceHours: number
   format: Course["format"]
-  subjectCategories: Array<string>
+  subjectCategories: ReadonlyArray<string>
   hasCertificate: boolean
   courseCredits: ReadonlyArray<ExportedCourseCredit>
 }>
@@ -38,10 +39,10 @@ type ExportedLicense = Readonly<{
   issuedOn: string
   expiresOn: string
   reactivatedOn: string | null
-  telehealthRegistration: {
+  telehealthRegistration: Readonly<{
     registrationNumber: string | null
     expiresOn: string | null
-  } | null
+  }> | null
 }>
 
 /**
@@ -50,12 +51,12 @@ type ExportedLicense = Readonly<{
  */
 export type DataExport = Readonly<{
   exportedAt: string
-  practitioner: {
+  practitioner: Readonly<{
     name: string | null
     email: string
     slug: string | null
     timezone: string | null
-  }
+  }>
   licenses: ReadonlyArray<ExportedLicense>
   courses: ReadonlyArray<ExportedCourse>
 }>
@@ -132,12 +133,7 @@ export const buildDataExport = async ({
     courses.map((course) => course.id)
   )
 
-  const creditsByCourse = new Map<string, Array<CourseCreditWithLicense>>()
-  for (const credit of credits) {
-    const existing = creditsByCourse.get(credit.courseId) ?? []
-    existing.push(credit)
-    creditsByCourse.set(credit.courseId, existing)
-  }
+  const creditsByCourse = groupCreditsByCourse(credits)
 
   return {
     courses: courses.map((course) =>

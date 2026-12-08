@@ -2,7 +2,7 @@ import "server-only"
 
 import { db } from "@repo/db/client"
 import { forPractitioner } from "@repo/db/practitioner"
-import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
+import { groupCreditsByCourse } from "~/lib/group-credits-by-course"
 import { toCourseView } from "./to-course-view"
 import type { CoursesData } from "./types"
 
@@ -21,12 +21,7 @@ export const getCoursesData = async (
     courses.map((course) => course.id)
   )
 
-  const creditsByCourse = new Map<string, Array<CourseCreditWithLicense>>()
-  for (const credit of credits) {
-    const existing = creditsByCourse.get(credit.courseId) ?? []
-    existing.push(credit)
-    creditsByCourse.set(credit.courseId, existing)
-  }
+  const creditsByCourse = groupCreditsByCourse(credits)
 
   return {
     courses: courses.map((course) =>
