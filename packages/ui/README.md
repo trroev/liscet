@@ -5,7 +5,7 @@ styled with Tailwind v4 and `tailwind-variants`. Used by `@repo/chrome`,
 `apps/web`, and `apps/storybook`.
 
 **Layer position:** middle-foundation. May import from `@repo/utils` only. May
-**not** import from `@repo/chrome`, `@repo/payload`, or any app.
+**not** import from `@repo/chrome` or any app.
 
 ## Exports
 

@@ -32,7 +32,7 @@ describe("@repo/logger/observability", () => {
   })
 
   it("no-ops without throwing when the SDK is uninitialized", async () => {
-    // Mirrors `payload run`: the members exist on the namespace but are not
+    // Mirrors a plain `tsx` script: the members exist on the namespace but are not
     // callable, so accessing them succeeds while calling them would throw.
     vi.doMock("@sentry/nextjs", () => ({
       captureException: undefined,

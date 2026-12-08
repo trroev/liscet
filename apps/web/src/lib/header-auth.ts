@@ -19,7 +19,7 @@ export type BuildSignedInAuthInput = {
  * Builds the `SignedInAuth` chrome state from a display name and the OAuth
  * profile image, wiring the shared sign-out action. Without an image the chrome
  * shows initials. Callers supply the display name because its canonical source
- * differs (better-auth session vs Payload user).
+ * differs (better-auth session vs Practitioner).
  */
 export const buildSignedInAuth = ({
   displayName,
@@ -38,13 +38,13 @@ export const buildSignedInAuth = ({
 /**
  * Resolves `HeaderAuth` for the public chrome (marketing and legal shells):
  * anonymous when no session exists, otherwise signed-in using the session's
- * display name and the Payload user's OAuth image.
+ * display name and the Practitioner's OAuth image.
  *
- * Contract for "session present, Payload user null": the viewer is treated as
+ * Contract for "session present, Practitioner null": the viewer is treated as
  * `signed-in`. A valid better-auth session *is* an authenticated identity; the
- * Payload user only supplies the OAuth image, which degrades to initials when
+ * Practitioner only supplies the OAuth image, which degrades to initials when
  * absent. The sync hook (`auth.server.ts`) is awaited inside the sign-up flow,
- * so a missing Payload user is an invariant violation (the hook threw and was
+ * so a missing Practitioner is an invariant violation (the hook threw and was
  * swallowed to Sentry, or the user was unsynced/soft-deleted) rather than a
  * routine timing window — we surface it as a warning instead of silently
  * downgrading the chrome to `anonymous` and lying about authentication state.
@@ -60,7 +60,7 @@ export const resolveHeaderAuth = async (): Promise<HeaderAuth> => {
       log
         .withMetadata({ betterAuthId: current.session.id })
         .warn(
-          "better-auth session has no matching Payload user; rendering signed-in with a degraded avatar"
+          "better-auth session has no matching Practitioner; rendering signed-in with a degraded avatar"
         )
       return buildSignedInAuth({ displayName, imageUrl: null })
     })

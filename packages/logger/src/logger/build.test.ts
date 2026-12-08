@@ -112,12 +112,12 @@ describe("buildRootLogger", () => {
 describe("buildCreateLogger", () => {
   it("attaches name as a structured context field", () => {
     const { transport, createLogger } = makeRig("info")
-    const log = createLogger({ name: "payload.revalidate-post" })
-    log.info("revalidating")
+    const log = createLogger({ name: "notifications.dispatch" })
+    log.info("dispatching")
 
     const [entry] = transport.entries
     expect(entry).toBeDefined()
-    expect(entry?.data?.name).toBe("payload.revalidate-post")
+    expect(entry?.data?.name).toBe("notifications.dispatch")
   })
 
   it("does not leak context from a child back to the root", () => {

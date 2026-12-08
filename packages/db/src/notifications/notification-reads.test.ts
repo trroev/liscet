@@ -156,7 +156,7 @@ describe("notification reads", () => {
       ).toBe(false)
     })
 
-    it("matches a calendar day Payload wrote in a non-UTC session", async () => {
+    it("matches a calendar day written in a non-UTC session", async () => {
       const { db } = testDatabase
       const practitioner = await insertPractitioner({ db })
       const license = await insertLicense({

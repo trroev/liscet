@@ -4,14 +4,14 @@ Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://logla
 
 `console.*` is banned across the repo by Biome's `noConsole` rule; this package is the replacement.
 
-**Layer position:** foundation. No imports from `ui`, `chrome`, `payload`, or `auth`. Isomorphic: the package's `.` export carries a `browser` condition (`src/logger/browser.ts`) and a server `default` (`src/logger/node.ts`), so the same import is safe in client and server code. The browser build never imports pino or `@repo/env`, which would otherwise throw when a server-side env var is read on the client.
+**Layer position:** foundation. No imports from `ui`, `chrome`, `auth` or `db`. Isomorphic: the package's `.` export carries a `browser` condition (`src/logger/browser.ts`) and a server `default` (`src/logger/node.ts`), so the same import is safe in client and server code. The browser build never imports pino or `@repo/env`, which would otherwise throw when a server-side env var is read on the client.
 
 ## Exports
 
 | Subpath | Owns |
 |---|---|
 | `@repo/logger` | `logger` (shared singleton), `createLogger(options)` — server (`default`) and browser builds expose the identical surface |
-| `@repo/logger/observability` | `captureException(err)`, `scopeSentry({ practitionerId, license })` — Sentry helpers that no-op when the SDK isn't initialized (e.g. under `payload run`) |
+| `@repo/logger/observability` | `captureException(err)`, `scopeSentry({ practitionerId, license })` — Sentry helpers that no-op when the SDK isn't initialized (e.g. in a plain `tsx` script) |
 
 ## Usage
 
@@ -19,9 +19,9 @@ Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://logla
 import { createLogger, logger } from "@repo/logger"
 
 // Per-module sub-logger — the `name` becomes a structured field.
-const log = createLogger({ name: "payload.revalidate-post" })
+const log = createLogger({ name: "notifications.dispatch" })
 
-log.withMetadata({ status: 502 }).error("revalidation failed")
+log.withMetadata({ status: 502 }).error("reminder email failed")
 log.withError(err).error("request failed")
 
 // Scoped logger: pass context at creation, or branch a child explicitly.

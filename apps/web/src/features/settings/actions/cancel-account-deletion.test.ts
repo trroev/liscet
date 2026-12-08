@@ -54,7 +54,7 @@ describe("cancelAccountDeletion", () => {
       user: { id: "ba-user-1", email: "u@e.co" },
     })
     practitionerByBetterAuthId.mockResolvedValueOnce({
-      id: "payload-user-1",
+      id: "practitioner-1",
       slug: "test-user",
     })
     const { cancelAccountDeletion } = await import("./cancel-account-deletion")
@@ -65,7 +65,7 @@ describe("cancelAccountDeletion", () => {
     expect(setDeletedAt).toHaveBeenCalledWith(
       expect.objectContaining({
         deletedAt: null,
-        practitionerId: "payload-user-1",
+        practitionerId: "practitioner-1",
       })
     )
     expect(revalidatePath).toHaveBeenCalledWith("/test-user/settings/account")

@@ -43,7 +43,7 @@ const stubSession = (userId = "ba-user-1") => {
 const stubUserLookup = () => {
   practitionerByBetterAuthId.mockResolvedValueOnce({
     betterAuthId: "ba-user-1",
-    id: "payload-user-1",
+    id: "practitioner-1",
     slug: "test-user",
   })
 }
@@ -137,7 +137,7 @@ describe("deleteAccount", () => {
     expect(setDeletedAt).toHaveBeenCalledWith(
       expect.objectContaining({
         deletedAt: expect.any(Date),
-        practitionerId: "payload-user-1",
+        practitionerId: "practitioner-1",
       })
     )
     if (result.status === "success") {

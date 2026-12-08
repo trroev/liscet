@@ -4,8 +4,8 @@ Pure helper functions — no React, no I/O, no env access. One utility per
 camelCase directory under `src/<name>/index.ts`, imported as
 `@repo/utils/<name>`. There is no barrel.
 
-**Layer position:** foundation. No imports from `ui`, `chrome`, `payload`,
-`auth`.
+**Layer position:** foundation. No imports from `ui`, `chrome`,
+`auth` or `db`.
 
 ## Exports
 

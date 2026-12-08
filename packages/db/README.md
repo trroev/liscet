@@ -1,8 +1,7 @@
 # `@repo/db`
 
-Drizzle schema, migrations and the shared Postgres client. Payload is being
-replaced by Drizzle in phases (#159); this package is where the replacement
-lands.
+Drizzle schema, migrations and the shared Postgres client, plus every read and
+write the app makes against them.
 
 **Layer position:** mid. Imports from foundation packages only (`@repo/env`,
 `@repo/logger`) and the pure `@repo/rules-engine`.
@@ -28,8 +27,8 @@ client, a PGlite test database or a transaction. `forPractitioner` scopes every
 query by Practitioner id, including credits and certificates looked up by a
 caller-supplied id: another Practitioner's rows come back empty or
 `not-found`. The notification reads are the one deliberate cross-Practitioner
-path. Payload `hasMany` text fields (`subjectCategories`, `creditedCategories`)
-live in the `*_texts` side tables and are flattened back into arrays here.
+path. The category lists (`subjectCategories`, `creditedCategories`) live in
+the `*_texts` side tables and are flattened back into arrays here.
 
 ## Writes and credit evaluation
 

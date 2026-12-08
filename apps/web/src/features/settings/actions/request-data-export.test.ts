@@ -72,11 +72,11 @@ describe("requestDataExport", () => {
     })
     practitionerByBetterAuthId.mockResolvedValueOnce({
       email: "u@e.co",
-      id: "payload-user-1",
+      id: "practitioner-1",
     })
     put.mockResolvedValueOnce({
-      pathname: "data-exports/payload-user-1-abc123.json",
-      url: "https://blob.example/data-exports/payload-user-1-abc123.json",
+      pathname: "data-exports/practitioner-1-abc123.json",
+      url: "https://blob.example/data-exports/practitioner-1-abc123.json",
     })
     sendEmail.mockResolvedValueOnce({ data: { id: "email-1" }, error: null })
     const { requestDataExport } = await import("./request-data-export")
@@ -95,7 +95,7 @@ describe("requestDataExport", () => {
         token: string
       },
     ]
-    expect(pathname).toBe("data-exports/payload-user-1.json")
+    expect(pathname).toBe("data-exports/practitioner-1.json")
     expect(putOptions).toEqual({
       access: "private",
       addRandomSuffix: true,

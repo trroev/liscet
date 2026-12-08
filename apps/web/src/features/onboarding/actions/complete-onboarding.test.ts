@@ -28,7 +28,7 @@ const stubSession = (userId = "ba-user-1"): void => {
   getSession.mockResolvedValueOnce({ user: { id: userId, email: "u@e.co" } })
 }
 
-const stubViewerLookup = (userId = "payload-user-1"): void => {
+const stubViewerLookup = (userId = "practitioner-1"): void => {
   practitionerByBetterAuthId.mockResolvedValueOnce({ id: userId })
 }
 
@@ -106,7 +106,7 @@ describe("completeOnboarding", () => {
 
   it("sets the slug and creates the first license on success", async () => {
     stubSession()
-    stubViewerLookup("payload-user-1")
+    stubViewerLookup("practitioner-1")
     saveOnboarding.mockResolvedValueOnce({ license: {}, status: "ok" })
     const { completeOnboarding } = await import("./complete-onboarding")
     const result = await completeOnboarding(validInput)
@@ -123,7 +123,7 @@ describe("completeOnboarding", () => {
           licenseType: "LCSW",
           state: "CA",
         },
-        practitionerId: "payload-user-1",
+        practitionerId: "practitioner-1",
         slug: "trevor-mathiak",
       })
     )
