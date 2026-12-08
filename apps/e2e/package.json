@@ -12,8 +12,6 @@
   },
   "dependencies": {
     "@repo/env": "workspace:*",
-    "@repo/payload": "workspace:*",
-    "payload": "catalog:",
     "pg": "catalog:"
   },
   "devDependencies": {

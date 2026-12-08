@@ -4,7 +4,6 @@
     "jsx": "react-jsx",
     "types": ["vitest/globals"],
     "paths": {
-      "payload": ["./node_modules/payload"],
       "@repo/chrome/components/*": ["./src/components/*/index.ts"],
       "@repo/chrome/utils/*": ["./src/utils/*/index.ts"],
       "@repo/chrome/types/*": ["./src/types/*/index.ts"]

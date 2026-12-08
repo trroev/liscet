@@ -6,9 +6,4 @@
 # commands (see README → "Migrations (Postgres)").
 
 # Database migrations
-packages/auth/drizzle/** linguist-generated=true
-packages/payload/src/migrations/** linguist-generated=true
-
-# Payload-generated code
-packages/payload/src/types/payload-types.ts linguist-generated=true
-**/importMap.js linguist-generated=true
+packages/db/drizzle/** linguist-generated=true

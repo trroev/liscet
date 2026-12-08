@@ -7,8 +7,7 @@
     "src",
     "playwright.config.ts",
     "global-setup.ts",
-    "global-teardown.ts",
-    "payload-config.ts"
+    "global-teardown.ts"
   ],
   "exclude": ["node_modules"]
 }

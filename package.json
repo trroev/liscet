@@ -15,7 +15,6 @@
     "email:preview": "pnpm --filter @repo/emails email:preview",
     "format": "pnpm exec biome format",
     "format:fix": "pnpm exec biome format --write",
-    "generate:types": "turbo run generate:types",
     "preinstall": "only-allow pnpm",
     "lint": "pnpm exec ultracite check",
     "lint:fix": "pnpm exec ultracite fix",
