@@ -1,3 +1,5 @@
 export type { PractitionerData } from "./for-practitioner"
 export { forPractitioner } from "./for-practitioner"
+export type { NewCourse } from "./log-course"
+export { logCourse } from "./log-course"
 export { practitionerByBetterAuthId, slugTaken } from "./lookups"

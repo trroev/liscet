@@ -2,17 +2,25 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const viewer = vi.fn()
 const uploadCertificateBlob = vi.fn()
-const create = vi.fn()
+const deleteCertificateBlob = vi.fn()
+const saveCourse = vi.fn()
 
 vi.mock("server-only", () => ({}))
 
 vi.mock("~/lib/queries/current-viewer", () => ({ viewer }))
 
-vi.mock("../lib/certificate-blob", () => ({ uploadCertificateBlob }))
-
-vi.mock("payload", () => ({
-  getPayload: vi.fn(async () => ({ create })),
+vi.mock("../lib/certificate-blob", () => ({
+  deleteCertificateBlob,
+  uploadCertificateBlob,
 }))
+
+vi.mock("@repo/db/client", () => ({ db: {} }))
+
+vi.mock("@repo/db/practitioner", () => ({ logCourse: saveCourse }))
+
+vi.mock("@sentry/nextjs", () => ({ captureException: vi.fn() }))
+
+vi.mock("payload", () => ({ getPayload: vi.fn(async () => ({})) }))
 
 vi.mock("~/payload.config", () => ({ default: {} }))
 
@@ -50,8 +58,9 @@ describe("logCourse", () => {
     viewer.mockReset()
     uploadCertificateBlob.mockReset()
     uploadCertificateBlob.mockResolvedValue({ pathname: "media/cert-abc.pdf" })
-    create.mockReset()
-    create.mockResolvedValue({ id: "course-1" })
+    deleteCertificateBlob.mockReset()
+    saveCourse.mockReset()
+    saveCourse.mockResolvedValue({ id: "course-1" })
   })
 
   it("rejects unauthenticated requests", async () => {
@@ -62,27 +71,25 @@ describe("logCourse", () => {
       status: "error",
       message: "You must be signed in.",
     })
-    expect(create).not.toHaveBeenCalled()
+    expect(saveCourse).not.toHaveBeenCalled()
   })
 
-  it("creates a course owned by the viewer with source manual", async () => {
+  it("logs a course for the viewer", async () => {
     stubViewer("practitioner-9")
     const result = await logCourse(validFormData())
 
-    expect(create).toHaveBeenCalledWith(
+    expect(saveCourse).toHaveBeenCalledWith(
       expect.objectContaining({
-        collection: "courses",
-        data: expect.objectContaining({
-          completedAt: "2024-01-15",
+        certificate: undefined,
+        course: {
+          completedAt: new Date("2024-01-15T00:00:00.000Z"),
           format: "live",
           hours: 2,
-          practitioner: "practitioner-9",
           provider: "State Board",
-          source: "manual",
           subjectCategories: ["Ethics", "Boundaries"],
           title: "Ethics 101",
-        }),
-        overrideAccess: true,
+        },
+        practitionerId: "practitioner-9",
       })
     )
     expect(uploadCertificateBlob).not.toHaveBeenCalled()
@@ -94,7 +101,6 @@ describe("logCourse", () => {
 
   it("privately uploads and links a certificate", async () => {
     stubViewer()
-    create.mockResolvedValueOnce({ id: "media-1" })
     const formData = validFormData()
     formData.set("certificate", makeFile("cert.pdf", "application/pdf", 2048))
 
@@ -106,20 +112,25 @@ describe("logCourse", () => {
         filename: "cert.pdf",
       })
     )
-    expect(create).toHaveBeenCalledWith(
+    expect(saveCourse).toHaveBeenCalledWith(
       expect.objectContaining({
-        collection: "media",
-        data: expect.objectContaining({
-          alt: "Ethics 101 certificate",
-          blobPathname: "media/cert-abc.pdf",
-        }),
+        certificate: { blobPathname: "media/cert-abc.pdf" },
       })
     )
-    expect(create).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({ certificate: "media-1" }),
-      })
-    )
+  })
+
+  it("reports an error and deletes the uploaded certificate when the write fails", async () => {
+    stubViewer()
+    saveCourse.mockRejectedValueOnce(new Error("evaluation failed"))
+    const formData = validFormData()
+    formData.set("certificate", makeFile("cert.pdf", "application/pdf", 2048))
+
+    const result = await logCourse(formData)
+
+    expect(result).toMatchObject({ code: "INTERNAL_ERROR", status: "error" })
+    expect(deleteCertificateBlob).toHaveBeenCalledWith({
+      pathname: "media/cert-abc.pdf",
+    })
   })
 
   it("rejects a disallowed certificate mime type without creating a course", async () => {
@@ -131,7 +142,7 @@ describe("logCourse", () => {
 
     expect(result.status).toBe("error")
     expect(uploadCertificateBlob).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(saveCourse).not.toHaveBeenCalled()
   })
 
   it("rejects an oversize certificate without creating a course", async () => {
@@ -148,7 +159,7 @@ describe("logCourse", () => {
       status: "error",
       message: "Certificate must be under 10 MB.",
     })
-    expect(create).not.toHaveBeenCalled()
+    expect(saveCourse).not.toHaveBeenCalled()
   })
 
   it("rejects invalid scalar input without creating a course", async () => {
@@ -159,6 +170,6 @@ describe("logCourse", () => {
     const result = await logCourse(formData)
 
     expect(result.status).toBe("error")
-    expect(create).not.toHaveBeenCalled()
+    expect(saveCourse).not.toHaveBeenCalled()
   })
 })
