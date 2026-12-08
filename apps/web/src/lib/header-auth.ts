@@ -43,11 +43,11 @@ export const buildSignedInAuth = ({
  * Contract for "session present, Practitioner null": the viewer is treated as
  * `signed-in`. A valid better-auth session *is* an authenticated identity; the
  * Practitioner only supplies the OAuth image, which degrades to initials when
- * absent. The Practitioner is the BetterAuth `user` row
- * itself, so a missing one means the row was deleted after the session
- * resolved — an invariant violation rather than a routine timing window. We
- * surface it as a warning instead of silently
- * downgrading the chrome to `anonymous` and lying about authentication state.
+ * absent. The Practitioner is the BetterAuth `user` row itself, so a missing
+ * one means the row was deleted after the session resolved — an invariant
+ * violation rather than a routine timing window. We surface it as a warning
+ * instead of silently downgrading the chrome to `anonymous` and lying about
+ * authentication state.
  */
 export const resolveHeaderAuth = async (): Promise<HeaderAuth> => {
   const current = await viewer()

@@ -1,7 +1,7 @@
 ALTER TABLE "user" ADD COLUMN "slug" text;--> statement-breakpoint
 ALTER TABLE "user" ADD COLUMN "timezone" text;--> statement-breakpoint
 ALTER TABLE "user" ADD COLUMN "deleted_at" timestamp;--> statement-breakpoint
-UPDATE "user" SET "slug" = "users"."slug", "timezone" = "users"."timezone", "deleted_at" = "users"."deleted_at" FROM "users" WHERE "users"."better_auth_id" = "user"."id";--> statement-breakpoint
+UPDATE "user" SET "slug" = "users"."slug", "timezone" = "users"."timezone", "deleted_at" = "users"."deleted_at" AT TIME ZONE 'UTC' FROM "users" WHERE "users"."better_auth_id" = "user"."id";--> statement-breakpoint
 ALTER TABLE "courses" DROP CONSTRAINT "courses_practitioner_id_users_id_fk";
 --> statement-breakpoint
 ALTER TABLE "licenses" DROP CONSTRAINT "licenses_practitioner_id_users_id_fk";
