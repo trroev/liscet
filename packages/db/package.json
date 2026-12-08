@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     "./client": "./src/client/index.ts",
+    "./evaluation": "./src/evaluation/index.ts",
     "./practitioner": "./src/practitioner/index.ts",
     "./schema": "./src/schema/index.ts",
     "./schema/auth": "./src/schema/auth.ts",
@@ -23,6 +24,7 @@
   "dependencies": {
     "@repo/env": "workspace:*",
     "@repo/logger": "workspace:*",
+    "@repo/rules-engine": "workspace:*",
     "drizzle-orm": "catalog:",
     "pg": "catalog:"
   },
