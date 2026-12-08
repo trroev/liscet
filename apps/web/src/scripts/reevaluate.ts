@@ -1,7 +1,8 @@
 import config from "@payload-config"
 import { createLogger } from "@repo/logger"
 import { recreditScope } from "@repo/payload/evaluation"
-import { RULE_SETS, type RuleSetKey } from "@repo/rules-engine/rule-sets"
+import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
+import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 import { getPayload } from "payload"
 
 const log = createLogger({ name: "scripts.reevaluate" })
@@ -76,7 +77,7 @@ async function reevaluate(args: CliArgs): Promise<void> {
   const totals = { created: 0, credits: 0, deleted: 0, licenses: 0, updated: 0 }
 
   let page = 1
-  for (;;) {
+  while (true) {
     const licenses = await payload.find({
       collection: "licenses",
       depth: 0,

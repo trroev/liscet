@@ -1,6 +1,7 @@
 import { PinoTransport } from "@loglayer/transport-pino"
 import { env } from "@repo/env/logger"
-import pino, { type DestinationStream } from "pino"
+import type { DestinationStream } from "pino"
+import pino from "pino"
 import pinoPretty from "pino-pretty"
 import { buildCreateLogger, buildRootLogger } from "./build"
 

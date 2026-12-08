@@ -5,12 +5,12 @@ const LINK_CLASS = "text-text-primary underline hover:text-accent"
 
 const components = {
   h1: ({ children }) => (
-    <h1 className="max-w-3xl font-display text-heading-xl text-text-primary lg:text-heading-2xl">
+    <h1 className="font-display text-heading-xl text-text-primary lg:text-heading-2xl max-w-3xl">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="pt-4 font-display text-heading-md text-text-primary">
+    <h2 className="font-display text-heading-md text-text-primary pt-4">
       {children}
     </h2>
   ),
@@ -18,12 +18,12 @@ const components = {
     <p className="text-body-lg text-text-secondary">{children}</p>
   ),
   ul: ({ children }) => (
-    <ul className="list-disc space-y-2 pl-6 text-body-lg text-text-secondary">
+    <ul className="text-body-lg text-text-secondary list-disc space-y-2 pl-6">
       {children}
     </ul>
   ),
   strong: ({ children }) => (
-    <strong className="font-semibold text-text-primary">{children}</strong>
+    <strong className="text-text-primary font-semibold">{children}</strong>
   ),
   a: ({ children, href }) =>
     href?.startsWith("/") ? (

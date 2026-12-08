@@ -12,7 +12,7 @@ import { LicenseProgressCard } from "./license-progress-card"
 const TODAY = new Date("2026-06-11T00:00:00.000Z")
 const RENEWS_AT = new Date("2027-06-11T00:00:00.000Z")
 const RULES_UNAVAILABLE_RE =
-  /progress tracking for this license isn't available/i
+  /progress tracking for this license isn't available/iu
 
 const summary = (
   overrides: Partial<ProgressSummary> = {}

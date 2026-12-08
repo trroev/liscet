@@ -24,7 +24,7 @@ export default async function SettingsLayout({
         <h1 className="font-display text-heading-lg text-text-primary">
           Settings
         </h1>
-        <p className="font-sans text-body-sm text-text-muted">
+        <p className="text-body-sm text-text-muted font-sans">
           Profile, account, and data controls.
         </p>
       </header>
@@ -32,7 +32,7 @@ export default async function SettingsLayout({
         <aside className="shrink-0 md:w-44">
           <SettingsNav userSlug={slug} />
         </aside>
-        <div className="min-w-0 max-w-3xl flex-1">{children}</div>
+        <div className="max-w-3xl min-w-0 flex-1">{children}</div>
       </div>
     </section>
   )

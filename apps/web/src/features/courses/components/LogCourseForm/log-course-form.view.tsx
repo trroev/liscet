@@ -10,7 +10,8 @@ import { useState } from "react"
 import { DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { CERTIFICATE_MIME_TYPES } from "../../lib/certificate-upload"
-import { COURSE_FORMATS, type CourseFormatValue } from "../../lib/course-format"
+import type { CourseFormatValue } from "../../lib/course-format"
+import { COURSE_FORMATS } from "../../lib/course-format"
 import { logCourseSchema } from "../../lib/schema"
 import type {
   LogCourseData,
@@ -178,7 +179,7 @@ export const LogCourseFormView = ({
       <Field hint="PDF or image, up to 10 MB." label="Certificate (optional)">
         <input
           accept={CERTIFICATE_MIME_TYPES.join(",")}
-          className="block w-full font-sans text-body-sm text-text-secondary file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-border file:bg-surface file:px-3 file:py-2 file:font-sans file:text-body-sm file:text-text-primary hover:file:bg-background"
+          className="text-body-sm text-text-secondary file:border-border file:bg-surface file:text-body-sm file:text-text-primary hover:file:bg-background block w-full font-sans file:mr-3 file:cursor-pointer file:rounded-md file:border file:px-3 file:py-2 file:font-sans"
           id="certificate"
           onChange={(event) => setCertificate(event.target.files?.[0] ?? null)}
           type="file"

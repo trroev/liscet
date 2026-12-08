@@ -132,7 +132,7 @@ export const practitionerData = ({
         ],
       },
     })
-    const course = result.docs[0]
+    const [course] = result.docs
     if (!course) {
       return { status: "not-found" }
     }

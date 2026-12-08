@@ -1,5 +1,6 @@
 import { cn } from "@repo/ui/utils/cn"
-import { type SpinnerVariants, spinner } from "./spinner.variants"
+import type { SpinnerVariants } from "./spinner.variants"
+import { spinner } from "./spinner.variants"
 
 export type SpinnerProps = React.ComponentProps<"span"> &
   SpinnerVariants & {

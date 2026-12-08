@@ -39,10 +39,9 @@ export const RadioGroup = ({
     {...props}
   >
     {options.map((option) => (
-      // biome-ignore lint/a11y/noLabelWithoutControl: wraps a Base UI Radio which renders a hidden input
       <label
         className={cn(
-          "flex cursor-pointer items-center gap-2 font-sans text-body text-text-primary",
+          "text-body text-text-primary flex cursor-pointer items-center gap-2 font-sans",
           "has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
           itemClassName
         )}
@@ -50,15 +49,15 @@ export const RadioGroup = ({
       >
         <Radio.Root
           className={cn(
-            "inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "border-border bg-surface inline-flex size-5 shrink-0 items-center justify-center rounded-full border",
+            "focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
             "data-checked:border-accent",
             "data-disabled:cursor-not-allowed"
           )}
           disabled={option.disabled}
           value={option.value}
         >
-          <Radio.Indicator className="size-2.5 rounded-full bg-accent data-unchecked:hidden" />
+          <Radio.Indicator className="bg-accent size-2.5 rounded-full data-unchecked:hidden" />
         </Radio.Root>
         <span>{option.label}</span>
       </label>

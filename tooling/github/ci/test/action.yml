@@ -1,5 +1,5 @@
-name: 'Test'
-description: 'Test'
+name: "Test"
+description: "Test"
 
 runs:
   using: composite

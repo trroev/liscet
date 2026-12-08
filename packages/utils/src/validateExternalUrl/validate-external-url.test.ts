@@ -39,15 +39,13 @@ describe("validateExternalUrl", () => {
   })
 
   describe("rejects malformed input", () => {
-    it.each([
-      [""],
-      ["not a url"],
-      ["http://"],
-      ["://example.com"],
-    ])("rejects %s", (input) => {
-      const result = validateExternalUrl(input)
-      expect(result).toEqual({ ok: false, reason: "invalid_url" })
-    })
+    it.each([[""], ["not a url"], ["http://"], ["://example.com"]])(
+      "rejects %s",
+      (input) => {
+        const result = validateExternalUrl(input)
+        expect(result).toEqual({ ok: false, reason: "invalid_url" })
+      }
+    )
   })
 
   describe("allowlist", () => {

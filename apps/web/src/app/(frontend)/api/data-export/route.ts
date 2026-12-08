@@ -15,7 +15,7 @@ export async function GET(request: Request): Promise<Response> {
     access: "private",
     token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
   })
-  if (!blob || blob.statusCode !== 200) {
+  if (blob?.statusCode !== 200) {
     return new Response("Export not found.", { status: 404 })
   }
 

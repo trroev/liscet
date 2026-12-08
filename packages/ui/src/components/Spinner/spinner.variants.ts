@@ -1,4 +1,5 @@
-import { tv, type VariantProps } from "@repo/ui/utils/tv"
+import type { VariantProps } from "@repo/ui/utils/tv"
+import { tv } from "@repo/ui/utils/tv"
 
 export const spinner = tv({
   base: "inline-block animate-spin rounded-full border-2 border-current border-t-transparent",

@@ -7,10 +7,10 @@ export const NotFoundView = (): React.JSX.Element => (
     <p className="font-display text-display text-text-muted/40 leading-none">
       404
     </p>
-    <h1 className="mt-4 font-display text-heading-xl text-text-primary">
+    <h1 className="font-display text-heading-xl text-text-primary mt-4">
       Page not found
     </h1>
-    <p className="mt-4 max-w-prose text-body-lg text-text-secondary">
+    <p className="text-body-lg text-text-secondary mt-4 max-w-prose">
       The page you're looking for doesn't exist or may have moved. Your licenses
       and courses are right where you left them.
     </p>

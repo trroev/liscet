@@ -1,5 +1,6 @@
 import { z } from "zod"
-import { COURSE_FORMAT_VALUES, type CourseFormatValue } from "./course-format"
+import type { CourseFormatValue } from "./course-format"
+import { COURSE_FORMAT_VALUES } from "./course-format"
 
 export const MIN_COURSE_HOURS = 0.25
 

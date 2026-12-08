@@ -92,13 +92,13 @@ export const ProgressCircle = ({
           </>
         )}
       </svg>
-      {complete && (
+      {complete ? (
         <RiCheckLine
           aria-hidden="true"
-          className="absolute text-success-foreground"
+          className="text-success-foreground absolute"
           size={Math.round(size * CHECK_SCALE)}
         />
-      )}
+      ) : null}
     </span>
   )
 }

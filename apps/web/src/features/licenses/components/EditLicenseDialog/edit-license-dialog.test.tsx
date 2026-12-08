@@ -1,7 +1,4 @@
-// @vitest-environment jsdom
-
 import "@testing-library/jest-dom/vitest"
-
 import { userEvent } from "@repo/testing/render"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import {
@@ -15,12 +12,13 @@ import type { ReactNode } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { DASHBOARD_QUERY_KEY, LICENSES_QUERY_KEY } from "~/lib/query-keys"
 import type { LicenseView } from "../../lib/types"
+import { EditLicenseDialog } from "./edit-license-dialog"
+
+// @vitest-environment jsdom
 
 const { updateLicense } = vi.hoisted(() => ({ updateLicense: vi.fn() }))
 
 vi.mock("../../actions/update-license", () => ({ updateLicense }))
-
-import { EditLicenseDialog } from "./edit-license-dialog"
 
 const license: LicenseView = {
   expiresAt: "2027-03-01T00:00:00.000Z",

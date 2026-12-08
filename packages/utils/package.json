@@ -7,17 +7,17 @@
     "./*": "./src/*/index.ts"
   },
   "scripts": {
+    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
-  },
-  "devDependencies": {
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@date-fns/tz": "catalog:",
     "date-fns": "catalog:",
     "ts-pattern": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

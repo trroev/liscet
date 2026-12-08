@@ -19,9 +19,9 @@
     "./queries/*": "./src/queries/*.ts"
   },
   "scripts": {
+    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "catalog:",
@@ -31,10 +31,6 @@
     "@repo/rules-engine": "workspace:*",
     "@vercel/blob": "catalog:",
     "ts-pattern": "catalog:"
-  },
-  "peerDependencies": {
-    "next": "catalog:peers",
-    "react": "catalog:peers"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "catalog:",
@@ -47,5 +43,9 @@
     "payload": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "next": "catalog:peers",
+    "react": "catalog:peers"
   }
 }

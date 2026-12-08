@@ -25,7 +25,7 @@ export const toCourseView = ({
   completedAt: course.completedAt,
   credits: credits.map(toCourseCreditView),
   format: course.format,
-  hasCertificate: course.certificate != null,
+  hasCertificate: Boolean(course.certificate),
   hours: course.hours,
   id: course.id,
   provider: course.provider ?? null,

@@ -12,10 +12,10 @@ import { DASHBOARD_QUERY_KEY, LICENSES_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { updateLicense } from "../../actions/update-license"
 import { toDateInputValue } from "../../lib/format"
+import type { RenewalCycleOptionValue } from "../../lib/renewal-cycle"
 import {
   RENEWAL_CYCLE_OPTION_VALUES,
   RENEWAL_CYCLE_OPTIONS,
-  type RenewalCycleOptionValue,
   toRenewalCycleOptionValue,
 } from "../../lib/renewal-cycle"
 import type { LicenseView } from "../../lib/types"

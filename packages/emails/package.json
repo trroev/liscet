@@ -10,10 +10,10 @@
     "./templates/*": "./src/templates/*/index.tsx"
   },
   "scripts": {
+    "clean": "rm -rf .turbo .next .react-email dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "email:preview": "email dev --dir ./src",
-    "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "clean": "rm -rf .turbo .next .react-email dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",

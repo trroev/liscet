@@ -1,6 +1,7 @@
 import { env } from "@repo/env/auth"
 import { env as databaseEnv } from "@repo/env/database"
-import { type BetterAuthOptions, betterAuth } from "better-auth"
+import type { BetterAuthOptions } from "better-auth"
+import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { drizzle } from "drizzle-orm/node-postgres"
 import { Pool } from "pg"

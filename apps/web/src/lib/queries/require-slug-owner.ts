@@ -3,7 +3,8 @@ import "server-only"
 import { notFound, redirect } from "next/navigation"
 import { getPayload } from "payload"
 import config from "~/payload.config"
-import { type OnboardedViewer, requireViewer } from "./current-viewer"
+import type { OnboardedViewer } from "./current-viewer"
+import { requireViewer } from "./current-viewer"
 
 const slugBelongsToAnotherUser = async (slug: string): Promise<boolean> => {
   const payload = await getPayload({ config })

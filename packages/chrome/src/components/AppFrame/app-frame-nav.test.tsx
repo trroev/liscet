@@ -2,7 +2,8 @@
 import { expectNoAxeViolations } from "@repo/ui/test/axe"
 import { render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { AppFrameNav, type AppFrameNavItem } from "./app-frame-nav"
+import type { AppFrameNavItem } from "./app-frame-nav"
+import { AppFrameNav } from "./app-frame-nav"
 
 const { usePathnameMock } = vi.hoisted(() => ({
   usePathnameMock: vi.fn<() => string>(() => "/"),

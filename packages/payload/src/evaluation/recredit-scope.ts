@@ -1,8 +1,8 @@
-import {
-  type CreditToPersist,
-  type ReconcileSummary,
-  reconcileCredits,
+import type {
+  CreditToPersist,
+  ReconcileSummary,
 } from "@repo/payload/hooks/evaluateCourseCredits/reconcile-credits"
+import { reconcileCredits } from "@repo/payload/hooks/evaluateCourseCredits/reconcile-credits"
 import type { Course, License } from "@repo/payload/payload-types"
 import { practitionerData } from "@repo/payload/queries/practitioner-data"
 import type { Payload, PayloadRequest, Where } from "payload"

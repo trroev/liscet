@@ -40,7 +40,7 @@ export const DeletionBanner = ({ deletedAt }: DeletionBannerProps) => {
 
   return (
     <div
-      className="space-y-3 rounded-lg border border-destructive bg-surface p-4"
+      className="border-destructive bg-surface space-y-3 rounded-lg border p-4"
       role="alert"
     >
       <div className="space-y-1">
@@ -53,11 +53,11 @@ export const DeletionBanner = ({ deletedAt }: DeletionBannerProps) => {
           can cancel anytime before then.
         </p>
       </div>
-      {serverError && (
+      {serverError ? (
         <p aria-live="polite" className="text-body-sm text-destructive">
           {serverError}
         </p>
-      )}
+      ) : null}
       <Button disabled={isPending} onClick={handleCancel} variant="outline">
         {isPending ? "Cancelling…" : "Cancel deletion"}
       </Button>

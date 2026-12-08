@@ -1,6 +1,7 @@
 "use client"
 
-import { type RemixiconComponentType, RiGoogleFill } from "@remixicon/react"
+import type { RemixiconComponentType } from "@remixicon/react"
+import { RiGoogleFill } from "@remixicon/react"
 import { authClient } from "@repo/auth/client"
 import { friendlyOAuthErrorMessage } from "@repo/auth/errors"
 import type { SocialProvider } from "@repo/auth/social-providers"

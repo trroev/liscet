@@ -28,24 +28,25 @@ export const Field = ({
     invalid={invalid ?? Boolean(error)}
     {...props}
   >
-    {label && (
-      <BaseField.Label className="font-sans text-body-sm text-text-primary leading-none data-disabled:cursor-not-allowed data-disabled:opacity-50">
+    {label ? (
+      // biome-ignore lint/a11y/noLabelWithoutControl: Base UI associates Field.Label with the field control through context
+      <BaseField.Label className="text-body-sm text-text-primary font-sans leading-none data-disabled:cursor-not-allowed data-disabled:opacity-50">
         {label}
       </BaseField.Label>
-    )}
+    ) : null}
     {children}
     {hint && !error && (
-      <BaseField.Description className="font-sans text-body-sm text-text-muted">
+      <BaseField.Description className="text-body-sm text-text-muted font-sans">
         {hint}
       </BaseField.Description>
     )}
-    {error && (
+    {error ? (
       <BaseField.Error
-        className="font-sans text-body-sm text-destructive"
+        className="text-body-sm text-destructive font-sans"
         match={true}
       >
         {error}
       </BaseField.Error>
-    )}
+    ) : null}
   </BaseField.Root>
 )

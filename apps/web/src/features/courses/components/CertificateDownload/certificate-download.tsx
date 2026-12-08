@@ -43,7 +43,7 @@ export const CertificateDownload = ({
       {error ? (
         <p
           aria-live="polite"
-          className="font-sans text-body-sm text-destructive"
+          className="text-body-sm text-destructive font-sans"
           role="alert"
         >
           {error}

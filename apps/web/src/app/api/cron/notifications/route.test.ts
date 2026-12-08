@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { GET } from "./route"
 
 const {
   captureException,
@@ -32,8 +33,6 @@ vi.mock("@repo/logger", () => ({
     withMetadata: () => ({ info }),
   }),
 }))
-
-import { GET } from "./route"
 
 const requestWith = (authorization?: string): Request =>
   new Request("https://app.test/api/cron/notifications", {

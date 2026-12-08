@@ -2,7 +2,8 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import { cn } from "@repo/ui/utils/cn"
-import { type DialogPopupVariants, dialogPopup } from "./dialog.variants"
+import type { DialogPopupVariants } from "./dialog.variants"
+import { dialogPopup } from "./dialog.variants"
 
 export type DialogRootProps = React.ComponentProps<typeof BaseDialog.Root>
 export const DialogRoot = BaseDialog.Root

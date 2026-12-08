@@ -28,8 +28,8 @@ export const DashboardView = ({
 
   if (data.licenses.length === 0) {
     return (
-      <div className="space-y-3 rounded-lg border border-border bg-surface p-6">
-        <p className="font-sans text-body-sm text-text-secondary">
+      <div className="border-border bg-surface space-y-3 rounded-lg border p-6">
+        <p className="text-body-sm text-text-secondary font-sans">
           You don&apos;t have any active licenses yet.
         </p>
         <Button

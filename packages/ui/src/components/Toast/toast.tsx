@@ -2,7 +2,8 @@
 
 import { useTheme } from "next-themes"
 import type { CSSProperties } from "react"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
+import type { ToasterProps } from "sonner"
+import { Toaster as Sonner } from "sonner"
 
 const DURATION_MS = 4000
 

@@ -22,7 +22,7 @@ export const SettingsNav = ({ userSlug }: SettingsNavProps) => {
               <Link
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex items-center rounded-md px-2 py-1.5 text-body-sm",
+                  "text-body-sm flex items-center rounded-md px-2 py-1.5",
                   isActive
                     ? "bg-surface-raised text-text-primary"
                     : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary"

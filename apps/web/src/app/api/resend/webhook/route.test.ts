@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { POST } from "./route"
 
 const { captureException, isSuppressionEvent, verifyResendWebhook, warn } =
   vi.hoisted(() => ({
@@ -25,8 +26,6 @@ vi.mock("@repo/logger", () => ({
     withMetadata: () => ({ warn }),
   }),
 }))
-
-import { POST } from "./route"
 
 const requestWith = (): Request =>
   new Request("https://app.test/api/resend/webhook", {

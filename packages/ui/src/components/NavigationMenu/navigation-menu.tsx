@@ -36,9 +36,9 @@ export const NavigationMenuTrigger = ({
 }: NavigationMenuTriggerProps) => (
   <BaseNavigationMenu.Trigger
     className={cn(
-      "flex items-center justify-center rounded-md text-text-secondary",
-      "transition-colors hover:text-text-primary",
-      "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
+      "text-text-secondary flex items-center justify-center rounded-md",
+      "hover:text-text-primary transition-colors",
+      "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
       className
     )}
     {...props}
@@ -100,7 +100,7 @@ export const NavigationMenuLink = ({
 }: NavigationMenuLinkProps) => (
   <BaseNavigationMenu.Link
     className={cn(
-      "text-text-primary transition-colors hover:text-text-secondary",
+      "text-text-primary hover:text-text-secondary transition-colors",
       className
     )}
     {...props}

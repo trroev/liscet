@@ -1,18 +1,16 @@
-// @vitest-environment jsdom
-
 import "@testing-library/jest-dom/vitest"
-
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import type { CourseView } from "../../lib/types"
+import { CourseRow } from "./course-row"
+
+// @vitest-environment jsdom
 
 vi.mock("../CertificateDownload", () => ({
   CertificateDownload: ({ courseId }: { courseId: string }) => (
     <div data-testid="certificate-download">{courseId}</div>
   ),
 }))
-
-import { CourseRow } from "./course-row"
 
 const baseCourse: CourseView = {
   completedAt: "2027-03-01T00:00:00.000Z",

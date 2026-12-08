@@ -1,10 +1,9 @@
 import { render } from "@react-email/render"
-import {
-  type CategoryShortfall,
-  CategoryShortfallEmail,
-} from "@repo/emails/templates/CategoryShortfall"
+import type { CategoryShortfall } from "@repo/emails/templates/CategoryShortfall"
+import { CategoryShortfallEmail } from "@repo/emails/templates/CategoryShortfall"
 import { preview } from "@repo/ui/storybook/preview"
-import { type ReactElement, useEffect, useState } from "react"
+import type { ReactElement } from "react"
+import { useEffect, useState } from "react"
 
 const frameStyle = {
   backgroundColor: "#ffffff",
@@ -35,7 +34,14 @@ const EmailFrame = ({ email }: { email: ReactElement }): ReactElement => {
     }
   }, [email])
 
-  return <iframe srcDoc={markup} style={frameStyle} title="Email preview" />
+  return (
+    <iframe
+      sandbox=""
+      srcDoc={markup}
+      style={frameStyle}
+      title="Email preview"
+    />
+  )
 }
 
 type CategoryShortfallPreviewProps = {

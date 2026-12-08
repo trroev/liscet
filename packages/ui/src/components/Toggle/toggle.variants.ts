@@ -1,5 +1,6 @@
 import { button } from "@repo/ui/components/Button"
-import { tv, type VariantProps } from "@repo/ui/utils/tv"
+import type { VariantProps } from "@repo/ui/utils/tv"
+import { tv } from "@repo/ui/utils/tv"
 
 export const toggle = tv({
   extend: button,

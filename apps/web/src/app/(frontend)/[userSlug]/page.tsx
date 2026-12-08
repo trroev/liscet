@@ -25,7 +25,7 @@ export default async function DashboardPage({
         <h1 className="font-display text-heading-lg text-text-primary">
           Dashboard
         </h1>
-        <p className="font-sans text-body-sm text-text-muted">
+        <p className="text-body-sm text-text-muted font-sans">
           Your continuing-education progress toward each license renewal.
         </p>
       </header>

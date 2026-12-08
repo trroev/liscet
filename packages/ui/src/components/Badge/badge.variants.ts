@@ -1,11 +1,12 @@
-import { tv, type VariantProps } from "@repo/ui/utils/tv"
+import type { VariantProps } from "@repo/ui/utils/tv"
+import { tv } from "@repo/ui/utils/tv"
 
 export const badge = tv({
-  base: "inline-flex max-w-full items-center overflow-hidden whitespace-nowrap rounded-sm px-2 py-0.5 font-sans text-caption uppercase tracking-widest",
+  base: "text-caption inline-flex max-w-full items-center overflow-hidden rounded-sm px-2 py-0.5 font-sans tracking-widest whitespace-nowrap uppercase",
   variants: {
     variant: {
       default: "bg-accent text-accent-foreground",
-      muted: "border border-border bg-surface text-text-secondary",
+      muted: "border-border bg-surface text-text-secondary border",
       success: "bg-success text-success-foreground",
       warning: "bg-warning text-warning-foreground",
       info: "bg-info text-info-foreground",

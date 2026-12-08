@@ -1,8 +1,8 @@
 import type { Locator, Page } from "@playwright/test"
 import { expect } from "@playwright/test"
 
-const SIGN_IN_LINK = /sign in/i
-const OPEN_MOBILE_MENU = /open navigation menu/i
+const SIGN_IN_LINK = /sign in/iu
+const OPEN_MOBILE_MENU = /open navigation menu/iu
 
 export class SiteHeader {
   private readonly page: Page

@@ -10,16 +10,15 @@
     "./types/*": "./src/types/*/index.ts"
   },
   "scripts": {
+    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@remixicon/react": "catalog:",
     "@repo/payload": "workspace:*",
     "@repo/ui": "workspace:*",
     "@repo/utils": "workspace:*",
-    "react": "catalog:",
     "schema-dts": "catalog:",
     "ts-pattern": "catalog:"
   },
@@ -36,12 +35,13 @@
     "jsdom": "catalog:",
     "next": "catalog:",
     "payload": "catalog:",
+    "react": "catalog:",
     "react-dom": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {
     "next": "catalog:peers",
-    "react": "catalog:"
+    "react": "catalog:peers"
   }
 }

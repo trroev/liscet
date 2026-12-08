@@ -71,7 +71,7 @@ type SectionProps = {
 
 const Section = ({ title, children }: SectionProps) => (
   <section className="space-y-6">
-    <h2 className="border-border border-b pb-2 font-display text-heading-md">
+    <h2 className="border-border font-display text-heading-md border-b pb-2">
       {title}
     </h2>
     {children}
@@ -88,10 +88,10 @@ const Swatches = ({ prefix, steps }: SwatchesProps) => (
     {steps.map((step) => (
       <div className="space-y-2" key={step}>
         <div
-          className="h-24 w-full rounded-sm border border-border"
+          className="border-border h-24 w-full rounded-sm border"
           style={{ background: `var(--color-${prefix}-${step})` }}
         />
-        <p className="font-mono text-caption text-text-muted">{step}</p>
+        <p className="text-caption text-text-muted font-mono">{step}</p>
       </div>
     ))}
   </div>
@@ -104,19 +104,19 @@ type SemanticSwatchesProps = {
 
 const SemanticSwatches = ({ dark = false, label }: SemanticSwatchesProps) => (
   <div
-    className="rounded-lg border border-border bg-background p-6"
+    className="border-border bg-background rounded-lg border p-6"
     data-theme={dark ? "dark" : undefined}
   >
-    <p className="mb-4 font-mono text-caption text-text-muted uppercase tracking-widest">
+    <p className="text-caption text-text-muted mb-4 font-mono tracking-widest uppercase">
       {label}
     </p>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {SEMANTIC_COLORS.map((c) => (
-        <div className="rounded-md border border-border p-3" key={c.name}>
+        <div className="border-border rounded-md border p-3" key={c.name}>
           <div
-            className={`${c.className} h-16 w-full rounded-sm border border-border`}
+            className={`${c.className} border-border h-16 w-full rounded-sm border`}
           />
-          <p className="mt-2 font-mono text-caption text-text-primary">
+          <p className="text-caption text-text-primary mt-2 font-mono">
             {c.name}
           </p>
         </div>
@@ -132,10 +132,10 @@ const SemanticSwatches = ({ dark = false, label }: SemanticSwatchesProps) => (
  * The chrome uses semantic tokens so the Theme toolbar exercises dark mode.
  */
 export const SpacingProbe = (): ReactNode => (
-  <main className="min-h-screen bg-background p-8 text-text-primary">
+  <main className="bg-background text-text-primary min-h-screen p-8">
     <div className="mx-auto max-w-5xl space-y-16">
       <header className="space-y-2">
-        <p className="text-label text-text-muted uppercase tracking-widest">
+        <p className="text-label text-text-muted tracking-widest uppercase">
           Mise Design System
         </p>
         <h1 className="font-display text-heading-xl">Spacing Probe</h1>
@@ -149,14 +149,14 @@ export const SpacingProbe = (): ReactNode => (
         <div className="space-y-2">
           {SPACING_TOKENS.map((s) => (
             <div className="flex items-center gap-4" key={s.utility}>
-              <span className="w-20 shrink-0 font-mono text-caption text-text-muted">
+              <span className="text-caption text-text-muted w-20 shrink-0 font-mono">
                 {s.utility}
               </span>
-              <span className="w-16 shrink-0 font-mono text-caption text-text-muted">
+              <span className="text-caption text-text-muted w-16 shrink-0 font-mono">
                 {s.px}px
               </span>
-              <div className={`${s.utility} w-fit bg-accent`}>
-                <div className="size-4 bg-surface" />
+              <div className={`${s.utility} bg-accent w-fit`}>
+                <div className="bg-surface size-4" />
               </div>
             </div>
           ))}
@@ -165,7 +165,7 @@ export const SpacingProbe = (): ReactNode => (
 
       <Section title="Named token · page-margin">
         <div className="bg-accent px-page-margin py-2">
-          <div className="bg-surface p-3 font-mono text-caption">
+          <div className="bg-surface text-caption p-3 font-mono">
             px-page-margin · clamp(1rem, -2rem + 8vw, 5rem)
           </div>
         </div>
@@ -174,7 +174,7 @@ export const SpacingProbe = (): ReactNode => (
       <Section title="Utility · constrainer">
         <div className="bg-accent py-2">
           <div className="constrainer">
-            <div className="bg-surface p-3 font-mono text-caption">
+            <div className="bg-surface text-caption p-3 font-mono">
               constrainer · mx-auto px-page-margin max-w-360 w-full
             </div>
           </div>
@@ -185,10 +185,10 @@ export const SpacingProbe = (): ReactNode => (
 )
 
 export const Tokens = () => (
-  <main className="min-h-screen bg-background p-8 text-text-primary">
+  <main className="bg-background text-text-primary min-h-screen p-8">
     <div className="mx-auto max-w-5xl space-y-16">
       <header className="space-y-2">
-        <p className="text-label text-text-muted uppercase tracking-widest">
+        <p className="text-label text-text-muted tracking-widest uppercase">
           Mise Design System
         </p>
         <h1 className="font-display text-heading-xl">Design Tokens</h1>
@@ -224,10 +224,10 @@ export const Tokens = () => (
         <div className="space-y-4">
           {TYPE_SCALE.map((t) => (
             <div
-              className="flex items-baseline gap-6 border-border border-b pb-3"
+              className="border-border flex items-baseline gap-6 border-b pb-3"
               key={t.name}
             >
-              <span className="w-32 shrink-0 font-mono text-caption text-text-muted">
+              <span className="text-caption text-text-muted w-32 shrink-0 font-mono">
                 {t.name}
               </span>
               <span className={t.className}>The quick brown fox</span>
@@ -240,13 +240,13 @@ export const Tokens = () => (
         <div className="space-y-2">
           {SPACING_TOKENS.map((s) => (
             <div className="flex items-center gap-4" key={s.utility}>
-              <span className="w-20 shrink-0 font-mono text-caption text-text-muted">
+              <span className="text-caption text-text-muted w-20 shrink-0 font-mono">
                 {s.utility}
               </span>
-              <span className="w-16 shrink-0 font-mono text-caption text-text-muted">
+              <span className="text-caption text-text-muted w-16 shrink-0 font-mono">
                 {s.px}px
               </span>
-              <div className="h-4 bg-accent" style={{ width: `${s.px}px` }} />
+              <div className="bg-accent h-4" style={{ width: `${s.px}px` }} />
             </div>
           ))}
         </div>
@@ -257,10 +257,10 @@ export const Tokens = () => (
           {RADIUS_TOKENS.map((r) => (
             <div className="flex flex-col items-center gap-2" key={r.name}>
               <div
-                className="size-24 border border-border bg-surface"
+                className="border-border bg-surface size-24 border"
                 style={{ borderRadius: `${r.px}px` }}
               />
-              <p className="font-mono text-caption text-text-muted">
+              <p className="text-caption text-text-muted font-mono">
                 {r.name} · {r.px}px
               </p>
             </div>
@@ -271,8 +271,8 @@ export const Tokens = () => (
       <Section title="Font Families">
         <div className="space-y-3">
           <p className="font-display text-heading-md">Geist — display</p>
-          <p className="font-sans text-body">Geist — sans</p>
-          <p className="font-mono text-body">Geist Mono — mono</p>
+          <p className="text-body font-sans">Geist — sans</p>
+          <p className="text-body font-mono">Geist Mono — mono</p>
         </div>
       </Section>
     </div>

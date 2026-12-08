@@ -31,7 +31,7 @@ export const isReservedUserSlug = (value: string): boolean =>
   isReservedSlug(value) ||
   (RESERVED_USER_SLUGS as ReadonlyArray<string>).includes(value)
 
-const SLUG_FORMAT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const SLUG_FORMAT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u
 const SLUG_MIN_LENGTH = 2
 const SLUG_MAX_LENGTH = 40
 

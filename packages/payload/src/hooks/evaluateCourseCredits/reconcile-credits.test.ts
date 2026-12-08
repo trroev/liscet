@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { type CreditToPersist, reconcileCredits } from "./reconcile-credits"
+import type { CreditToPersist } from "./reconcile-credits"
+import { reconcileCredits } from "./reconcile-credits"
 
 const credit = (overrides: Partial<CreditToPersist> = {}): CreditToPersist => ({
   courseId: "course-1",

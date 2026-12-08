@@ -4,10 +4,8 @@ import {
   RiDashboardLine,
   RiSettings3Line,
 } from "@remixicon/react"
-import {
-  AppFrame,
-  type AppFrameNavItem,
-} from "@repo/chrome/components/AppFrame"
+import type { AppFrameNavItem } from "@repo/chrome/components/AppFrame"
+import { AppFrame } from "@repo/chrome/components/AppFrame"
 import type React from "react"
 import { ThemeToggle } from "~/features/settings/components/ThemeToggle"
 import { buildSignedInAuth } from "~/lib/header-auth"

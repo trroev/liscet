@@ -65,8 +65,8 @@ export const SiteHeader = ({
       className={cn(
         "sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-200",
         isScrolled || navValue
-          ? "border-border/40 border-b bg-background/80 backdrop-blur-md"
-          : "border-transparent border-b",
+          ? "border-border/40 bg-background/80 border-b backdrop-blur-md"
+          : "border-b border-transparent",
         className
       )}
     >

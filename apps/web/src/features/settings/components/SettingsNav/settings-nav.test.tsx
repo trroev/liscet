@@ -1,9 +1,9 @@
-// @vitest-environment jsdom
-
 import "@testing-library/jest-dom/vitest"
-
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { SettingsNav } from "./settings-nav"
+
+// @vitest-environment jsdom
 
 const nav = vi.hoisted(() => ({
   selectedSegment: null as string | null,
@@ -12,8 +12,6 @@ const nav = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({
   useSelectedLayoutSegment: () => nav.selectedSegment,
 }))
-
-import { SettingsNav } from "./settings-nav"
 
 describe("SettingsNav", () => {
   beforeEach(() => {

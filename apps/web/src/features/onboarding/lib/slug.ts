@@ -1,13 +1,13 @@
 import { RESERVED_SLUGS } from "@repo/payload/fields/reservedSlugs"
 import slugify from "slugify"
 
-export const SLUG_FORMAT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+export const SLUG_FORMAT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u
 export const SLUG_MIN_LENGTH = 2
 export const SLUG_MAX_LENGTH = 40
 
-const UNDERSCORE_RE = /_/g
-const MULTI_HYPHEN_RE = /-{2,}/g
-const LEADING_HYPHEN_RE = /^-+/
+const UNDERSCORE_RE = /_/gu
+const MULTI_HYPHEN_RE = /-{2,}/gu
+const LEADING_HYPHEN_RE = /^-+/u
 
 // `trim: false` is deliberate: during keystroke-level normalization we keep the
 // trailing separator (e.g. "trevor " becomes "trevor-") so the next character

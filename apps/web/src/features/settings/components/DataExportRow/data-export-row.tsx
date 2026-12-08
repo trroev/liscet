@@ -49,7 +49,7 @@ export const DataExportRow = () => {
       {requestState.kind === "error" && (
         <p
           aria-live="polite"
-          className="pb-4 text-body-sm text-destructive"
+          className="text-body-sm text-destructive pb-4"
           role="alert"
         >
           {requestState.message}

@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { expect } from "@playwright/test"
 
-const SIGN_OUT_BUTTON = /sign out/i
+const SIGN_OUT_BUTTON = /sign out/iu
 
 export class SettingsPage {
   private readonly page: Page

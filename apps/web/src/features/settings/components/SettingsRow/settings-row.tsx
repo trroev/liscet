@@ -18,7 +18,7 @@ export const SettingsRow = ({
         <p className="text-body-sm text-text-muted">{description}</p>
       ) : null}
     </div>
-    <div className="flex shrink-0 items-center text-body-sm text-text-secondary">
+    <div className="text-body-sm text-text-secondary flex shrink-0 items-center">
       {children}
     </div>
   </div>

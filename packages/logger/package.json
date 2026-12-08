@@ -12,9 +12,9 @@
     "./observability": "./src/observability/index.ts"
   },
   "scripts": {
+    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@loglayer/plugin-redaction": "^3.1.0",

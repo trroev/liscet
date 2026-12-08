@@ -1,5 +1,6 @@
 import { env } from "@repo/env/email"
-import { isValidElement, type ReactElement } from "react"
+import type { ReactElement } from "react"
+import { isValidElement } from "react"
 import { Resend } from "resend"
 import { z } from "zod"
 

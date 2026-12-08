@@ -2,16 +2,15 @@ import "@testing-library/jest-dom/vitest"
 
 import { useSession } from "@repo/auth/session"
 import { describe, expect, it, vi } from "vitest"
+import { buildUser, resetFactoryCounter } from "./factories"
+import { authGetSessionHandler, authSignOutHandler, server } from "./msw"
+import { renderWithProviders } from "./render"
 
 vi.mock("@repo/auth/client", () => ({
   authClient: {
     useSession: () => ({ data: null, isPending: true }),
   },
 }))
-
-import { buildUser, resetFactoryCounter } from "./factories"
-import { authGetSessionHandler, authSignOutHandler, server } from "./msw"
-import { renderWithProviders } from "./render"
 
 const SessionConsumer = () => {
   const { user, isAuthenticated } = useSession()

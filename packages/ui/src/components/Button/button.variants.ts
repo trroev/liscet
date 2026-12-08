@@ -1,9 +1,10 @@
-import { tv, type VariantProps } from "@repo/ui/utils/tv"
+import type { VariantProps } from "@repo/ui/utils/tv"
+import { tv } from "@repo/ui/utils/tv"
 
 export const button = tv({
   base: [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium font-sans transition-colors",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "inline-flex items-center justify-center gap-2 rounded-md font-sans font-medium whitespace-nowrap transition-colors",
+    "focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
   ],
   variants: {
@@ -12,15 +13,15 @@ export const button = tv({
       secondary:
         "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
       outline:
-        "border border-border bg-transparent text-text-primary hover:bg-surface",
-      ghost: "bg-transparent text-text-primary hover:bg-surface",
+        "border-border text-text-primary hover:bg-surface border bg-transparent",
+      ghost: "text-text-primary hover:bg-surface bg-transparent",
       destructive:
         "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
     },
     size: {
-      sm: "h-8 px-3 text-body-sm",
-      md: "h-10 px-4 text-body",
-      lg: "h-12 px-6 text-body-lg",
+      sm: "text-body-sm h-8 px-3",
+      md: "text-body h-10 px-4",
+      lg: "text-body-lg h-12 px-6",
       icon: "size-10",
     },
   },

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { type MarketingNavLink, SiteHeader } from "./site-header.client"
+import type { MarketingNavLink } from "./site-header.client"
+import { SiteHeader } from "./site-header.client"
 
 const NAV_LINKS = [
   { href: "/about", label: "About" },

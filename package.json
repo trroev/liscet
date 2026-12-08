@@ -16,35 +16,35 @@
     "format": "pnpm exec biome format",
     "format:fix": "pnpm exec biome format --write",
     "generate:types": "turbo run generate:types",
+    "preinstall": "only-allow pnpm",
     "lint": "pnpm exec ultracite check",
-    "seed": "pnpm --filter web run seed",
-    "storybook": "turbo run storybook",
     "lint:fix": "pnpm exec ultracite fix",
     "migrate": "cd apps/web && dotenvx run --convention=nextjs -- node ../../scripts/migrate-deploy.mjs",
-    "preinstall": "only-allow pnpm",
+    "prepare": "husky",
+    "seed": "pnpm --filter web run seed",
+    "storybook": "turbo run storybook",
     "test": "turbo run test",
-    "typecheck": "turbo run typecheck",
-    "prepare": "husky"
+    "typecheck": "turbo run typecheck"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,json}": "pnpm exec biome check --write --no-errors-on-unmatched"
   },
   "dependencies": {
     "@dotenvx/dotenvx": "^1.39.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.13",
+    "@biomejs/biome": "^2.6.10",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.5",
     "only-allow": "^1.2.1",
     "portless": "catalog:",
     "turbo": "^2.9.6",
     "typescript": "catalog:",
-    "ultracite": "^7.6.2",
+    "ultracite": "^8.3.2",
     "vitest": "catalog:"
   },
   "packageManager": "pnpm@10.34.9+sha512.f49b5a8ea0fdedb44bb3c0c1d6575092a53c2950d95b7ad15df11f17974877a2de3a01c07e934e9b28ce716e51c09a94962c7306d09be2e1e4b18a8c8762fd32",
   "engines": {
     "node": ">=24"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,json}": "pnpm exec biome check --write --no-errors-on-unmatched"
   }
 }

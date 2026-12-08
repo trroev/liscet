@@ -1,8 +1,8 @@
 import type { Page } from "@playwright/test"
 import { expect } from "@playwright/test"
 
-const CONTINUE_BUTTON = /continue/i
-const FINISH_BUTTON = /finish/i
+const CONTINUE_BUTTON = /continue/iu
+const FINISH_BUTTON = /finish/iu
 const LICENSE_SELECT_LABEL = "State + license type"
 
 export type OnboardingDetails = {

@@ -2,6 +2,7 @@ import type { License, User } from "@repo/payload/payload-types"
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
 import type { Payload } from "payload"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { dispatchRenewalNotifications } from "./dispatch"
 
 const { captureException, sendEmail, summarizeLicenseFromRows } = vi.hoisted(
   () => ({
@@ -48,8 +49,6 @@ vi.mock("@repo/logger", () => {
   }
   return { createLogger: () => chain }
 })
-
-import { dispatchRenewalNotifications } from "./dispatch"
 
 const NOW = new Date("2026-06-15T13:00:00Z")
 const EXPIRES_IN_90D = "2026-09-13T12:00:00Z"
@@ -105,11 +104,13 @@ const page = (
 // so a regression to `equals` resurfaces the duplicate-send bug as a failure.
 const usesRelationshipInFilter = (where: {
   and?: ReadonlyArray<Record<string, { in?: ReadonlyArray<string> }>>
-}): boolean =>
-  Boolean(
-    where.and?.some((clause) => Array.isArray(clause.license?.in)) &&
-      where.and?.some((clause) => Array.isArray(clause.practitioner?.in))
+}): boolean => {
+  const clauses = where.and ?? []
+  return (
+    clauses.some((clause) => Array.isArray(clause.license?.in)) &&
+    clauses.some((clause) => Array.isArray(clause.practitioner?.in))
   )
+}
 
 const fakePayload = ({
   create = vi.fn(),

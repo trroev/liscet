@@ -40,7 +40,7 @@ export const Pagination = ({
             <li key={`ellipsis-${index}`}>
               <span
                 aria-hidden="true"
-                className="flex size-10 items-center justify-center font-sans text-body text-text-muted"
+                className="text-body text-text-muted flex size-10 items-center justify-center font-sans"
               >
                 …
               </span>

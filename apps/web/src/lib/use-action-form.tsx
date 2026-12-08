@@ -1,6 +1,7 @@
 "use client"
 
-import { type QueryKey, useQueryClient } from "@tanstack/react-query"
+import type { QueryKey } from "@tanstack/react-query"
+import { useQueryClient } from "@tanstack/react-query"
 import { useCallback, useState } from "react"
 import { match } from "ts-pattern"
 import type { ActionResult } from "./action-result"

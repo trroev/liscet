@@ -394,7 +394,7 @@ const dispatchRenewalNotifications = async ({
       }
     }
 
-    hasNextPage = result.hasNextPage
+    ;({ hasNextPage } = result)
     page += 1
   }
 

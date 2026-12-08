@@ -11,7 +11,7 @@ const LEGAL_LINKS = [
 ] as const
 
 export const SiteFooter = ({ className }: SiteFooterProps) => (
-  <footer className={cn("@container/footer border-border border-t", className)}>
+  <footer className={cn("border-border @container/footer border-t", className)}>
     <div
       className={cn(
         "constrainer flex items-center justify-between gap-6 py-6 text-center",

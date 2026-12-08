@@ -1,5 +1,7 @@
-// @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { deleteMediaBlob } from "./index"
+
+// @vitest-environment node
 
 vi.mock("@repo/env/blob", () => ({
   env: { BLOB_PRIVATE_READ_WRITE_TOKEN: "test-token" },
@@ -9,8 +11,6 @@ const { del } = vi.hoisted(() => ({
   del: vi.fn<(...args: Array<unknown>) => Promise<void>>(),
 }))
 vi.mock("@vercel/blob", () => ({ del }))
-
-import { deleteMediaBlob } from "./index"
 
 type HookArg = Parameters<typeof deleteMediaBlob>[0]
 

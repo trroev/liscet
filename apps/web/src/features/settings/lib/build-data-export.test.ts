@@ -1,5 +1,6 @@
 import type { User } from "@repo/payload/payload-types"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { buildDataExport } from "./build-data-export"
 
 const find = vi.fn()
 
@@ -10,8 +11,6 @@ vi.mock("payload", () => ({
 }))
 
 vi.mock("~/payload.config", () => ({ default: {} }))
-
-import { buildDataExport } from "./build-data-export"
 
 const user = {
   id: "user-1",

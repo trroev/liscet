@@ -2,7 +2,7 @@ const categoryShortfallSubject = (): string =>
   "Some required CE categories are still short"
 
 const humanizeCategory = (category: string): string => {
-  const spaced = category.replace(/-/g, " ")
+  const spaced = category.replace(/-/gu, " ")
   return spaced.charAt(0).toUpperCase() + spaced.slice(1)
 }
 

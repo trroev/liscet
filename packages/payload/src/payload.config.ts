@@ -16,7 +16,7 @@ import { buildConfig } from "payload"
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const VERCEL_BLOB_TOKEN_RE = /^vercel_blob_rw_[a-z\d]+_[a-z\d]+$/i
+const VERCEL_BLOB_TOKEN_RE = /^vercel_blob_rw_[a-z\d]+_[a-z\d]+$/iu
 
 const hasVercelBlobToken = VERCEL_BLOB_TOKEN_RE.test(
   blobEnv.BLOB_READ_WRITE_TOKEN
