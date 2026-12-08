@@ -1,4 +1,4 @@
-import type { License } from "@repo/payload/payload-types"
+import type { License } from "@repo/db/types"
 import { match } from "ts-pattern"
 
 const STATE_NAMES = {

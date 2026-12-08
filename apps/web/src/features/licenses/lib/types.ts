@@ -1,4 +1,4 @@
-import type { License } from "@repo/payload/payload-types"
+import type { License } from "@repo/db/types"
 
 export type LicenseView = {
   id: string
