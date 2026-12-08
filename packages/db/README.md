@@ -5,13 +5,13 @@ replaced by Drizzle in phases (#159); this package is where the replacement
 lands.
 
 **Layer position:** mid. Imports from foundation packages only (`@repo/env`).
-Consumed by `@repo/auth`.
+Consumed by `@repo/auth` and `apps/web`.
 
 ## Exports
 
 | Subpath | Owns |
 |---|---|
-| `@repo/db/client` | `pool` (one `pg` pool per process), `db` (Drizzle over it, with the full schema), `Database` |
+| `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema |
 | `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
 | `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
 
@@ -36,7 +36,8 @@ Tests run against [PGlite](https://pglite.dev), an in-process Postgres.
 `src/testing/create-test-database.ts` builds the full schema in a fresh
 in-memory database (call it once per test file, in `beforeAll`), and
 `src/testing/fixtures.ts` has small builders for a Practitioner, License,
-Course and Course Credit. No real database or `DATABASE_URL` is needed.
+Course and Course Credit. The harness lives here rather than in
+`@repo/testing`, which depends on `@repo/auth` and so on this package. No real database or `DATABASE_URL` is needed.
 
 `packages/db` is coverage-gated in Codecov alongside `rules-engine` (ADR 0003).
 `src/client` and `src/testing` are excluded from coverage.

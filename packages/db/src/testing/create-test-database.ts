@@ -7,12 +7,12 @@ import { schema } from "../schema"
 
 export type TestDb = PgliteDatabase<Schema>
 
-export type TestDatabase = {
+export type TestDatabaseHandle = {
   readonly db: TestDb
   readonly close: () => Promise<void>
 }
 
-export const createTestDatabase = async (): Promise<TestDatabase> => {
+export const createTestDatabase = async (): Promise<TestDatabaseHandle> => {
   const client = new PGlite()
   const statements = await generateMigration(
     generateDrizzleJson({}),
