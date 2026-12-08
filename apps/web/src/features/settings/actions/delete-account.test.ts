@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const find = vi.fn()
+const practitionerByBetterAuthId = vi.fn()
 const update = vi.fn()
 const findAccounts = vi.fn()
 const verify = vi.fn()
@@ -21,10 +21,13 @@ vi.mock("next/cache", () => ({
 vi.mock("payload", () => ({
   getPayload: vi.fn(async () => ({
     auth: payloadAuth,
-    find,
     update,
   })),
 }))
+
+vi.mock("@repo/db/client", () => ({ db: {} }))
+
+vi.mock("@repo/db/practitioner", () => ({ practitionerByBetterAuthId }))
 
 vi.mock("~/payload.config", () => ({ default: {} }))
 
@@ -44,21 +47,19 @@ const stubSession = (userId = "ba-user-1") => {
   })
 }
 
-const stubUserLookup = (
-  docs: ReadonlyArray<{
-    id: string
-    betterAuthId?: string | null
-    slug?: string | null
-  }> = [{ id: "payload-user-1", betterAuthId: "ba-user-1", slug: "test-user" }]
-) => {
-  find.mockResolvedValueOnce({ docs })
+const stubUserLookup = () => {
+  practitionerByBetterAuthId.mockResolvedValueOnce({
+    betterAuthId: "ba-user-1",
+    id: "payload-user-1",
+    slug: "test-user",
+  })
 }
 
 describe("deleteAccount", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    find.mockReset()
+    practitionerByBetterAuthId.mockReset()
     update.mockReset()
     findAccounts.mockReset()
     verify.mockReset()

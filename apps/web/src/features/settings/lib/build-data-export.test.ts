@@ -1,4 +1,4 @@
-import type { User } from "@repo/payload/payload-types"
+import type { Practitioner } from "@repo/db/types"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { buildDataExport } from "./build-data-export"
 
@@ -18,9 +18,7 @@ const user = {
   displayName: "Pat",
   slug: "pat",
   timezone: "America/New_York",
-  createdAt: "2026-01-01T00:00:00.000Z",
-  updatedAt: "2026-01-01T00:00:00.000Z",
-} as User
+} as Practitioner
 
 describe("buildDataExport", () => {
   beforeEach(() => {

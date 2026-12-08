@@ -1,11 +1,7 @@
 import "server-only"
 
-import type {
-  Course,
-  CourseCredit,
-  License,
-  User,
-} from "@repo/payload/payload-types"
+import type { Practitioner } from "@repo/db/types"
+import type { Course, CourseCredit, License } from "@repo/payload/payload-types"
 import { getPayload } from "payload"
 import config from "~/payload.config"
 
@@ -32,7 +28,7 @@ export type DataExport = {
 export const buildDataExport = async ({
   user,
 }: {
-  user: User
+  user: Pick<Practitioner, "id" | "email" | "displayName" | "slug" | "timezone">
 }): Promise<DataExport> => {
   const payload = await getPayload({ config })
 

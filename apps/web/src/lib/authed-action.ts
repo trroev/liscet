@@ -1,7 +1,7 @@
 import "server-only"
 
+import type { Practitioner } from "@repo/db/types"
 import { scopeSentry } from "@repo/logger/observability"
-import type { User } from "@repo/payload/payload-types"
 import type { Payload } from "payload"
 import { getPayload } from "payload"
 import type { z } from "zod"
@@ -16,7 +16,7 @@ export type AuthedActionError = {
 }
 
 type AuthedContext<TInput> = {
-  readonly user: User
+  readonly user: Practitioner
   readonly payload: Payload
   readonly input: TInput
 }

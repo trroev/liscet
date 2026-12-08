@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const getPayloadUserByBetterAuthId = vi.fn()
+const practitionerByBetterAuthId = vi.fn()
 const redirect = vi.fn((url: string) => {
   throw new Error(`REDIRECT:${url}`)
 })
@@ -13,9 +13,8 @@ vi.mock("next/navigation", () => ({ redirect }))
 vi.mock("~/features/auth/auth.server", () => ({
   auth: { api: { getSession } },
 }))
-vi.mock("~/lib/queries/payload-user-by-better-auth-id", () => ({
-  getPayloadUserByBetterAuthId,
-}))
+vi.mock("@repo/db/client", () => ({ db: {} }))
+vi.mock("@repo/db/practitioner", () => ({ practitionerByBetterAuthId }))
 
 const { requireViewer, viewer } = await import("./current-viewer")
 
@@ -28,23 +27,25 @@ describe("viewer", () => {
     getSession.mockResolvedValueOnce(null)
 
     expect(await viewer()).toBeNull()
-    expect(getPayloadUserByBetterAuthId).not.toHaveBeenCalled()
+    expect(practitionerByBetterAuthId).not.toHaveBeenCalled()
   })
 
-  it("pairs the session user with the linked Payload user", async () => {
+  it("pairs the session user with the linked Practitioner", async () => {
     getSession.mockResolvedValueOnce({ user: { email: "a@b.co", id: "ba-1" } })
-    getPayloadUserByBetterAuthId.mockResolvedValueOnce({ id: "u-1" })
+    practitionerByBetterAuthId.mockResolvedValueOnce({ id: "u-1" })
 
     expect(await viewer()).toEqual({
       session: { email: "a@b.co", id: "ba-1" },
       user: { id: "u-1" },
     })
-    expect(getPayloadUserByBetterAuthId).toHaveBeenCalledWith("ba-1")
+    expect(practitionerByBetterAuthId).toHaveBeenCalledWith(
+      expect.objectContaining({ betterAuthId: "ba-1" })
+    )
   })
 
-  it("returns a null user when the session has no linked Payload user", async () => {
+  it("returns a null user when the session has no linked Practitioner", async () => {
     getSession.mockResolvedValueOnce({ user: { email: "c@d.co", id: "ba-2" } })
-    getPayloadUserByBetterAuthId.mockResolvedValueOnce(null)
+    practitionerByBetterAuthId.mockResolvedValueOnce(null)
 
     expect(await viewer()).toEqual({
       session: { email: "c@d.co", id: "ba-2" },
@@ -68,16 +69,16 @@ describe("requireViewer", () => {
     )
   })
 
-  it("redirects to /sign-in when the session has no Payload user", async () => {
+  it("redirects to /sign-in when the session has no Practitioner", async () => {
     getSession.mockResolvedValueOnce({ user: { email: "e@f.co", id: "ba-3" } })
-    getPayloadUserByBetterAuthId.mockResolvedValueOnce(null)
+    practitionerByBetterAuthId.mockResolvedValueOnce(null)
 
     await expect(requireViewer()).rejects.toThrow("REDIRECT:/sign-in")
   })
 
   it("returns the authed viewer when onboarding is not required", async () => {
     getSession.mockResolvedValueOnce({ user: { email: "g@h.co", id: "ba-4" } })
-    getPayloadUserByBetterAuthId.mockResolvedValueOnce({
+    practitionerByBetterAuthId.mockResolvedValueOnce({
       id: "u-4",
       slug: null,
     })
@@ -90,7 +91,7 @@ describe("requireViewer", () => {
 
   it("redirects to /onboarding when onboarded is required but the slug is missing", async () => {
     getSession.mockResolvedValueOnce({ user: { email: "i@j.co", id: "ba-5" } })
-    getPayloadUserByBetterAuthId.mockResolvedValueOnce({
+    practitionerByBetterAuthId.mockResolvedValueOnce({
       id: "u-5",
       slug: null,
     })
@@ -102,7 +103,7 @@ describe("requireViewer", () => {
 
   it("returns the onboarded viewer with its slug", async () => {
     getSession.mockResolvedValueOnce({ user: { email: "k@l.co", id: "ba-6" } })
-    getPayloadUserByBetterAuthId.mockResolvedValueOnce({
+    practitionerByBetterAuthId.mockResolvedValueOnce({
       id: "u-6",
       slug: "kael",
     })

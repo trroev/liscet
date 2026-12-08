@@ -19,7 +19,7 @@ export default async function AccountSettingsPage({
   return (
     <AccountPane
       avatarUrl={user.imageUrl ?? null}
-      deletedAt={user.deletedAt ? new Date(user.deletedAt) : null}
+      deletedAt={user.deletedAt}
       email={session.email}
       initials={buildInitials(user.displayName || user.email)}
       memberSince={new Date(session.createdAt)}

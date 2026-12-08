@@ -1,8 +1,8 @@
 import "server-only"
 
 import type { HeaderAuth, SignedInAuth } from "@repo/chrome/types/HeaderAuth"
+import type { Practitioner } from "@repo/db/types"
 import { createLogger } from "@repo/logger"
-import type { User } from "@repo/payload/payload-types"
 import { match, P } from "ts-pattern"
 import { signOutAction } from "~/features/auth/actions/sign-out"
 import { buildInitials } from "~/lib/build-initials"
@@ -12,7 +12,7 @@ const log = createLogger({ name: "lib.header-auth" })
 
 export type BuildSignedInAuthInput = {
   displayName: string
-  imageUrl: User["imageUrl"]
+  imageUrl: Practitioner["imageUrl"]
 }
 
 /**

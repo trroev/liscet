@@ -3,6 +3,7 @@ import type { CompleteOnboardingInput } from "./complete-onboarding"
 
 const getSession = vi.fn()
 const find = vi.fn()
+const practitionerByBetterAuthId = vi.fn()
 const update = vi.fn()
 const create = vi.fn()
 const payloadAuth = vi.fn(async () => ({ user: null }))
@@ -22,6 +23,10 @@ vi.mock("payload", () => ({
   })),
 }))
 
+vi.mock("@repo/db/client", () => ({ db: {} }))
+
+vi.mock("@repo/db/practitioner", () => ({ practitionerByBetterAuthId }))
+
 vi.mock("~/payload.config", () => ({ default: {} }))
 
 vi.mock("~/features/auth/auth.server", () => ({
@@ -33,7 +38,7 @@ const stubSession = (userId = "ba-user-1"): void => {
 }
 
 const stubViewerLookup = (userId = "payload-user-1"): void => {
-  find.mockResolvedValueOnce({ docs: [{ id: userId }] })
+  practitionerByBetterAuthId.mockResolvedValueOnce({ id: userId })
 }
 
 const validInput: CompleteOnboardingInput = {
@@ -49,6 +54,7 @@ describe("completeOnboarding", () => {
     vi.resetModules()
     getSession.mockReset()
     find.mockReset()
+    practitionerByBetterAuthId.mockReset()
     update.mockReset()
     create.mockReset()
     payloadAuth.mockReset()

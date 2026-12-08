@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const find = vi.fn()
+const practitionerByBetterAuthId = vi.fn()
 const update = vi.fn()
 const revalidatePath = vi.fn()
 const payloadAuth = vi.fn(async () => ({ user: null }))
@@ -19,10 +19,13 @@ vi.mock("next/cache", () => ({
 vi.mock("payload", () => ({
   getPayload: vi.fn(async () => ({
     auth: payloadAuth,
-    find,
     update,
   })),
 }))
+
+vi.mock("@repo/db/client", () => ({ db: {} }))
+
+vi.mock("@repo/db/practitioner", () => ({ practitionerByBetterAuthId }))
 
 vi.mock("~/payload.config", () => ({ default: {} }))
 
@@ -34,7 +37,7 @@ describe("cancelAccountDeletion", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    find.mockReset()
+    practitionerByBetterAuthId.mockReset()
     update.mockReset()
     revalidatePath.mockReset()
     payloadAuth.mockReset()
@@ -59,8 +62,9 @@ describe("cancelAccountDeletion", () => {
     getSession.mockResolvedValueOnce({
       user: { id: "ba-user-1", email: "u@e.co" },
     })
-    find.mockResolvedValueOnce({
-      docs: [{ id: "payload-user-1", slug: "test-user" }],
+    practitionerByBetterAuthId.mockResolvedValueOnce({
+      id: "payload-user-1",
+      slug: "test-user",
     })
     const { cancelAccountDeletion } = await import("./cancel-account-deletion")
 
