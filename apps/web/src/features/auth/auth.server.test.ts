@@ -8,13 +8,15 @@ type SyncHooks = {
 
 type CapturedAuthOptions = { databaseHooks: SyncHooks }
 
+type CapturedCreateAuthInput = { options: CapturedAuthOptions }
+
 const db = {}
 const linkPractitioner = vi.fn()
 const captureException = vi.fn()
 
 let capturedOptions: CapturedAuthOptions | undefined
 const createAuth = vi.fn(
-  (options: CapturedAuthOptions): CapturedAuthOptions => {
+  ({ options }: CapturedCreateAuthInput): CapturedAuthOptions => {
     capturedOptions = options
     return options
   }
