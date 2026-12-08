@@ -11,6 +11,7 @@
     "./practitioner": "./src/practitioner/index.ts",
     "./schema": "./src/schema/index.ts",
     "./schema/auth": "./src/schema/auth.ts",
+    "./testing": "./src/testing/index.ts",
     "./types/*": "./src/types/*/index.ts"
   },
   "scripts": {

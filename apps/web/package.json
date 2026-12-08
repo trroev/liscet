@@ -13,7 +13,7 @@
     "migrate": "pnpm with-env payload migrate",
     "migrate:create": "pnpm with-env payload migrate:create",
     "rules:reevaluate": "pnpm with-env payload run src/scripts/reevaluate.ts --",
-    "seed": "pnpm with-env payload run src/scripts/seed.ts --",
+    "seed": "pnpm with-env tsx src/scripts/seed.ts",
     "start": "pnpm with-env next start",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
@@ -70,6 +70,7 @@
     "portless": "catalog:",
     "storybook": "catalog:",
     "tailwindcss": "catalog:",
+    "tsx": "^4.23.15",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

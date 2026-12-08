@@ -13,17 +13,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@repo/db": "workspace:*",
     "@repo/logger": "workspace:*",
-    "@repo/payload": "workspace:*"
+    "drizzle-orm": "catalog:"
   },
   "devDependencies": {
-    "better-auth": "catalog:",
-    "payload": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
-  },
-  "peerDependencies": {
-    "better-auth": "catalog:",
-    "payload": "catalog:"
   }
 }
