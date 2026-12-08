@@ -1,90 +1,154 @@
 import "server-only"
 
-import type {
-  Course,
-  CourseCredit,
-  License,
-  User,
-} from "@repo/payload/payload-types"
-import { getPayload } from "payload"
-import config from "~/payload.config"
+import { db } from "@repo/db/client"
+import { forPractitioner } from "@repo/db/practitioner"
+import type { Course } from "@repo/db/types/Course"
+import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
+import type { License } from "@repo/db/types/License"
+import type { Practitioner } from "@repo/db/types/Practitioner"
+import { groupCreditsByCourse } from "~/lib/group-credits-by-course"
 
-const refId = (ref: string | { id: string }): string =>
-  typeof ref === "string" ? ref : ref.id
+type ExportedCourseCredit = Readonly<{
+  licenseId: string
+  creditedCeHours: number
+  creditedSubjectCategories: ReadonlyArray<string>
+  approvingBody: string | null
+  ruleSetKey: string
+  ruleSetVersion: number
+  evaluatedAt: string
+}>
 
-export type DataExport = {
+type ExportedCourse = Readonly<{
+  id: string
+  title: string
+  provider: string | null
+  completedOn: string
+  ceHours: number
+  format: Course["format"]
+  subjectCategories: ReadonlyArray<string>
+  hasCertificate: boolean
+  courseCredits: ReadonlyArray<ExportedCourseCredit>
+}>
+
+type ExportedLicense = Readonly<{
+  id: string
+  state: License["state"]
+  licenseType: string
+  licenseNumber: string
+  status: License["status"]
+  issuedOn: string
+  expiresOn: string
+  reactivatedOn: string | null
+  telehealthRegistration: Readonly<{
+    registrationNumber: string | null
+    expiresOn: string | null
+  }> | null
+}>
+
+/**
+ * A Practitioner's full data export, named in glossary terms. Calendar dates
+ * are `YYYY-MM-DD`; `exportedAt` and `evaluatedAt` are ISO timestamps.
+ */
+export type DataExport = Readonly<{
   exportedAt: string
-  user: {
-    displayName: string | null
+  practitioner: Readonly<{
+    name: string | null
     email: string
     slug: string | null
     timezone: string | null
-  }
-  licenses: Array<License>
-  courses: Array<Course & { credits: Array<CourseCredit> }>
-}
+  }>
+  licenses: ReadonlyArray<ExportedLicense>
+  courses: ReadonlyArray<ExportedCourse>
+}>
 
-/**
- * Builds the practitioner's full data dump: profile fields, every license,
- * and every course with its course-credits nested under the owning course
- * (each credit keeps its `license` id reference).
- */
+type ExportedPractitioner = Pick<
+  Practitioner,
+  "id" | "email" | "displayName" | "slug" | "timezone"
+>
+
+const toCalendarDate = (date: Date): string => date.toISOString().slice(0, 10)
+
+const toExportedLicense = (license: License): ExportedLicense => ({
+  expiresOn: toCalendarDate(license.expiresAt),
+  id: license.id,
+  issuedOn: toCalendarDate(license.issuedAt),
+  licenseNumber: license.licenseNumber,
+  licenseType: license.licenseType,
+  reactivatedOn: license.reactivationDate
+    ? toCalendarDate(license.reactivationDate)
+    : null,
+  state: license.state,
+  status: license.status,
+  telehealthRegistration: license.coTelehealthRegistrationIsRegistered
+    ? {
+        expiresOn: license.coTelehealthRegistrationExpiresAt
+          ? toCalendarDate(license.coTelehealthRegistrationExpiresAt)
+          : null,
+        registrationNumber: license.coTelehealthRegistrationRegistrationNumber,
+      }
+    : null,
+})
+
+const toExportedCourseCredit = (
+  credit: CourseCreditWithLicense
+): ExportedCourseCredit => ({
+  approvingBody: credit.approvingBody,
+  creditedCeHours: credit.creditedHours,
+  creditedSubjectCategories: credit.creditedCategories,
+  evaluatedAt: credit.evaluatedAt.toISOString(),
+  licenseId: credit.licenseId,
+  ruleSetKey: credit.ruleSetKey,
+  ruleSetVersion: credit.ruleSetVersion,
+})
+
+const toExportedCourse = ({
+  course,
+  credits,
+}: Readonly<{
+  course: Course
+  credits: ReadonlyArray<CourseCreditWithLicense>
+}>): ExportedCourse => ({
+  ceHours: course.hours,
+  completedOn: toCalendarDate(course.completedAt),
+  courseCredits: credits.map(toExportedCourseCredit),
+  format: course.format,
+  hasCertificate: course.certificateId !== null,
+  id: course.id,
+  provider: course.provider,
+  subjectCategories: course.subjectCategories,
+  title: course.title,
+})
+
+/** Builds the Practitioner's full data export from their own records. */
 export const buildDataExport = async ({
-  user,
-}: {
-  user: User
-}): Promise<DataExport> => {
-  const payload = await getPayload({ config })
+  practitioner,
+}: Readonly<{ practitioner: ExportedPractitioner }>): Promise<DataExport> => {
+  const data = forPractitioner({ db, practitionerId: practitioner.id })
 
   const [licenses, courses] = await Promise.all([
-    payload.find({
-      collection: "licenses",
-      depth: 0,
-      overrideAccess: true,
-      pagination: false,
-      where: { practitioner: { equals: user.id } },
-    }),
-    payload.find({
-      collection: "courses",
-      depth: 0,
-      overrideAccess: true,
-      pagination: false,
-      where: { practitioner: { equals: user.id } },
-    }),
+    data.licenses(),
+    data.courses(),
   ])
+  const credits = await data.creditsForCourses(
+    courses.map((course) => course.id)
+  )
 
-  const courseIds = courses.docs.map((course) => course.id)
-  const credits =
-    courseIds.length > 0
-      ? await payload.find({
-          collection: "course-credits",
-          depth: 0,
-          overrideAccess: true,
-          pagination: false,
-          where: { course: { in: courseIds } },
-        })
-      : { docs: [] as Array<CourseCredit> }
-
-  const creditsByCourseId = new Map<string, Array<CourseCredit>>()
-  for (const credit of credits.docs) {
-    const courseId = refId(credit.course)
-    const existing = creditsByCourseId.get(courseId) ?? []
-    existing.push(credit)
-    creditsByCourseId.set(courseId, existing)
-  }
+  const creditsByCourse = groupCreditsByCourse(credits)
 
   return {
+    courses: courses.map((course) =>
+      toExportedCourse({
+        course,
+        credits: creditsByCourse.get(course.id) ?? [],
+      })
+    ),
     exportedAt: new Date().toISOString(),
-    user: {
-      displayName: user.displayName ?? null,
-      email: user.email,
-      slug: user.slug ?? null,
-      timezone: user.timezone ?? null,
+    licenses: licenses.map(toExportedLicense),
+    practitioner: {
+      email: practitioner.email,
+      name: practitioner.displayName,
+      slug: practitioner.slug,
+      timezone: practitioner.timezone,
     },
-    licenses: licenses.docs,
-    courses: courses.docs.map((course) => ({
-      ...course,
-      credits: creditsByCourseId.get(course.id) ?? [],
-    })),
   }
 }

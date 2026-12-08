@@ -1,4 +1,4 @@
-import { DEFAULT_RENEWAL_CYCLE_MONTHS as SHARED_DEFAULT_RENEWAL_CYCLE_MONTHS } from "@repo/payload/evaluation"
+import { DEFAULT_RENEWAL_CYCLE_MONTHS as SHARED_DEFAULT_RENEWAL_CYCLE_MONTHS } from "@repo/db/evaluation"
 
 export const RENEWAL_CYCLE_OPTIONS = [
   { label: "12 months", value: "12" },

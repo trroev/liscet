@@ -1,8 +1,9 @@
 import "server-only"
 
-import { slugTaken } from "@repo/payload/queries/practitioner-data"
-import type { Payload } from "payload"
-import { isReservedSlug, validateSlugFormat } from "../lib/slug"
+import { db } from "@repo/db/client"
+import { slugTaken } from "@repo/db/practitioner"
+import { isReservedSlug } from "@repo/utils/reservedSlug"
+import { validateSlugFormat } from "../lib/slug"
 
 const MAX_NUMERIC_SUFFIX = 10
 
@@ -22,18 +23,14 @@ const isCandidateUsable = (candidate: string): boolean =>
   validateSlugFormat(candidate) === null && !isReservedSlug(candidate)
 
 export const suggestAvailableSlug = async ({
-  payload,
   base,
-}: {
-  payload: Payload
-  base: string
-}): Promise<string> => {
+}: Readonly<{ base: string }>): Promise<string> => {
   for (let i = 2; i <= MAX_NUMERIC_SUFFIX; i += 1) {
     const candidate = `${base}-${i}`
     if (!isCandidateUsable(candidate)) {
       continue
     }
-    if (!(await slugTaken({ payload, slug: candidate }))) {
+    if (!(await slugTaken({ db, slug: candidate }))) {
       return candidate
     }
   }

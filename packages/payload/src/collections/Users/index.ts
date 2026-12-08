@@ -1,12 +1,10 @@
 import { isAdmin } from "@repo/payload/access/isAdmin"
-import {
-  createSlugValidator,
-  isReservedUserSlug,
-} from "@repo/payload/fields/reservedSlugs"
+import { createSlugValidator } from "@repo/payload/fields/reservedSlugs"
 import { cascadeDeleteUser } from "@repo/payload/hooks/cascadeDeleteUser"
+import { isReservedSlug } from "@repo/utils/reservedSlug"
 import type { CollectionConfig } from "payload"
 
-const validateUserSlug = createSlugValidator({ isReserved: isReservedUserSlug })
+const validateUserSlug = createSlugValidator({ isReserved: isReservedSlug })
 
 export const Users: CollectionConfig = {
   access: {

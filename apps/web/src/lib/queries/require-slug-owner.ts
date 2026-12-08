@@ -1,21 +1,10 @@
 import "server-only"
 
+import { db } from "@repo/db/client"
+import { slugTaken } from "@repo/db/practitioner"
 import { notFound, redirect } from "next/navigation"
-import { getPayload } from "payload"
-import config from "~/payload.config"
 import type { OnboardedViewer } from "./current-viewer"
 import { requireViewer } from "./current-viewer"
-
-const slugBelongsToAnotherUser = async (slug: string): Promise<boolean> => {
-  const payload = await getPayload({ config })
-  const existing = await payload.find({
-    collection: "users",
-    limit: 1,
-    overrideAccess: true,
-    where: { slug: { equals: slug } },
-  })
-  return existing.totalDocs > 0
-}
 
 /**
  * Page-level guard for `/{userSlug}` screens. Requires an onboarded viewer
@@ -32,7 +21,7 @@ export const requireSlugOwner = async ({
   if (userSlug === current.slug) {
     return current
   }
-  if (await slugBelongsToAnotherUser(userSlug)) {
+  if (await slugTaken({ db, slug: userSlug })) {
     redirect(`/${current.slug}`)
   }
   notFound()

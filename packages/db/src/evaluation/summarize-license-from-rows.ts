@@ -1,22 +1,27 @@
-import type { CourseCredit, License } from "@repo/payload/payload-types"
 import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
 import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
-import { DEFAULT_RENEWAL_CYCLE_MONTHS } from "./default-renewal-cycle"
+import type { CourseCredit } from "../types/CourseCredit"
+import type { License } from "../types/License"
 import { ruleSetKeyFor } from "./rule-set-key"
 import { toCreditResult } from "./to-credit-result"
 
-type SummarizeLicenseFromRowsArgs = {
-  readonly license: License
-  readonly creditRows: ReadonlyArray<CourseCredit>
+/**
+ * Applied when a License leaves `renewalCycleMonths` unset. Goes away once the
+ * Rule Set owns the Renewal Cycle (#159).
+ */
+export const DEFAULT_RENEWAL_CYCLE_MONTHS = 24
+
+type SummarizeLicenseFromRowsArgs = Readonly<{
+  license: License
+  creditRows: ReadonlyArray<CourseCredit>
   /** Wall-clock reference for selecting the current recurrence window. */
-  readonly today: Date
-}
+  today: Date
+}>
 
 /**
- * Reconstruct a license's persisted CourseCredit rows into the rules engine's
- * result shape and run `summarizeLicense`. Returns `null` when no rule set
- * ships for the license's state + license type.
+ * Run the rules engine's `summarizeLicense` over a License's persisted Course
+ * Credits. Returns `null` when no Rule Set ships for the License.
  */
 export const summarizeLicenseFromRows = ({
   license,
@@ -31,10 +36,8 @@ export const summarizeLicenseFromRows = ({
     credits: creditRows.map(toCreditResult),
     license: {
       id: license.id,
-      issuedAt: new Date(license.issuedAt),
-      reactivationDate: license.reactivationDate
-        ? new Date(license.reactivationDate)
-        : null,
+      issuedAt: license.issuedAt,
+      reactivationDate: license.reactivationDate,
       renewalCycleMonths:
         license.renewalCycleMonths ?? DEFAULT_RENEWAL_CYCLE_MONTHS,
     },

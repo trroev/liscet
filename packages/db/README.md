@@ -5,7 +5,7 @@ replaced by Drizzle in phases (#159); this package is where the replacement
 lands.
 
 **Layer position:** mid. Imports from foundation packages only (`@repo/env`,
-`@repo/logger`).
+`@repo/logger`) and the pure `@repo/rules-engine`.
 Consumed by `@repo/auth` and `apps/web`.
 
 ## Exports
@@ -13,8 +13,22 @@ Consumed by `@repo/auth` and `apps/web`.
 | Subpath | Owns |
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
+| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates), plus the `practitionerByBetterAuthId` and `slugTaken` lookups |
+| `@repo/db/notifications` | The notification cron's reads: every Active License with its Practitioner, paged, and `notificationLogged` for idempotency |
+| `@repo/db/evaluation` | `summarizeLicenseFromRows`: runs the rules engine over a License's persisted Course Credits |
+| `@repo/db/types/*` | One directory per type: `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see: `Practitioner`, `License`, `Course`, `CourseCredit`, `CourseCreditWithLicense`, `CertificateResult` |
 | `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
 | `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
+
+## Reads
+
+Every read takes `db` explicitly, so the same function runs against the shared
+client, a PGlite test database or a transaction. `forPractitioner` scopes every
+query by Practitioner id, including credits and certificates looked up by a
+caller-supplied id: another Practitioner's rows come back empty or
+`not-found`. The notification reads are the one deliberate cross-Practitioner
+path. Payload `hasMany` text fields (`subjectCategories`, `creditedCategories`)
+live in the `*_texts` side tables and are flattened back into arrays here.
 
 ## Schema ownership
 
@@ -37,7 +51,7 @@ Tests run against [PGlite](https://pglite.dev), an in-process Postgres.
 `src/testing/create-test-database.ts` builds the full schema in a fresh
 in-memory database (call it once per test file, in `beforeAll`), and
 `src/testing/fixtures.ts` has small builders for a Practitioner, License,
-Course and Course Credit. The harness lives here rather than in
+Course and Course Credit. Test files run one at a time (`fileParallelism: false`): each boots its own PGlite instance and generates the schema, which starves CI runners when done in parallel. The harness lives here rather than in
 `@repo/testing`, which depends on `@repo/auth` and so on this package. No real database or `DATABASE_URL` is needed.
 
 `packages/db` is coverage-gated in Codecov alongside `rules-engine` (ADR 0003).

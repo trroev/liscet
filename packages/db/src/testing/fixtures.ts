@@ -1,5 +1,12 @@
 import { randomUUID } from "node:crypto"
-import { courseCredits, courses, licenses, users } from "../schema"
+import {
+  courseCredits,
+  courseCreditsTexts,
+  courses,
+  coursesTexts,
+  licenses,
+  users,
+} from "../schema"
 import type { TestDb } from "./create-test-database"
 
 type Practitioner = typeof users.$inferSelect
@@ -61,14 +68,16 @@ export const insertLicense = ({
       .returning()
   )
 
-export const insertCourse = ({
+export const insertCourse = async ({
   db,
-  values,
+  values: { subjectCategories = [], ...values },
 }: FixtureArgs<
   Pick<typeof courses.$inferInsert, "practitionerId"> &
-    Partial<typeof courses.$inferInsert>
->): Promise<Course> =>
-  insertOne(
+    Partial<typeof courses.$inferInsert> & {
+      subjectCategories?: ReadonlyArray<string>
+    }
+>): Promise<Course> => {
+  const course = await insertOne(
     db
       .insert(courses)
       .values({
@@ -80,15 +89,29 @@ export const insertCourse = ({
       })
       .returning()
   )
+  if (subjectCategories.length > 0) {
+    await db.insert(coursesTexts).values(
+      subjectCategories.map((text, order) => ({
+        order: order + 1,
+        parentId: course.id,
+        path: "subjectCategories",
+        text,
+      }))
+    )
+  }
+  return course
+}
 
-export const insertCourseCredit = ({
+export const insertCourseCredit = async ({
   db,
-  values,
+  values: { creditedCategories = [], ...values },
 }: FixtureArgs<
   Pick<typeof courseCredits.$inferInsert, "courseId" | "licenseId"> &
-    Partial<typeof courseCredits.$inferInsert>
->): Promise<CourseCredit> =>
-  insertOne(
+    Partial<typeof courseCredits.$inferInsert> & {
+      creditedCategories?: ReadonlyArray<string>
+    }
+>): Promise<CourseCredit> => {
+  const credit = await insertOne(
     db
       .insert(courseCredits)
       .values({
@@ -102,3 +125,15 @@ export const insertCourseCredit = ({
       })
       .returning()
   )
+  if (creditedCategories.length > 0) {
+    await db.insert(courseCreditsTexts).values(
+      creditedCategories.map((text, order) => ({
+        order: order + 1,
+        parentId: credit.id,
+        path: "creditedCategories",
+        text,
+      }))
+    )
+  }
+  return credit
+}

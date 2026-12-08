@@ -1,5 +1,5 @@
 import { TZDate } from "@date-fns/tz"
-import type { Course } from "@repo/payload/payload-types"
+import type { Course } from "@repo/db/types/Course"
 import { format as formatDate } from "date-fns/format"
 import { match } from "ts-pattern"
 

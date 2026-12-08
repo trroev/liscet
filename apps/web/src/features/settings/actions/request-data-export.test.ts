@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const find = vi.fn()
+const practitionerByBetterAuthId = vi.fn()
 const put = vi.fn()
 const sendEmail = vi.fn()
 const payloadAuth = vi.fn(async () => ({ user: null }))
@@ -15,8 +15,18 @@ vi.mock("next/headers", () => ({
 vi.mock("payload", () => ({
   getPayload: vi.fn(async () => ({
     auth: payloadAuth,
-    find,
   })),
+}))
+
+vi.mock("@repo/db/client", () => ({ db: {} }))
+
+vi.mock("@repo/db/practitioner", () => ({
+  forPractitioner: () => ({
+    courses: async () => [],
+    creditsForCourses: async () => [],
+    licenses: async () => [],
+  }),
+  practitionerByBetterAuthId,
 }))
 
 vi.mock("~/payload.config", () => ({ default: {} }))
@@ -45,7 +55,7 @@ describe("requestDataExport", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    find.mockReset()
+    practitionerByBetterAuthId.mockReset()
     put.mockReset()
     sendEmail.mockReset()
     payloadAuth.mockReset()
@@ -71,13 +81,9 @@ describe("requestDataExport", () => {
     getSession.mockResolvedValueOnce({
       user: { id: "ba-user-1", email: "u@e.co" },
     })
-    find.mockImplementation(({ collection }: { collection: string }) => {
-      if (collection === "users") {
-        return Promise.resolve({
-          docs: [{ id: "payload-user-1", email: "u@e.co" }],
-        })
-      }
-      return Promise.resolve({ docs: [] })
+    practitionerByBetterAuthId.mockResolvedValueOnce({
+      email: "u@e.co",
+      id: "payload-user-1",
     })
     put.mockResolvedValueOnce({
       pathname: "data-exports/payload-user-1-abc123.json",

@@ -1,8 +1,7 @@
 import "server-only"
 
-import { practitionerData } from "@repo/payload/queries/practitioner-data"
-import { getPayload } from "payload"
-import config from "~/payload.config"
+import { db } from "@repo/db/client"
+import { forPractitioner } from "@repo/db/practitioner"
 import { toLicenseView } from "./to-license-view"
 import type { LicensesData } from "./types"
 
@@ -14,11 +13,7 @@ import type { LicensesData } from "./types"
 export const getLicensesData = async (
   practitionerId: string
 ): Promise<LicensesData> => {
-  const payload = await getPayload({ config })
-  const licenses = await practitionerData({
-    payload,
-    practitionerId,
-  }).licenses()
+  const licenses = await forPractitioner({ db, practitionerId }).licenses()
 
   return { licenses: licenses.map(toLicenseView) }
 }

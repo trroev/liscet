@@ -1,31 +1,32 @@
 import "server-only"
 
 import type { User as SessionUser } from "@repo/auth"
-import type { User } from "@repo/payload/payload-types"
+import { db } from "@repo/db/client"
+import { practitionerByBetterAuthId } from "@repo/db/practitioner"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { cache } from "react"
 import { auth } from "~/features/auth/auth.server"
-import { getPayloadUserByBetterAuthId } from "./payload-user-by-better-auth-id"
 
 /**
  * The resolved viewer: the authenticated better-auth identity (`session`)
- * paired with its linked Payload `users` document (`user`).
+ * paired with its linked Practitioner (`user`).
  *
- * `user` is nullable because a valid session can briefly outrun its Payload
- * row (the sync hook threw and was swallowed to Sentry, or the user was
+ * `user` is nullable because a valid session can briefly outrun its
+ * Practitioner row (the sync hook threw and was swallowed to Sentry, or the user was
  * unsynced/soft-deleted). Public chrome treats that as signed-in-but-degraded;
  * authed surfaces (`requireViewer`) reject it.
  */
 export type Viewer = {
   readonly session: SessionUser
-  readonly user: User | null
+  readonly user: Practitioner | null
 }
 
-/** A viewer guaranteed to have a linked Payload user. */
+/** A viewer guaranteed to have a linked Practitioner. */
 export type AuthedViewer = {
   readonly session: SessionUser
-  readonly user: User
+  readonly user: Practitioner
 }
 
 /** An `AuthedViewer` that has finished onboarding, so `slug` is set. */
@@ -33,7 +34,7 @@ export type OnboardedViewer = AuthedViewer & { readonly slug: string }
 
 /**
  * Resolves the current viewer from request headers: the better-auth session
- * and its linked Payload user. Returns `null` when no session is present.
+ * and its linked Practitioner. Returns `null` when no session is present.
  *
  * This is the single seam every authed surface crosses — layout, public
  * chrome, pages, and actions. Request-scoped via `cache`, so repeated calls
@@ -44,7 +45,10 @@ export const viewer = cache(async (): Promise<Viewer | null> => {
   if (!session) {
     return null
   }
-  const user = await getPayloadUserByBetterAuthId(session.user.id)
+  const user = await practitionerByBetterAuthId({
+    betterAuthId: session.user.id,
+    db,
+  })
   return { session: session.user, user }
 })
 
@@ -55,7 +59,7 @@ type RequireViewerOptions = {
 
 /**
  * Gate for authed surfaces. Redirects to `/sign-in` (optionally with a
- * `callbackUrl`) when there is no session or no linked Payload user. With
+ * `callbackUrl`) when there is no session or no linked Practitioner. With
  * `onboarded: true` it additionally redirects unfinished practitioners to
  * `/onboarding`, so callers can rely on `slug` being set.
  */

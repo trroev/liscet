@@ -13,7 +13,7 @@ const update = vi.fn()
 const find = vi.fn()
 const deleteDoc = vi.fn()
 const captureException = vi.fn()
-const getPayloadUserByBetterAuthId = vi.fn()
+const practitionerByBetterAuthId = vi.fn()
 
 let capturedOptions: CapturedAuthOptions | undefined
 const createAuth = vi.fn(
@@ -32,9 +32,9 @@ vi.mock("payload", () => ({
 
 vi.mock("@sentry/nextjs", () => ({ captureException }))
 
-vi.mock("~/lib/queries/payload-user-by-better-auth-id", () => ({
-  getPayloadUserByBetterAuthId,
-}))
+vi.mock("@repo/db/client", () => ({ db: {} }))
+
+vi.mock("@repo/db/practitioner", () => ({ practitionerByBetterAuthId }))
 
 vi.mock("@repo/auth", () => ({ createAuth }))
 
@@ -68,7 +68,7 @@ describe("auth.server sync hooks", () => {
     find.mockReset()
     deleteDoc.mockReset()
     captureException.mockReset()
-    getPayloadUserByBetterAuthId.mockReset()
+    practitionerByBetterAuthId.mockReset()
   })
 
   describe("create.after", () => {
@@ -101,7 +101,7 @@ describe("auth.server sync hooks", () => {
 
   describe("update.after", () => {
     it("should refresh the profile on the linked practitioner", async () => {
-      getPayloadUserByBetterAuthId.mockResolvedValueOnce({
+      practitionerByBetterAuthId.mockResolvedValueOnce({
         id: "payload-user-1",
       })
       const hooks = await loadHooks()
@@ -116,7 +116,7 @@ describe("auth.server sync hooks", () => {
     })
 
     it("should create the practitioner when no linked user exists yet", async () => {
-      getPayloadUserByBetterAuthId.mockResolvedValueOnce(null)
+      practitionerByBetterAuthId.mockResolvedValueOnce(null)
       const hooks = await loadHooks()
 
       await hooks.user.update.after(googleUser)
@@ -131,7 +131,7 @@ describe("auth.server sync hooks", () => {
 
   describe("delete.after", () => {
     it("should delete the linked practitioner doc", async () => {
-      getPayloadUserByBetterAuthId.mockResolvedValueOnce({
+      practitionerByBetterAuthId.mockResolvedValueOnce({
         id: "payload-user-1",
       })
       const hooks = await loadHooks()
@@ -145,7 +145,7 @@ describe("auth.server sync hooks", () => {
     })
 
     it("should be a no-op when there is no linked practitioner", async () => {
-      getPayloadUserByBetterAuthId.mockResolvedValueOnce(null)
+      practitionerByBetterAuthId.mockResolvedValueOnce(null)
       const hooks = await loadHooks()
 
       await hooks.user.delete.after(googleUser)

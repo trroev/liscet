@@ -1,16 +1,23 @@
-import type { License, User } from "@repo/payload/payload-types"
+import type { LicenseWithPractitioner } from "@repo/db/notifications"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
 import type { Payload } from "payload"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { dispatchRenewalNotifications } from "./dispatch"
 
-const { captureException, sendEmail, summarizeLicenseFromRows } = vi.hoisted(
-  () => ({
-    captureException: vi.fn(),
-    sendEmail: vi.fn(),
-    summarizeLicenseFromRows: vi.fn(),
-  })
-)
+const {
+  activeLicensesWithPractitioner,
+  captureException,
+  notificationLogged,
+  sendEmail,
+  summarizeLicenseFromRows,
+} = vi.hoisted(() => ({
+  activeLicensesWithPractitioner: vi.fn(),
+  captureException: vi.fn(),
+  notificationLogged: vi.fn(),
+  sendEmail: vi.fn(),
+  summarizeLicenseFromRows: vi.fn(),
+}))
 
 vi.mock("server-only", () => ({}))
 
@@ -32,10 +39,17 @@ vi.mock("@repo/emails/templates/CoTelehealthReminder", () => ({
     `Your Colorado telehealth registration expires in ${days} days`,
 }))
 
-vi.mock("@repo/payload/evaluation", () => ({ summarizeLicenseFromRows }))
+vi.mock("@repo/db/client", () => ({ db: {} }))
 
-vi.mock("@repo/payload/queries/practitioner-data", () => ({
-  practitionerData: () => ({ creditsForLicense: async () => [] }),
+vi.mock("@repo/db/evaluation", () => ({ summarizeLicenseFromRows }))
+
+vi.mock("@repo/db/notifications", () => ({
+  activeLicensesWithPractitioner,
+  notificationLogged,
+}))
+
+vi.mock("@repo/db/practitioner", () => ({
+  forPractitioner: () => ({ creditsForLicense: async () => [] }),
 }))
 
 vi.mock("@sentry/nextjs", () => ({ captureException }))
@@ -51,202 +65,107 @@ vi.mock("@repo/logger", () => {
 })
 
 const NOW = new Date("2026-06-15T13:00:00Z")
-const EXPIRES_IN_90D = "2026-09-13T12:00:00Z"
-const EXPIRES_IN_45D = "2026-07-30T12:00:00Z"
-const EXPIRES_IN_200D = "2027-01-01T12:00:00Z"
+const EXPIRES_IN_90D = new Date("2026-09-13T12:00:00Z")
+const EXPIRES_IN_45D = new Date("2026-07-30T12:00:00Z")
+const EXPIRES_IN_200D = new Date("2027-01-01T12:00:00Z")
 
-const practitioner = (overrides: Partial<User> = {}): User =>
-  ({
-    createdAt: "2025-01-01T00:00:00Z",
-    deletedAt: null,
-    displayName: "Pat Practitioner",
-    email: "pat@example.com",
-    id: "user-1",
-    updatedAt: "2025-01-01T00:00:00Z",
-    ...overrides,
-  }) as User
+const PAGE_SIZE = 100
 
-const license = (overrides: Partial<License> = {}): License =>
-  ({
-    createdAt: "2025-01-01T00:00:00Z",
-    expiresAt: EXPIRES_IN_90D,
-    id: "lic-1",
-    issuedAt: "2024-01-01T00:00:00Z",
-    licenseNumber: "L-1",
-    licenseType: "LCSW",
-    practitioner: practitioner(),
-    state: "CA",
-    status: "active",
-    updatedAt: "2025-01-01T00:00:00Z",
-    ...overrides,
-  }) as License
+const practitioner = (overrides: Partial<Practitioner> = {}): Practitioner => ({
+  betterAuthId: "ba-1",
+  createdAt: new Date("2025-01-01T00:00:00Z"),
+  deletedAt: null,
+  displayName: "Pat Practitioner",
+  email: "pat@example.com",
+  id: "user-1",
+  imageUrl: null,
+  slug: "pat",
+  timezone: null,
+  updatedAt: new Date("2025-01-01T00:00:00Z"),
+  ...overrides,
+})
+
+const license = (
+  overrides: Partial<LicenseWithPractitioner> = {}
+): LicenseWithPractitioner => ({
+  coTelehealthRegistrationExpiresAt: null,
+  coTelehealthRegistrationIsRegistered: false,
+  coTelehealthRegistrationRegistrationNumber: null,
+  createdAt: new Date("2025-01-01T00:00:00Z"),
+  expiresAt: EXPIRES_IN_90D,
+  id: "lic-1",
+  issuedAt: new Date("2024-01-01T00:00:00Z"),
+  licenseNumber: "L-1",
+  licenseType: "LCSW",
+  practitioner: practitioner(),
+  practitionerId: "user-1",
+  reactivationDate: null,
+  renewalCycleMonths: 24,
+  state: "CA",
+  status: "active",
+  updatedAt: new Date("2025-01-01T00:00:00Z"),
+  ...overrides,
+})
+
+const registeredLicense = (registration: {
+  expiresAt?: Date
+  isRegistered?: boolean
+  registrationNumber?: string
+}): LicenseWithPractitioner =>
+  license({
+    coTelehealthRegistrationExpiresAt: registration.expiresAt ?? null,
+    coTelehealthRegistrationIsRegistered: registration.isRegistered ?? false,
+    coTelehealthRegistrationRegistrationNumber:
+      registration.registrationNumber ?? null,
+  })
 
 const summaryWith = (
   categoryProgress: ProgressSummary["categoryProgress"]
 ): ProgressSummary => ({ categoryProgress }) as ProgressSummary
 
-type FindResult = {
-  readonly docs: ReadonlyArray<unknown>
-  readonly hasNextPage: boolean
-  readonly totalDocs: number
-}
+type Logged = (notificationType: string) => boolean
 
-const page = (
-  docs: ReadonlyArray<unknown>,
-  hasNextPage = false
-): FindResult => ({
-  docs,
-  hasNextPage,
-  totalDocs: docs.length,
-})
-
-// A logged row is matched only when the query filters relationships with `in`,
-// so a regression to `equals` resurfaces the duplicate-send bug as a failure.
-const usesRelationshipInFilter = (where: {
-  and?: ReadonlyArray<Record<string, { in?: ReadonlyArray<string> }>>
-}): boolean => {
-  const clauses = where.and ?? []
-  return (
-    clauses.some((clause) => Array.isArray(clause.license?.in)) &&
-    clauses.some((clause) => Array.isArray(clause.practitioner?.in))
-  )
-}
-
-const fakePayload = ({
+/**
+ * Serves `pages` of Active Licenses by offset and answers the idempotency
+ * lookup with `isLogged`, keyed by notification type. Returns the Payload stub
+ * that receives the log writes.
+ */
+const setup = ({
   create = vi.fn(),
-  licensePages,
-  logTotalDocs = 0,
+  isLogged = () => false,
+  pages,
 }: {
   create?: ReturnType<typeof vi.fn>
-  licensePages: ReadonlyArray<FindResult>
-  logTotalDocs?: number
+  isLogged?: Logged
+  pages: ReadonlyArray<ReadonlyArray<LicenseWithPractitioner>>
 }): Payload => {
-  const find = vi.fn(
-    ({
-      collection,
-      page: pageNumber,
-      where,
-    }: {
-      collection: string
-      page: number
-      where: Parameters<typeof usesRelationshipInFilter>[0]
-    }) => {
-      if (collection === "licenses") {
-        return Promise.resolve(licensePages[pageNumber - 1] ?? page([]))
-      }
-
-      const found = logTotalDocs > 0 && usesRelationshipInFilter(where)
-      return Promise.resolve(page(found ? [{ id: "log-1" }] : []))
-    }
+  activeLicensesWithPractitioner.mockImplementation(
+    ({ offset }: { offset: number }) =>
+      Promise.resolve(pages[offset / PAGE_SIZE] ?? [])
   )
-
-  return { create, find } as unknown as Payload
+  notificationLogged.mockImplementation(
+    ({ notificationType }: { notificationType: string }) =>
+      Promise.resolve(isLogged(notificationType))
+  )
+  return { create } as unknown as Payload
 }
 
-// Resolves notification-log idempotency by notification type, so a test can put
-// the renewal reminder out of the way (already logged) and isolate the
-// secondary shortfall warning.
-const shortfallPayload = ({
-  create = vi.fn(),
-  licensePages,
-  shortfallLogged = false,
-}: {
-  create?: ReturnType<typeof vi.fn>
-  licensePages: ReadonlyArray<FindResult>
-  shortfallLogged?: boolean
-}): Payload => {
-  const find = vi.fn(
-    ({
-      collection,
-      page: pageNumber,
-      where,
-    }: {
-      collection: string
-      page: number
-      where: {
-        and?: ReadonlyArray<{ notificationType?: { equals?: string } }>
-      }
-    }) => {
-      if (collection === "licenses") {
-        return Promise.resolve(licensePages[pageNumber - 1] ?? page([]))
-      }
-      if (collection === "course-credits") {
-        return Promise.resolve(page([]))
-      }
+/** Renewal reminders report as already sent, isolating the shortfall warning. */
+const onlyShortfallUnlogged =
+  (shortfallLogged = false): Logged =>
+  (type) =>
+    type === "category-shortfall" ? shortfallLogged : true
 
-      const type = where.and?.find((clause) => clause.notificationType)
-        ?.notificationType?.equals
-      if (type === "category-shortfall") {
-        return Promise.resolve(page(shortfallLogged ? [{ id: "log-1" }] : []))
-      }
-
-      // Renewal reminders are treated as already sent so these tests exercise
-      // only the shortfall path.
-      return Promise.resolve(page([{ id: "renewal-log" }]))
-    }
-  )
-
-  return { create, find } as unknown as Payload
-}
-
-// Resolves notification-log idempotency by notification type so the CO
-// telehealth track can be isolated: renewal/shortfall types report as already
-// logged, while the co-telehealth-* types are configurable per test.
-const coTelehealthPayload = ({
-  create = vi.fn(),
-  coLogged = false,
-  licensePages,
-  renewalLogged = true,
-}: {
-  create?: ReturnType<typeof vi.fn>
-  coLogged?: boolean
-  licensePages: ReadonlyArray<FindResult>
-  renewalLogged?: boolean
-}): Payload => {
-  const find = vi.fn(
-    ({
-      collection,
-      page: pageNumber,
-      where,
-    }: {
-      collection: string
-      page: number
-      where: {
-        and?: ReadonlyArray<{ notificationType?: { equals?: string } }>
-      }
-    }) => {
-      if (collection === "licenses") {
-        return Promise.resolve(licensePages[pageNumber - 1] ?? page([]))
-      }
-      if (collection === "course-credits") {
-        return Promise.resolve(page([]))
-      }
-
-      const type = where.and?.find((clause) => clause.notificationType)
-        ?.notificationType?.equals
-      if (typeof type === "string" && type.startsWith("co-telehealth")) {
-        return Promise.resolve(page(coLogged ? [{ id: "co-log" }] : []))
-      }
-
-      return Promise.resolve(page(renewalLogged ? [{ id: "renewal-log" }] : []))
-    }
-  )
-
-  return { create, find } as unknown as Payload
-}
-
-const registeredLicense = (
-  coTelehealthRegistration: {
-    expiresAt?: string
-    isRegistered?: boolean
-    registrationNumber?: string
-  },
-  overrides: Partial<License> = {}
-): License =>
-  license({ coTelehealthRegistration, ...overrides } as Partial<License>)
+/** Isolates the CO telehealth track from the renewal and shortfall tracks. */
+const coTelehealth =
+  ({ coLogged = false, renewalLogged = true } = {}): Logged =>
+  (type) =>
+    type.startsWith("co-telehealth") ? coLogged : renewalLogged
 
 describe("dispatchRenewalNotifications", () => {
   beforeEach(() => {
+    activeLicensesWithPractitioner.mockReset()
+    notificationLogged.mockReset()
     captureException.mockReset()
     sendEmail.mockReset()
     sendEmail.mockResolvedValue({ data: { id: "email-default" }, error: null })
@@ -256,7 +175,7 @@ describe("dispatchRenewalNotifications", () => {
 
   it("sends and logs a due reminder that has not been sent", async () => {
     const create = vi.fn()
-    const payload = fakePayload({ create, licensePages: [page([license()])] })
+    const payload = setup({ create, pages: [[license()]] })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
 
@@ -276,10 +195,10 @@ describe("dispatchRenewalNotifications", () => {
 
   it("skips a reminder already recorded in the log", async () => {
     const create = vi.fn()
-    const payload = fakePayload({
+    const payload = setup({
       create,
-      licensePages: [page([license()])],
-      logTotalDocs: 1,
+      isLogged: () => true,
+      pages: [[license()]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -290,8 +209,8 @@ describe("dispatchRenewalNotifications", () => {
   })
 
   it("skips a license outside every reminder window", async () => {
-    const payload = fakePayload({
-      licensePages: [page([license({ expiresAt: EXPIRES_IN_200D })])],
+    const payload = setup({
+      pages: [[license({ expiresAt: EXPIRES_IN_200D })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -301,13 +220,15 @@ describe("dispatchRenewalNotifications", () => {
   })
 
   it("skips a soft-deleted practitioner", async () => {
-    const payload = fakePayload({
-      licensePages: [
-        page([
+    const payload = setup({
+      pages: [
+        [
           license({
-            practitioner: practitioner({ deletedAt: "2026-01-01T00:00:00Z" }),
+            practitioner: practitioner({
+              deletedAt: new Date("2026-01-01T00:00:00Z"),
+            }),
           }),
-        ]),
+        ],
       ],
     })
 
@@ -318,17 +239,22 @@ describe("dispatchRenewalNotifications", () => {
   })
 
   it("processes every page without a full-table scan", async () => {
-    const payload = fakePayload({
-      licensePages: [
-        page([license({ id: "lic-1" })], true),
-        page([license({ id: "lic-2" })]),
-      ],
+    const fullPage = Array.from({ length: PAGE_SIZE }, (_, index) =>
+      license({ id: `lic-${index}` })
+    )
+    const payload = setup({
+      pages: [fullPage, [license({ id: "lic-last" })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
 
-    expect(summary).toEqual({ failed: 0, scanned: 2, sent: 2, skipped: 4 })
-    expect(sendEmail).toHaveBeenCalledTimes(2)
+    expect(summary).toEqual({
+      failed: 0,
+      scanned: PAGE_SIZE + 1,
+      sent: PAGE_SIZE + 1,
+      skipped: (PAGE_SIZE + 1) * 2,
+    })
+    expect(activeLicensesWithPractitioner).toHaveBeenCalledTimes(2)
   })
 
   it("isolates a single license failure and continues the batch", async () => {
@@ -336,10 +262,8 @@ describe("dispatchRenewalNotifications", () => {
       .mockRejectedValueOnce(new Error("resend down"))
       .mockResolvedValueOnce({ data: { id: "email-2" }, error: null })
 
-    const payload = fakePayload({
-      licensePages: [
-        page([license({ id: "lic-1" }), license({ id: "lic-2" })]),
-      ],
+    const payload = setup({
+      pages: [[license({ id: "lic-1" }), license({ id: "lic-2" })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -354,7 +278,7 @@ describe("dispatchRenewalNotifications", () => {
       error: { message: "API key is invalid", name: "validation_error" },
     })
     const create = vi.fn()
-    const payload = fakePayload({ create, licensePages: [page([license()])] })
+    const payload = setup({ create, pages: [[license()]] })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
 
@@ -371,15 +295,22 @@ describe("dispatchRenewalNotifications", () => {
       ])
     )
     const create = vi.fn()
-    const payload = shortfallPayload({
+    const payload = setup({
       create,
-      licensePages: [page([license({ expiresAt: EXPIRES_IN_45D })])],
+      isLogged: onlyShortfallUnlogged(),
+      pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 1, skipped: 2 })
     expect(sendEmail).toHaveBeenCalledOnce()
+    expect(notificationLogged).toHaveBeenCalledWith(
+      expect.objectContaining({
+        notificationType: "category-shortfall",
+        sentForDate: "2026-06-15",
+      })
+    )
     expect(create).toHaveBeenCalledWith(
       expect.objectContaining({
         collection: "notification-log",
@@ -397,9 +328,10 @@ describe("dispatchRenewalNotifications", () => {
       summaryWith([{ category: "general", credited: 20, required: 20 }])
     )
     const create = vi.fn()
-    const payload = shortfallPayload({
+    const payload = setup({
       create,
-      licensePages: [page([license({ expiresAt: EXPIRES_IN_45D })])],
+      isLogged: onlyShortfallUnlogged(),
+      pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -414,10 +346,10 @@ describe("dispatchRenewalNotifications", () => {
       summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }])
     )
     const create = vi.fn()
-    const payload = shortfallPayload({
+    const payload = setup({
       create,
-      licensePages: [page([license({ expiresAt: EXPIRES_IN_45D })])],
-      shortfallLogged: true,
+      isLogged: onlyShortfallUnlogged(true),
+      pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -431,8 +363,9 @@ describe("dispatchRenewalNotifications", () => {
     summarizeLicenseFromRows.mockReturnValue(
       summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }])
     )
-    const payload = shortfallPayload({
-      licensePages: [page([license({ expiresAt: EXPIRES_IN_90D })])],
+    const payload = setup({
+      isLogged: onlyShortfallUnlogged(),
+      pages: [[license({ expiresAt: EXPIRES_IN_90D })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -444,8 +377,9 @@ describe("dispatchRenewalNotifications", () => {
 
   it("skips the shortfall when no rule set ships for the license", async () => {
     summarizeLicenseFromRows.mockReturnValue(null)
-    const payload = shortfallPayload({
-      licensePages: [page([license({ expiresAt: EXPIRES_IN_45D })])],
+    const payload = setup({
+      isLogged: onlyShortfallUnlogged(),
+      pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -456,16 +390,17 @@ describe("dispatchRenewalNotifications", () => {
 
   it("sends and logs a CO telehealth reminder for a registered license in a window", async () => {
     const create = vi.fn()
-    const payload = coTelehealthPayload({
+    const payload = setup({
       create,
-      licensePages: [
-        page([
+      isLogged: coTelehealth(),
+      pages: [
+        [
           registeredLicense({
             expiresAt: EXPIRES_IN_90D,
             isRegistered: true,
             registrationNumber: "CO-1",
           }),
-        ]),
+        ],
       ],
     })
 
@@ -487,17 +422,17 @@ describe("dispatchRenewalNotifications", () => {
 
   it("sends the CO reminder independently of an already-sent renewal reminder", async () => {
     const create = vi.fn()
-    const payload = coTelehealthPayload({
+    const payload = setup({
       create,
-      licensePages: [
-        page([
+      isLogged: coTelehealth({ renewalLogged: false }),
+      pages: [
+        [
           registeredLicense({
             expiresAt: EXPIRES_IN_90D,
             isRegistered: true,
           }),
-        ]),
+        ],
       ],
-      renewalLogged: false,
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -520,15 +455,16 @@ describe("dispatchRenewalNotifications", () => {
 
   it("does not send a CO reminder when the license is not registered", async () => {
     const create = vi.fn()
-    const payload = coTelehealthPayload({
+    const payload = setup({
       create,
-      licensePages: [
-        page([
+      isLogged: coTelehealth(),
+      pages: [
+        [
           registeredLicense({
             expiresAt: EXPIRES_IN_90D,
             isRegistered: false,
           }),
-        ]),
+        ],
       ],
     })
 
@@ -541,9 +477,10 @@ describe("dispatchRenewalNotifications", () => {
 
   it("does not send a CO reminder when no CO expiry is set", async () => {
     const create = vi.fn()
-    const payload = coTelehealthPayload({
+    const payload = setup({
       create,
-      licensePages: [page([registeredLicense({ isRegistered: true })])],
+      isLogged: coTelehealth(),
+      pages: [[registeredLicense({ isRegistered: true })]],
     })
 
     const summary = await dispatchRenewalNotifications({ now: NOW, payload })
@@ -555,16 +492,16 @@ describe("dispatchRenewalNotifications", () => {
 
   it("does not repeat a CO reminder already recorded in the log", async () => {
     const create = vi.fn()
-    const payload = coTelehealthPayload({
-      coLogged: true,
+    const payload = setup({
       create,
-      licensePages: [
-        page([
+      isLogged: coTelehealth({ coLogged: true }),
+      pages: [
+        [
           registeredLicense({
             expiresAt: EXPIRES_IN_90D,
             isRegistered: true,
           }),
-        ]),
+        ],
       ],
     })
 
