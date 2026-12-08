@@ -1,4 +1,3 @@
-import { RESERVED_SLUGS } from "@repo/payload/fields/reservedSlugs"
 import slugify from "slugify"
 
 export const SLUG_FORMAT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u
@@ -22,9 +21,6 @@ export const formatSlug = (value: string): string =>
     .replace(MULTI_HYPHEN_RE, "-")
     .replace(LEADING_HYPHEN_RE, "")
     .slice(0, SLUG_MAX_LENGTH)
-
-export const isReservedSlug = (value: string): boolean =>
-  (RESERVED_SLUGS as ReadonlyArray<string>).includes(value)
 
 export type SlugFormatIssue = "too-short" | "too-long" | "format"
 

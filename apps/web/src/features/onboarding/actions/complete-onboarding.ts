@@ -2,6 +2,7 @@
 
 import "server-only"
 
+import { isReservedSlug } from "@repo/utils/reservedSlug"
 import { z } from "zod"
 import { authedAction } from "~/lib/authed-action"
 import { findLicenseOption } from "../lib/license-options"
@@ -12,7 +13,6 @@ import {
 } from "../lib/schema"
 import {
   formatSlug,
-  isReservedSlug,
   SLUG_MAX_LENGTH,
   SLUG_MIN_LENGTH,
   validateSlugFormat,
@@ -68,7 +68,7 @@ export const completeOnboarding: (
     }
 
     if (isReservedSlug(slug)) {
-      const suggestion = await suggestAvailableSlug({ base: slug, payload })
+      const suggestion = await suggestAvailableSlug({ base: slug })
       return {
         status: "error",
         code: "SLUG_RESERVED",
@@ -86,7 +86,7 @@ export const completeOnboarding: (
       })
     } catch (cause) {
       if (isUniqueConstraintViolation(cause)) {
-        const suggestion = await suggestAvailableSlug({ base: slug, payload })
+        const suggestion = await suggestAvailableSlug({ base: slug })
         return {
           status: "error",
           code: "SLUG_TAKEN",

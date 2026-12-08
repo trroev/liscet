@@ -4,6 +4,7 @@ import type { CompleteOnboardingInput } from "./complete-onboarding"
 const getSession = vi.fn()
 const find = vi.fn()
 const practitionerByBetterAuthId = vi.fn()
+const slugTaken = vi.fn()
 const update = vi.fn()
 const create = vi.fn()
 const payloadAuth = vi.fn(async () => ({ user: null }))
@@ -25,7 +26,10 @@ vi.mock("payload", () => ({
 
 vi.mock("@repo/db/client", () => ({ db: {} }))
 
-vi.mock("@repo/db/practitioner", () => ({ practitionerByBetterAuthId }))
+vi.mock("@repo/db/practitioner", () => ({
+  practitionerByBetterAuthId,
+  slugTaken,
+}))
 
 vi.mock("~/payload.config", () => ({ default: {} }))
 
@@ -55,6 +59,7 @@ describe("completeOnboarding", () => {
     getSession.mockReset()
     find.mockReset()
     practitionerByBetterAuthId.mockReset()
+    slugTaken.mockReset()
     update.mockReset()
     create.mockReset()
     payloadAuth.mockReset()
@@ -76,7 +81,7 @@ describe("completeOnboarding", () => {
   it("rejects reserved slugs with a suggestion", async () => {
     stubSession()
     stubViewerLookup()
-    find.mockResolvedValueOnce({ totalDocs: 0 })
+    slugTaken.mockResolvedValueOnce(false)
     const { completeOnboarding } = await import("./complete-onboarding")
     const result = await completeOnboarding({ ...validInput, slug: "admin" })
     expect(result.status).toBe("error")
@@ -95,7 +100,7 @@ describe("completeOnboarding", () => {
         'duplicate key value violates unique constraint "users_slug_idx"'
       )
     )
-    find.mockResolvedValueOnce({ totalDocs: 0 })
+    slugTaken.mockResolvedValueOnce(false)
     const { completeOnboarding } = await import("./complete-onboarding")
     const result = await completeOnboarding(validInput)
     expect(result.status).toBe("error")

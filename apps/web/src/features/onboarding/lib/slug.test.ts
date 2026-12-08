@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest"
-import {
-  formatSlug,
-  isReservedSlug,
-  SLUG_MAX_LENGTH,
-  validateSlugFormat,
-} from "./slug"
+import { formatSlug, SLUG_MAX_LENGTH, validateSlugFormat } from "./slug"
 
 describe("formatSlug", () => {
   it("lowercases input", () => {
@@ -38,18 +33,6 @@ describe("formatSlug", () => {
   it(`caps length at ${SLUG_MAX_LENGTH}`, () => {
     const result = formatSlug("a".repeat(SLUG_MAX_LENGTH + 10))
     expect(result.length).toBe(SLUG_MAX_LENGTH)
-  })
-})
-
-describe("isReservedSlug", () => {
-  it("flags reserved words", () => {
-    expect(isReservedSlug("admin")).toBe(true)
-    expect(isReservedSlug("sign-in")).toBe(true)
-    expect(isReservedSlug("settings")).toBe(true)
-  })
-
-  it("does not flag arbitrary slugs", () => {
-    expect(isReservedSlug("trevor-mathiak")).toBe(false)
   })
 })
 
