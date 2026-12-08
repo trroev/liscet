@@ -13,6 +13,7 @@ Consumed by `@repo/auth` and `apps/web`.
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
 | `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `deleteCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt` |
+| `@repo/db/practitioner-purge` | The Practitioner purge cron's read (Practitioners whose soft-delete mark is past a cutoff, with their certificate pathnames, paged by id) and its write, `purgePractitioner`, which deletes the `user` row only while the mark is still past the cutoff |
 | `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
 | `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
 | `@repo/db/testing` | The PGlite harness and fixture builders, for other packages' integration tests |
@@ -26,8 +27,9 @@ Every read takes `db` explicitly, so the same function runs against the shared
 client, a PGlite test database or a transaction. `forPractitioner` scopes every
 query by Practitioner id, including credits and certificates looked up by a
 caller-supplied id: another Practitioner's rows come back empty or
-`not-found`. The notification reads are the one deliberate cross-Practitioner
-path. The category lists (`subjectCategories`, `creditedCategories`) are `text[]`
+`not-found`. The notification and Practitioner purge reads are the deliberate
+cross-Practitioner paths: both feed crons that act for the system. The
+category lists (`subjectCategories`, `creditedCategories`) are `text[]`
 columns, read as arrays.
 
 ## Writes and credit evaluation
@@ -73,9 +75,10 @@ changes no migration covers.
 - **Certificates** are a nullable `certificate_blob_pathname` on `courses`,
   pointing into the single private Blob store. The database cannot delete a
   blob, so whatever deletes a Course must delete its blob too, with the
-  private token: `deleteCourse` returns the pathname for that. A Practitioner
-  hard delete (#213) must read their Courses' pathnames before deleting the
-  `user` row, since the cascade leaves the blobs behind.
+  private token: `deleteCourse` returns the pathname for that. The
+  Practitioner hard delete reads their Courses' pathnames with
+  `practitionersDueForPurge` and deletes the blobs before `purgePractitioner`
+  deletes the `user` row, since the cascade leaves the blobs behind.
 
 ## Testing
 

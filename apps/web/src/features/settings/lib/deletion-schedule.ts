@@ -13,3 +13,14 @@ export const getScheduledHardDeleteDate = ({
   scheduledFor.setDate(scheduledFor.getDate() + HARD_DELETE_AFTER_DAYS)
   return scheduledFor
 }
+
+/**
+ * The latest `deletedAt` whose grace period has run out at `now`: the inverse
+ * of {@link getScheduledHardDeleteDate}, so the cron purges a Practitioner on the
+ * date its deletion banner shows.
+ */
+export const getHardDeleteCutoff = ({ now }: { readonly now: Date }): Date => {
+  const cutoff = new Date(now)
+  cutoff.setDate(cutoff.getDate() - HARD_DELETE_AFTER_DAYS)
+  return cutoff
+}

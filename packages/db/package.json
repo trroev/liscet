@@ -5,6 +5,7 @@
   "license": "MIT",
   "type": "module",
   "exports": {
+    "./practitioner-purge": "./src/practitioner-purge/index.ts",
     "./client": "./src/client/index.ts",
     "./evaluation": "./src/evaluation/index.ts",
     "./notifications": "./src/notifications/index.ts",
