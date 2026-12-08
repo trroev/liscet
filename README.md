@@ -92,17 +92,17 @@ The model is **auto-push in dev, versioned migrations in production**:
 - **Local dev** — Payload auto-pushes its schema on boot; sync the Better Auth tables once with:
 
   ```sh
-  pnpm dotenvx run -f apps/web/.env.development -- pnpm --filter @repo/auth exec drizzle-kit push
+  pnpm dotenvx run -f apps/web/.env.development -- pnpm --filter @repo/db exec drizzle-kit push
   ```
 
   The `dotenvx run -f apps/web/.env.development` wrapper is required: `drizzle-kit` invoked standalone doesn't read the app env file the way the Next.js dev server does, so without it `DATABASE_URL` is empty, the command silently no-ops, and sign-in then fails with Postgres `relation "user" does not exist`. (The bare `db:push`/`db:migrate` scripts only work if `DATABASE_URL` is already exported in your shell.)
 - **Production** — `pnpm migrate` applies pending Payload *and* Better Auth migrations. `apps/web/vercel.json` runs it ahead of the build, so a deploy migrates before serving traffic. There `DATABASE_URL` comes from the platform env, so the root dotenvx wrapper finding no local file is fine.
 
-Initial migrations are committed in `packages/payload/src/migrations` and `packages/auth/drizzle`. After changing a collection or the auth schema, regenerate and commit:
+Initial migrations are committed in `packages/payload/src/migrations` and `packages/db/drizzle`. After changing a collection or the auth schema, regenerate and commit:
 
 ```sh
 pnpm --filter web migrate:create <name>            # Payload (Postgres)
-pnpm --filter @repo/auth exec drizzle-kit generate # Better Auth
+pnpm --filter @repo/auth db:generate && pnpm --filter @repo/db exec drizzle-kit generate # Better Auth
 ```
 
 > **Preview deploys run the build command too.** Point each preview at its own database (e.g. a Neon branch) so a preview build never migrates the production schema.
@@ -120,6 +120,7 @@ liscet/
 ├── packages/
 │   ├── auth/                 # better-auth configuration
 │   ├── chrome/               # App shell (header, nav, user menu)
+│   ├── db/                   # Drizzle schema, migrations, shared client
 │   ├── env/                  # Per-subsystem env validation
 │   ├── logger/               # Structured logger (pino via LogLayer)
 │   ├── payload/              # Payload collections, hooks, adapters
@@ -139,14 +140,14 @@ liscet/
 Per-package READMEs:
 
 - Apps — [`web`](./apps/web/README.md), [`storybook`](./apps/storybook/README.md), [`e2e`](./apps/e2e/README.md)
-- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`payload`](./packages/payload/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`testing`](./packages/testing/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
+- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`db`](./packages/db/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`payload`](./packages/payload/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`testing`](./packages/testing/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
 - CI — [`tooling/github`](./tooling/github/README.md)
 
 ### Import boundaries
 
 Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biome.json`:
 
-- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,payload,auth}`
+- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,payload,auth,db}`
 - `packages/ui` may not import from `packages/{chrome,payload}` or any app
 - `packages/chrome` may not import from any app
 - `apps/web/src/features/**` may not import via the `~/features/*` alias at all (cross-feature imports are banned, and intra-feature imports must use relative paths) and may not import from `~/app/**`
@@ -169,7 +170,7 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 | `pnpm format:fix` | Auto-fix formatting |
 | `pnpm typecheck` | Type-check all packages |
 | `pnpm test` | Run test suite |
-| `pnpm coverage` | Run `rules-engine` tests with coverage |
+| `pnpm coverage` | Run `rules-engine` and `db` tests with coverage |
 | `pnpm boundaries` | `turbo boundaries` — undeclared-dep check |
 | `pnpm generate:types` | Regenerate Payload-generated TS types |
 
@@ -192,7 +193,7 @@ Post pages are statically rendered and revalidated on demand via a Payload `afte
 - Clean lockfile (`pnpm install --frozen-lockfile`)
 - Fresh Payload types (`payload generate:types` + `git diff --exit-code`)
 - Lint, type-check, tests, and a successful build
-- Codecov upload for `packages/rules-engine` only, with an 80% patch coverage gate (configured in `codecov.yml`)
+- Codecov upload for `packages/rules-engine` and `packages/db` only, with an 80% patch coverage gate (configured in `codecov.yml`)
 
 `SKIP_ENV_VALIDATION=true` is set for the steps that touch the Payload config so they don't require real credentials. See [`tooling/github/README.md`](./tooling/github/README.md) for per-action detail.
 

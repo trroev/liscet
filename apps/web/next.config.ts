@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     "@repo/auth",
     "@repo/chrome",
+    "@repo/db",
     "@repo/env",
     "@repo/payload",
     "@repo/ui",
