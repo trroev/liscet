@@ -27,12 +27,19 @@ calls this first so installs and Node versions stay identical across jobs.
 
 Two checks in one job:
 
-- `pnpm lint` — Biome (via ultracite) across the repo.
+- `pnpm lint` — Biome (via ultracite) across the repo in one root pass.
+  It is deliberately *not* a turbo task: no package defines a `lint` script
+  and `turbo.json` has no `lint` entry.
 - `pnpm boundaries` — Turborepo's `turbo boundaries`, catching imports of
   packages **not declared** in a `package.json`. Complements Biome's
   `noRestrictedImports` directional rules.
 
 ## `ci/typecheck/`, `ci/test/`, `ci/coverage/`
+
+In `turbo.json`, `typecheck` depends on a `transit` node (`["^transit"]`),
+not `^typecheck`. `tsc --noEmit` on a JIT consumer reads dependency *source*,
+not built output, so typechecks run in parallel while a dependency-source
+change still busts the cache. Keep it that way.
 
 All three call `--affected` so they only re-run packages whose source (or
 dependency source) changed since the merge base. `SKIP_ENV_VALIDATION=true`
@@ -41,7 +48,9 @@ credentials. The coverage job uploads
 `packages/rules-engine/coverage/lcov.info` and `packages/db/coverage/lcov.info`,
 under the `rules-engine` and `db` flags. They are the only packages with a
 `coverage` script (ADR 0003), and each upload is skipped when `--affected`
-didn't run that package.
+didn't run that package. `codecov.yml` holds the gate (`patch: 80%`,
+`project: auto`) and `carryforward: true`, so a skipped upload reuses the
+previous value instead of counting as a regression.
 
 ## `ci/e2e/`
 
