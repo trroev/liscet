@@ -12,12 +12,12 @@ Consumed by `@repo/auth` and `apps/web`.
 | Subpath | Owns |
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
-| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `deleteCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt` |
+| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates, and the distinct Provider and title suggestions for logging a Course); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `deleteCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt` |
 | `@repo/db/practitioner-purge` | The Practitioner purge cron's read (Practitioners whose soft-delete mark is past a cutoff, with their certificate pathnames, paged by id) and its write, `purgePractitioner`, which deletes the `user` row only while the mark is still past the cutoff |
 | `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
 | `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
 | `@repo/db/testing` | The PGlite harness and fixture builders, for other packages' integration tests |
-| `@repo/db/types/*` | One directory per type: `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see: `Practitioner`, `License`, `Course`, `CourseCredit`, `CourseCreditWithLicense`, `CertificateResult` |
+| `@repo/db/types/*` | One directory per type: `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see: `Practitioner`, `License`, `Course`, `CourseCredit`, `CourseCreditWithLicense`, `CourseSuggestions`, `CertificateResult` |
 | `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
 | `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { LogCourseForm } from "~/features/courses/components/LogCourseForm"
+import { getCourseSuggestionsData } from "~/features/courses/lib/get-course-suggestions-data"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export default async function LogCoursePage({
   params: Promise<{ userSlug: string }>
 }) {
   const { userSlug } = await params
-  await requireSlugOwner({ userSlug })
+  const { user } = await requireSlugOwner({ userSlug })
+  const suggestions = await getCourseSuggestionsData(user.id)
 
   return (
     <section className="mx-auto w-full max-w-2xl space-y-6 px-6 py-10">
@@ -26,7 +28,7 @@ export default async function LogCoursePage({
           once saved.
         </p>
       </header>
-      <LogCourseForm userSlug={userSlug} />
+      <LogCourseForm suggestions={suggestions} userSlug={userSlug} />
     </section>
   )
 }

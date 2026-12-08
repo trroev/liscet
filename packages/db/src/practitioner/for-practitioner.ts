@@ -6,9 +6,11 @@ import type {
   CourseCredit,
   CourseCreditWithLicense,
 } from "../types/CourseCredit"
+import type { CourseSuggestions } from "../types/CourseSuggestions"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
 import { isUuid } from "./is-uuid"
+import { toCourseSuggestions } from "./to-course-suggestions"
 
 type ForPractitionerArgs = Readonly<{
   db: Database
@@ -19,6 +21,7 @@ export type PractitionerData = Readonly<{
   activeLicenses: () => Promise<Array<License>>
   licenses: () => Promise<Array<License>>
   courses: () => Promise<Array<Course>>
+  courseSuggestions: () => Promise<CourseSuggestions>
   creditsForLicense: (licenseId: string) => Promise<Array<CourseCredit>>
   creditsForCourses: (
     courseIds: ReadonlyArray<string>
@@ -83,6 +86,15 @@ export const forPractitioner = ({
         .from(courses)
         .where(eq(courses.practitionerId, practitionerId))
         .orderBy(desc(courses.completedAt)),
+
+    courseSuggestions: async () =>
+      toCourseSuggestions(
+        await db
+          .select({ provider: courses.provider, title: courses.title })
+          .from(courses)
+          .where(eq(courses.practitionerId, practitionerId))
+          .orderBy(desc(courses.completedAt), desc(courses.createdAt))
+      ),
 
     creditsForLicense: (licenseId) =>
       db

@@ -1,5 +1,7 @@
 "use client"
 
+import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
+import { Autocomplete } from "@repo/ui/components/Autocomplete"
 import { Button } from "@repo/ui/components/Button"
 import { Field } from "@repo/ui/components/Field"
 import { FormError } from "@repo/ui/components/FormError"
@@ -28,11 +30,13 @@ const fieldError = (meta: {
 export type LogCourseFormViewProps = {
   onSubmit: (input: LogCourseInput) => Promise<LogCourseResult>
   onSuccess: () => void
+  suggestions: CourseSuggestions
 }
 
 export const LogCourseFormView = ({
   onSubmit,
   onSuccess,
+  suggestions,
 }: LogCourseFormViewProps): React.JSX.Element => {
   const [certificate, setCertificate] = useState<File | null>(null)
   const { serverError, submit } = useActionForm<LogCourseData>({
@@ -59,6 +63,17 @@ export const LogCourseFormView = ({
     },
   })
 
+  const titleSuggestions = suggestions.titles.map(({ title }) => title)
+
+  const fillProviderFromTitle = (title: string): void => {
+    const pastProvider = suggestions.titles.find(
+      (suggestion) => suggestion.title === title
+    )?.provider
+    if (pastProvider && form.getFieldValue("provider").trim() === "") {
+      form.setFieldValue("provider", pastProvider)
+    }
+  }
+
   return (
     <form
       className="flex flex-col gap-5"
@@ -72,13 +87,15 @@ export const LogCourseFormView = ({
       <form.Field name="title">
         {(field) => (
           <Field error={fieldError(field.state.meta)} label="Course title">
-            <Input
+            <Autocomplete
               autoComplete="off"
               id="title"
               name={field.name}
               onBlur={field.handleBlur}
-              onChange={(event) => field.handleChange(event.target.value)}
+              onSuggestionSelect={fillProviderFromTitle}
+              onValueChange={field.handleChange}
               required
+              suggestions={titleSuggestions}
               type="text"
               value={field.state.value}
             />
@@ -92,12 +109,13 @@ export const LogCourseFormView = ({
             error={fieldError(field.state.meta)}
             label="Provider (optional)"
           >
-            <Input
+            <Autocomplete
               autoComplete="off"
               id="provider"
               name={field.name}
               onBlur={field.handleBlur}
-              onChange={(event) => field.handleChange(event.target.value)}
+              onValueChange={field.handleChange}
+              suggestions={suggestions.providers}
               type="text"
               value={field.state.value}
             />
