@@ -11,9 +11,8 @@ import {
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // Resolve and provision the per-run database here, in config evaluation, so it
-// completes before Playwright launches the web server (which boots in
-// production mode with Postgres `push` off and therefore needs a migrated
-// schema already in place).
+// completes before Playwright launches the web server, which needs a migrated
+// schema already in place.
 const testEnv = getOrInitTestEnv()
 // Only the run-initializing evaluation provisions; worker/retry processes
 // re-import this config but inherit the per-run env and must not re-create it.
@@ -22,13 +21,8 @@ if (testEnv.isInitialRun) {
 }
 
 const { dbUri, baseUrl } = testEnv
-// `PAYLOAD_MIGRATING=true` tells the Postgres adapter "migrations own the
-// schema, skip the dev-mode push" — used here instead of `NODE_ENV=production`
-// because `next start` runs under dotenvx's nextjs convention, which resets
-// NODE_ENV to development before the adapter connects.
 const webServerEnv: Record<string, string> = {
   DATABASE_URL: dbUri,
-  PAYLOAD_MIGRATING: "true",
   BASE_URL: baseUrl,
   SIGNUP_ALLOWLIST: E2E_SIGNUP_ALLOWLIST,
 }
