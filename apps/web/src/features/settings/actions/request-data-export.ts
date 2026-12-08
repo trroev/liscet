@@ -16,7 +16,7 @@ export type RequestDataExportResult = ActionResult<void>
 
 export const requestDataExport = authedAction<void, RequestDataExportResult>(
   async ({ user }) => {
-    const dataExport = await buildDataExport({ user })
+    const dataExport = await buildDataExport({ practitioner: user })
 
     const blob = await put(
       `data-exports/${user.id}.json`,

@@ -1,87 +1,179 @@
-import type { Practitioner } from "@repo/db/types"
+import type {
+  Course,
+  CourseCreditWithLicense,
+  License,
+  Practitioner,
+} from "@repo/db/types"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { buildDataExport } from "./build-data-export"
 
-const find = vi.fn()
+const licenses = vi.fn()
+const courses = vi.fn()
+const creditsForCourses = vi.fn()
+const forPractitioner = vi.fn(() => ({ courses, creditsForCourses, licenses }))
 
 vi.mock("server-only", () => ({}))
+vi.mock("@repo/db/client", () => ({ db: {} }))
+vi.mock("@repo/db/practitioner", () => ({ forPractitioner }))
 
-vi.mock("payload", () => ({
-  getPayload: vi.fn(async () => ({ find })),
-}))
+const { buildDataExport } = await import("./build-data-export")
 
-vi.mock("~/payload.config", () => ({ default: {} }))
-
-const user = {
-  id: "user-1",
-  email: "u@e.co",
+const practitioner = {
   displayName: "Pat",
+  email: "u@e.co",
+  id: "user-1",
   slug: "pat",
   timezone: "America/New_York",
 } as Practitioner
 
+const license: License = {
+  coTelehealthRegistrationExpiresAt: new Date("2027-06-30T12:00:00.000Z"),
+  coTelehealthRegistrationIsRegistered: true,
+  coTelehealthRegistrationRegistrationNumber: "CO-42",
+  createdAt: new Date("2025-01-02T00:00:00.000Z"),
+  expiresAt: new Date("2027-01-31T12:00:00.000Z"),
+  id: "license-1",
+  issuedAt: new Date("2025-02-01T12:00:00.000Z"),
+  licenseNumber: "ABC-123",
+  licenseType: "LCSW",
+  practitionerId: "user-1",
+  reactivationDate: null,
+  renewalCycleMonths: 24,
+  state: "CA",
+  status: "active",
+  updatedAt: new Date("2025-01-02T00:00:00.000Z"),
+}
+
+const course = (id: string): Course => ({
+  certificateId: "media-1",
+  completedAt: new Date("2025-06-01T12:00:00.000Z"),
+  createdAt: new Date("2025-06-02T00:00:00.000Z"),
+  format: "live",
+  hours: 6,
+  id,
+  practitionerId: "user-1",
+  provider: "Provider Inc",
+  source: "manual",
+  subjectCategories: ["law-and-ethics"],
+  title: "Ethics 101",
+  updatedAt: new Date("2025-06-02T00:00:00.000Z"),
+})
+
+const credit = (id: string, courseId: string): CourseCreditWithLicense => ({
+  approvingBody: "APA",
+  completedAt: new Date("2025-06-01T12:00:00.000Z"),
+  courseId,
+  createdAt: new Date("2025-06-02T00:00:00.000Z"),
+  creditedCategories: ["law-and-ethics"],
+  creditedHours: 6,
+  evaluatedAt: new Date("2025-06-02T08:30:00.000Z"),
+  format: "live",
+  id,
+  license: {
+    id: "license-1",
+    licenseNumber: "ABC-123",
+    licenseType: "LCSW",
+    state: "CA",
+  },
+  licenseId: "license-1",
+  ruleSetKey: "CA-LCSW",
+  ruleSetVersion: 2,
+  updatedAt: new Date("2025-06-02T00:00:00.000Z"),
+})
+
 describe("buildDataExport", () => {
   beforeEach(() => {
-    find.mockReset()
+    licenses.mockReset()
+    courses.mockReset()
+    creditsForCourses.mockReset()
+    forPractitioner.mockClear()
   })
 
-  it("should nest credits under their owning course and keep license id refs", async () => {
-    find.mockImplementation(({ collection }: { collection: string }) => {
-      if (collection === "licenses") {
-        return Promise.resolve({
-          docs: [{ id: "license-1" }, { id: "license-2" }],
-        })
-      }
-      if (collection === "courses") {
-        return Promise.resolve({
-          docs: [{ id: "course-1" }, { id: "course-2" }],
-        })
-      }
-      return Promise.resolve({
-        docs: [
-          { id: "credit-1", course: "course-1", license: "license-1" },
-          { id: "credit-2", course: "course-1", license: "license-2" },
-          { id: "credit-3", course: { id: "course-2" }, license: "license-1" },
-        ],
-      })
-    })
+  it("exports the Practitioner, their Licenses, and their Courses with Course Credits", async () => {
+    licenses.mockResolvedValueOnce([license])
+    courses.mockResolvedValueOnce([course("course-1")])
+    creditsForCourses.mockResolvedValueOnce([credit("credit-1", "course-1")])
 
-    const result = await buildDataExport({ user })
+    const result = await buildDataExport({ practitioner })
 
-    expect(result.user).toEqual({
-      displayName: "Pat",
-      email: "u@e.co",
-      slug: "pat",
-      timezone: "America/New_York",
+    expect(forPractitioner).toHaveBeenCalledWith(
+      expect.objectContaining({ practitionerId: "user-1" })
+    )
+    expect(result).toEqual({
+      courses: [
+        {
+          ceHours: 6,
+          completedOn: "2025-06-01",
+          courseCredits: [
+            {
+              approvingBody: "APA",
+              creditedCeHours: 6,
+              creditedSubjectCategories: ["law-and-ethics"],
+              evaluatedAt: "2025-06-02T08:30:00.000Z",
+              licenseId: "license-1",
+              ruleSetKey: "CA-LCSW",
+              ruleSetVersion: 2,
+            },
+          ],
+          format: "live",
+          hasCertificate: true,
+          id: "course-1",
+          provider: "Provider Inc",
+          subjectCategories: ["law-and-ethics"],
+          title: "Ethics 101",
+        },
+      ],
+      exportedAt: expect.any(String),
+      licenses: [
+        {
+          expiresOn: "2027-01-31",
+          id: "license-1",
+          issuedOn: "2025-02-01",
+          licenseNumber: "ABC-123",
+          licenseType: "LCSW",
+          reactivatedOn: null,
+          state: "CA",
+          status: "active",
+          telehealthRegistration: {
+            expiresOn: "2027-06-30",
+            registrationNumber: "CO-42",
+          },
+        },
+      ],
+      practitioner: {
+        email: "u@e.co",
+        name: "Pat",
+        slug: "pat",
+        timezone: "America/New_York",
+      },
     })
-    expect(result.licenses).toHaveLength(2)
-    expect(result.courses[0]?.credits.map((credit) => credit.id)).toEqual([
-      "credit-1",
-      "credit-2",
-    ])
-    expect(result.courses[0]?.credits[0]?.license).toBe("license-1")
-    expect(result.courses[1]?.credits.map((credit) => credit.id)).toEqual([
-      "credit-3",
-    ])
     expect(Date.parse(result.exportedAt)).not.toBeNaN()
   })
 
-  it("should scope every query to the practitioner and skip credits when there are no courses", async () => {
-    find.mockImplementation(({ collection }: { collection: string }) => {
-      if (collection === "course-credits") {
-        return Promise.reject(new Error("course-credits should not be queried"))
-      }
-      return Promise.resolve({ docs: [] })
-    })
+  it("nests each Course Credit under its own Course", async () => {
+    licenses.mockResolvedValueOnce([])
+    courses.mockResolvedValueOnce([course("course-1"), course("course-2")])
+    creditsForCourses.mockResolvedValueOnce([
+      credit("credit-1", "course-2"),
+      credit("credit-2", "course-1"),
+    ])
 
-    const result = await buildDataExport({ user })
+    const result = await buildDataExport({ practitioner })
 
-    expect(result.licenses).toEqual([])
-    expect(result.courses).toEqual([])
-    expect(find).toHaveBeenCalledTimes(2)
-    for (const call of find.mock.calls) {
-      const [args] = call as [{ where: { practitioner: { equals: string } } }]
-      expect(args.where.practitioner.equals).toBe("user-1")
-    }
+    expect(creditsForCourses).toHaveBeenCalledWith(["course-1", "course-2"])
+    expect(
+      result.courses.map((exported) => exported.courseCredits.length)
+    ).toEqual([1, 1])
+  })
+
+  it("exports no Telehealth Registration for an unregistered License", async () => {
+    licenses.mockResolvedValueOnce([
+      { ...license, coTelehealthRegistrationIsRegistered: false },
+    ])
+    courses.mockResolvedValueOnce([])
+    creditsForCourses.mockResolvedValueOnce([])
+
+    const result = await buildDataExport({ practitioner })
+
+    expect(result.licenses[0]?.telehealthRegistration).toBeNull()
   })
 })

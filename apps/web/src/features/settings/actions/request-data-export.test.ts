@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const find = vi.fn()
 const practitionerByBetterAuthId = vi.fn()
 const put = vi.fn()
 const sendEmail = vi.fn()
@@ -16,13 +15,19 @@ vi.mock("next/headers", () => ({
 vi.mock("payload", () => ({
   getPayload: vi.fn(async () => ({
     auth: payloadAuth,
-    find,
   })),
 }))
 
 vi.mock("@repo/db/client", () => ({ db: {} }))
 
-vi.mock("@repo/db/practitioner", () => ({ practitionerByBetterAuthId }))
+vi.mock("@repo/db/practitioner", () => ({
+  forPractitioner: () => ({
+    courses: async () => [],
+    creditsForCourses: async () => [],
+    licenses: async () => [],
+  }),
+  practitionerByBetterAuthId,
+}))
 
 vi.mock("~/payload.config", () => ({ default: {} }))
 
@@ -50,7 +55,6 @@ describe("requestDataExport", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    find.mockReset()
     practitionerByBetterAuthId.mockReset()
     put.mockReset()
     sendEmail.mockReset()
@@ -81,7 +85,6 @@ describe("requestDataExport", () => {
       email: "u@e.co",
       id: "payload-user-1",
     })
-    find.mockResolvedValue({ docs: [] })
     put.mockResolvedValueOnce({
       pathname: "data-exports/payload-user-1-abc123.json",
       url: "https://blob.example/data-exports/payload-user-1-abc123.json",
