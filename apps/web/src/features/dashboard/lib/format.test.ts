@@ -1,27 +1,9 @@
 import { describe, expect, it } from "vitest"
-import {
-  formatCategoryLabel,
-  formatLicenseLabel,
-  renewalUrgency,
-} from "./format"
+import { formatCategoryLabel, renewalUrgency } from "./format"
 
 const TODAY = new Date("2026-06-11T00:00:00.000Z")
 const daysFromToday = (days: number): Date =>
   new Date(TODAY.getTime() + days * 86_400_000)
-
-describe("formatLicenseLabel", () => {
-  it("expands a known state code to its name", () => {
-    expect(formatLicenseLabel({ licenseType: "LCSW", state: "CA" })).toBe(
-      "California — LCSW"
-    )
-  })
-
-  it("passes an unknown state code through unchanged", () => {
-    expect(formatLicenseLabel({ licenseType: "LPC", state: "TX" })).toBe(
-      "TX — LPC"
-    )
-  })
-})
 
 describe("formatCategoryLabel", () => {
   it("title-cases a kebab-case category key", () => {

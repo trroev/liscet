@@ -1,41 +1,46 @@
-export const LICENSE_OPTIONS = [
-  {
-    label: "California — LCSW",
-    licenseType: "LCSW",
-    state: "CA",
-    value: "CA-LCSW",
-  },
-  {
-    label: "Massachusetts — LICSW",
-    licenseType: "LICSW",
-    state: "MA",
-    value: "MA-LICSW",
-  },
-  {
-    label: "Michigan — LMSW-C",
-    licenseType: "LMSW-C",
-    state: "MI",
-    value: "MI-LMSW-C",
-  },
-  {
-    label: "Connecticut — LICSW",
-    licenseType: "LICSW",
-    state: "CT",
-    value: "CT-LICSW",
-  },
-] as const satisfies ReadonlyArray<{
-  label: string
-  licenseType: string
-  state: string
-  value: string
-}>
+import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
+import { RULE_SETS } from "@repo/rules-engine/rule-sets"
+import type {
+  RuleSetLicenseType,
+  RuleSetState,
+} from "@repo/rules-engine/types/RuleSet"
+import { formatLicenseLabel } from "~/lib/license-label"
 
-export type LicenseOption = (typeof LICENSE_OPTIONS)[number]
-export type LicenseOptionValue = LicenseOption["value"]
+export type LicenseOptionValue = RuleSetKey
 
-export const LICENSE_OPTION_VALUES = LICENSE_OPTIONS.map(
-  (option) => option.value
-) as ReadonlyArray<LicenseOptionValue>
+export type LicenseOption = {
+  readonly label: string
+  readonly licenseType: RuleSetLicenseType
+  readonly state: RuleSetState
+  readonly value: LicenseOptionValue
+}
+
+const isRuleSetKey = (key: string): key is LicenseOptionValue =>
+  Object.hasOwn(RULE_SETS, key)
+
+const toLicenseOption = (value: LicenseOptionValue): LicenseOption => {
+  const { licenseType, state } = RULE_SETS[value]
+  return {
+    label: formatLicenseLabel({ licenseType, state }),
+    licenseType,
+    state,
+    value,
+  }
+}
+
+/**
+ * One option per shipped Rule Set, sorted by label. Shipping a Rule Set makes
+ * it selectable at onboarding with no change here.
+ */
+export const LICENSE_OPTIONS: ReadonlyArray<LicenseOption> = Object.keys(
+  RULE_SETS
+)
+  .filter(isRuleSetKey)
+  .map(toLicenseOption)
+  .sort((a, b) => a.label.localeCompare(b.label))
+
+export const LICENSE_OPTION_VALUES: ReadonlyArray<LicenseOptionValue> =
+  LICENSE_OPTIONS.map((option) => option.value)
 
 export const findLicenseOption = (value: string): LicenseOption | undefined =>
   LICENSE_OPTIONS.find((option) => option.value === value)
