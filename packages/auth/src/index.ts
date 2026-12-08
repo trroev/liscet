@@ -1,22 +1,15 @@
+import { db } from "@repo/db/client"
+import { account, session, user, verification } from "@repo/db/schema/auth"
 import { env } from "@repo/env/auth"
-import { env as databaseEnv } from "@repo/env/database"
 import type { BetterAuthOptions } from "better-auth"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
-import { drizzle } from "drizzle-orm/node-postgres"
-import { Pool } from "pg"
-import { account, session, user, verification } from "./schema"
 import { parseSignupAllowlist, signupAllowlist } from "./signup-allowlist"
 
 const schema = { account, session, user, verification }
 
-const createDatabaseAdapter = (): BetterAuthOptions["database"] => {
-  const db = drizzle({
-    client: new Pool({ connectionString: databaseEnv.DATABASE_URL }),
-    schema,
-  })
-  return drizzleAdapter(db, { provider: "pg", schema })
-}
+const createDatabaseAdapter = (): BetterAuthOptions["database"] =>
+  drizzleAdapter(db, { provider: "pg", schema })
 
 export function createAuth(
   extraOptions?: Readonly<Partial<BetterAuthOptions>>
