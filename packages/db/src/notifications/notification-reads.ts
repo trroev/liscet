@@ -36,8 +36,8 @@ export type NotificationType =
 /**
  * Whether a notification was already logged for a Practitioner's License. With
  * `sentForDate` (a `YYYY-MM-DD` calendar date) it matches that day only. The
- * date is cast by Postgres, exactly as Payload's write of the same string is,
- * so the match holds whatever the session timezone.
+ * date is cast by Postgres, exactly as `recordNotification`'s write of the same
+ * string is, so the match holds whatever the session timezone.
  */
 export const notificationLogged = async ({
   db,

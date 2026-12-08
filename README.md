@@ -11,10 +11,10 @@ Domain terms are defined in [`GLOSSARY.md`](./GLOSSARY.md), and architecture dec
 | Concern | Choice |
 |---|---|
 | Framework | Next.js 16 (App Router) |
-| Backend | PayloadCMS 3 (embedded); public pages are MDX via `@next/mdx` |
-| Database | Postgres (local Docker or hosted, e.g. Neon) |
+| Database | Postgres (local Docker or hosted, e.g. Neon) via Drizzle ORM; drizzle-kit migrations |
+| Content | Public pages are MDX via `@next/mdx` |
 | Auth | better-auth |
-| Images | Cloudinary (optional, custom Payload storage adapter) |
+| Files | Vercel Blob (one private store; certificate PDFs and data exports) |
 | Styling | TailwindCSS v4 |
 | Headless UI | Base UI |
 | Forms | TanStack Form |
@@ -23,7 +23,7 @@ Domain terms are defined in [`GLOSSARY.md`](./GLOSSARY.md), and architecture dec
 | Linting / formatting | Biome (via ultracite) |
 | Component workshop | Storybook |
 | Testing | Vitest, Playwright |
-| Hosting | Vercel (single deployment, Payload embedded) |
+| Hosting | Vercel (single deployment) |
 
 ---
 
@@ -47,7 +47,7 @@ pnpm dev                               # first run trusts a local CA (sudo); app
 
 Env loading goes through [dotenvx](https://dotenvx.com) (`--convention=nextjs`). The committed `apps/web/.env.development` ships **working dummy defaults** — a local Postgres URL, dev-only secrets — so a fresh clone runs `pnpm dev` with no env setup. Override anything per-machine in the gitignored `apps/web/.env.development.local` (or `.env.local`); those win over the committed defaults.
 
-The dev-only `PAYLOAD_SECRET` / `BETTER_AUTH_SECRET` are placeholders — **replace them before deploying anywhere real.** For shared or production secrets, put real values in `apps/web/.env.production` (or `.env.development`) and encrypt them in place:
+The dev-only `BETTER_AUTH_SECRET` is a placeholder — **replace it before deploying anywhere real.** For shared or production secrets, put real values in `apps/web/.env.production` (or `.env.development`) and encrypt them in place:
 
 ```sh
 cd apps/web
@@ -66,10 +66,9 @@ Each `@repo/env/<subsystem>` module validates only the keys it owns; see [`packa
 
 `pnpm dev` serves the web app over HTTPS on a stable `.localhost` domain via [portless](https://portless.sh) — a catalogued dev dependency, so `pnpm install` is all the setup required (no global install):
 
-| App           | URL                              |
-| ------------- | -------------------------------- |
-| web           | <https://liscet.localhost>       |
-| Payload admin | <https://liscet.localhost/admin> |
+| App | URL                        |
+| --- | -------------------------- |
+| web | <https://liscet.localhost> |
 
 portless runs a reverse proxy on `:443`. The root `predev` hook starts it automatically; on first run it generates and trusts a local CA (prompts for `sudo` on macOS to bind `:443`) so there are no browser warnings. Requires Node 24+ (already the floor). Storybook stays on plain `http://localhost:6006`.
 
@@ -83,26 +82,23 @@ In bypass mode the app serves on `localhost:3000`; for auth flows there, overrid
 
 ### Database (Postgres)
 
-Payload and Better Auth share one Postgres connection, configured via `DATABASE_URL` in the env files. `docker-compose.yml` ships a local `postgres` service (`:5432`) — start it with `docker compose up -d postgres`. Production deploys point at a managed Postgres (e.g. a Neon database).
+The app and Better Auth share one Postgres connection, configured via `DATABASE_URL` in the env files. `docker-compose.yml` ships a local `postgres` service (`:5432`) — start it with `docker compose up -d postgres`. Production deploys point at a managed Postgres (e.g. a Neon database).
 
 ### Migrations
 
-The model is **auto-push in dev, versioned migrations in production**:
-
-- **Local dev** — Payload auto-pushes its schema on boot; sync the Better Auth tables once with:
-
-  ```sh
-  pnpm dotenvx run -f apps/web/.env.development -- pnpm --filter @repo/db exec drizzle-kit push
-  ```
-
-  The `dotenvx run -f apps/web/.env.development` wrapper is required: `drizzle-kit` invoked standalone doesn't read the app env file the way the Next.js dev server does, so without it `DATABASE_URL` is empty, the command silently no-ops, and sign-in then fails with Postgres `relation "user" does not exist`. (The bare `db:push`/`db:migrate` scripts only work if `DATABASE_URL` is already exported in your shell.)
-- **Production** — `pnpm migrate` applies pending Payload *and* Better Auth migrations. `apps/web/vercel.json` runs it ahead of the build, so a deploy migrates before serving traffic. There `DATABASE_URL` comes from the platform env, so the root dotenvx wrapper finding no local file is fine.
-
-Initial migrations are committed in `packages/payload/src/migrations` and `packages/db/drizzle`. After changing a collection or the auth schema, regenerate and commit:
+drizzle-kit is the only migration system. The migrations live in `packages/db/drizzle`, starting from `0000_baseline.sql`, and the same command applies them everywhere:
 
 ```sh
-pnpm --filter web migrate:create <name>            # Payload (Postgres)
-pnpm --filter @repo/auth db:generate && pnpm --filter @repo/db exec drizzle-kit generate # Better Auth
+pnpm migrate
+```
+
+- **Local dev** — run it after `docker compose up -d postgres`, and again after pulling new migrations. It applies them to the database in `apps/web/.env.development` (the local Docker Postgres by default). Sign-in fails with Postgres `relation "user" does not exist` until it has run.
+- **Production** — `apps/web/vercel.json` runs it ahead of the build, so a deploy migrates before serving traffic.
+
+After changing a table in `packages/db/src/schema`, generate the migration and commit it with the change (see [`packages/db/README.md`](./packages/db/README.md#schema-ownership)):
+
+```sh
+pnpm --filter @repo/db db:generate
 ```
 
 > **Preview deploys run the build command too.** Point each preview at its own database (e.g. a Neon branch) so a preview build never migrates the production schema.
@@ -114,7 +110,7 @@ pnpm --filter @repo/auth db:generate && pnpm --filter @repo/db exec drizzle-kit 
 ```
 liscet/
 ├── apps/
-│   ├── web/                  # Next.js 16 + PayloadCMS — the deployable
+│   ├── web/                  # Next.js 16 — the deployable
 │   ├── storybook/            # Component workshop
 │   └── e2e/                  # Playwright suite driving apps/web
 ├── packages/
@@ -123,7 +119,6 @@ liscet/
 │   ├── db/                   # Drizzle schema, migrations, shared client
 │   ├── env/                  # Per-subsystem env validation
 │   ├── logger/               # Structured logger (pino via LogLayer)
-│   ├── payload/              # Payload collections, hooks, adapters
 │   ├── rules-engine/         # Pure CE-credit evaluation + state rule sets
 │   ├── testing/              # MSW handlers, factories, render helpers
 │   ├── ui/                   # Base UI–wrapped component library
@@ -140,15 +135,15 @@ liscet/
 Per-package READMEs:
 
 - Apps — [`web`](./apps/web/README.md), [`storybook`](./apps/storybook/README.md), [`e2e`](./apps/e2e/README.md)
-- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`db`](./packages/db/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`payload`](./packages/payload/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`testing`](./packages/testing/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
+- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`db`](./packages/db/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`testing`](./packages/testing/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
 - CI — [`tooling/github`](./tooling/github/README.md)
 
 ### Import boundaries
 
 Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biome.json`:
 
-- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,payload,auth,db}`
-- `packages/ui` may not import from `packages/{chrome,payload}` or any app
+- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,auth,db}`
+- `packages/ui` may not import from `packages/chrome` or any app
 - `packages/chrome` may not import from any app
 - `apps/web/src/features/**` may not import via the `~/features/*` alias at all (cross-feature imports are banned, and intra-feature imports must use relative paths) and may not import from `~/app/**`
 
@@ -172,17 +167,14 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 | `pnpm test` | Run test suite |
 | `pnpm coverage` | Run `rules-engine` and `db` tests with coverage |
 | `pnpm boundaries` | `turbo boundaries` — undeclared-dep check |
-| `pnpm generate:types` | Regenerate Payload-generated TS types |
+| `pnpm migrate` | Apply pending Drizzle migrations |
+| `pnpm seed` | Seed the fixture Practitioners (refuses the production database) |
 
 ---
 
 ## Logging
 
 `@repo/logger` is the sanctioned logging primitive; `console.*` is banned by Biome's `noConsole` rule. See [`packages/logger/README.md`](./packages/logger/README.md).
-
-## ISR revalidation
-
-Post pages are statically rendered and revalidated on demand via a Payload `afterChange` hook. See [`packages/payload/README.md`](./packages/payload/README.md#isr-revalidation) for the request shape and retry behavior.
 
 ---
 
@@ -191,11 +183,10 @@ Post pages are statically rendered and revalidated on demand via a Payload `afte
 `.github/workflows/ci.yml` runs on every PR and on pushes to `main`. The composite actions in `tooling/github/ci/` enforce:
 
 - Clean lockfile (`pnpm install --frozen-lockfile`)
-- Fresh Payload types (`payload generate:types` + `git diff --exit-code`)
-- Lint, type-check, tests, and a successful build
+- Lint, type-check, tests (including a check that every schema change has a migration), and a successful build
 - Codecov upload for `packages/rules-engine` and `packages/db` only, with an 80% patch coverage gate (configured in `codecov.yml`)
 
-`SKIP_ENV_VALIDATION=true` is set for the steps that touch the Payload config so they don't require real credentials. See [`tooling/github/README.md`](./tooling/github/README.md) for per-action detail.
+`SKIP_ENV_VALIDATION` is set for the type-check and E2E steps so they don't require real credentials. See [`tooling/github/README.md`](./tooling/github/README.md) for per-action detail.
 
 ### Remote caching (optional)
 
@@ -214,7 +205,7 @@ To enable it:
 
 ## Deployment
 
-The app deploys as a single Vercel project. Payload's embedded architecture means no separate server process.
+The app deploys as a single Vercel project.
 
 ```sh
 turbo run build --filter=web

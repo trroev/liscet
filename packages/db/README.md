@@ -1,8 +1,7 @@
 # `@repo/db`
 
-Drizzle schema, migrations and the shared Postgres client. Payload is being
-replaced by Drizzle in phases (#159); this package is where the replacement
-lands.
+Drizzle schema, migrations and the shared Postgres client, plus every read and
+write the app makes against them.
 
 **Layer position:** mid. Imports from foundation packages only (`@repo/env`,
 `@repo/logger`) and the pure `@repo/rules-engine`.
@@ -28,8 +27,8 @@ client, a PGlite test database or a transaction. `forPractitioner` scopes every
 query by Practitioner id, including credits and certificates looked up by a
 caller-supplied id: another Practitioner's rows come back empty or
 `not-found`. The notification reads are the one deliberate cross-Practitioner
-path. Payload `hasMany` text fields (`subjectCategories`, `creditedCategories`)
-live in the `*_texts` side tables and are flattened back into arrays here.
+path. The category lists (`subjectCategories`, `creditedCategories`) live in
+the `*_texts` side tables and are flattened back into arrays here.
 
 ## Writes and credit evaluation
 
@@ -56,18 +55,22 @@ columns, so nothing cascades on its own.
 
 ## Schema ownership
 
-- **BetterAuth tables** (`src/schema/auth.ts`) are owned here. drizzle-kit
-  generates their migrations into `drizzle/`, and `pnpm migrate` applies them.
-  Regenerate the schema from BetterAuth's options with
-  `pnpm --filter @repo/auth db:generate`, then
-  `pnpm --filter @repo/db exec drizzle-kit generate`.
+drizzle-kit is the only migration system. It owns every table in
+`src/schema`, and `drizzle/0000_baseline.sql` creates the whole schema from an
+empty database. Change a table in `src/schema`, run
+`pnpm --filter @repo/db db:generate`, and commit the new migration with it;
+`pnpm migrate` applies pending migrations (the Vercel build runs it before
+`next build`). `src/schema/migrations.test.ts` fails when the schema has
+changes no migration covers.
+
+- **BetterAuth tables** (`src/schema/auth.ts`). Regenerate them from
+  BetterAuth's options with `pnpm --filter @repo/auth db:generate`, then
+  generate the migration as above.
 - **Domain tables** (`src/schema/domain.ts`: `users`, `licenses`, `courses`,
-  `course_credits`, `notification_log`, `media` and the `*_texts` side tables)
-  were introspected from Payload's migrations and are **still migrated by
-  Payload**. drizzle-kit ignores them: `drizzle.config.ts` points `schema` at
-  the auth file only and `tablesFilter` at the auth tables. If a Payload
-  collection changes, update `domain.ts` by hand to match. `numeric` columns
-  are read as numbers, as Payload's adapter returns them.
+  `course_credits`, `notification_log`, `media` and the `*_texts` side
+  tables). Their shape was introspected from the previous schema and is
+  reshaped by ordinary migrations in phase 6 of #159. `numeric` columns are
+  read as numbers.
 
 ## Testing
 

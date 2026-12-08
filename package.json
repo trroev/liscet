@@ -15,7 +15,6 @@
     "email:preview": "pnpm --filter @repo/emails email:preview",
     "format": "pnpm exec biome format",
     "format:fix": "pnpm exec biome format --write",
-    "generate:types": "turbo run generate:types",
     "preinstall": "only-allow pnpm",
     "lint": "pnpm exec ultracite check",
     "lint:fix": "pnpm exec ultracite fix",
@@ -30,7 +29,7 @@
     "*.{ts,tsx,json}": "pnpm exec biome check --write --no-errors-on-unmatched"
   },
   "dependencies": {
-    "@dotenvx/dotenvx": "^1.39.0"
+    "@dotenvx/dotenvx": "catalog:"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

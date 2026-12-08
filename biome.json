@@ -6,13 +6,7 @@
     "ultracite/biome/next"
   ],
   "files": {
-    "includes": [
-      "!**/payload-types.ts",
-      "!**/importMap.js",
-      "!**/app/(payload)",
-      "!**/migrations",
-      "!packages/db/drizzle"
-    ]
+    "includes": ["!packages/db/drizzle"]
   },
   "javascript": {
     "formatter": {
@@ -66,7 +60,6 @@
         "**/*.config.cjs",
         "apps/e2e/global-setup.ts",
         "apps/e2e/global-teardown.ts",
-        "apps/e2e/payload-config.ts",
         "packages/emails/src/**/*.tsx"
       ],
       "linter": {
@@ -84,8 +77,6 @@
         "packages/ui/src/utils/*/index.ts",
         "packages/chrome/src/components/*/index.ts",
         "packages/chrome/src/utils/*/index.ts",
-        "packages/payload/src/components/*/index.ts",
-        "packages/payload/src/evaluation/index.ts",
         "packages/testing/src/render/index.tsx",
         "packages/testing/src/msw/index.ts",
         "packages/logger/src/index.ts",
@@ -118,7 +109,6 @@
         "packages/db/**",
         "packages/db-seed/**",
         "packages/emails/**",
-        "packages/payload/src/components/**",
         "apps/web/src/components/**",
         "apps/web/src/features/*/components/**"
       ],
@@ -155,14 +145,12 @@
                       "@repo/ui/**",
                       "@repo/chrome",
                       "@repo/chrome/**",
-                      "@repo/payload",
-                      "@repo/payload/**",
                       "@repo/auth",
                       "@repo/auth/**",
                       "@repo/db",
                       "@repo/db/**"
                     ],
-                    "message": "Foundation packages (utils, env, logger) must not import from higher layers (ui, chrome, payload, auth, db). Move shared code down the stack instead."
+                    "message": "Foundation packages (utils, env, logger) must not import from higher layers (ui, chrome, auth, db). Move shared code down the stack instead."
                   }
                 ]
               }
@@ -181,14 +169,8 @@
               "options": {
                 "patterns": [
                   {
-                    "group": [
-                      "@repo/chrome",
-                      "@repo/chrome/**",
-                      "@repo/payload",
-                      "@repo/payload/**",
-                      "**/apps/**"
-                    ],
-                    "message": "@repo/ui must not depend on @repo/chrome, @repo/payload, or any app. UI primitives are the lowest visual layer."
+                    "group": ["@repo/chrome", "@repo/chrome/**", "**/apps/**"],
+                    "message": "@repo/ui must not depend on @repo/chrome or any app. UI primitives are the lowest visual layer."
                   }
                 ]
               }
@@ -278,7 +260,6 @@
                 "patterns": [
                   {
                     "group": [
-                      "@payloadcms/*",
                       "next",
                       "next/**",
                       "react",
@@ -289,14 +270,12 @@
                       "@repo/ui/**",
                       "@repo/chrome",
                       "@repo/chrome/**",
-                      "@repo/payload",
-                      "@repo/payload/**",
                       "@repo/auth",
                       "@repo/auth/**",
                       "@repo/db",
                       "@repo/db/**"
                     ],
-                    "message": "@repo/rules-engine is pure TypeScript — no Payload, no Next, no React, no UI/chrome/payload/auth/db workspace packages. Only @repo/{utils,env,logger} foundation packages may be imported."
+                    "message": "@repo/rules-engine is pure TypeScript — no Next, no React, no UI/chrome/auth/db workspace packages. Only @repo/{utils,env,logger} foundation packages may be imported."
                   }
                 ]
               }

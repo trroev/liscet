@@ -1,8 +1,8 @@
 # `web`
 
-The Next.js 16 + PayloadCMS 3 application — the single deployable in this
-monorepo. Payload is embedded (no separate server process) and exposes its
-admin UI at `/admin`. Pages live under `src/app/`, feature modules under
+The Next.js 16 application — the single deployable in this monorepo. Data
+access goes through [`@repo/db`](../../packages/db/README.md) (Drizzle over
+Postgres). Pages live under `src/app/`, feature modules under
 `src/features/`, and shared chrome / UI come from
 [`@repo/chrome`](../../packages/chrome/README.md) and
 [`@repo/ui`](../../packages/ui/README.md).
@@ -16,8 +16,8 @@ From the repo root:
 
 ```sh
 pnpm install
-docker compose up -d                   # local MongoDB on :27017
-pnpm dev                               # this app on :3000, admin at /admin
+docker compose up -d postgres          # local Postgres on :5432
+pnpm dev                               # this app at https://liscet.localhost
 ```
 
 Or from this directory:
@@ -31,21 +31,19 @@ pnpm dev
 | Script | Description |
 |---|---|
 | `pnpm dev` | Next.js dev server with Turbopack |
-| `pnpm build` | Production build (Next + Payload bundled together) |
+| `pnpm build` | Production build |
 | `pnpm start` | Run the production build |
 | `pnpm typecheck` | `next typegen` then `tsc --noEmit` |
-| `pnpm generate:types` | Regenerate `packages/payload/src/types/payload-types.ts` (commit the result) |
-| `pnpm generate:importmap` | Regenerate Payload admin import map |
 | `pnpm test` | Vitest |
+| `pnpm seed` | Seed the fixture Practitioners. Refuses the production database, and needs `DOTENV_PRIVATE_KEY_PRODUCTION` (in `.env.keys` or the environment) to prove the target is not production |
+| `pnpm rules:reevaluate` | Re-credit every License on a Rule Set after a version bump |
 
 `pnpm with-env <cmd>` is the shared wrapper for `dotenvx run
---convention=nextjs --`. The `postinstall` hook runs `generate:types` and
-`generate:importmap` automatically when `.env.keys` is present and `$CI` is
-unset.
+--convention=nextjs --`.
 
 ## Layout
 
-- `src/app/` — App Router routes, layouts, and the Payload admin mount.
+- `src/app/` — App Router routes and layouts.
 - `src/features/<name>/` — Self-contained feature modules. Cross-feature
   imports are banned by Biome's `noRestrictedImports`; intra-feature imports
   use relative paths only.
@@ -55,5 +53,4 @@ unset.
 ## Deployment
 
 This app deploys as a single Vercel project; see
-[`vercel.json`](./vercel.json) and the root README's "Deployment" section. The
-embedded-Payload architecture means no separate server.
+[`vercel.json`](./vercel.json) and the root README's "Deployment" section.

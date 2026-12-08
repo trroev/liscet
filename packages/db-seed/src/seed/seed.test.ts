@@ -17,6 +17,14 @@ import {
 import { seed } from "./index"
 
 const PRODUCTION_ABORT_PATTERN = /must not run in production/iu
+const PRODUCTION_DATABASE_PATTERN = /production database/iu
+
+const PRODUCTION_DATABASE_URL = "postgres://owner:secret@db.example.com/liscet"
+
+const localTarget = {
+  databaseUrl: "postgres://postgres:postgres@localhost:5432/liscet",
+  productionDatabaseUrl: PRODUCTION_DATABASE_URL,
+}
 
 const COURSE_COUNT = SEED_PRACTITIONERS.reduce(
   (sum, practitioner) => sum + practitioner.courses.length,
@@ -57,9 +65,25 @@ describe("seed", () => {
     vi.stubEnv("NODE_ENV", "production")
     const auth = buildAuth(testDatabase.db)
 
-    await expect(seed({ auth, db: testDatabase.db })).rejects.toThrow(
-      PRODUCTION_ABORT_PATTERN
-    )
+    await expect(
+      seed({ auth, db: testDatabase.db, target: localTarget })
+    ).rejects.toThrow(PRODUCTION_ABORT_PATTERN)
+    expect(auth.api.signUpEmail).not.toHaveBeenCalled()
+  })
+
+  it("refuses the production database before signing anyone up", async () => {
+    const auth = buildAuth(testDatabase.db)
+
+    await expect(
+      seed({
+        auth,
+        db: testDatabase.db,
+        target: {
+          databaseUrl: PRODUCTION_DATABASE_URL,
+          productionDatabaseUrl: PRODUCTION_DATABASE_URL,
+        },
+      })
+    ).rejects.toThrow(PRODUCTION_DATABASE_PATTERN)
     expect(auth.api.signUpEmail).not.toHaveBeenCalled()
   })
 
@@ -67,7 +91,7 @@ describe("seed", () => {
     const { db } = testDatabase
     const auth = buildAuth(db)
 
-    const first = await seed({ auth, db })
+    const first = await seed({ auth, db, target: localTarget })
 
     expect(first).toEqual({
       coursesCreated: COURSE_COUNT,
@@ -94,7 +118,7 @@ describe("seed", () => {
     ])
 
     vi.mocked(auth.api.signUpEmail).mockClear()
-    const second = await seed({ auth, db })
+    const second = await seed({ auth, db, target: localTarget })
 
     expect(second).toEqual({
       coursesCreated: 0,

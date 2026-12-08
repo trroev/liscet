@@ -86,16 +86,6 @@ const buildAdminUri = ({ baseUri }: { readonly baseUri: string }): string => {
   return url.toString()
 }
 
-const markPayloadMigrating = (): void => {
-  // The schema is provisioned by migrations, so any Payload connection in this
-  // process (notably the `globalSetup` seed's `getPayload`) must skip the
-  // Postgres adapter's dev-mode schema `push`: that sync only knows Payload's
-  // tables and would drop the Better Auth (Drizzle) tables the migrations
-  // created. `PAYLOAD_MIGRATING` is the adapter's signal for "migrations own
-  // the schema".
-  process.env.PAYLOAD_MIGRATING = "true"
-}
-
 /**
  * Resolve (and on first call, initialise) the per-run database.
  *
@@ -111,7 +101,6 @@ export const getOrInitTestEnv = (): InitTestEnv => {
   const existingUri = process.env[TEST_ENV_KEYS.dbUri]
   const existingAdminUri = process.env[TEST_ENV_KEYS.adminUri]
   if (existingDbName && existingUri && existingAdminUri) {
-    markPayloadMigrating()
     return {
       dbName: existingDbName,
       dbUri: existingUri,
@@ -137,7 +126,6 @@ export const getOrInitTestEnv = (): InitTestEnv => {
   process.env[TEST_ENV_KEYS.dbUri] = dbUri
   process.env[TEST_ENV_KEYS.adminUri] = adminUri
   process.env[TEST_ENV_KEYS.baseUrl] = baseUrl
-  markPayloadMigrating()
 
   return { dbName, dbUri, adminUri, baseUrl, isInitialRun: true }
 }

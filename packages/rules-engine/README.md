@@ -6,7 +6,7 @@ Decides how much continuing-education credit a **Course** earns toward a **Licen
 
 **Typed config plus one shared evaluator.** Each **Rule Set** is a TypeScript object of type `RuleSet` (`src/types/RuleSet`) that describes its **Requirements** as data: total CE Hours, **Category Minimums**, format constraints, approving-body caps, **Special Requirements** and the **Carry-over** limit. The evaluators interpret every Rule Set the same way. Nothing here is state-specific code.
 
-**Pure.** The package has no Payload, Next.js, database or network imports. Every function is synchronous and deterministic: wall-clock values (`evaluatedAt`, `today`) are passed in. That makes it independently testable, and it is the only package gated on coverage (ADR 0003).
+**Pure.** The package has no Next.js, database or network imports. Every function is synchronous and deterministic: wall-clock values (`evaluatedAt`, `today`) are passed in. That makes it independently testable, and it is the only package gated on coverage (ADR 0003).
 
 **Constrain the shape.** The `RuleSet` type is deliberately not a DSL. When a state needs something the type can't express, extend the type on purpose, with a new field and tests, and never squeeze the requirement into an existing field. Closed unions (`SubjectCategory`, `ApprovingBody`, `CourseFormat`) are part of that: a new value is an edit to the type, never a free-form string.
 

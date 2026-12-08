@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@remixicon/react": "catalog:",
-    "@repo/payload": "workspace:*",
     "@repo/ui": "workspace:*",
     "@repo/utils": "workspace:*",
     "schema-dts": "catalog:",
@@ -34,7 +33,6 @@
     "jest-axe": "catalog:",
     "jsdom": "catalog:",
     "next": "catalog:",
-    "payload": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "typescript": "catalog:",

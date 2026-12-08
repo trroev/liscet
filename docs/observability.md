@@ -11,7 +11,7 @@ The app is instrumented with two tools: **Sentry** for error tracking and error-
 - Source maps upload only in CI: `next.config.ts` sets `silent: !process.env.CI`, and the upload requires `SENTRY_AUTH_TOKEN` / `SENTRY_ORG` / `SENTRY_PROJECT`, which are present in CI and absent in dev.
 - **Events are tunnelled through the app.** `next.config.ts` sets `tunnelRoute: true`, so the browser SDK posts errors and replays to a same-origin route that Sentry generates at random on each build and proxies on to Sentry ingest. Content blockers block `*.ingest.sentry.io` directly, which would otherwise drop every event from a Practitioner running one.
 - **Session Replay is error-only.** `apps/web/src/instrumentation-client.ts` registers `replayIntegration()` with `replaysSessionSampleRate: 0` and `replaysOnErrorSampleRate: 1`: no session is recorded up front, but when an error is captured Sentry uploads the buffered replay of what led up to it. Masking is privacy-first (`maskAllText`, `maskAllInputs`, `blockAllMedia`), so rendered text and input values (certificate filenames included) are masked. Page and request URLs are still recorded, so keep identifiers and filenames out of URLs. Replay runs for every visitor, signed in or not.
-- `~/components/SentryUser` calls `setUser({ id })` from the better-auth session. **Follow-up:** once the `users` collection mirror is live, switch this to `setUser({ id: practitionerId })` and add `setContext('license', { state, licenseType })` in every server action and Payload hook.
+- `~/components/SentryUser` calls `setUser({ id })` from the better-auth session. **Follow-up:** switch this to `setUser({ id: practitionerId })` and add `setContext('license', { state, licenseType })` in every server action.
 
 ### Environment
 

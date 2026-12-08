@@ -66,7 +66,7 @@ describe("resolveHeaderAuth", () => {
     expect(warn).not.toHaveBeenCalled()
   })
 
-  it("stays signed-in with a null avatar and warns when no Payload user resolves", async () => {
+  it("stays signed-in with a null avatar and warns when no Practitioner resolves", async () => {
     stubViewer(
       { email: "grace@example.com", id: "ba-2", name: "Grace Hopper" },
       null

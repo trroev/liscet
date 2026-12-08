@@ -32,12 +32,6 @@
       "semanticCommitType": "build"
     },
     {
-      "description": "Payload core + all plugins move in lockstep and can regenerate the committed payload-types (git diff gate) or require a migration. Always human-reviewed.",
-      "matchPackageNames": ["payload", "@payloadcms/**"],
-      "groupName": "payload",
-      "automerge": false
-    },
-    {
       "description": "Drizzle/pg touch the DB schema and can require a migration. Always human-reviewed.",
       "matchPackageNames": ["drizzle-orm", "drizzle-kit", "pg", "@types/pg"],
       "groupName": "db",

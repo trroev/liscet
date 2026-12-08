@@ -1,7 +1,7 @@
 import * as Sentry from "@sentry/nextjs"
 
 export function captureException(exception: unknown): string {
-  // Under `payload run` (raw Node ESM, not the Next runtime) the Sentry SDK is
+  // Under a plain `tsx` script (raw Node ESM, not the Next runtime) the SDK is
   // never initialized, so its methods are absent. Telemetry is fire-and-forget:
   // no-op rather than crash the operation being instrumented.
   if (typeof Sentry.captureException !== "function") {
@@ -17,7 +17,7 @@ type LicenseContext = {
 
 type ScopeSentryArgs = {
   /**
-   * Canonical practitioner (Payload `users`) id. `null` clears the user; omit
+   * Canonical Practitioner (`users` row) id. `null` clears the user; omit
    * the key to leave the current user untouched.
    */
   readonly practitionerId?: string | null
@@ -30,8 +30,8 @@ type ScopeSentryArgs = {
 
 /**
  * The single helper for attaching practitioner identity and license context to
- * Sentry. Shared by the client `SentryUser`, the server-action wrapper, and the
- * Payload hooks so identity/context resolution is never inlined per call site.
+ * Sentry. Shared by the client `SentryUser` and the server-action wrapper so
+ * identity/context resolution is never inlined per call site.
  * Sets only the keys provided, so a caller can scope the user, the license, or
  * both.
  */

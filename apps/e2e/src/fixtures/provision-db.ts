@@ -37,8 +37,8 @@ const createPostgresDatabase = async ({
 }
 
 /**
- * Apply Payload + Better Auth (Drizzle) migrations to the per-run database by
- * reusing the production migration orchestrator rather than re-implementing it.
+ * Apply the Drizzle migrations to the per-run database by reusing the
+ * production migration orchestrator rather than re-implementing it.
  * Running the real workflow means the e2e suite also validates that migrations
  * cleanly build a fresh Postgres schema.
  */
