@@ -27,31 +27,33 @@ const safe =
   }
 
 export const auth = createAuth({
-  trustedOrigins: ["https://liscet.localhost", "https://*.liscet.localhost"],
-  databaseHooks: {
-    user: {
-      create: {
-        after: safe((user) =>
-          linkPractitioner({
-            betterAuthId: user.id,
-            db,
-            profile: buildPractitionerSyncData({ user }),
-          })
-        ),
-      },
-      update: {
-        after: safe((user) =>
-          updatePractitioner({
-            betterAuthId: user.id,
-            db,
-            profile: buildPractitionerSyncData({ user }),
-          })
-        ),
-      },
-      delete: {
-        after: safe((user) =>
-          deletePractitioner({ betterAuthId: user.id, db })
-        ),
+  options: {
+    trustedOrigins: ["https://liscet.localhost", "https://*.liscet.localhost"],
+    databaseHooks: {
+      user: {
+        create: {
+          after: safe((user) =>
+            linkPractitioner({
+              betterAuthId: user.id,
+              db,
+              profile: buildPractitionerSyncData({ user }),
+            })
+          ),
+        },
+        update: {
+          after: safe((user) =>
+            updatePractitioner({
+              betterAuthId: user.id,
+              db,
+              profile: buildPractitionerSyncData({ user }),
+            })
+          ),
+        },
+        delete: {
+          after: safe((user) =>
+            deletePractitioner({ betterAuthId: user.id, db })
+          ),
+        },
       },
     },
   },

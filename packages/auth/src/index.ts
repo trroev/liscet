@@ -11,9 +11,21 @@ const schema = { account, session, user, verification }
 const createDatabaseAdapter = (): BetterAuthOptions["database"] =>
   drizzleAdapter(db, { provider: "pg", schema })
 
-export function createAuth(
-  extraOptions?: Readonly<Partial<BetterAuthOptions>>
-) {
+type CreateAuthInput = {
+  /** BetterAuth options layered over the shared defaults. */
+  readonly options?: Readonly<Partial<BetterAuthOptions>>
+  /**
+   * Emails allowed to sign up on top of `SIGNUP_ALLOWLIST`. Only for a
+   * CLI-local instance such as the seed; the app's instance must not widen
+   * the allowlist.
+   */
+  readonly additionalSignupEmails?: ReadonlyArray<string>
+}
+
+export function createAuth({
+  options,
+  additionalSignupEmails = [],
+}: CreateAuthInput = {}) {
   return betterAuth({
     database: createDatabaseAdapter(),
     secret: env.BETTER_AUTH_SECRET,
@@ -27,12 +39,15 @@ export function createAuth(
       },
     },
     account: { accountLinking: { enabled: true } },
-    ...extraOptions,
+    ...options,
     plugins: [
       signupAllowlist({
-        allowlist: parseSignupAllowlist(env.SIGNUP_ALLOWLIST),
+        allowlist: [
+          ...parseSignupAllowlist(env.SIGNUP_ALLOWLIST),
+          ...additionalSignupEmails,
+        ],
       }),
-      ...(extraOptions?.plugins ?? []),
+      ...(options?.plugins ?? []),
     ],
   })
 }

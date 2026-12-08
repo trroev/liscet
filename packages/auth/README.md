@@ -13,7 +13,7 @@ Consumed by `apps/web` and `@repo/testing` (for `renderWithProviders`).
 
 | Subpath | Owns |
 |---|---|
-| `@repo/auth` | `createAuth(extraOptions?)`, the shared `auth` singleton, `Session` / `User` types |
+| `@repo/auth` | `createAuth({ options?, additionalSignupEmails? })`, the shared `auth` singleton, `Session` / `User` types |
 | `@repo/auth/client` | `authClient` (`signIn.email`, `signIn.social`, `signUp.email`), `AuthResult<T>` |
 | `@repo/auth/errors` | `friendlyAuthMessage`, `friendlyOAuthErrorMessage`, `GENERIC_AUTH_ERROR_MESSAGE` |
 | `@repo/auth/session` | `<SessionProvider>` (client), `useSession()` |
@@ -57,6 +57,8 @@ import { SessionProvider } from "@repo/auth/session"
   `SIGNUP_NOT_ALLOWED`. It covers email/password sign-up and a first Google
   sign-in, which comes back as `?error=signup_not_allowed`. Existing users
   are never re-checked. A missing or blank list closes sign-up to everyone.
+  `additionalSignupEmails` widens the list for one instance; only the seed
+  script uses it, for its fixture Practitioners.
 - Google is the only social provider. `account.accountLinking` is enabled
   **without** `trustedProviders`: better-auth links an OAuth account to an
   existing email/password user only when the provider reports a **verified**
