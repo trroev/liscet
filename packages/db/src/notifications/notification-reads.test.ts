@@ -8,6 +8,7 @@ import {
   activeLicensesWithPractitioner,
   notificationLogged,
 } from "./notification-reads"
+import { recordNotification } from "./record-notification"
 
 describe("notification reads", () => {
   let testDatabase: TestDatabaseHandle
@@ -119,6 +120,34 @@ describe("notification reads", () => {
         notificationType: "category-shortfall",
         practitionerId: practitioner.id,
       } as const
+      expect(
+        await notificationLogged({ ...base, sentForDate: "2026-12-01" })
+      ).toBe(true)
+      expect(
+        await notificationLogged({ ...base, sentForDate: "2026-12-02" })
+      ).toBe(false)
+    })
+
+    it("matches a notification recorded for the same calendar day", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const license = await insertLicense({
+        db,
+        values: { practitionerId: practitioner.id },
+      })
+      const base = {
+        db,
+        licenseId: license.id,
+        notificationType: "category-shortfall",
+        practitionerId: practitioner.id,
+      } as const
+
+      await recordNotification({
+        ...base,
+        sentAt: new Date("2026-12-02T03:00:00.000Z"),
+        sentForDate: "2026-12-01",
+      })
+
       expect(
         await notificationLogged({ ...base, sentForDate: "2026-12-01" })
       ).toBe(true)

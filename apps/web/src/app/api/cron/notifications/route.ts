@@ -1,9 +1,7 @@
 import { env } from "@repo/env/app"
 import { createLogger } from "@repo/logger"
 import { captureException } from "@sentry/nextjs"
-import { getPayload } from "payload"
 import { dispatchRenewalNotifications } from "~/features/notifications/dispatch"
-import config from "~/payload.config"
 
 const log = createLogger({ name: "cron.notifications" })
 
@@ -13,11 +11,7 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   try {
-    const payload = await getPayload({ config })
-    const summary = await dispatchRenewalNotifications({
-      now: new Date(),
-      payload,
-    })
+    const summary = await dispatchRenewalNotifications({ now: new Date() })
 
     log.withMetadata(summary).info("renewal notification dispatch complete")
 

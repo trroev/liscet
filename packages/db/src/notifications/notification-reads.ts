@@ -30,7 +30,7 @@ export const activeLicensesWithPractitioner = ({
     with: { practitioner: true },
   })
 
-type NotificationType =
+export type NotificationType =
   (typeof notificationLog.$inferSelect)["notificationType"]
 
 /**

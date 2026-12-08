@@ -1,7 +1,6 @@
 import type { LicenseWithPractitioner } from "@repo/db/notifications"
 import type { Practitioner } from "@repo/db/types/Practitioner"
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
-import type { Payload } from "payload"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { dispatchRenewalNotifications } from "./dispatch"
 
@@ -9,12 +8,14 @@ const {
   activeLicensesWithPractitioner,
   captureException,
   notificationLogged,
+  recordNotification,
   sendEmail,
   summarizeLicenseFromRows,
 } = vi.hoisted(() => ({
   activeLicensesWithPractitioner: vi.fn(),
   captureException: vi.fn(),
   notificationLogged: vi.fn(),
+  recordNotification: vi.fn(),
   sendEmail: vi.fn(),
   summarizeLicenseFromRows: vi.fn(),
 }))
@@ -46,6 +47,7 @@ vi.mock("@repo/db/evaluation", () => ({ summarizeLicenseFromRows }))
 vi.mock("@repo/db/notifications", () => ({
   activeLicensesWithPractitioner,
   notificationLogged,
+  recordNotification,
 }))
 
 vi.mock("@repo/db/practitioner", () => ({
@@ -127,18 +129,15 @@ type Logged = (notificationType: string) => boolean
 
 /**
  * Serves `pages` of Active Licenses by offset and answers the idempotency
- * lookup with `isLogged`, keyed by notification type. Returns the Payload stub
- * that receives the log writes.
+ * lookup with `isLogged`, keyed by notification type.
  */
 const setup = ({
-  create = vi.fn(),
   isLogged = () => false,
   pages,
 }: {
-  create?: ReturnType<typeof vi.fn>
   isLogged?: Logged
   pages: ReadonlyArray<ReadonlyArray<LicenseWithPractitioner>>
-}): Payload => {
+}): void => {
   activeLicensesWithPractitioner.mockImplementation(
     ({ offset }: { offset: number }) =>
       Promise.resolve(pages[offset / PAGE_SIZE] ?? [])
@@ -147,7 +146,6 @@ const setup = ({
     ({ notificationType }: { notificationType: string }) =>
       Promise.resolve(isLogged(notificationType))
   )
-  return { create } as unknown as Payload
 }
 
 /** Renewal reminders report as already sent, isolating the shortfall warning. */
@@ -166,6 +164,7 @@ describe("dispatchRenewalNotifications", () => {
   beforeEach(() => {
     activeLicensesWithPractitioner.mockReset()
     notificationLogged.mockReset()
+    recordNotification.mockReset()
     captureException.mockReset()
     sendEmail.mockReset()
     sendEmail.mockResolvedValue({ data: { id: "email-default" }, error: null })
@@ -174,53 +173,47 @@ describe("dispatchRenewalNotifications", () => {
   })
 
   it("sends and logs a due reminder that has not been sent", async () => {
-    const create = vi.fn()
-    const payload = setup({ create, pages: [[license()]] })
+    setup({ pages: [[license()]] })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 1, skipped: 2 })
     expect(sendEmail).toHaveBeenCalledOnce()
-    expect(create).toHaveBeenCalledWith(
+    expect(recordNotification).toHaveBeenCalledWith(
       expect.objectContaining({
-        collection: "notification-log",
-        data: expect.objectContaining({
-          license: "lic-1",
-          notificationType: "renewal-90d",
-          practitioner: "user-1",
-        }),
+        licenseId: "lic-1",
+        notificationType: "renewal-90d",
+        practitionerId: "user-1",
       })
     )
   })
 
   it("skips a reminder already recorded in the log", async () => {
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: () => true,
       pages: [[license()]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(recordNotification).not.toHaveBeenCalled()
   })
 
   it("skips a license outside every reminder window", async () => {
-    const payload = setup({
+    setup({
       pages: [[license({ expiresAt: EXPIRES_IN_200D })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
   })
 
   it("skips a soft-deleted practitioner", async () => {
-    const payload = setup({
+    setup({
       pages: [
         [
           license({
@@ -232,7 +225,7 @@ describe("dispatchRenewalNotifications", () => {
       ],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
@@ -242,11 +235,11 @@ describe("dispatchRenewalNotifications", () => {
     const fullPage = Array.from({ length: PAGE_SIZE }, (_, index) =>
       license({ id: `lic-${index}` })
     )
-    const payload = setup({
+    setup({
       pages: [fullPage, [license({ id: "lic-last" })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({
       failed: 0,
@@ -262,11 +255,11 @@ describe("dispatchRenewalNotifications", () => {
       .mockRejectedValueOnce(new Error("resend down"))
       .mockResolvedValueOnce({ data: { id: "email-2" }, error: null })
 
-    const payload = setup({
+    setup({
       pages: [[license({ id: "lic-1" }), license({ id: "lic-2" })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 1, scanned: 2, sent: 1, skipped: 4 })
     expect(captureException).toHaveBeenCalledOnce()
@@ -277,13 +270,12 @@ describe("dispatchRenewalNotifications", () => {
       data: null,
       error: { message: "API key is invalid", name: "validation_error" },
     })
-    const create = vi.fn()
-    const payload = setup({ create, pages: [[license()]] })
+    setup({ pages: [[license()]] })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 1, scanned: 1, sent: 0, skipped: 2 })
-    expect(create).not.toHaveBeenCalled()
+    expect(recordNotification).not.toHaveBeenCalled()
     expect(captureException).toHaveBeenCalledOnce()
   })
 
@@ -294,14 +286,12 @@ describe("dispatchRenewalNotifications", () => {
         { category: "general", credited: 20, required: 20 },
       ])
     )
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: onlyShortfallUnlogged(),
       pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 1, skipped: 2 })
     expect(sendEmail).toHaveBeenCalledOnce()
@@ -311,14 +301,11 @@ describe("dispatchRenewalNotifications", () => {
         sentForDate: "2026-06-15",
       })
     )
-    expect(create).toHaveBeenCalledWith(
+    expect(recordNotification).toHaveBeenCalledWith(
       expect.objectContaining({
-        collection: "notification-log",
-        data: expect.objectContaining({
-          license: "lic-1",
-          notificationType: "category-shortfall",
-          practitioner: "user-1",
-        }),
+        licenseId: "lic-1",
+        notificationType: "category-shortfall",
+        practitionerId: "user-1",
       })
     )
   })
@@ -327,48 +314,44 @@ describe("dispatchRenewalNotifications", () => {
     summarizeLicenseFromRows.mockReturnValue(
       summaryWith([{ category: "general", credited: 20, required: 20 }])
     )
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: onlyShortfallUnlogged(),
       pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(recordNotification).not.toHaveBeenCalled()
   })
 
   it("does not repeat a shortfall already logged for the day", async () => {
     summarizeLicenseFromRows.mockReturnValue(
       summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }])
     )
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: onlyShortfallUnlogged(true),
       pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(recordNotification).not.toHaveBeenCalled()
   })
 
   it("does not send a shortfall outside the 60-day window", async () => {
     summarizeLicenseFromRows.mockReturnValue(
       summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }])
     )
-    const payload = setup({
+    setup({
       isLogged: onlyShortfallUnlogged(),
       pages: [[license({ expiresAt: EXPIRES_IN_90D })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
@@ -377,21 +360,19 @@ describe("dispatchRenewalNotifications", () => {
 
   it("skips the shortfall when no rule set ships for the license", async () => {
     summarizeLicenseFromRows.mockReturnValue(null)
-    const payload = setup({
+    setup({
       isLogged: onlyShortfallUnlogged(),
       pages: [[license({ expiresAt: EXPIRES_IN_45D })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
   })
 
   it("sends and logs a CO telehealth reminder for a registered license in a window", async () => {
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: coTelehealth(),
       pages: [
         [
@@ -404,26 +385,21 @@ describe("dispatchRenewalNotifications", () => {
       ],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 1, skipped: 2 })
     expect(sendEmail).toHaveBeenCalledOnce()
-    expect(create).toHaveBeenCalledWith(
+    expect(recordNotification).toHaveBeenCalledWith(
       expect.objectContaining({
-        collection: "notification-log",
-        data: expect.objectContaining({
-          license: "lic-1",
-          notificationType: "co-telehealth-90d",
-          practitioner: "user-1",
-        }),
+        licenseId: "lic-1",
+        notificationType: "co-telehealth-90d",
+        practitionerId: "user-1",
       })
     )
   })
 
   it("sends the CO reminder independently of an already-sent renewal reminder", async () => {
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: coTelehealth({ renewalLogged: false }),
       pages: [
         [
@@ -435,28 +411,20 @@ describe("dispatchRenewalNotifications", () => {
       ],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 2, skipped: 1 })
     expect(sendEmail).toHaveBeenCalledTimes(2)
-    expect(create).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({ notificationType: "renewal-90d" }),
-      })
+    expect(recordNotification).toHaveBeenCalledWith(
+      expect.objectContaining({ notificationType: "renewal-90d" })
     )
-    expect(create).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({
-          notificationType: "co-telehealth-90d",
-        }),
-      })
+    expect(recordNotification).toHaveBeenCalledWith(
+      expect.objectContaining({ notificationType: "co-telehealth-90d" })
     )
   })
 
   it("does not send a CO reminder when the license is not registered", async () => {
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: coTelehealth(),
       pages: [
         [
@@ -468,32 +436,28 @@ describe("dispatchRenewalNotifications", () => {
       ],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(recordNotification).not.toHaveBeenCalled()
   })
 
   it("does not send a CO reminder when no CO expiry is set", async () => {
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: coTelehealth(),
       pages: [[registeredLicense({ isRegistered: true })]],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(recordNotification).not.toHaveBeenCalled()
   })
 
   it("does not repeat a CO reminder already recorded in the log", async () => {
-    const create = vi.fn()
-    const payload = setup({
-      create,
+    setup({
       isLogged: coTelehealth({ coLogged: true }),
       pages: [
         [
@@ -505,10 +469,10 @@ describe("dispatchRenewalNotifications", () => {
       ],
     })
 
-    const summary = await dispatchRenewalNotifications({ now: NOW, payload })
+    const summary = await dispatchRenewalNotifications({ now: NOW })
 
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 0, skipped: 3 })
     expect(sendEmail).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(recordNotification).not.toHaveBeenCalled()
   })
 })
