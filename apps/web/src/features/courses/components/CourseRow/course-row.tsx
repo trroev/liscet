@@ -6,6 +6,7 @@ import {
 } from "../../lib/format"
 import type { CourseCreditView, CourseView } from "../../lib/types"
 import { CertificateDownload } from "../CertificateDownload"
+import { DeleteCourseDialog } from "../DeleteCourseDialog"
 
 export type CourseRowProps = {
   course: CourseView
@@ -48,42 +49,60 @@ const CreditRow = ({
   </li>
 )
 
-export const CourseRow = ({ course }: CourseRowProps): React.JSX.Element => (
-  <section className="border-border bg-surface space-y-5 rounded-lg border p-5 sm:p-6">
-    <header className="flex flex-wrap-reverse items-end justify-between gap-x-4 gap-y-2">
-      <div className="space-y-1">
-        <h2 className="font-display text-heading-md text-text-primary">
-          {course.title}
-        </h2>
-        {course.provider ? (
-          <p className="text-body-sm text-text-muted font-sans">
-            {course.provider}
-          </p>
+export const CourseRow = ({ course }: CourseRowProps): React.JSX.Element => {
+  const titleId = `course-${course.id}-title`
+
+  return (
+    <section
+      aria-labelledby={titleId}
+      className="border-border bg-surface space-y-5 rounded-lg border p-5 sm:p-6"
+    >
+      <header className="flex flex-wrap-reverse items-end justify-between gap-x-4 gap-y-2">
+        <div className="space-y-1">
+          <h2
+            className="font-display text-heading-md text-text-primary"
+            id={titleId}
+          >
+            {course.title}
+          </h2>
+          {course.provider ? (
+            <p className="text-body-sm text-text-muted font-sans">
+              {course.provider}
+            </p>
+          ) : null}
+        </div>
+        <Badge variant="muted">{formatCourseFormat(course.format)}</Badge>
+      </header>
+
+      <dl className="grid grid-cols-2 gap-4">
+        <Detail
+          label="Completed"
+          value={formatCourseDate(course.completedAt)}
+        />
+        <Detail label="Hours" value={formatHours(course.hours)} />
+      </dl>
+
+      {course.credits.length > 0 ? (
+        <div className="space-y-2">
+          <p className="text-body-sm text-text-muted font-sans">Credited to</p>
+          <ul className="space-y-2">
+            {course.credits.map((credit) => (
+              <CreditRow credit={credit} key={credit.id} />
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <Badge variant="muted">Not yet credited</Badge>
+      )}
+
+      <div className="flex flex-wrap items-start gap-3">
+        {course.hasCertificate ? (
+          <CertificateDownload courseId={course.id} />
         ) : null}
+        <div className="ml-auto">
+          <DeleteCourseDialog courseId={course.id} courseTitle={course.title} />
+        </div>
       </div>
-      <Badge variant="muted">{formatCourseFormat(course.format)}</Badge>
-    </header>
-
-    <dl className="grid grid-cols-2 gap-4">
-      <Detail label="Completed" value={formatCourseDate(course.completedAt)} />
-      <Detail label="Hours" value={formatHours(course.hours)} />
-    </dl>
-
-    {course.credits.length > 0 ? (
-      <div className="space-y-2">
-        <p className="text-body-sm text-text-muted font-sans">Credited to</p>
-        <ul className="space-y-2">
-          {course.credits.map((credit) => (
-            <CreditRow credit={credit} key={credit.id} />
-          ))}
-        </ul>
-      </div>
-    ) : (
-      <Badge variant="muted">Not yet credited</Badge>
-    )}
-
-    {course.hasCertificate ? (
-      <CertificateDownload courseId={course.id} />
-    ) : null}
-  </section>
-)
+    </section>
+  )
+}

@@ -12,6 +12,10 @@ vi.mock("../CertificateDownload", () => ({
   ),
 }))
 
+vi.mock("../DeleteCourseDialog", () => ({
+  DeleteCourseDialog: () => null,
+}))
+
 const baseCourse: CourseView = {
   completedAt: "2027-03-01T00:00:00.000Z",
   credits: [],

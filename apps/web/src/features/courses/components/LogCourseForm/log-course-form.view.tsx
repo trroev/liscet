@@ -7,7 +7,7 @@ import { Input } from "@repo/ui/components/Input"
 import { Select } from "@repo/ui/components/Select"
 import { useForm } from "@tanstack/react-form"
 import { useState } from "react"
-import { DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
+import { COURSES_QUERY_KEY, DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { CERTIFICATE_MIME_TYPES } from "../../lib/certificate-upload"
 import type { CourseFormatValue } from "../../lib/course-format"
@@ -37,7 +37,7 @@ export const LogCourseFormView = ({
   const [certificate, setCertificate] = useState<File | null>(null)
   const { serverError, submit } = useActionForm<LogCourseData>({
     onSuccess,
-    queryKeys: [DASHBOARD_QUERY_KEY],
+    queryKeys: [COURSES_QUERY_KEY, DASHBOARD_QUERY_KEY],
   })
 
   const form = useForm({
