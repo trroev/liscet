@@ -1,4 +1,4 @@
-import type { Course } from "@repo/payload/payload-types"
+import type { Course } from "@repo/db/types"
 import type { ActionResult } from "~/lib/action-result"
 import type { LogCourseValues } from "./schema"
 

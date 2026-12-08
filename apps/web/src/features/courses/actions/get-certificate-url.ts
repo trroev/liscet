@@ -2,16 +2,17 @@
 
 import "server-only"
 
-import { practitionerData } from "@repo/payload/queries/practitioner-data"
+import { db } from "@repo/db/client"
+import { forPractitioner } from "@repo/db/practitioner"
 import { match } from "ts-pattern"
 import { authedAction } from "~/lib/authed-action"
 import { presignCertificateUrl } from "../lib/certificate-blob"
 import type { CertificateUrlResult } from "../lib/types"
 
 export const getCertificateUrl = authedAction<string, CertificateUrlResult>(
-  async ({ user, payload, input: courseId }) => {
-    const certificate = await practitionerData({
-      payload,
+  async ({ user, input: courseId }) => {
+    const certificate = await forPractitioner({
+      db,
       practitionerId: user.id,
     }).certificateFor(courseId)
 

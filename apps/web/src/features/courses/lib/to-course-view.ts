@@ -1,34 +1,33 @@
-import type { Course, CourseCredit } from "@repo/payload/payload-types"
+import type { Course, CourseCreditWithLicense } from "@repo/db/types"
 import type { CourseCreditView, CourseView } from "./types"
 
-const toCourseCreditView = (credit: CourseCredit): CourseCreditView => {
-  const license = typeof credit.license === "object" ? credit.license : null
-
-  return {
-    creditedCategories: credit.creditedCategories ?? [],
-    creditedHours: credit.creditedHours,
-    id: credit.id,
-    licenseLabel: license
-      ? `${license.state} ${license.licenseType}`
-      : "License",
-    licenseNumber: license?.licenseNumber ?? "",
-  }
-}
+const toCourseCreditView = ({
+  creditedCategories,
+  creditedHours,
+  id,
+  license,
+}: CourseCreditWithLicense): CourseCreditView => ({
+  creditedCategories,
+  creditedHours,
+  id,
+  licenseLabel: `${license.state} ${license.licenseType}`,
+  licenseNumber: license.licenseNumber,
+})
 
 export const toCourseView = ({
   course,
   credits,
-}: {
+}: Readonly<{
   course: Course
-  credits: Array<CourseCredit>
-}): CourseView => ({
-  completedAt: course.completedAt,
+  credits: ReadonlyArray<CourseCreditWithLicense>
+}>): CourseView => ({
+  completedAt: course.completedAt.toISOString(),
   credits: credits.map(toCourseCreditView),
   format: course.format,
-  hasCertificate: Boolean(course.certificate),
+  hasCertificate: course.certificateId !== null,
   hours: course.hours,
   id: course.id,
-  provider: course.provider ?? null,
-  subjectCategories: course.subjectCategories ?? [],
+  provider: course.provider,
+  subjectCategories: course.subjectCategories,
   title: course.title,
 })

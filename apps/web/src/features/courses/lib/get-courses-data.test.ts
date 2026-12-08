@@ -1,100 +1,92 @@
+import type { Course, CourseCreditWithLicense } from "@repo/db/types"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-const find = vi.fn()
+const courses = vi.fn()
+const creditsForCourses = vi.fn()
+const forPractitioner = vi.fn(() => ({ courses, creditsForCourses }))
 
 vi.mock("server-only", () => ({}))
 
-vi.mock("payload", () => ({
-  getPayload: vi.fn(async () => ({ find })),
-}))
+vi.mock("@repo/db/client", () => ({ db: {} }))
 
-vi.mock("~/payload.config", () => ({ default: {} }))
+vi.mock("@repo/db/practitioner", () => ({ forPractitioner }))
+
+const course = (id: string): Course => ({
+  certificateId: null,
+  completedAt: new Date("2027-03-01T00:00:00.000Z"),
+  createdAt: new Date("2027-03-01T00:00:00.000Z"),
+  format: "live",
+  hours: 3,
+  id,
+  practitionerId: "user-1",
+  provider: null,
+  source: "manual",
+  subjectCategories: [],
+  title: "Ethics 101",
+  updatedAt: new Date("2027-03-01T00:00:00.000Z"),
+})
+
+const credit = (id: string, courseId: string): CourseCreditWithLicense => ({
+  approvingBody: null,
+  completedAt: new Date("2027-03-01T00:00:00.000Z"),
+  courseId,
+  createdAt: new Date("2027-03-01T00:00:00.000Z"),
+  creditedCategories: [],
+  creditedHours: 3,
+  evaluatedAt: new Date("2027-03-01T00:00:00.000Z"),
+  format: "live",
+  id,
+  license: {
+    id: "license-1",
+    licenseNumber: "ABC-123",
+    licenseType: "LCSW",
+    state: "CA",
+  },
+  licenseId: "license-1",
+  ruleSetKey: "CA-LCSW",
+  ruleSetVersion: 1,
+  updatedAt: new Date("2027-03-01T00:00:00.000Z"),
+})
 
 describe("getCoursesData", () => {
   beforeEach(() => {
-    vi.resetModules()
-    find.mockReset()
+    courses.mockReset()
+    creditsForCourses.mockReset()
+    forPractitioner.mockClear()
   })
 
-  it("queries the practitioner's courses newest-completion first", async () => {
-    find.mockResolvedValueOnce({ docs: [] })
+  it("reads the practitioner's courses and their credits", async () => {
+    courses.mockResolvedValueOnce([course("course-1")])
+    creditsForCourses.mockResolvedValueOnce([])
     const { getCoursesData } = await import("./get-courses-data")
 
     await getCoursesData("user-1")
 
-    expect(find).toHaveBeenCalledWith({
-      collection: "courses",
-      depth: 0,
-      overrideAccess: true,
-      pagination: false,
-      sort: "-completedAt",
-      where: { practitioner: { equals: "user-1" } },
-    })
-  })
-
-  it("does not query credits when the practitioner has no courses", async () => {
-    find.mockResolvedValueOnce({ docs: [] })
-    const { getCoursesData } = await import("./get-courses-data")
-
-    const { courses } = await getCoursesData("user-1")
-
-    expect(courses).toEqual([])
-    expect(find).toHaveBeenCalledTimes(1)
+    expect(forPractitioner).toHaveBeenCalledWith(
+      expect.objectContaining({ practitionerId: "user-1" })
+    )
+    expect(creditsForCourses).toHaveBeenCalledWith(["course-1"])
   })
 
   it("groups credits onto their owning course", async () => {
-    find
-      .mockResolvedValueOnce({
-        docs: [
-          {
-            certificate: null,
-            completedAt: "2027-03-01T00:00:00.000Z",
-            format: "live",
-            hours: 3,
-            id: "course-1",
-            practitioner: "user-1",
-            provider: "Provider Inc",
-            subjectCategories: ["Ethics"],
-            title: "Ethics 101",
-          },
-        ],
-      })
-      .mockResolvedValueOnce({
-        docs: [
-          {
-            course: "course-1",
-            creditedCategories: ["Ethics"],
-            creditedHours: 3,
-            id: "credit-1",
-            license: {
-              id: "license-1",
-              licenseNumber: "ABC-123",
-              licenseType: "LCSW",
-              state: "CA",
-            },
-          },
-        ],
-      })
+    courses.mockResolvedValueOnce([course("course-1"), course("course-2")])
+    creditsForCourses.mockResolvedValueOnce([
+      credit("credit-1", "course-2"),
+      credit("credit-2", "course-1"),
+      credit("credit-3", "course-2"),
+    ])
     const { getCoursesData } = await import("./get-courses-data")
 
-    const { courses } = await getCoursesData("user-1")
+    const { courses: views } = await getCoursesData("user-1")
 
-    expect(find).toHaveBeenNthCalledWith(2, {
-      collection: "course-credits",
-      depth: 1,
-      overrideAccess: true,
-      pagination: false,
-      where: { course: { in: ["course-1"] } },
-    })
-    expect(courses).toHaveLength(1)
-    expect(courses[0]?.credits).toEqual([
-      {
-        creditedCategories: ["Ethics"],
-        creditedHours: 3,
-        id: "credit-1",
-        licenseLabel: "CA LCSW",
-        licenseNumber: "ABC-123",
-      },
+    expect(
+      views.map((view) => ({
+        credits: view.credits.map(({ id }) => id),
+        id: view.id,
+      }))
+    ).toEqual([
+      { credits: ["credit-2"], id: "course-1" },
+      { credits: ["credit-1", "credit-3"], id: "course-2" },
     ])
   })
 })

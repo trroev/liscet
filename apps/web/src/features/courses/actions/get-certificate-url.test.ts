@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const viewer = vi.fn()
 const certificateFor = vi.fn()
-const practitionerData = vi.fn(() => ({ certificateFor }))
+const forPractitioner = vi.fn(() => ({ certificateFor }))
 const presignCertificateUrl = vi.fn()
 
 vi.mock("server-only", () => ({}))
@@ -15,7 +15,9 @@ vi.mock("~/payload.config", () => ({ default: {} }))
 
 vi.mock("~/lib/queries/current-viewer", () => ({ viewer }))
 
-vi.mock("@repo/payload/queries/practitioner-data", () => ({ practitionerData }))
+vi.mock("@repo/db/client", () => ({ db: {} }))
+
+vi.mock("@repo/db/practitioner", () => ({ forPractitioner }))
 
 vi.mock("../lib/certificate-blob", () => ({ presignCertificateUrl }))
 
@@ -51,7 +53,7 @@ describe("getCertificateUrl", () => {
 
     await getCertificateUrl("course-1")
 
-    expect(practitionerData).toHaveBeenCalledWith(
+    expect(forPractitioner).toHaveBeenCalledWith(
       expect.objectContaining({ practitionerId: "user-1" })
     )
     expect(certificateFor).toHaveBeenCalledWith("course-1")
