@@ -1,5 +1,6 @@
 "use client"
 
+import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
 import { useRouter } from "next/navigation"
 import { logCourse } from "../../actions/log-course"
 import type { LogCourseInput, LogCourseResult } from "../../lib/types"
@@ -7,6 +8,7 @@ import { LogCourseFormView } from "./log-course-form.view"
 
 export type LogCourseFormProps = {
   userSlug: string
+  suggestions: CourseSuggestions
   onSubmit?: (input: LogCourseInput) => Promise<LogCourseResult>
 }
 
@@ -30,6 +32,7 @@ const submitViaFormData = (input: LogCourseInput): Promise<LogCourseResult> => {
 
 export const LogCourseForm = ({
   userSlug,
+  suggestions,
   onSubmit = submitViaFormData,
 }: LogCourseFormProps): React.JSX.Element => {
   const router = useRouter()
@@ -39,6 +42,7 @@ export const LogCourseForm = ({
       onSuccess={() => {
         router.push(`/${userSlug}`)
       }}
+      suggestions={suggestions}
     />
   )
 }

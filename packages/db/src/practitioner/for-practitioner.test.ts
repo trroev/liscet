@@ -117,6 +117,84 @@ describe("forPractitioner", () => {
     })
   })
 
+  describe("courseSuggestions", () => {
+    it("suggests the Practitioner's own distinct Providers, most recent completion first", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const other = await insertPractitioner({ db })
+      const logged = (provider: string | null, completedAt: string) =>
+        insertCourse({
+          db,
+          values: {
+            completedAt: new Date(`${completedAt}T00:00:00.000Z`),
+            practitionerId: practitioner.id,
+            provider,
+          },
+        })
+      await logged("NASW", "2025-01-01")
+      await logged("PESI", "2025-03-01")
+      await logged(null, "2025-04-01")
+      await logged("  ", "2025-04-15")
+      await logged("nasw ", "2025-05-01")
+      await insertCourse({
+        db,
+        values: {
+          completedAt: new Date("2025-12-01T00:00:00.000Z"),
+          practitionerId: other.id,
+          provider: "Someone Else's Provider",
+        },
+      })
+
+      const { providers } = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).courseSuggestions()
+
+      expect(providers).toEqual(["nasw", "PESI"])
+    })
+
+    it("suggests the Practitioner's own distinct titles, each with the Provider of its most recent Course", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const other = await insertPractitioner({ db })
+      const logged = (
+        title: string,
+        provider: string | null,
+        completedAt: string
+      ) =>
+        insertCourse({
+          db,
+          values: {
+            completedAt: new Date(`${completedAt}T00:00:00.000Z`),
+            practitionerId: practitioner.id,
+            provider,
+            title,
+          },
+        })
+      await logged("Ethics for Clinicians", "NASW", "2024-01-01")
+      await logged("Trauma-Informed Care", null, "2025-02-01")
+      await logged("ethics for clinicians", "PESI", "2025-06-01")
+      await insertCourse({
+        db,
+        values: {
+          completedAt: new Date("2025-12-01T00:00:00.000Z"),
+          practitionerId: other.id,
+          title: "Someone Else's Course",
+        },
+      })
+
+      const { titles } = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).courseSuggestions()
+
+      expect(titles).toEqual([
+        { provider: "PESI", title: "ethics for clinicians" },
+        { provider: null, title: "Trauma-Informed Care" },
+      ])
+    })
+  })
+
   describe("creditsForLicense", () => {
     it("returns the Course Credits for one of the Practitioner's Licenses, with credited categories", async () => {
       const { db } = testDatabase
