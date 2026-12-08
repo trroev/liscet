@@ -1,6 +1,8 @@
+import type { PractitionerProfile } from "@repo/db/practitioner"
+
 /**
- * The subset of a better-auth user needed to mirror profile fields into the
- * Payload `users` record.
+ * The subset of a better-auth user needed to sync profile fields onto its
+ * Practitioner.
  */
 export type PractitionerSyncSource = {
   name?: string | null
@@ -9,16 +11,7 @@ export type PractitionerSyncSource = {
 }
 
 /**
- * Profile fields written to the Payload `users` record on create/update sync.
- */
-type PractitionerSyncData = {
-  displayName: string
-  email: string
-  imageUrl?: string | null
-}
-
-/**
- * Maps a better-auth user onto the Payload profile fields, carrying the OAuth
+ * Maps a better-auth user onto the Practitioner profile, carrying the OAuth
  * avatar URL through to `imageUrl`.
  *
  * `image` follows the source's null/undefined semantics. `undefined` means the
@@ -31,8 +24,8 @@ export const buildPractitionerSyncData = ({
   user,
 }: {
   user: Readonly<PractitionerSyncSource>
-}): PractitionerSyncData => {
-  const data: PractitionerSyncData = {
+}): PractitionerProfile => {
+  const data: PractitionerProfile = {
     displayName: user.name ?? "",
     email: user.email,
   }

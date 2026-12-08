@@ -13,7 +13,7 @@ Consumed by `@repo/auth` and `apps/web`.
 | Subpath | Owns |
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
-| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates); the `practitionerByBetterAuthId` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt` |
+| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates); the `practitionerByBetterAuthId` and `slugTaken` lookups; the Practitioner's writes: `logCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt`; and the identity writes the BetterAuth hooks call: `linkPractitioner`, `updatePractitioner`, `deletePractitioner` |
 | `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
 | `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
 | `@repo/db/testing` | The PGlite harness and fixture builders, for other packages' integration tests |
@@ -45,6 +45,14 @@ comes from the Rule Set, never from the License's stored
 filters its `UPDATE` on the Practitioner id and returns `null` for a License
 the Practitioner does not hold. `completeOnboarding` returns `slug-taken`
 when another Practitioner holds the slug, with nothing written.
+
+The identity writes mirror a BetterAuth user into the `users` table until
+phase 6 merges the two. `linkPractitioner` links by email (creating the row if
+none matches), `updatePractitioner` keys on the BetterAuth id and links if
+nothing is linked yet, and `deletePractitioner` deletes the Practitioner's
+Course Credits, notification log, Licenses and Courses, then the Practitioner,
+in one transaction: the domain FKs are `ON DELETE SET NULL` on `NOT NULL`
+columns, so nothing cascades on its own.
 
 ## Schema ownership
 
