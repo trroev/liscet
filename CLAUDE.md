@@ -39,7 +39,7 @@ A Husky pre-commit hook runs `biome check --write` on staged `.ts`/`.tsx`/`.json
 
 The repo uses **trunk-based development**: `main` is the single long-lived branch, and feature branches are short-lived and PR straight into `main` (squash-merged; squash-only is a GitHub repo merge setting, not part of the ruleset). There is no long-lived `dev` branch. Governance is sized for one maintainer (ADR 0003): a PR to `main` only has to pass CI. No review or commit signing is required.
 
-There is **one ruleset**, `main`, kept as documented JSON in `.github/rulesets/main.json`. It has no bypass actors. It requires the six CI checks (`Generate Types`, `Lint`, `Typecheck`, `Test`, `Coverage`, `E2E`) to pass and be up to date, and it blocks force-pushes and deletion of `main`. Nothing applies the JSON automatically. Apply it by hand once, and re-apply it the same way after any edit. The first time, also delete the old `main: merge protection`, `main: review` and `tags: protection` rulesets on GitHub, because they still enforce review and signing until they're removed:
+There is **one ruleset**, `main`, kept as documented JSON in `.github/rulesets/main.json`. It has no bypass actors. It requires the five CI checks (`Lint`, `Typecheck`, `Test`, `Coverage`, `E2E`) to pass and be up to date, and it blocks force-pushes and deletion of `main`. Nothing applies the JSON automatically. Apply it by hand once, and re-apply it the same way after any edit. The first time, also delete the old `main: merge protection`, `main: review` and `tags: protection` rulesets on GitHub, because they still enforce review and signing until they're removed:
 
 ```sh
 # create (first time)

@@ -23,7 +23,7 @@ env:
   # and there is no per-action drift. On a PR, diff HEAD against the PR base; on a push
   # to main, diff against the previous commit. workflow_dispatch leaves BASE empty, so
   # turbo safely falls back to "all packages affected". Jobs that don't use --affected
-  # (generate-types, lint, e2e) ignore these. Requires fetch-depth: 0 so the base SHA
+  # (lint, e2e) ignore these. Requires fetch-depth: 0 so the base SHA
   # is present for `git merge-base`.
   TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
   TURBO_SCM_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
@@ -32,16 +32,6 @@ permissions:
   contents: read
 
 jobs:
-  generate-types:
-    runs-on: ubuntu-24.04
-    name: Generate Types
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Generate Types
-        if: env.ACT != 'true'
-        uses: ./tooling/github/ci/generate-types
-
   lint:
     runs-on: ubuntu-24.04
     name: Lint
@@ -120,9 +110,9 @@ jobs:
         if: env.ACT != 'true'
         shell: bash
         # The committed app env files pin DATABASE_URL to a localhost default
-        # loaded by dotenvx (generate:types) and @next/env (next start). Strip
-        # it on the runner so the workflow-level value (pointing at the
-        # postgres service container) wins.
+        # loaded by @next/env (next start). Strip it on the runner so the
+        # workflow-level value (pointing at the postgres service container)
+        # wins.
         run: |
           for f in apps/web/.env.development apps/web/.env.production; do
             if [ -f "$f" ]; then

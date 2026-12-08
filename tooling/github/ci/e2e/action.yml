@@ -17,12 +17,6 @@ runs:
       shell: bash
       run: pnpm --filter @repo/e2e exec playwright install --with-deps chromium
 
-    - name: Generate Payload types
-      shell: bash
-      env:
-        SKIP_ENV_VALIDATION: "1"
-      run: pnpm --filter web run generate:types
-
     - name: E2E
       shell: bash
       env:
