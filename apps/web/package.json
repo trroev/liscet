@@ -12,7 +12,7 @@
     "postinstall": "if [ -z \"$CI\" ] && [ -f .env.keys ]; then pnpm generate:types && pnpm generate:importmap; fi",
     "migrate": "pnpm with-env payload migrate",
     "migrate:create": "pnpm with-env payload migrate:create",
-    "rules:reevaluate": "pnpm with-env payload run src/scripts/reevaluate.ts --",
+    "rules:reevaluate": "pnpm with-env tsx src/scripts/reevaluate.ts",
     "seed": "pnpm with-env tsx src/scripts/seed.ts",
     "start": "pnpm with-env next start",
     "test": "vitest run",

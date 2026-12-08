@@ -10,6 +10,7 @@ import {
   insertLicense,
   insertPractitioner,
 } from "../testing/fixtures"
+import { licenseIdsForRuleSet } from "./license-ids-for-rule-set"
 import { recreditCourse, recreditLicense } from "./recredit"
 
 describe("credit evaluation", () => {
@@ -222,6 +223,47 @@ describe("credit evaluation", () => {
           practitionerId: practitioner.id,
         }).creditsForLicense(license.id)
       ).toEqual([])
+    })
+  })
+
+  describe("licenseIdsForRuleSet", () => {
+    it("pages through every License of the Rule Set's pair, whatever its status or owner", async () => {
+      const { db } = testDatabase
+      const ada = await insertPractitioner({ db })
+      const grace = await insertPractitioner({ db })
+      const covered = [
+        await insertLicense({
+          db,
+          values: { licenseType: "LICSW", practitionerId: ada.id, state: "CT" },
+        }),
+        await insertLicense({
+          db,
+          values: {
+            licenseType: "LICSW",
+            practitionerId: grace.id,
+            state: "CT",
+            status: "lapsed",
+          },
+        }),
+      ]
+      await insertLicense({
+        db,
+        values: { licenseType: "LICSW", practitionerId: ada.id, state: "MA" },
+      })
+      const page = (offset: number) =>
+        licenseIdsForRuleSet({
+          db,
+          licenseType: "LICSW",
+          limit: 1,
+          offset,
+          state: "CT",
+        })
+
+      const ids = [...(await page(0)), ...(await page(1))]
+
+      expect(ids).toEqual(expect.arrayContaining(covered.map(({ id }) => id)))
+      expect(ids).toHaveLength(covered.length)
+      expect(await page(2)).toEqual([])
     })
   })
 })
