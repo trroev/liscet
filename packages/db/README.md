@@ -61,9 +61,10 @@ changes no migration covers.
   `slug`, `timezone` and `deletedAt` are BetterAuth additional fields
   declared in `createAuth`.
 - **Domain tables** (`src/schema/domain.ts`: `licenses`, `courses`,
-  `course_credits`, `notification_log`). Their shape was introspected from the previous schema and is
-  reshaped by ordinary migrations in phase 6 of #159. `numeric` columns are
-  read as numbers.
+  `course_credits`, `notification_log`). Calendar dates (issued, expiry,
+  reactivation, completion) are `date` columns read as a `Date` at UTC
+  midnight; `sentForDate` is read as its `YYYY-MM-DD` string. `numeric`
+  columns are read as numbers.
 - **Deletes cascade.** Every domain FK is `ON DELETE CASCADE`: deleting a
   Practitioner (the BetterAuth `user` row) removes their Licenses, Courses and
   notification log, and deleting a License or Course removes its Course

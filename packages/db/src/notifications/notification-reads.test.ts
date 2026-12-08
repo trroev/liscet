@@ -83,7 +83,7 @@ describe("notification reads", () => {
         notificationType: "renewal-30d",
         practitionerId: practitioner.id,
         sentAt: new Date("2026-12-01T14:00:00.000Z"),
-        sentForDate: new Date("2026-12-01"),
+        sentForDate: "2026-12-01",
       })
 
       const base = {
@@ -111,7 +111,7 @@ describe("notification reads", () => {
         notificationType: "category-shortfall",
         practitionerId: practitioner.id,
         sentAt: new Date("2026-12-01T14:00:00.000Z"),
-        sentForDate: new Date("2026-12-01"),
+        sentForDate: "2026-12-01",
       })
 
       const base = {

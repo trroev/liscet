@@ -1,6 +1,7 @@
 import { relations, sql } from "drizzle-orm"
 import {
   boolean,
+  date,
   foreignKey,
   index,
   numeric,
@@ -16,6 +17,12 @@ import { user } from "./auth"
 
 const timestamptz = (name: string) =>
   timestamp(name, { precision: 3, withTimezone: true, mode: "date" })
+
+/**
+ * A calendar date, read as a `Date` at UTC midnight, the shape every writer
+ * produces from a `YYYY-MM-DD` value.
+ */
+const calendarDate = (name: string) => date(name, { mode: "date" })
 
 const auditTimestamps = {
   updatedAt: timestamptz("updated_at").defaultNow().notNull(),
@@ -70,9 +77,9 @@ export const licenses = pgTable(
     licenseType: varchar("license_type").notNull(),
     status: licenseStatus("status").default("active").notNull(),
     licenseNumber: varchar("license_number").notNull(),
-    issuedAt: timestamptz("issued_at").notNull(),
-    expiresAt: timestamptz("expires_at").notNull(),
-    reactivationDate: timestamptz("reactivation_date"),
+    issuedAt: calendarDate("issued_at").notNull(),
+    expiresAt: calendarDate("expires_at").notNull(),
+    reactivationDate: calendarDate("reactivation_date"),
     renewalCycleMonths: numeric("renewal_cycle_months", {
       mode: "number",
     }).default(24),
@@ -111,7 +118,7 @@ export const courses = pgTable(
     practitionerId: text("practitioner_id").notNull(),
     title: varchar("title").notNull(),
     provider: varchar("provider"),
-    completedAt: timestamptz("completed_at").notNull(),
+    completedAt: calendarDate("completed_at").notNull(),
     hours: numeric("hours", { mode: "number" }).notNull(),
     format: courseFormat("format").notNull(),
     subjectCategories: text("subject_categories")
@@ -145,7 +152,7 @@ export const courseCredits = pgTable(
     courseId: uuid("course_id").notNull(),
     licenseId: uuid("license_id").notNull(),
     creditedHours: numeric("credited_hours", { mode: "number" }).notNull(),
-    completedAt: timestamptz("completed_at").notNull(),
+    completedAt: calendarDate("completed_at").notNull(),
     format: varchar("format").notNull(),
     creditedCategories: text("credited_categories")
       .array()
@@ -184,7 +191,7 @@ export const notificationLog = pgTable(
     licenseId: uuid("license_id").notNull(),
     notificationType: notificationType("notification_type").notNull(),
     sentAt: timestamptz("sent_at").notNull(),
-    sentForDate: timestamptz("sent_for_date").notNull(),
+    sentForDate: date("sent_for_date", { mode: "string" }).notNull(),
     ...auditTimestamps,
   },
   (table) => [
