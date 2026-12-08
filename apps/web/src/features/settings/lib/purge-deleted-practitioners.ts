@@ -9,7 +9,8 @@ import {
 import { env } from "@repo/env/blob"
 import { createLogger } from "@repo/logger"
 import { captureException } from "@repo/logger/observability"
-import { del } from "@vercel/blob"
+import { del, list } from "@vercel/blob"
+import { practitionerDataExportPrefix } from "./data-export-storage"
 import { getHardDeleteCutoff } from "./deletion-schedule"
 
 const PAGE_SIZE = 100 as const
@@ -23,6 +24,29 @@ export type PurgeSummary = {
 
 const log = createLogger({ name: "cron.purge-deleted-practitioners" })
 
+const listDataExportPathnames = async ({
+  practitionerId,
+}: {
+  readonly practitionerId: string
+}): Promise<ReadonlyArray<string>> => {
+  const prefix = practitionerDataExportPrefix({ practitionerId })
+  const pathnames: Array<string> = []
+  let cursor: string | undefined
+  let hasMore = true
+
+  while (hasMore) {
+    const page = await list({
+      cursor,
+      prefix,
+      token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
+    })
+    pathnames.push(...page.blobs.map((blob) => blob.pathname))
+    ;({ cursor, hasMore } = page)
+  }
+
+  return pathnames
+}
+
 const purgeOne = async ({
   cutoff,
   practitioner,
@@ -30,10 +54,15 @@ const purgeOne = async ({
   readonly cutoff: Date
   readonly practitioner: PractitionerDueForPurge
 }): Promise<"purged" | "skipped"> => {
-  if (practitioner.certificatePathnames.length > 0) {
-    await del([...practitioner.certificatePathnames], {
-      token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
-    })
+  const blobPathnames = [
+    ...practitioner.certificatePathnames,
+    ...(await listDataExportPathnames({
+      practitionerId: practitioner.practitionerId,
+    })),
+  ]
+
+  if (blobPathnames.length > 0) {
+    await del(blobPathnames, { token: env.BLOB_PRIVATE_READ_WRITE_TOKEN })
   }
 
   const isPurged = await purgePractitioner({
@@ -47,11 +76,12 @@ const purgeOne = async ({
 
 /**
  * Hard-delete every Practitioner whose 30-day deletion grace period has run
- * out, one at a time: their certificate blobs first, then the `user` row,
- * whose cascade removes the rest. A failure is reported and the next
- * Practitioner carries on; deleting blobs first makes the retry safe. The
- * row delete re-checks the cutoff, so a Practitioner who cancels mid-run keeps
- * their data, though certificates already deleted in that instant are lost.
+ * out, one at a time: their certificate and data export blobs first, then
+ * the `user` row, whose cascade removes the rest. A failure is reported and
+ * the next Practitioner carries on; deleting blobs first makes the retry
+ * safe. The row delete re-checks the cutoff, so a Practitioner who cancels
+ * mid-run keeps their data, though blobs already deleted in that instant are
+ * lost.
  */
 export const purgeDeletedPractitioners = async ({
   now,

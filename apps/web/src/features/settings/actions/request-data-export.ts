@@ -11,8 +11,8 @@ import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
 import { buildDataExport } from "../lib/build-data-export"
 import {
-  DATA_EXPORT_PATH_PREFIX,
   EXPORT_LINK_TTL_MS,
+  practitionerDataExportPathname,
 } from "../lib/data-export-storage"
 import { signExportToken } from "../lib/export-token"
 
@@ -30,7 +30,7 @@ export const requestDataExport = authedAction<void, RequestDataExportResult>(
     const expiresAt = Date.now() + EXPORT_LINK_TTL_MS
 
     const blob = await put(
-      `${DATA_EXPORT_PATH_PREFIX}${user.id}.json`,
+      practitionerDataExportPathname({ practitionerId: user.id }),
       JSON.stringify(dataExport, null, 2),
       {
         access: "private",
