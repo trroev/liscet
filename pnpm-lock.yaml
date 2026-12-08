@@ -9,6 +9,9 @@ catalogs:
     '@date-fns/tz':
       specifier: ^1.5.0
       version: 1.5.0
+    '@dotenvx/dotenvx':
+      specifier: ^1.75.1
+      version: 1.75.1
     '@electric-sql/pglite':
       specifier: ^0.6.2
       version: 0.6.2
@@ -136,7 +139,7 @@ importers:
   .:
     dependencies:
       '@dotenvx/dotenvx':
-        specifier: ^1.39.0
+        specifier: 'catalog:'
         version: 1.75.1
     devDependencies:
       '@biomejs/biome':
@@ -261,6 +264,9 @@ importers:
       '@date-fns/tz':
         specifier: 'catalog:'
         version: 1.5.0
+      '@dotenvx/dotenvx':
+        specifier: 'catalog:'
+        version: 1.75.1
       '@mdx-js/loader':
         specifier: ^3.1.1
         version: 3.1.1(webpack@5.107.1(esbuild@0.28.0)(lightningcss@1.33.0))

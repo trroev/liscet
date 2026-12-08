@@ -10,6 +10,7 @@ import type {
   SeedLicense,
   SeedPractitioner,
   SeedSummary,
+  SeedTarget,
 } from "@repo/db-seed/types"
 import { createLogger } from "@repo/logger"
 import { and, eq } from "drizzle-orm"
@@ -19,6 +20,7 @@ const log = createLogger({ name: "db-seed" })
 type SeedArgs = Readonly<{
   db: Database
   auth: SeedAuth
+  target: SeedTarget
 }>
 
 type EnsurePractitionerResult = Readonly<{
@@ -181,10 +183,15 @@ const ensureCourse = async ({
 /**
  * Seed every fixture Practitioner with their License and Courses, crediting
  * them through the same evaluation service the app uses. Idempotent: rows that
- * already exist are skipped.
+ * already exist are skipped. `target` describes the database `db` connects to;
+ * nothing is written unless {@link assertSeedable} proves it is not production.
  */
-export const seed = async ({ db, auth }: SeedArgs): Promise<SeedSummary> => {
-  assertSeedable()
+export const seed = async ({
+  db,
+  auth,
+  target,
+}: SeedArgs): Promise<SeedSummary> => {
+  assertSeedable(target)
 
   const summary = {
     coursesCreated: 0,

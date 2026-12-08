@@ -29,7 +29,7 @@
     "*.{ts,tsx,json}": "pnpm exec biome check --write --no-errors-on-unmatched"
   },
   "dependencies": {
-    "@dotenvx/dotenvx": "^1.39.0"
+    "@dotenvx/dotenvx": "catalog:"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

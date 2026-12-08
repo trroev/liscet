@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@date-fns/tz": "catalog:",
+    "@dotenvx/dotenvx": "catalog:",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "16.3.6",
