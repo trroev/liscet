@@ -37,7 +37,7 @@
     "lint-staged": "^17.0.5",
     "only-allow": "^1.2.1",
     "portless": "catalog:",
-    "turbo": "^2.9.6",
+    "turbo": "^2.11.14",
     "typescript": "catalog:",
     "ultracite": "^8.3.2",
     "vitest": "catalog:"
