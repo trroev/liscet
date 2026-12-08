@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { notificationLog } from "../schema"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
@@ -124,6 +125,37 @@ describe("notification reads", () => {
       expect(
         await notificationLogged({ ...base, sentForDate: "2026-12-02" })
       ).toBe(false)
+    })
+
+    it("matches a calendar day Payload wrote in a non-UTC session", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const license = await insertLicense({
+        db,
+        values: { practitionerId: practitioner.id },
+      })
+
+      await db.execute(sql`SET TIME ZONE 'America/Denver'`)
+      try {
+        await db.execute(sql`
+          INSERT INTO notification_log
+            (practitioner_id, license_id, notification_type, sent_at, sent_for_date)
+          VALUES
+            (${practitioner.id}, ${license.id}, 'category-shortfall', now(), '2026-12-01')
+        `)
+
+        expect(
+          await notificationLogged({
+            db,
+            licenseId: license.id,
+            notificationType: "category-shortfall",
+            practitionerId: practitioner.id,
+            sentForDate: "2026-12-01",
+          })
+        ).toBe(true)
+      } finally {
+        await db.execute(sql`SET TIME ZONE 'UTC'`)
+      }
     })
   })
 })
