@@ -4,7 +4,7 @@
 
 Liscet is a continuing-education (CEU) credit tracker for licensed practitioners: it records licenses and their renewal cycles, logs courses with certificate PDFs, surfaces upcoming deadlines, and sends renewal reminders. It is **not** a substitute for verifying compliance with a practitioner's state board (see `/legal/disclaimer`).
 
-Liscet is a standalone product (ADR 0003): tooling, conventions and architecture decisions are owned here. Record a significant decision as an ADR in `docs/adr/`. Read `GLOSSARY.md` before naming a domain concept, `docs/design.md` before building or restyling UI, and `packages/rules-engine/README.md` before touching credit evaluation or a Rule Set.
+Liscet is a standalone product (ADR 0003): tooling, conventions and architecture decisions are owned here. Record a significant decision as an ADR in `docs/adr/`. Read `GLOSSARY.md` before naming a domain concept, `docs/design.md` before building or restyling UI, and `packages/rules-engine/README.md` before touching credit evaluation or a Rule Set. Next.js and Turborepo ship version-matched docs in their installed packages: read the relevant page in `apps/web/node_modules/next/dist/docs/` before writing Next.js code, and start from `node_modules/turbo/docs/README.md` before changing `turbo.json`, package scripts or CI.
 
 **Stack:** Next.js 16 (App Router) · Postgres (Neon) via Drizzle (drizzle-kit migrations) · better-auth · Tailwind v4 · Base UI · TanStack Form · Turborepo + pnpm workspaces · Biome · Vitest · Storybook
 
