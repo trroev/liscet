@@ -8,6 +8,10 @@
     {
       "path": "/api/cron/purge-deleted-practitioners",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/expire-data-exports",
+      "schedule": "0 9 * * *"
     }
   ],
   "git": {
