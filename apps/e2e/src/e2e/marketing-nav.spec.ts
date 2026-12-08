@@ -29,7 +29,8 @@ const SIGN_IN = /sign in/iu
 const SIGN_IN_URL = /\/sign-in$/u
 const DISALLOW_ALL = /^Disallow: \/$/mu
 const SITEMAP_DIRECTIVE = /^Sitemap:/imu
-const PRICING = /pricing/iu
+const RESERVED_PATHS = ["/pricing", "/admin"] as const
+const SIGN_IN_PATH = /\/sign-in(?:\?|$)/u
 const SUPPORT_EMAIL = "support@liscet.com"
 const TRACKING_COPY = /helps you track your CE Hours/iu
 const COMPLIANCE_COPY =
@@ -101,10 +102,23 @@ test.describe("marketing navigation", () => {
     await expect(page.getByRole("main")).toContainText(COMPLIANCE_COPY)
   })
 
-  test("serves no pricing page", async ({ page }) => {
-    await page.goto("/pricing")
+  for (const path of RESERVED_PATHS) {
+    test(`serves no page at the reserved path ${path}`, async ({ request }) => {
+      const response = await request.get(path, { maxRedirects: 0 })
 
-    await expect(page.getByRole("heading", { name: PRICING })).toHaveCount(0)
+      expect(response.status()).toBe(404)
+    })
+  }
+
+  test("asks an anonymous visitor to sign in at an unreserved slug, without revealing whether it exists", async ({
+    request,
+  }) => {
+    const response = await request.get("/no-such-practitioner", {
+      maxRedirects: 0,
+    })
+
+    expect(response.status()).toBe(307)
+    expect(response.headers().location).toMatch(SIGN_IN_PATH)
   })
 })
 
@@ -118,8 +132,8 @@ test.describe("search indexing", () => {
   })
 
   test("serves no sitemap", async ({ request }) => {
-    const response = await request.get("/sitemap.xml")
+    const response = await request.get("/sitemap.xml", { maxRedirects: 0 })
 
-    expect(await response.text()).not.toContain("<urlset")
+    expect(response.status()).toBe(404)
   })
 })

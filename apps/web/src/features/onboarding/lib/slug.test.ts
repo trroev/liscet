@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest"
-import { formatSlug, SLUG_MAX_LENGTH, validateSlugFormat } from "./slug"
+import {
+  formatSlug,
+  isPossibleSlug,
+  SLUG_MAX_LENGTH,
+  validateSlugFormat,
+} from "./slug"
 
 describe("formatSlug", () => {
   it("lowercases input", () => {
@@ -57,4 +62,21 @@ describe("validateSlugFormat", () => {
     expect(validateSlugFormat("trevor-")).toBe("format")
     expect(validateSlugFormat("trevor--mathiak")).toBe("format")
   })
+})
+
+describe("isPossibleSlug", () => {
+  it("accepts a well-formed slug no route has reserved", () => {
+    expect(isPossibleSlug("jane-doe")).toBe(true)
+  })
+
+  it.each(["pricing", "admin"])("rejects the reserved slug %s", (value) => {
+    expect(isPossibleSlug(value)).toBe(false)
+  })
+
+  it.each(["sitemap.xml", "Jane", "a"])(
+    "rejects %s, which no slug can match",
+    (value) => {
+      expect(isPossibleSlug(value)).toBe(false)
+    }
+  )
 })

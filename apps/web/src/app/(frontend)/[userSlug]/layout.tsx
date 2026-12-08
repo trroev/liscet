@@ -6,16 +6,25 @@ import {
 } from "@remixicon/react"
 import type { AppFrameNavItem } from "@repo/chrome/components/AppFrame"
 import { AppFrame } from "@repo/chrome/components/AppFrame"
+import { notFound } from "next/navigation"
 import type React from "react"
+import { isPossibleSlug } from "~/features/onboarding/lib/slug"
 import { ThemeToggle } from "~/features/settings/components/ThemeToggle"
 import { buildSignedInAuth } from "~/lib/header-auth"
 import { requireViewer } from "~/lib/queries/current-viewer"
 
 export default async function UserSlugLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ userSlug: string }>
 }) {
+  const { userSlug } = await params
+  if (!isPossibleSlug(userSlug)) {
+    notFound()
+  }
+
   const { user, slug } = await requireViewer({ onboarded: true })
 
   const auth = buildSignedInAuth({
