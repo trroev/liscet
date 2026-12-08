@@ -1,7 +1,7 @@
 import { Badge } from "@repo/ui/components/Badge"
+import { formatLicenseLabel } from "~/lib/license-label"
 import {
   formatLicenseDate,
-  formatLicenseLabel,
   renewalUrgency,
   statusBadge,
 } from "../../lib/format"

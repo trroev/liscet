@@ -3,7 +3,7 @@
 import { Button } from "@repo/ui/components/Button"
 import { Dialog } from "@repo/ui/components/Dialog"
 import { useState } from "react"
-import { formatLicenseLabel } from "../../lib/format"
+import { formatLicenseLabel } from "~/lib/license-label"
 import type { LicenseView } from "../../lib/types"
 import { EditLicenseForm } from "./edit-license-form"
 

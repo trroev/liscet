@@ -4,11 +4,8 @@ import { Button } from "@repo/ui/components/Button"
 import { ProgressCircle } from "@repo/ui/components/ProgressCircle"
 import { Separator } from "@repo/ui/components/Separator"
 import Link from "next/link"
-import {
-  formatCategoryLabel,
-  formatLicenseLabel,
-  renewalUrgency,
-} from "../../lib/format"
+import { formatLicenseLabel } from "~/lib/license-label"
+import { formatCategoryLabel, renewalUrgency } from "../../lib/format"
 import type { LicenseSummaryView } from "../../lib/types"
 import { CategoryProgressRow } from "../CategoryProgressRow"
 

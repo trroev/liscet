@@ -1,5 +1,4 @@
 import { z } from "zod"
-import type { LicenseOptionValue } from "./license-options"
 import { LICENSE_OPTION_VALUES } from "./license-options"
 
 export const onboardingFields = {
@@ -7,7 +6,7 @@ export const onboardingFields = {
   issuedAt: z.iso.date("Enter a valid issue date."),
   licenseNumber: z.string().trim().min(1, "Enter your license number."),
   licenseOption: z.enum(
-    LICENSE_OPTION_VALUES as ReadonlyArray<LicenseOptionValue>,
+    LICENSE_OPTION_VALUES,
     "Select a state and license type."
   ),
 }

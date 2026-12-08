@@ -1,25 +1,10 @@
 import { describe, expect, it } from "vitest"
 import {
   formatLicenseDate,
-  formatLicenseLabel,
   renewalUrgency,
   statusBadge,
   toDateInputValue,
 } from "./format"
-
-describe("formatLicenseLabel", () => {
-  it("expands known state codes to full names", () => {
-    expect(formatLicenseLabel({ licenseType: "LCSW", state: "CA" })).toBe(
-      "California — LCSW"
-    )
-  })
-
-  it("falls back to the raw code for unknown states", () => {
-    expect(formatLicenseLabel({ licenseType: "LCSW", state: "ZZ" })).toBe(
-      "ZZ — LCSW"
-    )
-  })
-})
 
 describe("formatLicenseDate", () => {
   it("formats an ISO timestamp in UTC, avoiding timezone drift", () => {
