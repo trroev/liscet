@@ -17,6 +17,21 @@ import type { License } from "../types/License"
 import { categoriesFrom } from "./categories"
 import { isUuid } from "./is-uuid"
 
+const creditedCategoryTexts = {
+  orderBy: [asc(courseCreditsTexts.order)],
+  where: eq(courseCreditsTexts.path, "creditedCategories"),
+}
+
+const withCreditedCategories = <
+  TRow extends Readonly<{ texts: Parameters<typeof categoriesFrom>[0] }>,
+>({
+  texts,
+  ...credit
+}: TRow): Omit<TRow, "texts"> & { creditedCategories: Array<string> } => ({
+  ...credit,
+  creditedCategories: categoriesFrom(texts),
+})
+
 type ForPractitionerArgs = Readonly<{
   db: Database
   practitionerId: string
@@ -105,16 +120,10 @@ export const forPractitioner = ({
       const rows = await db.query.courseCredits.findMany({
         where: inArray(courseCredits.licenseId, ownLicenseIds([licenseId])),
         with: {
-          texts: {
-            orderBy: [asc(courseCreditsTexts.order)],
-            where: eq(courseCreditsTexts.path, "creditedCategories"),
-          },
+          texts: creditedCategoryTexts,
         },
       })
-      return rows.map(({ texts, ...credit }) => ({
-        ...credit,
-        creditedCategories: categoriesFrom(texts),
-      }))
+      return rows.map(withCreditedCategories)
     },
 
     creditsForCourses: async (courseIds) => {
@@ -132,16 +141,10 @@ export const forPractitioner = ({
               state: true,
             },
           },
-          texts: {
-            orderBy: [asc(courseCreditsTexts.order)],
-            where: eq(courseCreditsTexts.path, "creditedCategories"),
-          },
+          texts: creditedCategoryTexts,
         },
       })
-      return rows.map(({ texts, ...credit }) => ({
-        ...credit,
-        creditedCategories: categoriesFrom(texts),
-      }))
+      return rows.map(withCreditedCategories)
     },
 
     certificateFor: async (courseId) => {
