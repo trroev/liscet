@@ -180,10 +180,6 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 
 `@repo/logger` is the sanctioned logging primitive; `console.*` is banned by Biome's `noConsole` rule. See [`packages/logger/README.md`](./packages/logger/README.md).
 
-## ISR revalidation
-
-Post pages are statically rendered and revalidated on demand via a Payload `afterChange` hook. See [`packages/payload/README.md`](./packages/payload/README.md#isr-revalidation) for the request shape and retry behavior.
-
 ---
 
 ## CI
