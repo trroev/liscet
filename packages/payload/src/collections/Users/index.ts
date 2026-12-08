@@ -1,6 +1,5 @@
 import { isAdmin } from "@repo/payload/access/isAdmin"
 import { createSlugValidator } from "@repo/payload/fields/reservedSlugs"
-import { cascadeDeleteUser } from "@repo/payload/hooks/cascadeDeleteUser"
 import { isReservedSlug } from "@repo/utils/reservedSlug"
 import type { CollectionConfig } from "payload"
 
@@ -78,8 +77,5 @@ export const Users: CollectionConfig = {
       type: "date",
     },
   ],
-  hooks: {
-    beforeDelete: [cascadeDeleteUser],
-  },
   slug: "users",
 }
