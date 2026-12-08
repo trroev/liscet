@@ -15,7 +15,7 @@ const { resolveHeaderAuth } = await import("./header-auth")
 
 const stubViewer = (
   session: { id: string; name?: string; email: string },
-  user: { imageUrl?: unknown } | null
+  user: { image?: unknown } | null
 ): void => {
   viewer.mockResolvedValueOnce({ session, user })
 }
@@ -36,7 +36,7 @@ describe("resolveHeaderAuth", () => {
   it("returns signed-in using the session name and the OAuth image", async () => {
     stubViewer(
       { email: "ada@example.com", id: "ba-1", name: "Ada Lovelace" },
-      { imageUrl: "https://lh3.googleusercontent.com/ada.png" }
+      { image: "https://lh3.googleusercontent.com/ada.png" }
     )
 
     const result = await resolveHeaderAuth()
@@ -53,7 +53,7 @@ describe("resolveHeaderAuth", () => {
   it("degrades to initials when there is no OAuth image", async () => {
     stubViewer(
       { email: "ada@example.com", id: "ba-1", name: "Ada Lovelace" },
-      { imageUrl: null }
+      { image: null }
     )
 
     const result = await resolveHeaderAuth()
@@ -80,7 +80,7 @@ describe("resolveHeaderAuth", () => {
       initials: "GH",
       status: "signed-in",
     })
-    expect(withMetadata).toHaveBeenCalledWith({ betterAuthId: "ba-2" })
+    expect(withMetadata).toHaveBeenCalledWith({ practitionerId: "ba-2" })
     expect(warn).toHaveBeenCalledOnce()
   })
 

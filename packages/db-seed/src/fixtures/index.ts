@@ -6,7 +6,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-ca@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Riley Adams (CA seed)",
+    name: "Riley Adams (CA seed)",
     timezone: "America/Los_Angeles",
     license: {
       state: "CA",
@@ -54,7 +54,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-ma@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Jordan Chen (MA seed)",
+    name: "Jordan Chen (MA seed)",
     timezone: "America/New_York",
     license: {
       state: "MA",
@@ -95,7 +95,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-mi@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Sam Patel (MI seed)",
+    name: "Sam Patel (MI seed)",
     timezone: "America/Detroit",
     license: {
       state: "MI",
@@ -136,7 +136,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-ct@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Avery Kim (CT seed)",
+    name: "Avery Kim (CT seed)",
     timezone: "America/New_York",
     license: {
       state: "CT",

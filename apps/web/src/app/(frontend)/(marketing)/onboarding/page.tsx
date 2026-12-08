@@ -13,5 +13,5 @@ export default async function OnboardingPage() {
   if (user.slug) {
     redirect(`/${user.slug}`)
   }
-  return <OnboardingForm initialSlug={user.displayName ?? ""} />
+  return <OnboardingForm initialSlug={user.name} />
 }

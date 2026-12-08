@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm"
-import { users } from "../schema"
+import { user } from "../schema"
 import type { Database } from "../types/Database"
 
 /**
@@ -15,8 +15,5 @@ export const setDeletedAt = async ({
   practitionerId: string
   deletedAt: Date | null
 }>): Promise<void> => {
-  await db
-    .update(users)
-    .set({ deletedAt, updatedAt: new Date() })
-    .where(eq(users.id, practitionerId))
+  await db.update(user).set({ deletedAt }).where(eq(user.id, practitionerId))
 }

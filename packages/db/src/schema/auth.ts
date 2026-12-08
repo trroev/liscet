@@ -12,6 +12,9 @@ export const user = pgTable("user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
+  slug: text("slug").unique(),
+  timezone: text("timezone"),
+  deletedAt: timestamp("deleted_at"),
 })
 
 export const session = pgTable(

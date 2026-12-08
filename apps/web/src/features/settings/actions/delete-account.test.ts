@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const practitionerByBetterAuthId = vi.fn()
+const practitionerById = vi.fn()
 const setDeletedAt = vi.fn()
 const findAccounts = vi.fn()
 const verify = vi.fn()
@@ -20,7 +20,7 @@ vi.mock("next/cache", () => ({
 vi.mock("@repo/db/client", () => ({ db: {} }))
 
 vi.mock("@repo/db/practitioner", () => ({
-  practitionerByBetterAuthId,
+  practitionerById,
   setDeletedAt,
 }))
 
@@ -41,9 +41,8 @@ const stubSession = (userId = "ba-user-1") => {
 }
 
 const stubUserLookup = () => {
-  practitionerByBetterAuthId.mockResolvedValueOnce({
-    betterAuthId: "ba-user-1",
-    id: "practitioner-1",
+  practitionerById.mockResolvedValueOnce({
+    id: "ba-user-1",
     slug: "test-user",
   })
 }
@@ -52,7 +51,7 @@ describe("deleteAccount", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    practitionerByBetterAuthId.mockReset()
+    practitionerById.mockReset()
     setDeletedAt.mockReset()
     findAccounts.mockReset()
     verify.mockReset()
@@ -137,7 +136,7 @@ describe("deleteAccount", () => {
     expect(setDeletedAt).toHaveBeenCalledWith(
       expect.objectContaining({
         deletedAt: expect.any(Date),
-        practitionerId: "practitioner-1",
+        practitionerId: "ba-user-1",
       })
     )
     if (result.status === "success") {

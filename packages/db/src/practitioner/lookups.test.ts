@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
 import { createTestDatabase } from "../testing/create-test-database"
 import { insertPractitioner } from "../testing/fixtures"
-import { practitionerByBetterAuthId, slugTaken } from "./lookups"
+import { practitionerById, slugTaken } from "./lookups"
 
 describe("Practitioner lookups", () => {
   let testDatabase: TestDatabaseHandle
@@ -15,27 +15,24 @@ describe("Practitioner lookups", () => {
     await testDatabase.close()
   })
 
-  describe("practitionerByBetterAuthId", () => {
-    it("returns the Practitioner linked to the BetterAuth id", async () => {
+  describe("practitionerById", () => {
+    it("returns the Practitioner with the BetterAuth user id", async () => {
       const { db } = testDatabase
       await insertPractitioner({ db })
-      const practitioner = await insertPractitioner({
-        db,
-        values: { betterAuthId: "ba-linked" },
-      })
+      const practitioner = await insertPractitioner({ db })
 
-      const found = await practitionerByBetterAuthId({
-        betterAuthId: "ba-linked",
+      const found = await practitionerById({
         db,
+        practitionerId: practitioner.id,
       })
 
       expect(found?.id).toBe(practitioner.id)
     })
 
-    it("returns null when no Practitioner is linked", async () => {
-      const found = await practitionerByBetterAuthId({
-        betterAuthId: "ba-unlinked",
+    it("returns null when no Practitioner has the id", async () => {
+      const found = await practitionerById({
         db: testDatabase.db,
+        practitionerId: "ba-unknown",
       })
 
       expect(found).toBeNull()

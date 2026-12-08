@@ -8,11 +8,13 @@ import {
   pgEnum,
   pgTable,
   serial,
+  text,
   timestamp,
   uniqueIndex,
   uuid,
   varchar,
 } from "drizzle-orm/pg-core"
+import { user } from "./auth"
 
 const timestamptz = (name: string) =>
   timestamp(name, { precision: 3, withTimezone: true, mode: "date" })
@@ -61,29 +63,6 @@ export const notificationType = pgEnum(
   ]
 )
 
-export const users = pgTable(
-  "users",
-  {
-    id: uuid("id").defaultRandom().primaryKey(),
-    email: varchar("email").notNull(),
-    betterAuthId: varchar("better_auth_id"),
-    displayName: varchar("display_name"),
-    imageUrl: varchar("image_url"),
-    slug: varchar("slug"),
-    timezone: varchar("timezone"),
-    deletedAt: timestamptz("deleted_at"),
-    ...auditTimestamps,
-  },
-  (table) => [
-    uniqueIndex("users_email_idx").on(table.email),
-    uniqueIndex("users_better_auth_id_idx").on(table.betterAuthId),
-    uniqueIndex("users_slug_idx").on(table.slug),
-    index("users_deleted_at_idx").on(table.deletedAt),
-    index("users_updated_at_idx").on(table.updatedAt),
-    index("users_created_at_idx").on(table.createdAt),
-  ]
-)
-
 export const media = pgTable(
   "media",
   {
@@ -115,7 +94,7 @@ export const licenses = pgTable(
   "licenses",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    practitionerId: uuid("practitioner_id").notNull(),
+    practitionerId: text("practitioner_id").notNull(),
     state: licenseState("state").notNull(),
     licenseType: varchar("license_type").notNull(),
     status: licenseStatus("status").default("active").notNull(),
@@ -147,9 +126,9 @@ export const licenses = pgTable(
     index("licenses_updated_at_idx").on(table.updatedAt),
     index("licenses_created_at_idx").on(table.createdAt),
     foreignKey({
-      name: "licenses_practitioner_id_users_id_fk",
+      name: "licenses_practitioner_id_user_id_fk",
       columns: [table.practitionerId],
-      foreignColumns: [users.id],
+      foreignColumns: [user.id],
     }).onDelete("set null"),
   ]
 )
@@ -158,7 +137,7 @@ export const courses = pgTable(
   "courses",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    practitionerId: uuid("practitioner_id").notNull(),
+    practitionerId: text("practitioner_id").notNull(),
     title: varchar("title").notNull(),
     provider: varchar("provider"),
     completedAt: timestamptz("completed_at").notNull(),
@@ -178,9 +157,9 @@ export const courses = pgTable(
     index("courses_updated_at_idx").on(table.updatedAt),
     index("courses_created_at_idx").on(table.createdAt),
     foreignKey({
-      name: "courses_practitioner_id_users_id_fk",
+      name: "courses_practitioner_id_user_id_fk",
       columns: [table.practitionerId],
-      foreignColumns: [users.id],
+      foreignColumns: [user.id],
     }).onDelete("set null"),
     foreignKey({
       name: "courses_certificate_id_media_id_fk",
@@ -266,7 +245,7 @@ export const notificationLog = pgTable(
   "notification_log",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    practitionerId: uuid("practitioner_id").notNull(),
+    practitionerId: text("practitioner_id").notNull(),
     licenseId: uuid("license_id").notNull(),
     notificationType: notificationType("notification_type").notNull(),
     sentAt: timestamptz("sent_at").notNull(),
@@ -285,9 +264,9 @@ export const notificationLog = pgTable(
     index("notification_log_updated_at_idx").on(table.updatedAt),
     index("notification_log_created_at_idx").on(table.createdAt),
     foreignKey({
-      name: "notification_log_practitioner_id_users_id_fk",
+      name: "notification_log_practitioner_id_user_id_fk",
       columns: [table.practitionerId],
-      foreignColumns: [users.id],
+      foreignColumns: [user.id],
     }).onDelete("set null"),
     foreignKey({
       name: "notification_log_license_id_licenses_id_fk",
@@ -297,29 +276,23 @@ export const notificationLog = pgTable(
   ]
 )
 
-export const usersRelations = relations(users, ({ many }) => ({
-  licenses: many(licenses),
-  courses: many(courses),
-  notifications: many(notificationLog),
-}))
-
 export const mediaRelations = relations(media, ({ many }) => ({
   courses: many(courses),
 }))
 
 export const licensesRelations = relations(licenses, ({ one, many }) => ({
-  practitioner: one(users, {
+  practitioner: one(user, {
     fields: [licenses.practitionerId],
-    references: [users.id],
+    references: [user.id],
   }),
   credits: many(courseCredits),
   notifications: many(notificationLog),
 }))
 
 export const coursesRelations = relations(courses, ({ one, many }) => ({
-  practitioner: one(users, {
+  practitioner: one(user, {
     fields: [courses.practitionerId],
-    references: [users.id],
+    references: [user.id],
   }),
   certificate: one(media, {
     fields: [courses.certificateId],
@@ -364,9 +337,9 @@ export const courseCreditsTextsRelations = relations(
 export const notificationLogRelations = relations(
   notificationLog,
   ({ one }) => ({
-    practitioner: one(users, {
+    practitioner: one(user, {
       fields: [notificationLog.practitionerId],
-      references: [users.id],
+      references: [user.id],
     }),
     license: one(licenses, {
       fields: [notificationLog.licenseId],

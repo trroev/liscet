@@ -1,23 +1,23 @@
 import { eq } from "drizzle-orm"
-import { users } from "../schema"
+import { user } from "../schema"
 import type { Database } from "../types/Database"
 import type { Practitioner } from "../types/Practitioner"
 
 /**
- * The Practitioner linked to a BetterAuth user. Callers must have verified the
+ * The Practitioner with this BetterAuth user id. Callers must have verified the
  * BetterAuth session first, so the id is the signed-in identity's own.
  */
-export const practitionerByBetterAuthId = async ({
+export const practitionerById = async ({
   db,
-  betterAuthId,
+  practitionerId,
 }: Readonly<{
   db: Database
-  betterAuthId: string
+  practitionerId: string
 }>): Promise<Practitioner | null> => {
   const [practitioner] = await db
     .select()
-    .from(users)
-    .where(eq(users.betterAuthId, betterAuthId))
+    .from(user)
+    .where(eq(user.id, practitionerId))
     .limit(1)
   return practitioner ?? null
 }
@@ -28,9 +28,9 @@ export const slugTaken = async ({
   slug,
 }: Readonly<{ db: Database; slug: string }>): Promise<boolean> => {
   const [row] = await db
-    .select({ id: users.id })
-    .from(users)
-    .where(eq(users.slug, slug))
+    .select({ id: user.id })
+    .from(user)
+    .where(eq(user.slug, slug))
     .limit(1)
   return row !== undefined
 }

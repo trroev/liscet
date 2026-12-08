@@ -5,11 +5,11 @@ import {
   courses,
   coursesTexts,
   licenses,
-  users,
+  user,
 } from "../schema"
 import type { TestDb } from "./create-test-database"
 
-type Practitioner = typeof users.$inferSelect
+type Practitioner = typeof user.$inferSelect
 type License = typeof licenses.$inferSelect
 type Course = typeof courses.$inferSelect
 type CourseCredit = typeof courseCredits.$inferSelect
@@ -29,16 +29,16 @@ export const insertPractitioner = ({
   values = {},
 }: Readonly<{
   db: TestDb
-  values?: Readonly<Partial<typeof users.$inferInsert>>
+  values?: Readonly<Partial<typeof user.$inferInsert>>
 }>): Promise<Practitioner> => {
   const id = randomUUID()
   return insertOne(
     db
-      .insert(users)
+      .insert(user)
       .values({
+        id,
         email: `${id}@example.test`,
-        betterAuthId: id,
-        displayName: "Test Practitioner",
+        name: "Test Practitioner",
         slug: `practitioner-${id.slice(0, 8)}`,
         timezone: "America/Detroit",
         ...values,

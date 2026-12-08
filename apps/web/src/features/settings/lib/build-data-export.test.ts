@@ -16,9 +16,9 @@ vi.mock("@repo/db/practitioner", () => ({ forPractitioner }))
 const { buildDataExport } = await import("./build-data-export")
 
 const practitioner = {
-  displayName: "Pat",
   email: "u@e.co",
   id: "user-1",
+  name: "Pat",
   slug: "pat",
   timezone: "America/New_York",
 } as Practitioner

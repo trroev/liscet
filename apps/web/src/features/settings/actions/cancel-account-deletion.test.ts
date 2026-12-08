@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const practitionerByBetterAuthId = vi.fn()
+const practitionerById = vi.fn()
 const setDeletedAt = vi.fn()
 const revalidatePath = vi.fn()
 
@@ -18,7 +18,7 @@ vi.mock("next/cache", () => ({
 vi.mock("@repo/db/client", () => ({ db: {} }))
 
 vi.mock("@repo/db/practitioner", () => ({
-  practitionerByBetterAuthId,
+  practitionerById,
   setDeletedAt,
 }))
 
@@ -30,7 +30,7 @@ describe("cancelAccountDeletion", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    practitionerByBetterAuthId.mockReset()
+    practitionerById.mockReset()
     setDeletedAt.mockReset()
     revalidatePath.mockReset()
   })
@@ -53,7 +53,7 @@ describe("cancelAccountDeletion", () => {
     getSession.mockResolvedValueOnce({
       user: { id: "ba-user-1", email: "u@e.co" },
     })
-    practitionerByBetterAuthId.mockResolvedValueOnce({
+    practitionerById.mockResolvedValueOnce({
       id: "practitioner-1",
       slug: "test-user",
     })

@@ -27,7 +27,7 @@ export type SeedCourse = {
 export type SeedPractitioner = {
   readonly email: string
   readonly password: string
-  readonly displayName: string
+  readonly name: string
   readonly timezone: string
   readonly license: SeedLicense
   readonly courses: ReadonlyArray<SeedCourse>

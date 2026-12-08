@@ -1,10 +1,10 @@
 import { eq } from "drizzle-orm"
 import { recreditLicense } from "../evaluation/recredit"
-import { licenses, users } from "../schema"
+import { licenses, user } from "../schema"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
 
-const SLUG_UNIQUE_INDEX = "users_slug_idx"
+const SLUG_UNIQUE_INDEX = "user_slug_unique"
 const UNIQUE_VIOLATION = "23505"
 
 export type FirstLicense = Readonly<
@@ -67,10 +67,10 @@ export const completeOnboarding = async ({
   try {
     return await db.transaction(async (tx) => {
       const [practitioner] = await tx
-        .update(users)
-        .set({ slug, updatedAt: new Date() })
-        .where(eq(users.id, practitionerId))
-        .returning({ id: users.id })
+        .update(user)
+        .set({ slug })
+        .where(eq(user.id, practitionerId))
+        .returning({ id: user.id })
       if (practitioner === undefined) {
         throw new Error(`Practitioner ${practitionerId} not found`)
       }

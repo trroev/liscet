@@ -63,7 +63,7 @@ export type DataExport = Readonly<{
 
 type ExportedPractitioner = Pick<
   Practitioner,
-  "id" | "email" | "displayName" | "slug" | "timezone"
+  "id" | "email" | "name" | "slug" | "timezone"
 >
 
 const toCalendarDate = (date: Date): string => date.toISOString().slice(0, 10)
@@ -146,7 +146,7 @@ export const buildDataExport = async ({
     licenses: licenses.map(toExportedLicense),
     practitioner: {
       email: practitioner.email,
-      name: practitioner.displayName,
+      name: practitioner.name,
       slug: practitioner.slug,
       timezone: practitioner.timezone,
     },

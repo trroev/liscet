@@ -1,4 +1,4 @@
-import type { users } from "../../schema"
+import type { user } from "../../schema"
 
-/** The `users` mirror row. The BetterAuth `user` becomes it in phase 6. */
-export type Practitioner = typeof users.$inferSelect
+/** The BetterAuth `user` row, which is the Practitioner. */
+export type Practitioner = typeof user.$inferSelect

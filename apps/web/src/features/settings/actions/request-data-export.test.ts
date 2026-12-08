@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
-const practitionerByBetterAuthId = vi.fn()
+const practitionerById = vi.fn()
 const put = vi.fn()
 const sendEmail = vi.fn()
 
@@ -19,7 +19,7 @@ vi.mock("@repo/db/practitioner", () => ({
     creditsForCourses: async () => [],
     licenses: async () => [],
   }),
-  practitionerByBetterAuthId,
+  practitionerById,
 }))
 
 vi.mock("~/features/auth/auth.server", () => ({
@@ -46,7 +46,7 @@ describe("requestDataExport", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    practitionerByBetterAuthId.mockReset()
+    practitionerById.mockReset()
     put.mockReset()
     sendEmail.mockReset()
   })
@@ -70,7 +70,7 @@ describe("requestDataExport", () => {
     getSession.mockResolvedValueOnce({
       user: { id: "ba-user-1", email: "u@e.co" },
     })
-    practitionerByBetterAuthId.mockResolvedValueOnce({
+    practitionerById.mockResolvedValueOnce({
       email: "u@e.co",
       id: "practitioner-1",
     })

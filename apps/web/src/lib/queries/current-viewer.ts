@@ -2,7 +2,7 @@ import "server-only"
 
 import type { User as SessionUser } from "@repo/auth"
 import { db } from "@repo/db/client"
-import { practitionerByBetterAuthId } from "@repo/db/practitioner"
+import { practitionerById } from "@repo/db/practitioner"
 import type { Practitioner } from "@repo/db/types/Practitioner"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
@@ -11,12 +11,11 @@ import { auth } from "~/features/auth/auth.server"
 
 /**
  * The resolved viewer: the authenticated better-auth identity (`session`)
- * paired with its linked Practitioner (`user`).
+ * paired with its Practitioner (`user`), the same `user` row read fresh.
  *
- * `user` is nullable because a valid session can briefly outrun its
- * Practitioner row (the sync hook threw and was swallowed to Sentry, or the user was
- * unsynced/soft-deleted). Public chrome treats that as signed-in-but-degraded;
- * authed surfaces (`requireViewer`) reject it.
+ * `user` is nullable because the row can be deleted after the session was
+ * resolved. Public chrome treats that as signed-in-but-degraded; authed
+ * surfaces (`requireViewer`) reject it.
  */
 export type Viewer = {
   readonly session: SessionUser
@@ -45,10 +44,7 @@ export const viewer = cache(async (): Promise<Viewer | null> => {
   if (!session) {
     return null
   }
-  const user = await practitionerByBetterAuthId({
-    betterAuthId: session.user.id,
-    db,
-  })
+  const user = await practitionerById({ db, practitionerId: session.user.id })
   return { session: session.user, user }
 })
 

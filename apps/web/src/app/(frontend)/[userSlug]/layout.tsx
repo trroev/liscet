@@ -19,8 +19,8 @@ export default async function UserSlugLayout({
   const { user, slug } = await requireViewer({ onboarded: true })
 
   const auth = buildSignedInAuth({
-    displayName: user.displayName || user.email,
-    imageUrl: user.imageUrl,
+    displayName: user.name || user.email,
+    imageUrl: user.image,
   })
 
   const navItems: ReadonlyArray<AppFrameNavItem> = [
