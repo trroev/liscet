@@ -710,9 +710,6 @@ importers:
       '@repo/logger':
         specifier: workspace:*
         version: link:../logger
-      '@repo/rules-engine':
-        specifier: workspace:*
-        version: link:../rules-engine
       '@repo/utils':
         specifier: workspace:*
         version: link:../utils
@@ -725,9 +722,6 @@ importers:
       react:
         specifier: catalog:peers
         version: 19.3.1
-      ts-pattern:
-        specifier: 'catalog:'
-        version: 5.9.0
     devDependencies:
       '@testing-library/jest-dom':
         specifier: 'catalog:'
