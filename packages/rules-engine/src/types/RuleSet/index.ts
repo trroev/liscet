@@ -87,10 +87,10 @@ export const APPROVING_BODIES = [
 /**
  * Caps keyed to a course's *approving body* (accrediting organization) rather
  * than its delivery `CourseFormat` — an orthogonal dimension to
- * `FormatConstraint`. Only cap kinds are modeled; a provider-keyed minimum is
+ * `FormatConstraint`. Only cap kinds are modeled; an approving-body-keyed minimum is
  * not a recognized regulatory shape.
  */
-export type ProviderCap =
+export type ApprovingBodyCap =
   | {
       readonly kind: "max-hours"
       readonly approvingBodies: ReadonlyArray<ApprovingBody>
@@ -127,7 +127,7 @@ export type RuleSet = {
   readonly categoryMinimums: ReadonlyArray<CategoryMinimum>
   readonly formatConstraints: ReadonlyArray<FormatConstraint>
   /** Caps keyed to a course's approving body; orthogonal to `formatConstraints`. */
-  readonly providerCaps: ReadonlyArray<ProviderCap>
+  readonly approvingBodyCaps: ReadonlyArray<ApprovingBodyCap>
   readonly specialRequirements: ReadonlyArray<SpecialRequirement>
   /** `null` = no carry-over allowed. */
   readonly carryOverMaxHours: number | null

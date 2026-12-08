@@ -15,6 +15,6 @@ export type CourseCreditResult = {
   readonly completedAt: Date
   /** Delivery format, for aggregate format-constraint checks. */
   readonly format: CourseFormat
-  /** Approving body, for aggregate provider-cap checks; null when unrecognized. */
+  /** Approving body, for aggregate approving-body cap checks; null when unrecognized. */
   readonly approvingBody: ApprovingBody | null
 }

@@ -31,6 +31,7 @@ describe("ctLicswRuleSet", () => {
           "home-study",
           "in-person",
         ],
+        "approvingBodyCaps": [],
         "carryOverMaxHours": null,
         "categoryMinimums": [
           {
@@ -48,7 +49,6 @@ describe("ctLicswRuleSet", () => {
           },
         ],
         "licenseType": "LICSW",
-        "providerCaps": [],
         "renewalCycleMonths": 12,
         "specialRequirements": [
           {

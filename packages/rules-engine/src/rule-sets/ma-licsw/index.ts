@@ -5,7 +5,7 @@ import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
  * of Social Workers). Values sourced from `docs/rule-sets/ma-licsw.md`.
  *
  * The 25%-from-approved-providers cap is keyed to the course's approving body
- * (APA/NBCC/NHA/ANCC/ACCME), modeled via `providerCaps` — orthogonal to delivery
+ * (APA/NBCC/NHA/ANCC/ACCME), modeled via `approvingBodyCaps` — orthogonal to delivery
  * `CourseFormat`.
  */
 export const maLicswRuleSet = {
@@ -23,7 +23,7 @@ export const maLicswRuleSet = {
     { category: "domestic-sexual-violence", minHours: 2 },
   ],
   formatConstraints: [],
-  providerCaps: [
+  approvingBodyCaps: [
     {
       kind: "max-fraction",
       approvingBodies: ["APA", "NBCC", "NHA", "ANCC", "ACCME"],

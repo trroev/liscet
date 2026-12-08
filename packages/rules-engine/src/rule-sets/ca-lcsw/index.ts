@@ -19,7 +19,7 @@ export const caLcswRuleSet = {
   acceptedFormats: ["live", "home-study", "in-person"],
   categoryMinimums: [{ category: "law-and-ethics", minHours: 6 }],
   formatConstraints: [],
-  providerCaps: [],
+  approvingBodyCaps: [],
   specialRequirements: [
     {
       category: "suicide-risk",

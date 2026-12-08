@@ -31,6 +31,19 @@ describe("maLicswRuleSet", () => {
           "home-study",
           "in-person",
         ],
+        "approvingBodyCaps": [
+          {
+            "approvingBodies": [
+              "APA",
+              "NBCC",
+              "NHA",
+              "ANCC",
+              "ACCME",
+            ],
+            "fraction": 0.25,
+            "kind": "max-fraction",
+          },
+        ],
         "carryOverMaxHours": null,
         "categoryMinimums": [
           {
@@ -56,19 +69,6 @@ describe("maLicswRuleSet", () => {
         ],
         "formatConstraints": [],
         "licenseType": "LICSW",
-        "providerCaps": [
-          {
-            "approvingBodies": [
-              "APA",
-              "NBCC",
-              "NHA",
-              "ANCC",
-              "ACCME",
-            ],
-            "fraction": 0.25,
-            "kind": "max-fraction",
-          },
-        ],
         "renewalCycleMonths": 24,
         "specialRequirements": [],
         "state": "MA",
@@ -91,7 +91,7 @@ describe("maLicswRuleSet", () => {
   })
 
   it("caps approved-provider hours at 25% of the period", () => {
-    expect(maLicswRuleSet.providerCaps).toContainEqual({
+    expect(maLicswRuleSet.approvingBodyCaps).toContainEqual({
       kind: "max-fraction",
       approvingBodies: ["APA", "NBCC", "NHA", "ANCC", "ACCME"],
       fraction: 0.25,

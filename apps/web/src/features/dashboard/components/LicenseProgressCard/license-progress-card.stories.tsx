@@ -11,7 +11,7 @@ const summary = (overrides: Partial<ProgressSummary>): ProgressSummary => ({
   categoryProgress: [],
   formatConstraintProgress: [],
   isComplete: false,
-  providerCapProgress: [],
+  approvingBodyCapProgress: [],
   renewsAt: RENEWS_LATER,
   requiredHours: 40,
   specialRequirementProgress: [],
