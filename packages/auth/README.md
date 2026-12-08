@@ -5,7 +5,8 @@ the server-side `betterAuth(...)` factory, exposes a typed React client with a
 friendlier `{ status, ... }` result shape, and ships a thin `SessionProvider` /
 `useSession` pair seeded by the server.
 
-**Layer position:** mid. Imports from foundation packages only (`@repo/env`).
+**Layer position:** mid. Imports from foundation packages (`@repo/env`) and
+`@repo/db`, which owns the auth schema, its migrations and the shared client.
 Consumed by `apps/web` and `@repo/testing` (for `renderWithProviders`).
 
 ## Exports
@@ -48,7 +49,8 @@ import { SessionProvider } from "@repo/auth/session"
   `BETTER_AUTH_SECRET` / `BETTER_AUTH_URL` / `GOOGLE_CLIENT_ID` /
   `GOOGLE_CLIENT_SECRET` / `SIGNUP_ALLOWLIST` by
   [`@repo/env/auth`](../env/README.md).
-  Importing this package eagerly opens a Postgres pool — Node-only.
+  Importing this package eagerly opens the shared `@repo/db/client` Postgres
+  pool — Node-only.
 - Sign-up is closed to the comma-separated `SIGNUP_ALLOWLIST` (ADR 0004).
   `createAuth` always installs the `signupAllowlist` plugin, whose
   `user.create.before` hook rejects any other email, case-insensitively, with

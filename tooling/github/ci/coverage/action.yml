@@ -11,18 +11,28 @@ runs:
       shell: bash
       run: pnpm coverage --affected
 
-    - name: Check for rules-engine report
+    - name: Check for coverage reports
       id: discover
       shell: bash
       run: |
-        if [ -f packages/rules-engine/coverage/lcov.info ]; then
-          echo "found=true" >> "$GITHUB_OUTPUT"
-        fi
+        for pkg in rules-engine db; do
+          if [ -f "packages/${pkg}/coverage/lcov.info" ]; then
+            echo "${pkg}=true" >> "$GITHUB_OUTPUT"
+          fi
+        done
 
-    - name: Upload to Codecov
-      if: steps.discover.outputs.found == 'true'
+    - name: Upload rules-engine to Codecov
+      if: steps.discover.outputs['rules-engine'] == 'true'
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
         files: packages/rules-engine/coverage/lcov.info
         flags: rules-engine
+        fail_ci_if_error: false
+
+    - name: Upload db to Codecov
+      if: steps.discover.outputs.db == 'true'
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      with:
+        files: packages/db/coverage/lcov.info
+        flags: db
         fail_ci_if_error: false

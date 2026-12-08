@@ -4,7 +4,7 @@ liscet was forked from `next-payload-starter`, and until now reusable changes we
 
 - One `main` ruleset: CI must pass and force-pushes are blocked. This replaces the separate merge-protection, review and tag rulesets, the `apply-rulesets` script, and the signed-commit and review requirements.
 - The catalog-drift check (`check-catalog.mjs`) is removed.
-- Codecov gates only `packages/rules-engine`, the one place where correctness is critical.
+- Codecov gates only `packages/rules-engine`, the one place where correctness is critical. *Amended:* `packages/db` joins the gate, because it owns credit reconciliation and Practitioner scoping once Payload is replaced (#159).
 - Near-empty config packages (`tsconfig`, `vitest-config`, `tailwind`, `types`, `storybook-config`, `observability`) are folded into `apps/web` or the root config. `chrome` and `ui` are folded in gradually, as their code is touched.
 
 These controls protect against risks that come from having many contributors, which liscet doesn't have, and they cost time on every change.

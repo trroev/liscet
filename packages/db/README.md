@@ -1,0 +1,44 @@
+# `@repo/db`
+
+Drizzle schema, migrations and the shared Postgres client. Payload is being
+replaced by Drizzle in phases (#159); this package is where the replacement
+lands.
+
+**Layer position:** mid. Imports from foundation packages only (`@repo/env`,
+`@repo/logger`).
+Consumed by `@repo/auth` and `apps/web`.
+
+## Exports
+
+| Subpath | Owns |
+|---|---|
+| `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
+| `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
+| `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
+
+## Schema ownership
+
+- **BetterAuth tables** (`src/schema/auth.ts`) are owned here. drizzle-kit
+  generates their migrations into `drizzle/`, and `pnpm migrate` applies them.
+  Regenerate the schema from BetterAuth's options with
+  `pnpm --filter @repo/auth db:generate`, then
+  `pnpm --filter @repo/db exec drizzle-kit generate`.
+- **Domain tables** (`src/schema/domain.ts`: `users`, `licenses`, `courses`,
+  `course_credits`, `notification_log`, `media` and the `*_texts` side tables)
+  were introspected from Payload's migrations and are **still migrated by
+  Payload**. drizzle-kit ignores them: `drizzle.config.ts` points `schema` at
+  the auth file only and `tablesFilter` at the auth tables. If a Payload
+  collection changes, update `domain.ts` by hand to match. `numeric` columns
+  are read as numbers, as Payload's adapter returns them.
+
+## Testing
+
+Tests run against [PGlite](https://pglite.dev), an in-process Postgres.
+`src/testing/create-test-database.ts` builds the full schema in a fresh
+in-memory database (call it once per test file, in `beforeAll`), and
+`src/testing/fixtures.ts` has small builders for a Practitioner, License,
+Course and Course Credit. The harness lives here rather than in
+`@repo/testing`, which depends on `@repo/auth` and so on this package. No real database or `DATABASE_URL` is needed.
+
+`packages/db` is coverage-gated in Codecov alongside `rules-engine` (ADR 0003).
+`src/client` and `src/testing` are excluded from coverage.

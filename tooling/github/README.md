@@ -14,7 +14,7 @@ tooling/github/
     ├── lint/               # pnpm lint, boundaries
     ├── typecheck/          # pnpm typecheck --affected
     ├── test/               # pnpm test --affected
-    ├── coverage/           # pnpm coverage --affected + rules-engine Codecov upload
+    ├── coverage/           # pnpm coverage --affected + rules-engine/db Codecov uploads
     └── e2e/                # Playwright against a built apps/web
 ```
 
@@ -49,10 +49,11 @@ Two checks in one job:
 All three call `--affected` so they only re-run packages whose source (or
 dependency source) changed since the merge base. `SKIP_ENV_VALIDATION=true`
 is set for the typecheck job so steps that touch the Payload config don't
-need real credentials. The coverage job uploads only
-`packages/rules-engine/coverage/lcov.info`, under the `rules-engine` flag. It is
-the only package with a `coverage` script (ADR 0003), and the upload is skipped
-when `--affected` didn't run it.
+need real credentials. The coverage job uploads
+`packages/rules-engine/coverage/lcov.info` and `packages/db/coverage/lcov.info`,
+under the `rules-engine` and `db` flags. They are the only packages with a
+`coverage` script (ADR 0003), and each upload is skipped when `--affected`
+didn't run that package.
 
 ## `ci/e2e/`
 

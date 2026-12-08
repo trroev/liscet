@@ -29,6 +29,7 @@
     "@remixicon/react": "catalog:",
     "@repo/auth": "workspace:*",
     "@repo/chrome": "workspace:*",
+    "@repo/db": "workspace:*",
     "@repo/db-seed": "workspace:*",
     "@repo/emails": "workspace:*",
     "@repo/env": "workspace:*",

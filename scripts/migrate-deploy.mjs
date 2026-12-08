@@ -31,7 +31,7 @@ const main = () => {
   })
   run({
     label: "Better Auth (Drizzle) migrations",
-    args: ["--filter", "@repo/auth", "exec", "drizzle-kit", "migrate"],
+    args: ["--filter", "@repo/db", "exec", "drizzle-kit", "migrate"],
   })
 
   process.stdout.write("\nMigrations applied.\n")
