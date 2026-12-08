@@ -94,7 +94,7 @@ describe("logCourse", () => {
     ).toEqual({ blobPathname: "certificates/ethics.pdf", status: "ok" })
   })
 
-  it("rolls back the Course and its certificate when evaluation fails", async () => {
+  it("rolls back the Course when evaluation fails", async () => {
     const { db } = testDatabase
     const practitioner = await insertPractitioner({ db })
     await insertLicense({ db, values: { practitionerId: practitioner.id } })
@@ -117,9 +117,5 @@ describe("logCourse", () => {
         practitionerId: practitioner.id,
       }).courses()
     ).toEqual([])
-    const orphanedMedia = await db.query.media.findFirst({
-      where: (media, { eq }) => eq(media.blobPathname, "certificates/lost.pdf"),
-    })
-    expect(orphanedMedia).toBeUndefined()
   })
 })

@@ -3,6 +3,8 @@ export type {
   FirstLicense,
 } from "./complete-onboarding"
 export { completeOnboarding } from "./complete-onboarding"
+export type { DeletedCourse } from "./delete-course"
+export { deleteCourse } from "./delete-course"
 export type { PractitionerData } from "./for-practitioner"
 export { forPractitioner } from "./for-practitioner"
 export type { NewCourse } from "./log-course"

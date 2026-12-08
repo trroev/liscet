@@ -42,7 +42,7 @@ const license: License = {
 }
 
 const course = (id: string): Course => ({
-  certificateId: "media-1",
+  certificateBlobPathname: "certificates/cert-abc.pdf",
   completedAt: new Date("2025-06-01T12:00:00.000Z"),
   createdAt: new Date("2025-06-02T00:00:00.000Z"),
   format: "live",

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { toCourseView } from "./to-course-view"
 
 const baseCourse: Course = {
-  certificateId: null,
+  certificateBlobPathname: null,
   completedAt: new Date("2027-03-01T00:00:00.000Z"),
   createdAt: new Date("2027-03-02T00:00:00.000Z"),
   format: "live",
@@ -67,7 +67,10 @@ describe("toCourseView", () => {
 
   it("reports hasCertificate when a certificate is attached", () => {
     const view = toCourseView({
-      course: { ...baseCourse, certificateId: "media-1" },
+      course: {
+        ...baseCourse,
+        certificateBlobPathname: "certificates/cert-abc.pdf",
+      },
       credits: [],
     })
     expect(view.hasCertificate).toBe(true)

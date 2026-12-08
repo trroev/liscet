@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { media } from "../schema"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
 import { createTestDatabase } from "../testing/create-test-database"
 import {
@@ -272,26 +271,14 @@ describe("forPractitioner", () => {
   })
 
   describe("certificateFor", () => {
-    const insertCertificate = async (blobPathname: string | null) => {
-      const [row] = await testDatabase.db
-        .insert(media)
-        .values({ alt: "Certificate", blobPathname })
-        .returning()
-      if (row === undefined) {
-        throw new Error("media insert returned no row")
-      }
-      return row
-    }
-
     it("returns the blob pathname of the Practitioner's own certificate", async () => {
       const { db } = testDatabase
       const practitioner = await insertPractitioner({ db })
-      const certificate = await insertCertificate("certificates/cert-abc.pdf")
       const course = await insertCourse({
         db,
         values: {
+          certificateBlobPathname: "certificates/cert-abc.pdf",
           practitionerId: practitioner.id,
-          certificateId: certificate.id,
         },
       })
 
@@ -322,26 +309,6 @@ describe("forPractitioner", () => {
       expect(result).toEqual({ status: "no-certificate" })
     })
 
-    it("reports a certificate with no stored blob as not found", async () => {
-      const { db } = testDatabase
-      const practitioner = await insertPractitioner({ db })
-      const certificate = await insertCertificate(null)
-      const course = await insertCourse({
-        db,
-        values: {
-          practitionerId: practitioner.id,
-          certificateId: certificate.id,
-        },
-      })
-
-      const result = await forPractitioner({
-        db,
-        practitionerId: practitioner.id,
-      }).certificateFor(course.id)
-
-      expect(result).toEqual({ status: "not-found" })
-    })
-
     it("reports a malformed Course id as not found", async () => {
       const { db } = testDatabase
       const practitioner = await insertPractitioner({ db })
@@ -358,10 +325,12 @@ describe("forPractitioner", () => {
       const { db } = testDatabase
       const practitioner = await insertPractitioner({ db })
       const other = await insertPractitioner({ db })
-      const certificate = await insertCertificate("certificates/theirs.pdf")
       const othersCourse = await insertCourse({
         db,
-        values: { practitionerId: other.id, certificateId: certificate.id },
+        values: {
+          certificateBlobPathname: "certificates/theirs.pdf",
+          practitionerId: other.id,
+        },
       })
 
       const result = await forPractitioner({

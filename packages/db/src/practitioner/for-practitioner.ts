@@ -151,24 +151,22 @@ export const forPractitioner = ({
       if (!isUuid(courseId)) {
         return { status: "not-found" }
       }
-      const course = await db.query.courses.findFirst({
-        columns: { certificateId: true },
-        where: and(
-          eq(courses.id, courseId),
-          eq(courses.practitionerId, practitionerId)
-        ),
-        with: { certificate: { columns: { blobPathname: true } } },
-      })
+      const [course] = await db
+        .select({ blobPathname: courses.certificateBlobPathname })
+        .from(courses)
+        .where(
+          and(
+            eq(courses.id, courseId),
+            eq(courses.practitionerId, practitionerId)
+          )
+        )
+        .limit(1)
       if (course === undefined) {
         return { status: "not-found" }
       }
-      if (course.certificateId === null) {
-        return { status: "no-certificate" }
-      }
-      const blobPathname = course.certificate?.blobPathname
-      return blobPathname
-        ? { blobPathname, status: "ok" }
-        : { status: "not-found" }
+      return course.blobPathname === null
+        ? { status: "no-certificate" }
+        : { blobPathname: course.blobPathname, status: "ok" }
     },
   }
 }

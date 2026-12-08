@@ -1,5 +1,5 @@
 import { recreditCourse } from "../evaluation/recredit"
-import { courses, coursesTexts, media } from "../schema"
+import { courses, coursesTexts } from "../schema"
 import type { Course } from "../types/Course"
 import type { Database } from "../types/Database"
 
@@ -32,20 +32,11 @@ export const logCourse = ({
   certificate,
 }: LogCourseArgs): Promise<Course> =>
   db.transaction(async (tx) => {
-    const [certificateRow] = certificate
-      ? await tx
-          .insert(media)
-          .values({
-            alt: `${course.title} certificate`,
-            blobPathname: certificate.blobPathname,
-          })
-          .returning({ id: media.id })
-      : []
     const [saved] = await tx
       .insert(courses)
       .values({
         ...course,
-        certificateId: certificateRow?.id ?? null,
+        certificateBlobPathname: certificate?.blobPathname ?? null,
         practitionerId,
         source: "manual",
       })

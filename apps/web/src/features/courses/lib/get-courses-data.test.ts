@@ -13,7 +13,7 @@ vi.mock("@repo/db/client", () => ({ db: {} }))
 vi.mock("@repo/db/practitioner", () => ({ forPractitioner }))
 
 const course = (id: string): Course => ({
-  certificateId: null,
+  certificateBlobPathname: null,
   completedAt: new Date("2027-03-01T00:00:00.000Z"),
   createdAt: new Date("2027-03-01T00:00:00.000Z"),
   format: "live",

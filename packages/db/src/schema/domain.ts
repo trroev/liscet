@@ -63,33 +63,6 @@ export const notificationType = pgEnum(
   ]
 )
 
-export const media = pgTable(
-  "media",
-  {
-    id: uuid("id").defaultRandom().primaryKey(),
-    order: varchar("_order"),
-    alt: varchar("alt").notNull(),
-    blobPathname: varchar("blob_pathname"),
-    objectKey: varchar("_objectkey"),
-    url: varchar("url"),
-    thumbnailUrl: varchar("thumbnail_u_r_l"),
-    filename: varchar("filename"),
-    mimeType: varchar("mime_type"),
-    filesize: numeric("filesize", { mode: "number" }),
-    width: numeric("width", { mode: "number" }),
-    height: numeric("height", { mode: "number" }),
-    focalX: numeric("focal_x", { mode: "number" }),
-    focalY: numeric("focal_y", { mode: "number" }),
-    ...auditTimestamps,
-  },
-  (table) => [
-    uniqueIndex("media_filename_idx").on(table.filename),
-    index("media__order_idx").on(table.order),
-    index("media_updated_at_idx").on(table.updatedAt),
-    index("media_created_at_idx").on(table.createdAt),
-  ]
-)
-
 export const licenses = pgTable(
   "licenses",
   {
@@ -143,13 +116,12 @@ export const courses = pgTable(
     completedAt: timestamptz("completed_at").notNull(),
     hours: numeric("hours", { mode: "number" }).notNull(),
     format: courseFormat("format").notNull(),
-    certificateId: uuid("certificate_id"),
+    certificateBlobPathname: varchar("certificate_blob_pathname"),
     source: courseSource("source").default("manual"),
     ...auditTimestamps,
   },
   (table) => [
     index("courses_practitioner_idx").on(table.practitionerId),
-    index("courses_certificate_idx").on(table.certificateId),
     index("practitioner_completedAt_idx").on(
       table.practitionerId,
       table.completedAt
@@ -161,11 +133,6 @@ export const courses = pgTable(
       columns: [table.practitionerId],
       foreignColumns: [user.id],
     }).onDelete("cascade"),
-    foreignKey({
-      name: "courses_certificate_id_media_id_fk",
-      columns: [table.certificateId],
-      foreignColumns: [media.id],
-    }).onDelete("set null"),
   ]
 )
 
@@ -276,10 +243,6 @@ export const notificationLog = pgTable(
   ]
 )
 
-export const mediaRelations = relations(media, ({ many }) => ({
-  courses: many(courses),
-}))
-
 export const licensesRelations = relations(licenses, ({ one, many }) => ({
   practitioner: one(user, {
     fields: [licenses.practitionerId],
@@ -293,10 +256,6 @@ export const coursesRelations = relations(courses, ({ one, many }) => ({
   practitioner: one(user, {
     fields: [courses.practitionerId],
     references: [user.id],
-  }),
-  certificate: one(media, {
-    fields: [courses.certificateId],
-    references: [media.id],
   }),
   texts: many(coursesTexts),
   credits: many(courseCredits),

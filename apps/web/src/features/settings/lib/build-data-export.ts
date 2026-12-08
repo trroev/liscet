@@ -112,7 +112,7 @@ const toExportedCourse = ({
   completedOn: toCalendarDate(course.completedAt),
   courseCredits: credits.map(toExportedCourseCredit),
   format: course.format,
-  hasCertificate: course.certificateId !== null,
+  hasCertificate: course.certificateBlobPathname !== null,
   id: course.id,
   provider: course.provider,
   subjectCategories: course.subjectCategories,
