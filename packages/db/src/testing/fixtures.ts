@@ -1,15 +1,8 @@
 import { randomUUID } from "node:crypto"
-import {
-  courseCredits,
-  courseCreditsTexts,
-  courses,
-  coursesTexts,
-  licenses,
-  users,
-} from "../schema"
+import { courseCredits, courses, licenses, user } from "../schema"
 import type { TestDb } from "./create-test-database"
 
-type Practitioner = typeof users.$inferSelect
+type Practitioner = typeof user.$inferSelect
 type License = typeof licenses.$inferSelect
 type Course = typeof courses.$inferSelect
 type CourseCredit = typeof courseCredits.$inferSelect
@@ -29,16 +22,16 @@ export const insertPractitioner = ({
   values = {},
 }: Readonly<{
   db: TestDb
-  values?: Readonly<Partial<typeof users.$inferInsert>>
+  values?: Readonly<Partial<typeof user.$inferInsert>>
 }>): Promise<Practitioner> => {
   const id = randomUUID()
   return insertOne(
     db
-      .insert(users)
+      .insert(user)
       .values({
+        id,
         email: `${id}@example.test`,
-        betterAuthId: id,
-        displayName: "Test Practitioner",
+        name: "Test Practitioner",
         slug: `practitioner-${id.slice(0, 8)}`,
         timezone: "America/Detroit",
         ...values,
@@ -68,16 +61,14 @@ export const insertLicense = ({
       .returning()
   )
 
-export const insertCourse = async ({
+export const insertCourse = ({
   db,
-  values: { subjectCategories = [], ...values },
+  values,
 }: FixtureArgs<
   Pick<typeof courses.$inferInsert, "practitionerId"> &
-    Partial<typeof courses.$inferInsert> & {
-      subjectCategories?: ReadonlyArray<string>
-    }
->): Promise<Course> => {
-  const course = await insertOne(
+    Partial<typeof courses.$inferInsert>
+>): Promise<Course> =>
+  insertOne(
     db
       .insert(courses)
       .values({
@@ -89,29 +80,15 @@ export const insertCourse = async ({
       })
       .returning()
   )
-  if (subjectCategories.length > 0) {
-    await db.insert(coursesTexts).values(
-      subjectCategories.map((text, order) => ({
-        order: order + 1,
-        parentId: course.id,
-        path: "subjectCategories",
-        text,
-      }))
-    )
-  }
-  return course
-}
 
-export const insertCourseCredit = async ({
+export const insertCourseCredit = ({
   db,
-  values: { creditedCategories = [], ...values },
+  values,
 }: FixtureArgs<
   Pick<typeof courseCredits.$inferInsert, "courseId" | "licenseId"> &
-    Partial<typeof courseCredits.$inferInsert> & {
-      creditedCategories?: ReadonlyArray<string>
-    }
->): Promise<CourseCredit> => {
-  const credit = await insertOne(
+    Partial<typeof courseCredits.$inferInsert>
+>): Promise<CourseCredit> =>
+  insertOne(
     db
       .insert(courseCredits)
       .values({
@@ -125,15 +102,3 @@ export const insertCourseCredit = async ({
       })
       .returning()
   )
-  if (creditedCategories.length > 0) {
-    await db.insert(courseCreditsTexts).values(
-      creditedCategories.map((text, order) => ({
-        order: order + 1,
-        parentId: credit.id,
-        path: "creditedCategories",
-        text,
-      }))
-    )
-  }
-  return credit
-}

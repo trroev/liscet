@@ -12,7 +12,7 @@ Consumed by `@repo/auth` and `apps/web`.
 | Subpath | Owns |
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
-| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates); the `practitionerByBetterAuthId` and `slugTaken` lookups; the Practitioner's writes: `logCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt`; and the identity writes the BetterAuth hooks call: `linkPractitioner`, `updatePractitioner`, `deletePractitioner` |
+| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `deleteCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt` |
 | `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
 | `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
 | `@repo/db/testing` | The PGlite harness and fixture builders, for other packages' integration tests |
@@ -27,8 +27,8 @@ client, a PGlite test database or a transaction. `forPractitioner` scopes every
 query by Practitioner id, including credits and certificates looked up by a
 caller-supplied id: another Practitioner's rows come back empty or
 `not-found`. The notification reads are the one deliberate cross-Practitioner
-path. The category lists (`subjectCategories`, `creditedCategories`) live in
-the `*_texts` side tables and are flattened back into arrays here.
+path. The category lists (`subjectCategories`, `creditedCategories`) are `text[]`
+columns, read as arrays.
 
 ## Writes and credit evaluation
 
@@ -38,20 +38,12 @@ Course against every Active License), and `updateLicense` and
 `completeOnboarding` call `recreditLicense` (every Course against the
 License). Re-crediting deletes the scope's stale Course Credits and upserts
 the current ones, sequentially, and throws on failure, so a failed evaluation
-rolls the whole write back and the caller sees the error. The renewal cycle
-comes from the Rule Set, never from the License's stored
-`renewalCycleMonths`. Writes are owner-scoped by construction: `updateLicense`
+rolls the whole write back and the caller sees the error. The Renewal Cycle
+comes only from the Rule Set, for evaluation and for the summary's renewal
+date alike; a License stores none. Writes are owner-scoped by construction: `updateLicense`
 filters its `UPDATE` on the Practitioner id and returns `null` for a License
 the Practitioner does not hold. `completeOnboarding` returns `slug-taken`
 when another Practitioner holds the slug, with nothing written.
-
-The identity writes mirror a BetterAuth user into the `users` table until
-phase 6 merges the two. `linkPractitioner` links by email (creating the row if
-none matches), `updatePractitioner` keys on the BetterAuth id and links if
-nothing is linked yet, and `deletePractitioner` deletes the Practitioner's
-Course Credits, notification log, Licenses and Courses, then the Practitioner,
-in one transaction: the domain FKs are `ON DELETE SET NULL` on `NOT NULL`
-columns, so nothing cascades on its own.
 
 ## Schema ownership
 
@@ -65,12 +57,25 @@ changes no migration covers.
 
 - **BetterAuth tables** (`src/schema/auth.ts`). Regenerate them from
   BetterAuth's options with `pnpm --filter @repo/auth db:generate`, then
-  generate the migration as above.
-- **Domain tables** (`src/schema/domain.ts`: `users`, `licenses`, `courses`,
-  `course_credits`, `notification_log`, `media` and the `*_texts` side
-  tables). Their shape was introspected from the previous schema and is
-  reshaped by ordinary migrations in phase 6 of #159. `numeric` columns are
-  read as numbers.
+  generate the migration as above. The `user` row is the Practitioner: its
+  `slug`, `timezone` and `deletedAt` are BetterAuth additional fields
+  declared in `createAuth`.
+- **Domain tables** (`src/schema/domain.ts`: `licenses`, `courses`,
+  `course_credits`, `notification_log`). Calendar dates (issued, expiry,
+  reactivation, completion) are `date` columns read as a `Date` at UTC
+  midnight; `sentForDate` is read as its `YYYY-MM-DD` string. `numeric`
+  columns are read as numbers.
+- **Deletes cascade.** Every domain FK is `ON DELETE CASCADE`: deleting a
+  Practitioner (the BetterAuth `user` row) removes their Licenses, Courses and
+  notification log, and deleting a License or Course removes its Course
+  Credits (and a License its notifications). `src/schema/cascades.test.ts`
+  covers it.
+- **Certificates** are a nullable `certificate_blob_pathname` on `courses`,
+  pointing into the single private Blob store. The database cannot delete a
+  blob, so whatever deletes a Course must delete its blob too, with the
+  private token: `deleteCourse` returns the pathname for that. A Practitioner
+  hard delete (#213) must read their Courses' pathnames before deleting the
+  `user` row, since the cascade leaves the blobs behind.
 
 ## Testing
 

@@ -1,4 +1,4 @@
-import { and, asc, eq, sql } from "drizzle-orm"
+import { and, asc, eq } from "drizzle-orm"
 import { licenses, notificationLog } from "../schema"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
@@ -35,9 +35,7 @@ export type NotificationType =
 
 /**
  * Whether a notification was already logged for a Practitioner's License. With
- * `sentForDate` (a `YYYY-MM-DD` calendar date) it matches that day only. The
- * date is cast by Postgres, exactly as `recordNotification`'s write of the same
- * string is, so the match holds whatever the session timezone.
+ * `sentForDate` (a `YYYY-MM-DD` calendar date) it matches that day only.
  */
 export const notificationLogged = async ({
   db,
@@ -62,7 +60,7 @@ export const notificationLogged = async ({
         eq(notificationLog.notificationType, notificationType),
         sentForDate === undefined
           ? undefined
-          : eq(notificationLog.sentForDate, sql`${sentForDate}::timestamptz`)
+          : eq(notificationLog.sentForDate, sentForDate)
       )
     )
     .limit(1)

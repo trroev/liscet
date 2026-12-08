@@ -20,7 +20,7 @@ const summary: ProgressSummary = {
   categoryProgress: [],
   formatConstraintProgress: [],
   isComplete: false,
-  providerCapProgress: [],
+  approvingBodyCapProgress: [],
   renewsAt: new Date("2027-06-11T00:00:00.000Z"),
   requiredHours: 40,
   specialRequirementProgress: [],

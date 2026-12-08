@@ -74,13 +74,13 @@ const EXPIRES_IN_200D = new Date("2027-01-01T12:00:00Z")
 const PAGE_SIZE = 100
 
 const practitioner = (overrides: Partial<Practitioner> = {}): Practitioner => ({
-  betterAuthId: "ba-1",
   createdAt: new Date("2025-01-01T00:00:00Z"),
   deletedAt: null,
-  displayName: "Pat Practitioner",
   email: "pat@example.com",
+  emailVerified: true,
   id: "user-1",
-  imageUrl: null,
+  image: null,
+  name: "Pat Practitioner",
   slug: "pat",
   timezone: null,
   updatedAt: new Date("2025-01-01T00:00:00Z"),
@@ -102,7 +102,6 @@ const license = (
   practitioner: practitioner(),
   practitionerId: "user-1",
   reactivationDate: null,
-  renewalCycleMonths: 24,
   state: "CA",
   status: "active",
   updatedAt: new Date("2025-01-01T00:00:00Z"),

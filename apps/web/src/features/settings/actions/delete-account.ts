@@ -22,15 +22,8 @@ export type DeleteAccountResult = ActionResult<DeleteAccountData>
 export const deleteAccount = authedAction(
   deleteAccountSchema,
   async ({ user, input }): Promise<DeleteAccountResult> => {
-    if (!user.betterAuthId) {
-      return {
-        status: "error",
-        message: "Account deletion is unavailable for this account.",
-      }
-    }
-
     const outcome = await verifyUserPassword({
-      betterAuthId: user.betterAuthId,
+      betterAuthId: user.id,
       password: input.password,
     })
     const passwordError = match(outcome)

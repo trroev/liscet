@@ -1,6 +1,6 @@
 import { recreditLicense } from "@repo/db/evaluation"
 import { logCourse } from "@repo/db/practitioner"
-import { courses, licenses, users } from "@repo/db/schema"
+import { courses, licenses, user } from "@repo/db/schema"
 import type { Database } from "@repo/db/types/Database"
 import { assertSeedable } from "@repo/db-seed/assertSeedable"
 import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
@@ -33,17 +33,16 @@ const practitionerIdByEmail = async ({
   email,
 }: Readonly<{ db: Database; email: string }>): Promise<string | null> => {
   const [row] = await db
-    .select({ id: users.id })
-    .from(users)
-    .where(eq(users.email, email))
+    .select({ id: user.id })
+    .from(user)
+    .where(eq(user.email, email))
     .limit(1)
   return row?.id ?? null
 }
 
 /**
- * Find the fixture's Practitioner by email, or sign them up. `signUpEmail`
- * awaits BetterAuth's `user.create.after` hook, which mirrors the identity into
- * `users`, so the row exists once it resolves.
+ * Find the fixture's Practitioner by email, or sign them up. The BetterAuth
+ * `user` row `signUpEmail` creates is the Practitioner.
  */
 const ensurePractitioner = async ({
   db,
@@ -65,7 +64,7 @@ const ensurePractitioner = async ({
   await auth.api.signUpEmail({
     body: {
       email: practitioner.email,
-      name: practitioner.displayName,
+      name: practitioner.name,
       password: practitioner.password,
     },
   })
@@ -76,14 +75,14 @@ const ensurePractitioner = async ({
   })
   if (practitionerId === null) {
     throw new Error(
-      `BetterAuth sign-up for ${practitioner.email} did not create a Practitioner — check the seed script's databaseHooks.`
+      `BetterAuth sign-up for ${practitioner.email} did not create a Practitioner.`
     )
   }
 
   await db
-    .update(users)
+    .update(user)
     .set({ timezone: practitioner.timezone })
-    .where(eq(users.id, practitionerId))
+    .where(eq(user.id, practitionerId))
 
   return { created: true, practitionerId }
 }
@@ -127,7 +126,6 @@ const ensureLicense = async ({
         licenseNumber: license.licenseNumber,
         licenseType: license.licenseType,
         practitionerId,
-        renewalCycleMonths: license.renewalCycleMonths,
         state: license.state,
         status: license.status,
       })

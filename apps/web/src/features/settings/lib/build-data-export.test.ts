@@ -16,9 +16,9 @@ vi.mock("@repo/db/practitioner", () => ({ forPractitioner }))
 const { buildDataExport } = await import("./build-data-export")
 
 const practitioner = {
-  displayName: "Pat",
   email: "u@e.co",
   id: "user-1",
+  name: "Pat",
   slug: "pat",
   timezone: "America/New_York",
 } as Practitioner
@@ -35,14 +35,13 @@ const license: License = {
   licenseType: "LCSW",
   practitionerId: "user-1",
   reactivationDate: null,
-  renewalCycleMonths: 24,
   state: "CA",
   status: "active",
   updatedAt: new Date("2025-01-02T00:00:00.000Z"),
 }
 
 const course = (id: string): Course => ({
-  certificateId: "media-1",
+  certificateBlobPathname: "certificates/cert-abc.pdf",
   completedAt: new Date("2025-06-01T12:00:00.000Z"),
   createdAt: new Date("2025-06-02T00:00:00.000Z"),
   format: "live",
@@ -50,7 +49,6 @@ const course = (id: string): Course => ({
   id,
   practitionerId: "user-1",
   provider: "Provider Inc",
-  source: "manual",
   subjectCategories: ["law-and-ethics"],
   title: "Ethics 101",
   updatedAt: new Date("2025-06-02T00:00:00.000Z"),

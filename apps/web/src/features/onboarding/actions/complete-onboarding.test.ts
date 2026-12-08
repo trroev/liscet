@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { CompleteOnboardingInput } from "./complete-onboarding"
 
 const getSession = vi.fn()
-const practitionerByBetterAuthId = vi.fn()
+const practitionerById = vi.fn()
 const slugTaken = vi.fn()
 const saveOnboarding = vi.fn()
 
@@ -16,7 +16,7 @@ vi.mock("@repo/db/client", () => ({ db: {} }))
 
 vi.mock("@repo/db/practitioner", () => ({
   completeOnboarding: saveOnboarding,
-  practitionerByBetterAuthId,
+  practitionerById,
   slugTaken,
 }))
 
@@ -29,7 +29,7 @@ const stubSession = (userId = "ba-user-1"): void => {
 }
 
 const stubViewerLookup = (userId = "practitioner-1"): void => {
-  practitionerByBetterAuthId.mockResolvedValueOnce({ id: userId })
+  practitionerById.mockResolvedValueOnce({ id: userId })
 }
 
 const validInput: CompleteOnboardingInput = {
@@ -44,7 +44,7 @@ describe("completeOnboarding", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    practitionerByBetterAuthId.mockReset()
+    practitionerById.mockReset()
     slugTaken.mockReset()
     saveOnboarding.mockReset()
   })

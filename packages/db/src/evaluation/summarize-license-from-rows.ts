@@ -6,12 +6,6 @@ import type { License } from "../types/License"
 import { ruleSetKeyFor } from "./rule-set-key"
 import { toCreditResult } from "./to-credit-result"
 
-/**
- * Applied when a License leaves `renewalCycleMonths` unset. Goes away once the
- * Rule Set owns the Renewal Cycle (#159).
- */
-export const DEFAULT_RENEWAL_CYCLE_MONTHS = 24
-
 type SummarizeLicenseFromRowsArgs = Readonly<{
   license: License
   creditRows: ReadonlyArray<CourseCredit>
@@ -21,7 +15,8 @@ type SummarizeLicenseFromRowsArgs = Readonly<{
 
 /**
  * Run the rules engine's `summarizeLicense` over a License's persisted Course
- * Credits. Returns `null` when no Rule Set ships for the License.
+ * Credits. The Renewal Cycle comes from the Rule Set. Returns `null` when no
+ * Rule Set ships for the License.
  */
 export const summarizeLicenseFromRows = ({
   license,
@@ -32,16 +27,16 @@ export const summarizeLicenseFromRows = ({
   if (key === null) {
     return null
   }
+  const ruleSet = RULE_SETS[key]
   return summarizeLicense({
     credits: creditRows.map(toCreditResult),
     license: {
       id: license.id,
       issuedAt: license.issuedAt,
       reactivationDate: license.reactivationDate,
-      renewalCycleMonths:
-        license.renewalCycleMonths ?? DEFAULT_RENEWAL_CYCLE_MONTHS,
+      renewalCycleMonths: ruleSet.renewalCycleMonths,
     },
-    ruleSet: RULE_SETS[key],
+    ruleSet,
     today,
   })
 }

@@ -23,7 +23,7 @@ const ruleSet: RuleSet = {
     { category: "law-and-ethics", minHours: 6 },
   ],
   formatConstraints: [],
-  providerCaps: [],
+  approvingBodyCaps: [],
   specialRequirements: [],
   carryOverMaxHours: null,
 }

@@ -37,11 +37,11 @@ export type ProgressSummary = {
    */
   readonly formatConstraintProgress: ReadonlyArray<ConstraintProgress>
   /**
-   * Aggregate provider-cap results (credited hours by approving body). All
-   * provider caps are `max-*`, so they surface excess but never block
+   * Aggregate approving-body cap results (credited hours by approving body). All
+   * approving-body caps are `max-*`, so they surface excess but never block
    * `isComplete`.
    */
-  readonly providerCapProgress: ReadonlyArray<ConstraintProgress>
+  readonly approvingBodyCapProgress: ReadonlyArray<ConstraintProgress>
   readonly isComplete: boolean
   readonly renewsAt: Date
 }

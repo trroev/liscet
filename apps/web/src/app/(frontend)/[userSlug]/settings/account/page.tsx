@@ -18,10 +18,10 @@ export default async function AccountSettingsPage({
 
   return (
     <AccountPane
-      avatarUrl={user.imageUrl ?? null}
+      avatarUrl={user.image ?? null}
       deletedAt={user.deletedAt}
       email={session.email}
-      initials={buildInitials(user.displayName || user.email)}
+      initials={buildInitials(user.name || user.email)}
       memberSince={new Date(session.createdAt)}
       signOutSlot={<SignOutButton />}
     />

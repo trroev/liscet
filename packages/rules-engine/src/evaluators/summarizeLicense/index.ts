@@ -126,8 +126,8 @@ export function summarizeLicense({
       })
     )
 
-  const providerCapProgress: ReadonlyArray<ConstraintProgress> =
-    ruleSet.providerCaps.map((cap) =>
+  const approvingBodyCapProgress: ReadonlyArray<ConstraintProgress> =
+    ruleSet.approvingBodyCaps.map((cap) =>
       evaluateConstraint({
         kind: cap.kind,
         creditedHours: credits
@@ -165,7 +165,7 @@ export function summarizeLicense({
     categoryProgress,
     specialRequirementProgress,
     formatConstraintProgress,
-    providerCapProgress,
+    approvingBodyCapProgress,
     isComplete,
     renewsAt: addMonths({
       date: license.issuedAt,

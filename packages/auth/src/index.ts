@@ -39,6 +39,13 @@ export function createAuth({
       },
     },
     account: { accountLinking: { enabled: true } },
+    user: {
+      additionalFields: {
+        slug: { type: "string", required: false, input: false, unique: true },
+        timezone: { type: "string", required: false, input: false },
+        deletedAt: { type: "date", required: false, input: false },
+      },
+    },
     ...options,
     plugins: [
       signupAllowlist({

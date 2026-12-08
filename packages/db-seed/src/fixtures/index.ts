@@ -6,7 +6,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-ca@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Riley Adams (CA seed)",
+    name: "Riley Adams (CA seed)",
     timezone: "America/Los_Angeles",
     license: {
       state: "CA",
@@ -17,7 +17,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2024-08-15",
       expiresAt: "2026-08-15",
       status: "active",
-      renewalCycleMonths: 24,
       coTelehealth: {
         isRegistered: true,
         registrationNumber: "CO-TH-2024-0042",
@@ -54,7 +53,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-ma@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Jordan Chen (MA seed)",
+    name: "Jordan Chen (MA seed)",
     timezone: "America/New_York",
     license: {
       state: "MA",
@@ -63,7 +62,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2025-03-01",
       expiresAt: "2027-03-01",
       status: "active",
-      renewalCycleMonths: 24,
     },
     courses: [
       {
@@ -95,7 +93,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-mi@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Sam Patel (MI seed)",
+    name: "Sam Patel (MI seed)",
     timezone: "America/Detroit",
     license: {
       state: "MI",
@@ -104,7 +102,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2025-06-01",
       expiresAt: "2028-06-01",
       status: "active",
-      renewalCycleMonths: 36,
     },
     courses: [
       {
@@ -136,7 +133,7 @@ export const SEED_PRACTITIONERS = [
   {
     email: "seed-ct@liscet.dev",
     password: SEED_PASSWORD,
-    displayName: "Avery Kim (CT seed)",
+    name: "Avery Kim (CT seed)",
     timezone: "America/New_York",
     license: {
       state: "CT",
@@ -145,7 +142,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2025-09-01",
       expiresAt: "2027-09-01",
       status: "active",
-      renewalCycleMonths: 24,
     },
     courses: [
       {

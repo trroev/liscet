@@ -149,12 +149,8 @@ Default exports are required for `page.tsx`, `layout.tsx`, `error.tsx`, `loading
 ### CSRF / server actions
 Server actions (`signOutAction`, `logCourse`, etc.) rely on Next.js 16's built-in same-origin / `Origin`-header CSRF check — the framework rejects action invocations whose `Origin` does not match the host. Do not add a custom CSRF token layer on top unless a same-origin assumption changes (e.g. exposing actions to a third-party origin, embedding in an iframe on a different domain).
 
-### Auth bridge (BetterAuth → Practitioner)
-The BetterAuth `databaseHooks` that mirror identity into the `users` Practitioner table live **inline in `apps/web/src/features/auth/auth.server.ts`**, not in `packages/auth`. They call the identity writes in `@repo/db/practitioner` (`linkPractitioner`, `updatePractitioner`, `deletePractitioner`); `createAuth({ options })` accepts the hooks so the app injects them. (Issue templates that point hooks at `packages/auth/src/auth.ts` or a `syncPractitioner.ts` are inaccurate — follow the app-layer location.) The mirror and the hooks go away when identity merges into the BetterAuth `user` row (#159, phase 6).
-
-- **Keys:** `email` is the join key for the *initial* create-sync; `betterAuthId` is the stable key for every subsequent `update`/`delete`.
-- **Resilience:** every hook is wrapped so a sync failure is reported to Sentry (`captureException`) but never blocks the BetterAuth operation.
-- **Deletion cascade:** `deletePractitioner` deletes the Practitioner's Course Credits, notification log, Licenses and Courses, then the Practitioner, in one transaction. It does this explicitly because the domain FKs are `ON DELETE set null` on `NOT NULL` columns.
+### Identity (BetterAuth `user` = Practitioner)
+The BetterAuth `user` row *is* the Practitioner: there is no mirror table and no sync hook. `slug`, `timezone` and `deletedAt` are BetterAuth `additionalFields`, declared in `createAuth` (`packages/auth/src/index.ts`) with `input: false`, so sign-up cannot set them; the app writes them through `@repo/db/practitioner` (`completeOnboarding`, `setDeletedAt`). Domain tables reference `user.id`, and every domain FK is `ON DELETE CASCADE`: deleting the `user` row removes the Practitioner's Licenses, Courses, Course Credits and notification log, with no application code. The Practitioner's display name and avatar are BetterAuth's `name` and `image`. Add a Practitioner field the same way: an additional field in `createAuth`, then `pnpm --filter @repo/auth db:generate` and a migration.
 
 ### Import boundaries
 Layered architecture is enforced by Biome's `noRestrictedImports` in `biome.json`:

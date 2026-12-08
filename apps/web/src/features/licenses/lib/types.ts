@@ -8,7 +8,6 @@ export type LicenseView = {
   status: License["status"]
   issuedAt: string
   expiresAt: string
-  renewalCycleMonths: number
 }
 
 export type LicensesData = {
@@ -18,5 +17,4 @@ export type LicensesData = {
 export type UpdateLicenseInput = {
   licenseId: string
   expiresAt: string
-  renewalCycleMonths: number
 }

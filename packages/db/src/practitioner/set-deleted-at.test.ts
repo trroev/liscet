@@ -3,7 +3,7 @@ import type { TestDatabaseHandle } from "../testing/create-test-database"
 import { createTestDatabase } from "../testing/create-test-database"
 import { insertPractitioner } from "../testing/fixtures"
 import type { Practitioner } from "../types/Practitioner"
-import { practitionerByBetterAuthId } from "./lookups"
+import { practitionerById } from "./lookups"
 import { setDeletedAt } from "./set-deleted-at"
 
 describe("setDeletedAt", () => {
@@ -18,14 +18,10 @@ describe("setDeletedAt", () => {
   })
 
   const deletedAtOf = async ({
-    betterAuthId,
+    id,
   }: Practitioner): Promise<Date | null | undefined> =>
-    (
-      await practitionerByBetterAuthId({
-        betterAuthId: betterAuthId ?? "",
-        db: testDatabase.db,
-      })
-    )?.deletedAt
+    (await practitionerById({ db: testDatabase.db, practitionerId: id }))
+      ?.deletedAt
 
   it("marks only the given Practitioner for deletion, then clears the mark", async () => {
     const { db } = testDatabase

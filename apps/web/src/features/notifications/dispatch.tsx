@@ -111,7 +111,7 @@ const processRenewal = async ({
         licenseNumber={license.licenseNumber}
         licenseType={license.licenseType}
         notificationType={notificationType}
-        practitionerName={practitioner.displayName ?? "there"}
+        practitionerName={practitioner.name || "there"}
         state={license.state}
       />
     ),
@@ -203,7 +203,7 @@ const processShortfall = async ({
     react: (
       <CategoryShortfallEmail
         licenseType={license.licenseType}
-        practitionerName={practitioner.displayName ?? "there"}
+        practitionerName={practitioner.name || "there"}
         renewalDate={license.expiresAt.toISOString()}
         shortfalls={shortfalls.map((category) => ({
           category: category.category,
@@ -293,7 +293,7 @@ const processCoTelehealth = async ({
         expiresAt={registrationExpiresAt}
         licenseType={license.licenseType}
         notificationType={notificationType}
-        practitionerName={practitioner.displayName ?? "there"}
+        practitionerName={practitioner.name || "there"}
         registrationNumber={
           license.coTelehealthRegistrationRegistrationNumber ?? undefined
         }

@@ -28,17 +28,17 @@ None.
 
 `formatConstraints: []`
 
-## Provider caps
+## Approving-body caps
 
 Caps keyed to the course's *approving body* (accrediting organization), modeled
-via `providerCaps` — orthogonal to delivery `CourseFormat`.
+via `approvingBodyCaps` — orthogonal to delivery `CourseFormat`.
 
 | Kind | Approving bodies | Value | Notes |
 | --- | --- | --- | --- |
 | `max-fraction` | APA, NBCC, NHA, ANCC, ACCME | 0.25 | Up to 25% of the total may come from programs approved by these bodies. |
 
 ```ts
-providerCaps: [
+approvingBodyCaps: [
   {
     kind: "max-fraction",
     approvingBodies: ["APA", "NBCC", "NHA", "ANCC", "ACCME"],

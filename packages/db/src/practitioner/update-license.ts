@@ -5,9 +5,7 @@ import type { Database } from "../types/Database"
 import type { License } from "../types/License"
 import { isUuid } from "./is-uuid"
 
-export type LicenseChanges = Readonly<
-  Pick<License, "expiresAt"> & { renewalCycleMonths: number }
->
+export type LicenseChanges = Readonly<Pick<License, "expiresAt">>
 
 type UpdateLicenseArgs = Readonly<{
   db: Database

@@ -25,7 +25,6 @@ const stubViewer = (userId = "user-1"): void => {
 const validInput: UpdateLicenseInput = {
   expiresAt: "2028-01-01",
   licenseId: "license-1",
-  renewalCycleMonths: 24,
 }
 
 const updated: License = {
@@ -40,7 +39,6 @@ const updated: License = {
   licenseType: "LCSW",
   practitionerId: "user-1",
   reactivationDate: null,
-  renewalCycleMonths: 24,
   state: "CA",
   status: "active",
   updatedAt: new Date("2026-01-01T00:00:00.000Z"),
@@ -59,11 +57,11 @@ describe("updateLicense", () => {
     expect(saveLicense).not.toHaveBeenCalled()
   })
 
-  it("rejects an unsupported renewal cycle", async () => {
+  it("rejects an invalid expiration date", async () => {
     stubViewer()
     const result = await updateLicense({
       ...validInput,
-      renewalCycleMonths: 18,
+      expiresAt: "not-a-date",
     })
     expect(result).toMatchObject({ code: "INVALID_INPUT", status: "error" })
     expect(saveLicense).not.toHaveBeenCalled()
@@ -84,10 +82,7 @@ describe("updateLicense", () => {
       expect.objectContaining({
         licenseId: "license-1",
         practitionerId: "user-1",
-        values: {
-          expiresAt: new Date("2028-01-01T00:00:00.000Z"),
-          renewalCycleMonths: 24,
-        },
+        values: { expiresAt: new Date("2028-01-01T00:00:00.000Z") },
       })
     )
     expect(result).toEqual({
@@ -97,7 +92,6 @@ describe("updateLicense", () => {
         issuedAt: "2026-01-01T00:00:00.000Z",
         licenseNumber: "ABC-123",
         licenseType: "LCSW",
-        renewalCycleMonths: 24,
         state: "CA",
         status: "active",
       },

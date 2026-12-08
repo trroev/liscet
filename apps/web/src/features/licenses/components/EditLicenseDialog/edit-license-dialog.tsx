@@ -30,9 +30,8 @@ export const EditLicenseDialog = ({
         <Dialog.Popup>
           <Dialog.Title>Edit license</Dialog.Title>
           <Dialog.Description>
-            Update the expiration date and renewal cycle for{" "}
-            {formatLicenseLabel(license)}. Saving re-evaluates your logged
-            courses against this license.
+            Update the expiration date for {formatLicenseLabel(license)}. Saving
+            re-evaluates your logged courses against this license.
           </Dialog.Description>
           {isOpen ? (
             <EditLicenseForm

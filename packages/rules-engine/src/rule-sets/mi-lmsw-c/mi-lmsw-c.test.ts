@@ -31,6 +31,7 @@ describe("miLmswCRuleSet", () => {
           "home-study",
           "in-person",
         ],
+        "approvingBodyCaps": [],
         "carryOverMaxHours": null,
         "categoryMinimums": [
           {
@@ -57,7 +58,6 @@ describe("miLmswCRuleSet", () => {
           },
         ],
         "licenseType": "LMSW-C",
-        "providerCaps": [],
         "renewalCycleMonths": 36,
         "specialRequirements": [],
         "state": "MI",

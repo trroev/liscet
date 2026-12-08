@@ -12,7 +12,7 @@ const log = createLogger({ name: "lib.header-auth" })
 
 export type BuildSignedInAuthInput = {
   displayName: string
-  imageUrl: Practitioner["imageUrl"]
+  imageUrl: Practitioner["image"]
 }
 
 /**
@@ -43,11 +43,11 @@ export const buildSignedInAuth = ({
  * Contract for "session present, Practitioner null": the viewer is treated as
  * `signed-in`. A valid better-auth session *is* an authenticated identity; the
  * Practitioner only supplies the OAuth image, which degrades to initials when
- * absent. The sync hook (`auth.server.ts`) is awaited inside the sign-up flow,
- * so a missing Practitioner is an invariant violation (the hook threw and was
- * swallowed to Sentry, or the user was unsynced/soft-deleted) rather than a
- * routine timing window — we surface it as a warning instead of silently
- * downgrading the chrome to `anonymous` and lying about authentication state.
+ * absent. The Practitioner is the BetterAuth `user` row itself, so a missing
+ * one means the row was deleted after the session resolved — an invariant
+ * violation rather than a routine timing window. We surface it as a warning
+ * instead of silently downgrading the chrome to `anonymous` and lying about
+ * authentication state.
  */
 export const resolveHeaderAuth = async (): Promise<HeaderAuth> => {
   const current = await viewer()
@@ -58,13 +58,13 @@ export const resolveHeaderAuth = async (): Promise<HeaderAuth> => {
   return match(current.user)
     .with(P.nullish, () => {
       log
-        .withMetadata({ betterAuthId: current.session.id })
+        .withMetadata({ practitionerId: current.session.id })
         .warn(
           "better-auth session has no matching Practitioner; rendering signed-in with a degraded avatar"
         )
       return buildSignedInAuth({ displayName, imageUrl: null })
     })
     .otherwise((user) =>
-      buildSignedInAuth({ displayName, imageUrl: user.imageUrl })
+      buildSignedInAuth({ displayName, imageUrl: user.image })
     )
 }

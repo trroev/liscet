@@ -8,7 +8,6 @@ import { scopeSentry } from "@repo/logger/observability"
 import { z } from "zod"
 import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
-import { isRenewalCycleMonths } from "../lib/renewal-cycle"
 import { toLicenseView } from "../lib/to-license-view"
 import type { LicenseView } from "../lib/types"
 
@@ -17,9 +16,6 @@ export type { LicenseView, UpdateLicenseInput } from "../lib/types"
 const inputSchema = z.object({
   expiresAt: z.iso.date("Enter a valid expiration date."),
   licenseId: z.string().min(1, "A license is required."),
-  renewalCycleMonths: z
-    .number()
-    .refine(isRenewalCycleMonths, "Select a valid renewal cycle."),
 })
 
 export const updateLicense = authedAction(
@@ -29,10 +25,7 @@ export const updateLicense = authedAction(
       db,
       licenseId: input.licenseId,
       practitionerId: user.id,
-      values: {
-        expiresAt: new Date(input.expiresAt),
-        renewalCycleMonths: input.renewalCycleMonths,
-      },
+      values: { expiresAt: new Date(input.expiresAt) },
     })
 
     if (updated === null) {

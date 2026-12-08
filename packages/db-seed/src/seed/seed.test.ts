@@ -1,5 +1,5 @@
 import { forPractitioner } from "@repo/db/practitioner"
-import { users } from "@repo/db/schema"
+import { user } from "@repo/db/schema"
 import type { TestDatabaseHandle, TestDb } from "@repo/db/testing"
 import { createTestDatabase } from "@repo/db/testing"
 import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
@@ -31,14 +31,14 @@ const COURSE_COUNT = SEED_PRACTITIONERS.reduce(
   0
 )
 
-/** Signs up like BetterAuth with its create hook, which mirrors into `users`. */
+/** Signs up like BetterAuth, which creates the `user` row. */
 const buildAuth = (db: TestDb): SeedAuth => ({
   api: {
     signUpEmail: vi.fn(async ({ body }) => {
-      await db.insert(users).values({
-        betterAuthId: `auth-${body.email}`,
-        displayName: body.name,
+      await db.insert(user).values({
         email: body.email,
+        id: `auth-${body.email}`,
+        name: body.name,
       })
       return {}
     }),
@@ -104,8 +104,8 @@ describe("seed", () => {
 
     const [ca] = await db
       .select()
-      .from(users)
-      .where(eq(users.email, "seed-ca@liscet.dev"))
+      .from(user)
+      .where(eq(user.email, "seed-ca@liscet.dev"))
     expect(ca?.timezone).toBe("America/Los_Angeles")
     const reads = forPractitioner({ db, practitionerId: ca?.id ?? "" })
     const [caLicense] = await reads.licenses()

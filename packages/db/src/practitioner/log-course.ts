@@ -1,5 +1,5 @@
 import { recreditCourse } from "../evaluation/recredit"
-import { courses, coursesTexts, media } from "../schema"
+import { courses } from "../schema"
 import type { Course } from "../types/Course"
 import type { Database } from "../types/Database"
 
@@ -32,37 +32,18 @@ export const logCourse = ({
   certificate,
 }: LogCourseArgs): Promise<Course> =>
   db.transaction(async (tx) => {
-    const [certificateRow] = certificate
-      ? await tx
-          .insert(media)
-          .values({
-            alt: `${course.title} certificate`,
-            blobPathname: certificate.blobPathname,
-          })
-          .returning({ id: media.id })
-      : []
     const [saved] = await tx
       .insert(courses)
       .values({
         ...course,
-        certificateId: certificateRow?.id ?? null,
+        subjectCategories: [...subjectCategories],
+        certificateBlobPathname: certificate?.blobPathname ?? null,
         practitionerId,
-        source: "manual",
       })
       .returning()
     if (saved === undefined) {
       throw new Error("Course insert returned no row")
     }
-    if (subjectCategories.length > 0) {
-      await tx.insert(coursesTexts).values(
-        subjectCategories.map((text, order) => ({
-          order: order + 1,
-          parentId: saved.id,
-          path: "subjectCategories",
-          text,
-        }))
-      )
-    }
     await recreditCourse({ courseId: saved.id, tx })
-    return { ...saved, subjectCategories: [...subjectCategories] }
+    return saved
   })

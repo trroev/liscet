@@ -25,7 +25,7 @@ const ruleSet: RuleSet = {
     { category: "law-and-ethics", minHours: 6 },
   ],
   formatConstraints: [],
-  providerCaps: [],
+  approvingBodyCaps: [],
   specialRequirements: [],
   carryOverMaxHours: null,
 }
@@ -461,12 +461,12 @@ describe("summarizeLicense", () => {
     expect(exceeded.isComplete).toBe(true)
   })
 
-  it("flags but does not block on a max-fraction provider cap (MA-style ≤25%)", () => {
-    const providerCapRuleSet: RuleSet = {
+  it("flags but does not block on a max-fraction approving-body cap (MA-style ≤25%)", () => {
+    const approvingBodyCapRuleSet: RuleSet = {
       ...ruleSet,
       categoryMinimums: [],
       totalHours: 30,
-      providerCaps: [
+      approvingBodyCaps: [
         { kind: "max-fraction", approvingBodies: ["APA"], fraction: 0.25 },
       ],
     }
@@ -486,9 +486,9 @@ describe("summarizeLicense", () => {
         }),
       ],
       today: TODAY,
-      ruleSet: providerCapRuleSet,
+      ruleSet: approvingBodyCapRuleSet,
     })
-    expect(within.providerCapProgress).toEqual([
+    expect(within.approvingBodyCapProgress).toEqual([
       {
         kind: "max-fraction",
         creditedHours: 6,
@@ -512,9 +512,9 @@ describe("summarizeLicense", () => {
         }),
       ],
       today: TODAY,
-      ruleSet: providerCapRuleSet,
+      ruleSet: approvingBodyCapRuleSet,
     })
-    expect(exceeded.providerCapProgress[0]?.satisfied).toBe(false)
+    expect(exceeded.approvingBodyCapProgress[0]?.satisfied).toBe(false)
     expect(exceeded.isComplete).toBe(true)
   })
 

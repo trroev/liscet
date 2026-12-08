@@ -5,7 +5,7 @@ import { createTestDatabase } from "../testing/create-test-database"
 import { insertCourse, insertPractitioner } from "../testing/fixtures"
 import { completeOnboarding } from "./complete-onboarding"
 import { forPractitioner } from "./for-practitioner"
-import { practitionerByBetterAuthId } from "./lookups"
+import { practitionerById } from "./lookups"
 
 vi.mock(
   "@repo/rules-engine/evaluators/evaluateCourse",
@@ -37,13 +37,9 @@ describe("completeOnboarding", () => {
     await testDatabase.close()
   })
 
-  const slugOf = async (betterAuthId: string | null): Promise<string | null> =>
-    (
-      await practitionerByBetterAuthId({
-        betterAuthId: betterAuthId ?? "",
-        db: testDatabase.db,
-      })
-    )?.slug ?? null
+  const slugOf = async (practitionerId: string): Promise<string | null> =>
+    (await practitionerById({ db: testDatabase.db, practitionerId }))?.slug ??
+    null
 
   it("sets the slug and creates the first License, credited", async () => {
     const { db } = testDatabase
@@ -73,7 +69,7 @@ describe("completeOnboarding", () => {
       }),
       status: "ok",
     })
-    expect(await slugOf(practitioner.betterAuthId)).toBe("ada-lovelace")
+    expect(await slugOf(practitioner.id)).toBe("ada-lovelace")
     const reads = forPractitioner({ db, practitionerId: practitioner.id })
     const [license] = await reads.licenses()
     expect(await reads.creditsForLicense(license?.id ?? "")).toEqual([
@@ -97,7 +93,7 @@ describe("completeOnboarding", () => {
     })
 
     expect(result).toEqual({ status: "slug-taken" })
-    expect(await slugOf(practitioner.betterAuthId)).toBeNull()
+    expect(await slugOf(practitioner.id)).toBeNull()
     expect(
       await forPractitioner({
         db,
@@ -132,7 +128,7 @@ describe("completeOnboarding", () => {
       })
     ).rejects.toThrow("engine bug")
 
-    expect(await slugOf(practitioner.betterAuthId)).toBeNull()
+    expect(await slugOf(practitioner.id)).toBeNull()
     expect(
       await forPractitioner({
         db,

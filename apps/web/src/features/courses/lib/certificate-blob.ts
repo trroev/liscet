@@ -9,7 +9,7 @@ import { del, issueSignedToken, presignUrl, put } from "@vercel/blob"
  * presigned URL (see {@link presignCertificateUrl}). Certificates are uploaded
  * with the `@vercel/blob` SDK against the private store
  * (`BLOB_PRIVATE_READ_WRITE_TOKEN`), and the returned pathname is stored on the
- * media row.
+ * Course.
  */
 export const uploadCertificateBlob = async ({
   buffer,
@@ -29,7 +29,10 @@ export const uploadCertificateBlob = async ({
   return { pathname }
 }
 
-/** Deletes a private certificate blob, e.g. when the Course write rolls back. */
+/**
+ * Deletes a private certificate blob with the private-store token, when its
+ * Course is deleted or the Course write rolls back.
+ */
 export const deleteCertificateBlob = async ({
   pathname,
 }: {

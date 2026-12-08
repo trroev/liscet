@@ -20,7 +20,7 @@ const summary = (
   categoryProgress: [],
   formatConstraintProgress: [],
   isComplete: false,
-  providerCapProgress: [],
+  approvingBodyCapProgress: [],
   renewsAt: RENEWS_AT,
   requiredHours: 40,
   specialRequirementProgress: [],

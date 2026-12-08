@@ -1,11 +1,5 @@
 import { and, asc, desc, eq, inArray } from "drizzle-orm"
-import {
-  courseCredits,
-  courseCreditsTexts,
-  courses,
-  coursesTexts,
-  licenses,
-} from "../schema"
+import { courseCredits, courses, licenses } from "../schema"
 import type { CertificateResult } from "../types/CertificateResult"
 import type { Course } from "../types/Course"
 import type {
@@ -14,23 +8,7 @@ import type {
 } from "../types/CourseCredit"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
-import { categoriesFrom } from "./categories"
 import { isUuid } from "./is-uuid"
-
-const creditedCategoryTexts = {
-  orderBy: [asc(courseCreditsTexts.order)],
-  where: eq(courseCreditsTexts.path, "creditedCategories"),
-}
-
-const withCreditedCategories = <
-  TRow extends Readonly<{ texts: Parameters<typeof categoriesFrom>[0] }>,
->({
-  texts,
-  ...credit
-}: TRow): Omit<TRow, "texts"> & { creditedCategories: Array<string> } => ({
-  ...credit,
-  creditedCategories: categoriesFrom(texts),
-})
 
 type ForPractitionerArgs = Readonly<{
   db: Database
@@ -99,38 +77,24 @@ export const forPractitioner = ({
         .where(eq(licenses.practitionerId, practitionerId))
         .orderBy(asc(licenses.expiresAt)),
 
-    courses: async () => {
-      const rows = await db.query.courses.findMany({
-        orderBy: [desc(courses.completedAt)],
-        where: eq(courses.practitionerId, practitionerId),
-        with: {
-          texts: {
-            orderBy: [asc(coursesTexts.order)],
-            where: eq(coursesTexts.path, "subjectCategories"),
-          },
-        },
-      })
-      return rows.map(({ texts, ...course }) => ({
-        ...course,
-        subjectCategories: categoriesFrom(texts),
-      }))
-    },
+    courses: () =>
+      db
+        .select()
+        .from(courses)
+        .where(eq(courses.practitionerId, practitionerId))
+        .orderBy(desc(courses.completedAt)),
 
-    creditsForLicense: async (licenseId) => {
-      const rows = await db.query.courseCredits.findMany({
-        where: inArray(courseCredits.licenseId, ownLicenseIds([licenseId])),
-        with: {
-          texts: creditedCategoryTexts,
-        },
-      })
-      return rows.map(withCreditedCategories)
-    },
+    creditsForLicense: (licenseId) =>
+      db
+        .select()
+        .from(courseCredits)
+        .where(inArray(courseCredits.licenseId, ownLicenseIds([licenseId]))),
 
     creditsForCourses: async (courseIds) => {
       if (courseIds.length === 0) {
         return []
       }
-      const rows = await db.query.courseCredits.findMany({
+      return await db.query.courseCredits.findMany({
         where: inArray(courseCredits.courseId, ownCourseIds(courseIds)),
         with: {
           license: {
@@ -141,34 +105,30 @@ export const forPractitioner = ({
               state: true,
             },
           },
-          texts: creditedCategoryTexts,
         },
       })
-      return rows.map(withCreditedCategories)
     },
 
     certificateFor: async (courseId) => {
       if (!isUuid(courseId)) {
         return { status: "not-found" }
       }
-      const course = await db.query.courses.findFirst({
-        columns: { certificateId: true },
-        where: and(
-          eq(courses.id, courseId),
-          eq(courses.practitionerId, practitionerId)
-        ),
-        with: { certificate: { columns: { blobPathname: true } } },
-      })
+      const [course] = await db
+        .select({ blobPathname: courses.certificateBlobPathname })
+        .from(courses)
+        .where(
+          and(
+            eq(courses.id, courseId),
+            eq(courses.practitionerId, practitionerId)
+          )
+        )
+        .limit(1)
       if (course === undefined) {
         return { status: "not-found" }
       }
-      if (course.certificateId === null) {
-        return { status: "no-certificate" }
-      }
-      const blobPathname = course.certificate?.blobPathname
-      return blobPathname
-        ? { blobPathname, status: "ok" }
-        : { status: "not-found" }
+      return course.blobPathname === null
+        ? { status: "no-certificate" }
+        : { blobPathname: course.blobPathname, status: "ok" }
     },
   }
 }
