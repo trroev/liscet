@@ -126,7 +126,6 @@ const ensureLicense = async ({
         licenseNumber: license.licenseNumber,
         licenseType: license.licenseType,
         practitionerId,
-        renewalCycleMonths: license.renewalCycleMonths,
         state: license.state,
         status: license.status,
       })

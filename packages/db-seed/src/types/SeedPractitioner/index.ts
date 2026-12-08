@@ -7,7 +7,6 @@ export type SeedLicense = {
   readonly issuedAt: string
   readonly expiresAt: string
   readonly status: License["status"]
-  readonly renewalCycleMonths: number
   readonly coTelehealth?: {
     readonly isRegistered: true
     readonly registrationNumber: string

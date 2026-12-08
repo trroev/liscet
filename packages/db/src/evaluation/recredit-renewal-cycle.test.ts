@@ -35,7 +35,7 @@ describe("credit evaluation renewal cycle", () => {
     await testDatabase.close()
   })
 
-  it("measures carry-over against the Rule Set's renewal cycle, not the License's", async () => {
+  it("measures carry-over against the Rule Set's renewal cycle", async () => {
     const { db } = testDatabase
     const practitioner = await insertPractitioner({ db })
     const license = await insertLicense({
@@ -43,7 +43,6 @@ describe("credit evaluation renewal cycle", () => {
       values: {
         expiresAt: new Date("2027-03-31T00:00:00.000Z"),
         practitionerId: practitioner.id,
-        renewalCycleMonths: 24,
       },
     })
     const course = await insertCourse({

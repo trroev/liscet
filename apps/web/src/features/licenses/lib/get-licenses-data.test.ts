@@ -22,7 +22,6 @@ const license: License = {
   licenseType: "LCSW",
   practitionerId: "user-1",
   reactivationDate: null,
-  renewalCycleMonths: null,
   state: "CA",
   status: "active",
   updatedAt: new Date("2025-03-01T00:00:00.000Z"),
@@ -45,7 +44,7 @@ describe("getLicensesData", () => {
     )
   })
 
-  it("maps licenses to views with ISO dates and defaults a missing renewal cycle to 24", async () => {
+  it("maps licenses to views with ISO dates", async () => {
     licenses.mockResolvedValueOnce([license])
     const { getLicensesData } = await import("./get-licenses-data")
 
@@ -58,7 +57,6 @@ describe("getLicensesData", () => {
         issuedAt: "2025-03-01T00:00:00.000Z",
         licenseNumber: "ABC-123",
         licenseType: "LCSW",
-        renewalCycleMonths: 24,
         state: "CA",
         status: "active",
       },

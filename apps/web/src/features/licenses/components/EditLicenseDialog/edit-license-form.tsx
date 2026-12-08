@@ -5,27 +5,16 @@ import { Dialog } from "@repo/ui/components/Dialog"
 import { Field } from "@repo/ui/components/Field"
 import { FormError } from "@repo/ui/components/FormError"
 import { Input } from "@repo/ui/components/Input"
-import { Select } from "@repo/ui/components/Select"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
 import { DASHBOARD_QUERY_KEY, LICENSES_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { updateLicense } from "../../actions/update-license"
 import { toDateInputValue } from "../../lib/format"
-import type { RenewalCycleOptionValue } from "../../lib/renewal-cycle"
-import {
-  RENEWAL_CYCLE_OPTION_VALUES,
-  RENEWAL_CYCLE_OPTIONS,
-  toRenewalCycleOptionValue,
-} from "../../lib/renewal-cycle"
 import type { LicenseView } from "../../lib/types"
 
 const editLicenseSchema = z.object({
   expiresAt: z.iso.date("Enter a valid expiration date."),
-  renewalCycleMonths: z.enum(
-    RENEWAL_CYCLE_OPTION_VALUES as ReadonlyArray<RenewalCycleOptionValue>,
-    "Select a renewal cycle."
-  ),
 })
 
 export type EditLicenseFormProps = {
@@ -47,7 +36,6 @@ export const EditLicenseForm = ({
   const form = useForm({
     defaultValues: {
       expiresAt: toDateInputValue(license.expiresAt),
-      renewalCycleMonths: toRenewalCycleOptionValue(license.renewalCycleMonths),
     },
     validators: { onChange: editLicenseSchema },
     onSubmit: async ({ value }) => {
@@ -55,7 +43,6 @@ export const EditLicenseForm = ({
         updateLicense({
           expiresAt: value.expiresAt,
           licenseId: license.id,
-          renewalCycleMonths: Number(value.renewalCycleMonths),
         })
       )
     },
@@ -88,29 +75,6 @@ export const EditLicenseForm = ({
               onChange={(event) => field.handleChange(event.target.value)}
               required
               type="date"
-              value={field.state.value}
-            />
-          </Field>
-        )}
-      </form.Field>
-
-      <form.Field name="renewalCycleMonths">
-        {(field) => (
-          <Field
-            error={
-              field.state.meta.isTouched
-                ? field.state.meta.errors[0]?.message
-                : undefined
-            }
-            label="Renewal cycle"
-          >
-            <Select
-              aria-label="Renewal cycle"
-              id="edit-license-renewal-cycle"
-              onValueChange={(value) =>
-                field.handleChange(value as RenewalCycleOptionValue)
-              }
-              options={RENEWAL_CYCLE_OPTIONS}
               value={field.state.value}
             />
           </Field>

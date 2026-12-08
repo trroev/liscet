@@ -80,9 +80,6 @@ export const licenses = pgTable(
     issuedAt: calendarDate("issued_at").notNull(),
     expiresAt: calendarDate("expires_at").notNull(),
     reactivationDate: calendarDate("reactivation_date"),
-    renewalCycleMonths: numeric("renewal_cycle_months", {
-      mode: "number",
-    }).default(24),
     coTelehealthRegistrationIsRegistered: boolean(
       "co_telehealth_registration_is_registered"
     ).default(false),

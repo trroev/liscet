@@ -23,7 +23,6 @@ vi.mock(
 
 const values = {
   expiresAt: new Date("2028-03-31T00:00:00.000Z"),
-  renewalCycleMonths: 36,
 }
 
 describe("updateLicense", () => {

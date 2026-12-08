@@ -38,9 +38,9 @@ Course against every Active License), and `updateLicense` and
 `completeOnboarding` call `recreditLicense` (every Course against the
 License). Re-crediting deletes the scope's stale Course Credits and upserts
 the current ones, sequentially, and throws on failure, so a failed evaluation
-rolls the whole write back and the caller sees the error. The renewal cycle
-comes from the Rule Set, never from the License's stored
-`renewalCycleMonths`. Writes are owner-scoped by construction: `updateLicense`
+rolls the whole write back and the caller sees the error. The Renewal Cycle
+comes only from the Rule Set, for evaluation and for the summary's renewal
+date alike; a License stores none. Writes are owner-scoped by construction: `updateLicense`
 filters its `UPDATE` on the Practitioner id and returns `null` for a License
 the Practitioner does not hold. `completeOnboarding` returns `slug-taken`
 when another Practitioner holds the slug, with nothing written.

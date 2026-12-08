@@ -35,7 +35,6 @@ const license: License = {
   licenseType: "LCSW",
   practitionerId: "user-1",
   reactivationDate: null,
-  renewalCycleMonths: 24,
   state: "CA",
   status: "active",
   updatedAt: new Date("2025-01-02T00:00:00.000Z"),

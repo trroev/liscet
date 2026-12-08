@@ -1,0 +1,1 @@
+ALTER TABLE "licenses" DROP COLUMN "renewal_cycle_months";

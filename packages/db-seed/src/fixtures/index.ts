@@ -17,7 +17,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2024-08-15",
       expiresAt: "2026-08-15",
       status: "active",
-      renewalCycleMonths: 24,
       coTelehealth: {
         isRegistered: true,
         registrationNumber: "CO-TH-2024-0042",
@@ -63,7 +62,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2025-03-01",
       expiresAt: "2027-03-01",
       status: "active",
-      renewalCycleMonths: 24,
     },
     courses: [
       {
@@ -104,7 +102,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2025-06-01",
       expiresAt: "2028-06-01",
       status: "active",
-      renewalCycleMonths: 36,
     },
     courses: [
       {
@@ -145,7 +142,6 @@ export const SEED_PRACTITIONERS = [
       issuedAt: "2025-09-01",
       expiresAt: "2027-09-01",
       status: "active",
-      renewalCycleMonths: 24,
     },
     courses: [
       {

@@ -25,7 +25,6 @@ describe("test harness", () => {
         practitionerId: practitioner.id,
         state: "MI",
         licenseNumber: "4301-123456",
-        renewalCycleMonths: 36,
         expiresAt: new Date("2028-03-31T00:00:00.000Z"),
       },
     })
@@ -40,7 +39,6 @@ describe("test harness", () => {
       state: "MI",
       status: "active",
       licenseNumber: "4301-123456",
-      renewalCycleMonths: 36,
       expiresAt: new Date("2028-03-31T00:00:00.000Z"),
     })
   })

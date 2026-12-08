@@ -26,7 +26,6 @@ const license: LicenseView = {
   issuedAt: "2025-03-01T00:00:00.000Z",
   licenseNumber: "ABC-123",
   licenseType: "LCSW",
-  renewalCycleMonths: 24,
   state: "CA",
   status: "active",
 }
@@ -81,7 +80,6 @@ describe("EditLicenseDialog", () => {
       expect(updateLicense).toHaveBeenCalledWith({
         expiresAt: "2027-03-01",
         licenseId: "license-1",
-        renewalCycleMonths: 24,
       })
     })
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: LICENSES_QUERY_KEY })
