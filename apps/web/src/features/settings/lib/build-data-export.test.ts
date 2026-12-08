@@ -49,7 +49,6 @@ const course = (id: string): Course => ({
   id,
   practitionerId: "user-1",
   provider: "Provider Inc",
-  source: "manual",
   subjectCategories: ["law-and-ethics"],
   title: "Ethics 101",
   updatedAt: new Date("2025-06-02T00:00:00.000Z"),

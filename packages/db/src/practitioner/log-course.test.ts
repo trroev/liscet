@@ -59,7 +59,6 @@ describe("logCourse", () => {
       expect.objectContaining({
         id: course.id,
         provider: "NASW",
-        source: "manual",
         subjectCategories: ["ethics", "boundaries"],
         title: "Ethics 101",
       }),

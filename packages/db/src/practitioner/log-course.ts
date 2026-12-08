@@ -39,7 +39,6 @@ export const logCourse = ({
         subjectCategories: [...subjectCategories],
         certificateBlobPathname: certificate?.blobPathname ?? null,
         practitionerId,
-        source: "manual",
       })
       .returning()
     if (saved === undefined) {

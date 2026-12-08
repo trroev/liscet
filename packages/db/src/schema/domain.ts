@@ -35,8 +35,6 @@ export const courseFormat = pgEnum("enum_courses_format", [
   "in-person",
 ])
 
-export const courseSource = pgEnum("enum_courses_source", ["manual", "catalog"])
-
 export const licenseState = pgEnum("enum_licenses_state", [
   "CA",
   "MA",
@@ -123,7 +121,6 @@ export const courses = pgTable(
       .default(sql`'{}'::text[]`)
       .notNull(),
     certificateBlobPathname: varchar("certificate_blob_pathname"),
-    source: courseSource("source").default("manual"),
     ...auditTimestamps,
   },
   (table) => [

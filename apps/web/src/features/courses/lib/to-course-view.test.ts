@@ -12,7 +12,6 @@ const baseCourse: Course = {
   id: "course-1",
   practitionerId: "user-1",
   provider: "Provider Inc",
-  source: "manual",
   subjectCategories: ["Ethics"],
   title: "Ethics 101",
   updatedAt: new Date("2027-03-02T00:00:00.000Z"),
