@@ -2,7 +2,8 @@
 
 import "server-only"
 
-import { scopeSentry } from "@repo/logger/observability"
+import { db } from "@repo/db/client"
+import { updateLicense as saveLicense } from "@repo/db/practitioner"
 import { z } from "zod"
 import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
@@ -20,41 +21,26 @@ const inputSchema = z.object({
     .refine(isRenewalCycleMonths, "Select a valid renewal cycle."),
 })
 
-const refId = (ref: string | { id: string }): string =>
-  typeof ref === "string" ? ref : ref.id
-
 export const updateLicense = authedAction(
   inputSchema,
-  async ({ user, payload, input }): Promise<ActionResult<LicenseView>> => {
-    const existing = await payload.findByID({
-      collection: "licenses",
-      disableErrors: true,
-      depth: 0,
-      id: input.licenseId,
-      overrideAccess: true,
+  async ({ user, input }): Promise<ActionResult<LicenseView>> => {
+    const updated = await saveLicense({
+      db,
+      licenseId: input.licenseId,
+      practitionerId: user.id,
+      values: {
+        expiresAt: new Date(input.expiresAt),
+        renewalCycleMonths: input.renewalCycleMonths,
+      },
     })
 
-    if (!existing || refId(existing.practitioner) !== user.id) {
+    if (updated === null) {
       return {
         code: "NOT_FOUND",
         message: "License not found.",
         status: "error",
       }
     }
-
-    scopeSentry({
-      license: { licenseType: existing.licenseType, state: existing.state },
-    })
-
-    const updated = await payload.update({
-      collection: "licenses",
-      data: {
-        expiresAt: input.expiresAt,
-        renewalCycleMonths: input.renewalCycleMonths,
-      },
-      id: input.licenseId,
-      overrideAccess: true,
-    })
 
     return { data: toLicenseView(updated), status: "success" }
   }
