@@ -10,16 +10,27 @@ import { put } from "@vercel/blob"
 import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
 import { buildDataExport } from "../lib/build-data-export"
-import { EXPORT_LINK_TTL_MS, signExportToken } from "../lib/export-token"
+import {
+  DATA_EXPORT_PATH_PREFIX,
+  EXPORT_LINK_TTL_MS,
+} from "../lib/data-export-storage"
+import { signExportToken } from "../lib/export-token"
 
 export type RequestDataExportResult = ActionResult<void>
 
+/**
+ * Build the Practitioner's data export, store it privately and email a
+ * download link. The link expiry is taken before the upload so the blob's
+ * `uploadedAt` plus the TTL never falls before it, which lets
+ * `expireDataExports` delete by upload time without breaking a live link.
+ */
 export const requestDataExport = authedAction<void, RequestDataExportResult>(
   async ({ user }) => {
     const dataExport = await buildDataExport({ practitioner: user })
+    const expiresAt = Date.now() + EXPORT_LINK_TTL_MS
 
     const blob = await put(
-      `data-exports/${user.id}.json`,
+      `${DATA_EXPORT_PATH_PREFIX}${user.id}.json`,
       JSON.stringify(dataExport, null, 2),
       {
         access: "private",
@@ -29,7 +40,6 @@ export const requestDataExport = authedAction<void, RequestDataExportResult>(
       }
     )
 
-    const expiresAt = Date.now() + EXPORT_LINK_TTL_MS
     const token = signExportToken({ expiresAt, pathname: blob.pathname })
     const downloadUrl = new URL("/api/data-export", appEnv.BASE_URL)
     downloadUrl.searchParams.set("token", token)

@@ -6,8 +6,6 @@ import { z } from "zod"
 
 const TOKEN_PREFIX = "liscet:data-export:v1"
 
-export const EXPORT_LINK_TTL_MS = 24 * 60 * 60 * 1000
-
 const exportTokenPayloadSchema = z.object({
   expiresAt: z.number().int().positive(),
   pathname: z.string().min(1),
