@@ -4,14 +4,15 @@ Drizzle schema, migrations and the shared Postgres client. Payload is being
 replaced by Drizzle in phases (#159); this package is where the replacement
 lands.
 
-**Layer position:** mid. Imports from foundation packages only (`@repo/env`).
+**Layer position:** mid. Imports from foundation packages only (`@repo/env`,
+`@repo/logger`).
 Consumed by `@repo/auth` and `apps/web`.
 
 ## Exports
 
 | Subpath | Owns |
 |---|---|
-| `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema |
+| `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
 | `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
 | `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
 
