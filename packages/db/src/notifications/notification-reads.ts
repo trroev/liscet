@@ -1,6 +1,8 @@
 import { and, asc, eq } from "drizzle-orm"
 import { licenses, notificationLog } from "../schema"
-import type { Database, License, Practitioner } from "../types"
+import type { Database } from "../types/Database"
+import type { License } from "../types/License"
+import type { Practitioner } from "../types/Practitioner"
 
 export type LicenseWithPractitioner = License & {
   readonly practitioner: Practitioner

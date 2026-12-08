@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { CourseCredit, License } from "../types"
+import type { CourseCredit } from "../types/CourseCredit"
+import type { License } from "../types/License"
 import { summarizeLicenseFromRows } from "./summarize-license-from-rows"
 
 const license = (overrides: Partial<License> = {}): License => ({

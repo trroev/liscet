@@ -6,14 +6,14 @@ import {
   coursesTexts,
   licenses,
 } from "../schema"
+import type { CertificateResult } from "../types/CertificateResult"
+import type { Course } from "../types/Course"
 import type {
-  CertificateResult,
-  Course,
   CourseCredit,
   CourseCreditWithLicense,
-  Database,
-  License,
-} from "../types"
+} from "../types/CourseCredit"
+import type { Database } from "../types/Database"
+import type { License } from "../types/License"
 import { categoriesFrom } from "./categories"
 import { isUuid } from "./is-uuid"
 

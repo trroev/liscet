@@ -4,7 +4,7 @@ import type {
   CourseFormat,
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
-import type { CourseCredit } from "../types"
+import type { CourseCredit } from "../types/CourseCredit"
 
 /**
  * Reconstruct a persisted Course Credit into the rules engine's result shape.

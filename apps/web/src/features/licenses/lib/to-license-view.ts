@@ -1,4 +1,4 @@
-import type { License } from "@repo/db/types"
+import type { License } from "@repo/db/types/License"
 import { DEFAULT_RENEWAL_CYCLE_MONTHS } from "./renewal-cycle"
 import type { LicenseView } from "./types"
 

@@ -2,14 +2,12 @@ import "server-only"
 
 import { db } from "@repo/db/client"
 import { forPractitioner } from "@repo/db/practitioner"
-import type {
-  Course,
-  CourseCreditWithLicense,
-  License,
-  Practitioner,
-} from "@repo/db/types"
+import type { Course } from "@repo/db/types/Course"
+import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
+import type { License } from "@repo/db/types/License"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 
-type ExportedCourseCredit = {
+type ExportedCourseCredit = Readonly<{
   licenseId: string
   creditedCeHours: number
   creditedSubjectCategories: Array<string>
@@ -17,9 +15,9 @@ type ExportedCourseCredit = {
   ruleSetKey: string
   ruleSetVersion: number
   evaluatedAt: string
-}
+}>
 
-type ExportedCourse = {
+type ExportedCourse = Readonly<{
   id: string
   title: string
   provider: string | null
@@ -28,10 +26,10 @@ type ExportedCourse = {
   format: Course["format"]
   subjectCategories: Array<string>
   hasCertificate: boolean
-  courseCredits: Array<ExportedCourseCredit>
-}
+  courseCredits: ReadonlyArray<ExportedCourseCredit>
+}>
 
-type ExportedLicense = {
+type ExportedLicense = Readonly<{
   id: string
   state: License["state"]
   licenseType: string
@@ -44,13 +42,13 @@ type ExportedLicense = {
     registrationNumber: string | null
     expiresOn: string | null
   } | null
-}
+}>
 
 /**
  * A Practitioner's full data export, named in glossary terms. Calendar dates
  * are `YYYY-MM-DD`; `exportedAt` and `evaluatedAt` are ISO timestamps.
  */
-export type DataExport = {
+export type DataExport = Readonly<{
   exportedAt: string
   practitioner: {
     name: string | null
@@ -58,9 +56,9 @@ export type DataExport = {
     slug: string | null
     timezone: string | null
   }
-  licenses: Array<ExportedLicense>
-  courses: Array<ExportedCourse>
-}
+  licenses: ReadonlyArray<ExportedLicense>
+  courses: ReadonlyArray<ExportedCourse>
+}>
 
 type ExportedPractitioner = Pick<
   Practitioner,

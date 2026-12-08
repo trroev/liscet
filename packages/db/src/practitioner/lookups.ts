@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm"
 import { users } from "../schema"
-import type { Database, Practitioner } from "../types"
+import type { Database } from "../types/Database"
+import type { Practitioner } from "../types/Practitioner"
 
 /**
  * The Practitioner linked to a BetterAuth user. Callers must have verified the

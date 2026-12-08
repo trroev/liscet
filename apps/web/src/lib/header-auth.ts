@@ -1,7 +1,7 @@
 import "server-only"
 
 import type { HeaderAuth, SignedInAuth } from "@repo/chrome/types/HeaderAuth"
-import type { Practitioner } from "@repo/db/types"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 import { createLogger } from "@repo/logger"
 import { match, P } from "ts-pattern"
 import { signOutAction } from "~/features/auth/actions/sign-out"

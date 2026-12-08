@@ -8,7 +8,7 @@ import {
   notificationLogged,
 } from "@repo/db/notifications"
 import { forPractitioner } from "@repo/db/practitioner"
-import type { Practitioner } from "@repo/db/types"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 import { sendEmail } from "@repo/emails/send"
 import {
   CategoryShortfallEmail,

@@ -1,4 +1,5 @@
-import type { Course, CourseCreditWithLicense } from "@repo/db/types"
+import type { Course } from "@repo/db/types/Course"
+import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
 import type { CourseCreditView, CourseView } from "./types"
 
 const toCourseCreditView = ({

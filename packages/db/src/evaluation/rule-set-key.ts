@@ -1,6 +1,6 @@
 import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
 import { RULE_SETS } from "@repo/rules-engine/rule-sets"
-import type { License } from "../types"
+import type { License } from "../types/License"
 
 /**
  * Resolve a License's `(state, licenseType)` pair to the key of its shipped

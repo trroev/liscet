@@ -2,7 +2,7 @@ import "server-only"
 
 import { db } from "@repo/db/client"
 import { forPractitioner } from "@repo/db/practitioner"
-import type { CourseCreditWithLicense } from "@repo/db/types"
+import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
 import { toCourseView } from "./to-course-view"
 import type { CoursesData } from "./types"
 

@@ -11,7 +11,7 @@
     "./practitioner": "./src/practitioner/index.ts",
     "./schema": "./src/schema/index.ts",
     "./schema/auth": "./src/schema/auth.ts",
-    "./types": "./src/types/index.ts"
+    "./types/*": "./src/types/*/index.ts"
   },
   "scripts": {
     "clean": "rm -rf .turbo .next dist storybook-static coverage *.tsbuildinfo test-results playwright-report",

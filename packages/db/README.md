@@ -16,7 +16,7 @@ Consumed by `@repo/auth` and `apps/web`.
 | `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates), plus the `practitionerByBetterAuthId` and `slugTaken` lookups |
 | `@repo/db/notifications` | The notification cron's reads: every Active License with its Practitioner, paged, and `notificationLogged` for idempotency |
 | `@repo/db/evaluation` | `summarizeLicenseFromRows`: runs the rules engine over a License's persisted Course Credits |
-| `@repo/db/types` | `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see: `Practitioner`, `License`, `Course`, `CourseCredit`, `CourseCreditWithLicense`, `CertificateResult` |
+| `@repo/db/types/*` | One directory per type: `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see: `Practitioner`, `License`, `Course`, `CourseCredit`, `CourseCreditWithLicense`, `CertificateResult` |
 | `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
 | `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
 

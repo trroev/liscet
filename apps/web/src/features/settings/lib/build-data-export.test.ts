@@ -1,9 +1,7 @@
-import type {
-  Course,
-  CourseCreditWithLicense,
-  License,
-  Practitioner,
-} from "@repo/db/types"
+import type { Course } from "@repo/db/types/Course"
+import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
+import type { License } from "@repo/db/types/License"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const licenses = vi.fn()

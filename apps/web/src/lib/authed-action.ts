@@ -1,6 +1,6 @@
 import "server-only"
 
-import type { Practitioner } from "@repo/db/types"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 import { scopeSentry } from "@repo/logger/observability"
 import type { Payload } from "payload"
 import { getPayload } from "payload"

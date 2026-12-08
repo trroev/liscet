@@ -1,5 +1,5 @@
 import type { LicenseWithPractitioner } from "@repo/db/notifications"
-import type { Practitioner } from "@repo/db/types"
+import type { Practitioner } from "@repo/db/types/Practitioner"
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
 import type { Payload } from "payload"
 import { beforeEach, describe, expect, it, vi } from "vitest"
@@ -150,13 +150,13 @@ const setup = ({
   return { create } as unknown as Payload
 }
 
-// Renewal reminders report as already sent, isolating the shortfall warning.
+/** Renewal reminders report as already sent, isolating the shortfall warning. */
 const onlyShortfallUnlogged =
   (shortfallLogged = false): Logged =>
   (type) =>
     type === "category-shortfall" ? shortfallLogged : true
 
-// Isolates the CO telehealth track from the renewal and shortfall tracks.
+/** Isolates the CO telehealth track from the renewal and shortfall tracks. */
 const coTelehealth =
   ({ coLogged = false, renewalLogged = true } = {}): Logged =>
   (type) =>

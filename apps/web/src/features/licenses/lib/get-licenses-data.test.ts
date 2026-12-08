@@ -1,4 +1,4 @@
-import type { License } from "@repo/db/types"
+import type { License } from "@repo/db/types/License"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const licenses = vi.fn()
