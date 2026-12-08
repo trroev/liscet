@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 const viewer = vi.fn()
 const deleteCourseRow = vi.fn()
 const deleteCertificateBlob = vi.fn()
+const captureException = vi.fn()
+const scopeSentry = vi.fn()
 
 vi.mock("server-only", () => ({}))
 
@@ -13,6 +15,11 @@ vi.mock("@repo/db/client", () => ({ db: {} }))
 vi.mock("@repo/db/practitioner", () => ({ deleteCourse: deleteCourseRow }))
 
 vi.mock("../lib/certificate-blob", () => ({ deleteCertificateBlob }))
+
+vi.mock("@repo/logger/observability", () => ({
+  captureException,
+  scopeSentry,
+}))
 
 const { deleteCourse } = await import("./delete-course")
 
@@ -57,6 +64,21 @@ describe("deleteCourse", () => {
       status: "success",
     })
     expect(deleteCertificateBlob).not.toHaveBeenCalled()
+  })
+
+  it("still reports success when the Course is gone but its blob delete fails", async () => {
+    stubViewer()
+    deleteCourseRow.mockResolvedValueOnce({
+      certificateBlobPathname: "certificates/ethics.pdf",
+    })
+    const blobError = new Error("blob store unavailable")
+    deleteCertificateBlob.mockRejectedValueOnce(blobError)
+
+    expect(await deleteCourse("course-1")).toEqual({
+      data: undefined,
+      status: "success",
+    })
+    expect(captureException).toHaveBeenCalledWith(blobError)
   })
 
   it("reports a Course the Practitioner does not hold as not found", async () => {
