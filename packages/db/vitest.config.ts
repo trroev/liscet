@@ -10,5 +10,7 @@ export default mergeConfig(sharedConfig, {
       include: ["src/**/*.ts"],
       exclude: ["src/**/*.test.ts", "src/client/**", "src/testing/**"],
     },
+    fileParallelism: false,
+    hookTimeout: 30_000,
   },
 })

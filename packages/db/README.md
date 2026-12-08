@@ -51,7 +51,7 @@ Tests run against [PGlite](https://pglite.dev), an in-process Postgres.
 `src/testing/create-test-database.ts` builds the full schema in a fresh
 in-memory database (call it once per test file, in `beforeAll`), and
 `src/testing/fixtures.ts` has small builders for a Practitioner, License,
-Course and Course Credit. The harness lives here rather than in
+Course and Course Credit. Test files run one at a time (`fileParallelism: false`): each boots its own PGlite instance and generates the schema, which starves CI runners when done in parallel. The harness lives here rather than in
 `@repo/testing`, which depends on `@repo/auth` and so on this package. No real database or `DATABASE_URL` is needed.
 
 `packages/db` is coverage-gated in Codecov alongside `rules-engine` (ADR 0003).
