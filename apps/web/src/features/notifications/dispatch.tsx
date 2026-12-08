@@ -1,5 +1,14 @@
 import "server-only"
 
+import { db } from "@repo/db/client"
+import { summarizeLicenseFromRows } from "@repo/db/evaluation"
+import type { LicenseWithPractitioner } from "@repo/db/notifications"
+import {
+  activeLicensesWithPractitioner,
+  notificationLogged,
+} from "@repo/db/notifications"
+import { forPractitioner } from "@repo/db/practitioner"
+import type { Practitioner } from "@repo/db/types"
 import { sendEmail } from "@repo/emails/send"
 import {
   CategoryShortfallEmail,
@@ -14,9 +23,6 @@ import {
   renewalSubject,
 } from "@repo/emails/templates/RenewalReminder"
 import { createLogger } from "@repo/logger"
-import { summarizeLicenseFromRows } from "@repo/payload/evaluation"
-import type { License, User } from "@repo/payload/payload-types"
-import { practitionerData } from "@repo/payload/queries/practitioner-data"
 import { coTelehealthNotificationType } from "@repo/utils/coTelehealthThreshold"
 import { daysUntilExpiry } from "@repo/utils/daysUntilExpiry"
 import {
@@ -44,7 +50,7 @@ type DispatchInput = {
 }
 
 type ProcessInput = {
-  readonly license: License
+  readonly license: LicenseWithPractitioner
   readonly now: Date
   readonly payload: Payload
 }
@@ -59,12 +65,10 @@ const calendarDateInTimezone = (now: Date, timezone: string): string =>
     year: "numeric",
   }).format(now)
 
-// The cron loads licenses at depth 1, so an undeleted practitioner is an
-// embedded `User`; a string id means the relationship failed to populate.
-const resolvePractitioner = (license: License): User | null =>
-  typeof license.practitioner === "string" || license.practitioner.deletedAt
-    ? null
-    : license.practitioner
+const resolvePractitioner = (
+  license: LicenseWithPractitioner
+): Practitioner | null =>
+  license.practitioner.deletedAt ? null : license.practitioner
 
 const processRenewal = async ({
   license,
@@ -91,23 +95,14 @@ const processRenewal = async ({
 
   const notificationType = renewalNotificationType(threshold)
 
-  // Relationship fields must use `in`, not `equals`: under the Postgres/Drizzle
-  // adapter with UUID keys, `equals` on a relationship never matches.
-  const alreadyLogged = await payload.find({
-    collection: "notification-log",
-    depth: 0,
-    limit: 1,
-    overrideAccess: true,
-    where: {
-      and: [
-        { practitioner: { in: [practitioner.id] } },
-        { license: { in: [license.id] } },
-        { notificationType: { equals: notificationType } },
-      ],
-    },
+  const alreadyLogged = await notificationLogged({
+    db,
+    licenseId: license.id,
+    notificationType,
+    practitionerId: practitioner.id,
   })
 
-  if (alreadyLogged.totalDocs > 0) {
+  if (alreadyLogged) {
     return "skipped"
   }
 
@@ -178,8 +173,8 @@ const processShortfall = async ({
     return "skipped"
   }
 
-  const creditRows = await practitionerData({
-    payload,
+  const creditRows = await forPractitioner({
+    db,
     practitionerId: practitioner.id,
   }).creditsForLicense(license.id)
 
@@ -199,22 +194,15 @@ const processShortfall = async ({
 
   // The `category-shortfall` key also filters on `sentForDate`, so the warning
   // resets daily — unlike renewal reminders, which fire once per threshold.
-  const alreadyLogged = await payload.find({
-    collection: "notification-log",
-    depth: 0,
-    limit: 1,
-    overrideAccess: true,
-    where: {
-      and: [
-        { practitioner: { in: [practitioner.id] } },
-        { license: { in: [license.id] } },
-        { notificationType: { equals: "category-shortfall" } },
-        { sentForDate: { equals: sentForDate } },
-      ],
-    },
+  const alreadyLogged = await notificationLogged({
+    db,
+    licenseId: license.id,
+    notificationType: "category-shortfall",
+    practitionerId: practitioner.id,
+    sentForDate,
   })
 
-  if (alreadyLogged.totalDocs > 0) {
+  if (alreadyLogged) {
     return "skipped"
   }
 
@@ -223,7 +211,7 @@ const processShortfall = async ({
       <CategoryShortfallEmail
         licenseType={license.licenseType}
         practitionerName={practitioner.displayName ?? "there"}
-        renewalDate={license.expiresAt}
+        renewalDate={license.expiresAt.toISOString()}
         shortfalls={shortfalls.map((category) => ({
           category: category.category,
           credited: category.credited,
@@ -276,14 +264,17 @@ const processCoTelehealth = async ({
     return "skipped"
   }
 
-  const registration = license.coTelehealthRegistration
-  if (registration?.isRegistered !== true || !registration.expiresAt) {
+  const registrationExpiresAt = license.coTelehealthRegistrationExpiresAt
+  if (
+    license.coTelehealthRegistrationIsRegistered !== true ||
+    registrationExpiresAt === null
+  ) {
     return "skipped"
   }
 
   const timezone = stateToTimezone(license.state)
   const daysRemaining = daysUntilExpiry({
-    expiresAt: registration.expiresAt,
+    expiresAt: registrationExpiresAt,
     now,
     timezone,
   })
@@ -295,21 +286,14 @@ const processCoTelehealth = async ({
 
   const notificationType = coTelehealthNotificationType(threshold)
 
-  const alreadyLogged = await payload.find({
-    collection: "notification-log",
-    depth: 0,
-    limit: 1,
-    overrideAccess: true,
-    where: {
-      and: [
-        { practitioner: { in: [practitioner.id] } },
-        { license: { in: [license.id] } },
-        { notificationType: { equals: notificationType } },
-      ],
-    },
+  const alreadyLogged = await notificationLogged({
+    db,
+    licenseId: license.id,
+    notificationType,
+    practitionerId: practitioner.id,
   })
 
-  if (alreadyLogged.totalDocs > 0) {
+  if (alreadyLogged) {
     return "skipped"
   }
 
@@ -317,11 +301,13 @@ const processCoTelehealth = async ({
     react: (
       <CoTelehealthReminder
         daysRemaining={daysRemaining}
-        expiresAt={registration.expiresAt}
+        expiresAt={registrationExpiresAt}
         licenseType={license.licenseType}
         notificationType={notificationType}
         practitionerName={practitioner.displayName ?? "there"}
-        registrationNumber={registration.registrationNumber ?? undefined}
+        registrationNumber={
+          license.coTelehealthRegistrationRegistrationNumber ?? undefined
+        }
         state={license.state}
       />
     ),
@@ -359,20 +345,17 @@ const dispatchRenewalNotifications = async ({
   payload,
 }: DispatchInput): Promise<DispatchSummary> => {
   const summary = { failed: 0, scanned: 0, sent: 0, skipped: 0 }
-  let page = 1
+  let offset = 0
   let hasNextPage = true
 
   while (hasNextPage) {
-    const result = await payload.find({
-      collection: "licenses",
-      depth: 1,
+    const page = await activeLicensesWithPractitioner({
+      db,
       limit: PAGE_SIZE,
-      overrideAccess: true,
-      page,
-      where: { status: { equals: "active" } },
+      offset,
     })
 
-    for (const license of result.docs) {
+    for (const license of page) {
       summary.scanned += 1
 
       for (const process of [
@@ -394,8 +377,8 @@ const dispatchRenewalNotifications = async ({
       }
     }
 
-    ;({ hasNextPage } = result)
-    page += 1
+    hasNextPage = page.length === PAGE_SIZE
+    offset += PAGE_SIZE
   }
 
   return summary
