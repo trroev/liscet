@@ -74,7 +74,7 @@ changes no migration covers.
   pointing into the single private Blob store. The database cannot delete a
   blob, so whatever deletes a Course must delete its blob too, with the
   private token: `deleteCourse` returns the pathname for that. A Practitioner
-  hard delete (#36) must read their Courses' pathnames before deleting the
+  hard delete (#213) must read their Courses' pathnames before deleting the
   `user` row, since the cascade leaves the blobs behind.
 
 ## Testing
