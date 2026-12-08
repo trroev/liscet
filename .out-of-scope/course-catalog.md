@@ -14,7 +14,7 @@ Liscet has no shared catalog of Providers and their Courses to search and pick f
 
 If sign-up ever opens to the public (revisiting ADR 0004), this is worth reconsidering, together with where the catalog's data would come from.
 
-A lighter alternative fits v1: autocomplete Provider and title from the Practitioner's *own* past Courses. It needs no shared data or new table, and it isn't covered by this rejection.
+A lighter alternative fits v1: autocomplete Provider and title from the Practitioner's *own* past Courses. It needs no shared data or new table, and it isn't covered by this rejection. It's tracked in #223.
 
 ## Prior requests
 
