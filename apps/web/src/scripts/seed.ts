@@ -3,6 +3,7 @@ import { config } from "@dotenvx/dotenvx"
 import { createAuth } from "@repo/auth"
 import { db } from "@repo/db/client"
 import { users } from "@repo/db/schema"
+import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
 import { seed } from "@repo/db-seed/seed"
 import { env } from "@repo/env/database"
 import { createLogger } from "@repo/logger"
@@ -43,28 +44,33 @@ const resolveProductionDatabaseUrl = (): string | null => {
  * A CLI-local BetterAuth whose create hook mirrors the identity into `users`.
  * The app's instance (features/auth/auth.server.ts) is `server-only`, so it
  * cannot load under `tsx`, and it reports sync failures instead of throwing,
- * where the seed should fail loudly.
+ * where the seed should fail loudly. The fixture emails are added to the
+ * sign-up allowlist: previews build with production's `SIGNUP_ALLOWLIST`,
+ * which does not list them.
  */
 const auth = createAuth({
-  databaseHooks: {
-    user: {
-      create: {
-        after: async (user) => {
-          await db
-            .insert(users)
-            .values({
-              betterAuthId: user.id,
-              displayName: user.name ?? "",
-              email: user.email,
-            })
-            .onConflictDoUpdate({
-              set: { betterAuthId: user.id },
-              target: users.email,
-            })
+  options: {
+    databaseHooks: {
+      user: {
+        create: {
+          after: async (user) => {
+            await db
+              .insert(users)
+              .values({
+                betterAuthId: user.id,
+                displayName: user.name ?? "",
+                email: user.email,
+              })
+              .onConflictDoUpdate({
+                set: { betterAuthId: user.id },
+                target: users.email,
+              })
+          },
         },
       },
     },
   },
+  additionalSignupEmails: SEED_PRACTITIONERS.map(({ email }) => email),
 })
 
 try {
