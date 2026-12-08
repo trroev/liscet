@@ -1,3 +1,4 @@
+import { isReservedSlug } from "@repo/utils/reservedSlug"
 import slugify from "slugify"
 
 export const SLUG_FORMAT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u
@@ -36,3 +37,11 @@ export const validateSlugFormat = (value: string): SlugFormatIssue | null => {
   }
   return null
 }
+
+/**
+ * Whether a Practitioner could hold `value` as their slug: it has the slug
+ * format and no route has reserved it. Anything else can never resolve to a
+ * Practitioner.
+ */
+export const isPossibleSlug = (value: string): boolean =>
+  validateSlugFormat(value) === null && !isReservedSlug(value)
