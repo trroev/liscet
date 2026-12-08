@@ -27,8 +27,8 @@ client, a PGlite test database or a transaction. `forPractitioner` scopes every
 query by Practitioner id, including credits and certificates looked up by a
 caller-supplied id: another Practitioner's rows come back empty or
 `not-found`. The notification reads are the one deliberate cross-Practitioner
-path. The category lists (`subjectCategories`, `creditedCategories`) live in
-the `*_texts` side tables and are flattened back into arrays here.
+path. The category lists (`subjectCategories`, `creditedCategories`) are `text[]`
+columns, read as arrays.
 
 ## Writes and credit evaluation
 
@@ -61,8 +61,7 @@ changes no migration covers.
   `slug`, `timezone` and `deletedAt` are BetterAuth additional fields
   declared in `createAuth`.
 - **Domain tables** (`src/schema/domain.ts`: `licenses`, `courses`,
-  `course_credits`, `notification_log` and the `*_texts` side
-  tables). Their shape was introspected from the previous schema and is
+  `course_credits`, `notification_log`). Their shape was introspected from the previous schema and is
   reshaped by ordinary migrations in phase 6 of #159. `numeric` columns are
   read as numbers.
 - **Deletes cascade.** Every domain FK is `ON DELETE CASCADE`: deleting a

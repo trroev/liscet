@@ -1,14 +1,7 @@
 import type { SQL } from "drizzle-orm"
-import { asc, eq, inArray } from "drizzle-orm"
-import { categoriesFrom } from "../practitioner/categories"
+import { eq, inArray } from "drizzle-orm"
 import { forPractitioner } from "../practitioner/for-practitioner"
-import {
-  courseCredits,
-  courseCreditsTexts,
-  courses,
-  coursesTexts,
-  licenses,
-} from "../schema"
+import { courseCredits, courses, licenses } from "../schema"
 import type { Course } from "../types/Course"
 import type { Database } from "../types/Database"
 import type { CreditToPersist } from "./credit-course-for-license"
@@ -75,30 +68,14 @@ const reconcile = async ({
   }
 
   for (const { creditedCategories, ...credit } of credits) {
-    const [row] = await tx
+    const values = { ...credit, creditedCategories: [...creditedCategories] }
+    await tx
       .insert(courseCredits)
-      .values(credit)
+      .values(values)
       .onConflictDoUpdate({
-        set: { ...credit, updatedAt: new Date() },
+        set: { ...values, updatedAt: new Date() },
         target: [courseCredits.courseId, courseCredits.licenseId],
       })
-      .returning({ id: courseCredits.id })
-    if (row === undefined) {
-      throw new Error("Course Credit upsert returned no row")
-    }
-    await tx
-      .delete(courseCreditsTexts)
-      .where(eq(courseCreditsTexts.parentId, row.id))
-    if (creditedCategories.length > 0) {
-      await tx.insert(courseCreditsTexts).values(
-        creditedCategories.map((text, order) => ({
-          order: order + 1,
-          parentId: row.id,
-          path: "creditedCategories",
-          text,
-        }))
-      )
-    }
   }
 
   const created = credits.filter(
@@ -115,20 +92,14 @@ const loadCourse = async ({
   tx,
   courseId,
 }: Readonly<{ tx: Database; courseId: string }>): Promise<Course> => {
-  const row = await tx.query.courses.findFirst({
-    where: eq(courses.id, courseId),
-    with: {
-      texts: {
-        orderBy: [asc(coursesTexts.order)],
-        where: eq(coursesTexts.path, "subjectCategories"),
-      },
-    },
-  })
-  if (row === undefined) {
+  const [course] = await tx
+    .select()
+    .from(courses)
+    .where(eq(courses.id, courseId))
+  if (course === undefined) {
     throw new Error(`Course ${courseId} not found for evaluation`)
   }
-  const { texts, ...course } = row
-  return { ...course, subjectCategories: categoriesFrom(texts) }
+  return course
 }
 
 /**

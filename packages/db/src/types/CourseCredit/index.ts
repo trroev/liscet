@@ -1,9 +1,7 @@
 import type { courseCredits } from "../../schema"
 import type { License } from "../License"
 
-export type CourseCredit = typeof courseCredits.$inferSelect & {
-  readonly creditedCategories: Array<string>
-}
+export type CourseCredit = typeof courseCredits.$inferSelect
 
 /** The License fields a Course Credit is labelled with. */
 export type CreditedLicense = Pick<

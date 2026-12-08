@@ -1,5 +1,5 @@
 import { recreditCourse } from "../evaluation/recredit"
-import { courses, coursesTexts } from "../schema"
+import { courses } from "../schema"
 import type { Course } from "../types/Course"
 import type { Database } from "../types/Database"
 
@@ -36,6 +36,7 @@ export const logCourse = ({
       .insert(courses)
       .values({
         ...course,
+        subjectCategories: [...subjectCategories],
         certificateBlobPathname: certificate?.blobPathname ?? null,
         practitionerId,
         source: "manual",
@@ -44,16 +45,6 @@ export const logCourse = ({
     if (saved === undefined) {
       throw new Error("Course insert returned no row")
     }
-    if (subjectCategories.length > 0) {
-      await tx.insert(coursesTexts).values(
-        subjectCategories.map((text, order) => ({
-          order: order + 1,
-          parentId: saved.id,
-          path: "subjectCategories",
-          text,
-        }))
-      )
-    }
     await recreditCourse({ courseId: saved.id, tx })
-    return { ...saved, subjectCategories: [...subjectCategories] }
+    return saved
   })

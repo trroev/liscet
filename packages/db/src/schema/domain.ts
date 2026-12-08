@@ -1,13 +1,11 @@
-import { relations } from "drizzle-orm"
+import { relations, sql } from "drizzle-orm"
 import {
   boolean,
   foreignKey,
   index,
-  integer,
   numeric,
   pgEnum,
   pgTable,
-  serial,
   text,
   timestamp,
   uniqueIndex,
@@ -116,6 +114,10 @@ export const courses = pgTable(
     completedAt: timestamptz("completed_at").notNull(),
     hours: numeric("hours", { mode: "number" }).notNull(),
     format: courseFormat("format").notNull(),
+    subjectCategories: text("subject_categories")
+      .array()
+      .default(sql`'{}'::text[]`)
+      .notNull(),
     certificateBlobPathname: varchar("certificate_blob_pathname"),
     source: courseSource("source").default("manual"),
     ...auditTimestamps,
@@ -136,25 +138,6 @@ export const courses = pgTable(
   ]
 )
 
-export const coursesTexts = pgTable(
-  "courses_texts",
-  {
-    id: serial("id").primaryKey(),
-    order: integer("order").notNull(),
-    parentId: uuid("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    text: varchar("text"),
-  },
-  (table) => [
-    index("courses_texts_order_parent").on(table.order, table.parentId),
-    foreignKey({
-      name: "courses_texts_parent_fk",
-      columns: [table.parentId],
-      foreignColumns: [courses.id],
-    }).onDelete("cascade"),
-  ]
-)
-
 export const courseCredits = pgTable(
   "course_credits",
   {
@@ -164,6 +147,10 @@ export const courseCredits = pgTable(
     creditedHours: numeric("credited_hours", { mode: "number" }).notNull(),
     completedAt: timestamptz("completed_at").notNull(),
     format: varchar("format").notNull(),
+    creditedCategories: text("credited_categories")
+      .array()
+      .default(sql`'{}'::text[]`)
+      .notNull(),
     approvingBody: varchar("approving_body"),
     evaluatedAt: timestamptz("evaluated_at").notNull(),
     ruleSetKey: varchar("rule_set_key").notNull(),
@@ -185,25 +172,6 @@ export const courseCredits = pgTable(
       name: "course_credits_license_id_licenses_id_fk",
       columns: [table.licenseId],
       foreignColumns: [licenses.id],
-    }).onDelete("cascade"),
-  ]
-)
-
-export const courseCreditsTexts = pgTable(
-  "course_credits_texts",
-  {
-    id: serial("id").primaryKey(),
-    order: integer("order").notNull(),
-    parentId: uuid("parent_id").notNull(),
-    path: varchar("path").notNull(),
-    text: varchar("text"),
-  },
-  (table) => [
-    index("course_credits_texts_order_parent").on(table.order, table.parentId),
-    foreignKey({
-      name: "course_credits_texts_parent_fk",
-      columns: [table.parentId],
-      foreignColumns: [courseCredits.id],
     }).onDelete("cascade"),
   ]
 )
@@ -257,41 +225,19 @@ export const coursesRelations = relations(courses, ({ one, many }) => ({
     fields: [courses.practitionerId],
     references: [user.id],
   }),
-  texts: many(coursesTexts),
   credits: many(courseCredits),
 }))
 
-export const coursesTextsRelations = relations(coursesTexts, ({ one }) => ({
+export const courseCreditsRelations = relations(courseCredits, ({ one }) => ({
   course: one(courses, {
-    fields: [coursesTexts.parentId],
+    fields: [courseCredits.courseId],
     references: [courses.id],
   }),
+  license: one(licenses, {
+    fields: [courseCredits.licenseId],
+    references: [licenses.id],
+  }),
 }))
-
-export const courseCreditsRelations = relations(
-  courseCredits,
-  ({ one, many }) => ({
-    course: one(courses, {
-      fields: [courseCredits.courseId],
-      references: [courses.id],
-    }),
-    license: one(licenses, {
-      fields: [courseCredits.licenseId],
-      references: [licenses.id],
-    }),
-    texts: many(courseCreditsTexts),
-  })
-)
-
-export const courseCreditsTextsRelations = relations(
-  courseCreditsTexts,
-  ({ one }) => ({
-    courseCredit: one(courseCredits, {
-      fields: [courseCreditsTexts.parentId],
-      references: [courseCredits.id],
-    }),
-  })
-)
 
 export const notificationLogRelations = relations(
   notificationLog,

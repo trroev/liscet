@@ -29,6 +29,13 @@
       "when": 1796751892029,
       "tag": "0003_certificate_pathname",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796752041571,
+      "tag": "0004_category_arrays",
+      "breakpoints": true
     }
   ]
 }
