@@ -1,3 +1,4 @@
+import { denyAll } from "@repo/payload/access/denyAll"
 import { isAdmin } from "@repo/payload/access/isAdmin"
 import { LICENSE_STATES } from "@repo/payload/fields/licenseStates"
 import type { CollectionConfig } from "payload"
@@ -13,10 +14,10 @@ const LICENSE_STATUSES = [
 export const Licenses: CollectionConfig = {
   // Admin-or-deny; practitioner ownership is enforced in server actions.
   access: {
-    create: isAdmin,
-    delete: isAdmin,
+    create: denyAll,
+    delete: denyAll,
     read: isAdmin,
-    update: isAdmin,
+    update: denyAll,
   },
   admin: {
     defaultColumns: ["licenseNumber", "state", "licenseType", "expiresAt"],

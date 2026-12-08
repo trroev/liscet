@@ -38,6 +38,11 @@ const practitionerIdByEmail = async ({
   return row?.id ?? null
 }
 
+/**
+ * Find the fixture's Practitioner by email, or sign them up. `signUpEmail`
+ * awaits BetterAuth's `user.create.after` hook, which mirrors the identity into
+ * `users`, so the row exists once it resolves.
+ */
 const ensurePractitioner = async ({
   db,
   auth,
@@ -55,8 +60,6 @@ const ensurePractitioner = async ({
     return { created: false, practitionerId: existingId }
   }
 
-  // signUpEmail awaits BetterAuth's `user.create.after` hook, which mirrors the
-  // identity into `users`, so the row exists once it resolves.
   await auth.api.signUpEmail({
     body: {
       email: practitioner.email,

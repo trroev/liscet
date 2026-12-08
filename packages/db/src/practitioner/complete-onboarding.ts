@@ -66,10 +66,14 @@ export const completeOnboarding = async ({
 }: CompleteOnboardingArgs): Promise<CompleteOnboardingResult> => {
   try {
     return await db.transaction(async (tx) => {
-      await tx
+      const [practitioner] = await tx
         .update(users)
         .set({ slug, updatedAt: new Date() })
         .where(eq(users.id, practitionerId))
+        .returning({ id: users.id })
+      if (practitioner === undefined) {
+        throw new Error(`Practitioner ${practitionerId} not found`)
+      }
       const [created] = await tx
         .insert(licenses)
         .values({ ...license, practitionerId, status: "active" })

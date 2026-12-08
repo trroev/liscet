@@ -1,3 +1,4 @@
+import { denyAll } from "@repo/payload/access/denyAll"
 import { isAdmin } from "@repo/payload/access/isAdmin"
 import type { CollectionConfig } from "payload"
 
@@ -15,10 +16,10 @@ const COURSE_SOURCES = [
 export const Courses: CollectionConfig = {
   // Admin-or-deny; practitioner ownership is enforced in server actions.
   access: {
-    create: isAdmin,
-    delete: isAdmin,
+    create: denyAll,
+    delete: denyAll,
     read: isAdmin,
-    update: isAdmin,
+    update: denyAll,
   },
   admin: {
     defaultColumns: ["title", "provider", "completedAt", "hours", "format"],

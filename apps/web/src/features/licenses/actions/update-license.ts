@@ -4,6 +4,7 @@ import "server-only"
 
 import { db } from "@repo/db/client"
 import { updateLicense as saveLicense } from "@repo/db/practitioner"
+import { scopeSentry } from "@repo/logger/observability"
 import { z } from "zod"
 import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
@@ -41,6 +42,10 @@ export const updateLicense = authedAction(
         status: "error",
       }
     }
+
+    scopeSentry({
+      license: { licenseType: updated.licenseType, state: updated.state },
+    })
 
     return { data: toLicenseView(updated), status: "success" }
   }

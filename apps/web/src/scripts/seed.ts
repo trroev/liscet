@@ -9,9 +9,11 @@ assertSeedable()
 
 const log = createLogger({ name: "scripts.seed" })
 
-// A CLI-local BetterAuth whose create hook mirrors the identity into `users`.
-// The app's instance (features/auth/auth.server.ts) still syncs through
-// Payload, which this script no longer loads.
+/**
+ * A CLI-local BetterAuth whose create hook mirrors the identity into `users`.
+ * The app's instance (features/auth/auth.server.ts) still syncs through
+ * Payload, which this script no longer loads.
+ */
 const auth = createAuth({
   databaseHooks: {
     user: {
