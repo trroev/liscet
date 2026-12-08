@@ -38,7 +38,3 @@ Defaults redact `password`, `token`, `authorization`, `cookie`, `set-cookie`, `s
 ## Level
 
 On the server, read from `LOG_LEVEL` via [`@repo/env/logger`](../env/README.md). The browser build can't read server env, so it derives the level from `process.env.NODE_ENV` instead. Defaults are the same in both: `info` in production, `debug` everywhere else.
-
-## Decision log
-
-- [#27 — How light should `@repo/logger` be?](../../docs/decisions/27-logger.md)
