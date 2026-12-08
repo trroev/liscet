@@ -4,18 +4,11 @@ const getSession = vi.fn()
 const practitionerByBetterAuthId = vi.fn()
 const put = vi.fn()
 const sendEmail = vi.fn()
-const payloadAuth = vi.fn(async () => ({ user: null }))
 
 vi.mock("server-only", () => ({}))
 
 vi.mock("next/headers", () => ({
   headers: vi.fn(async () => new Headers()),
-}))
-
-vi.mock("payload", () => ({
-  getPayload: vi.fn(async () => ({
-    auth: payloadAuth,
-  })),
 }))
 
 vi.mock("@repo/db/client", () => ({ db: {} }))
@@ -28,8 +21,6 @@ vi.mock("@repo/db/practitioner", () => ({
   }),
   practitionerByBetterAuthId,
 }))
-
-vi.mock("~/payload.config", () => ({ default: {} }))
 
 vi.mock("~/features/auth/auth.server", () => ({
   auth: { api: { getSession } },
@@ -58,8 +49,6 @@ describe("requestDataExport", () => {
     practitionerByBetterAuthId.mockReset()
     put.mockReset()
     sendEmail.mockReset()
-    payloadAuth.mockReset()
-    payloadAuth.mockResolvedValue({ user: null })
   })
 
   it("should reject unauthenticated requests", async () => {

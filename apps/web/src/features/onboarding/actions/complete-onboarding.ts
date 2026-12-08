@@ -2,6 +2,8 @@
 
 import "server-only"
 
+import { db } from "@repo/db/client"
+import { completeOnboarding as saveOnboarding } from "@repo/db/practitioner"
 import { isReservedSlug } from "@repo/utils/reservedSlug"
 import { z } from "zod"
 import { authedAction } from "~/lib/authed-action"
@@ -40,23 +42,11 @@ const inputSchema = z
   })
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
 
-const isUniqueConstraintViolation = (error: unknown): boolean => {
-  if (error instanceof Error) {
-    const message = error.message.toLowerCase()
-    return (
-      message.includes("unique") ||
-      message.includes("duplicate key") ||
-      message.includes("users_slug_idx")
-    )
-  }
-  return false
-}
-
 export const completeOnboarding: (
   input: CompleteOnboardingInput
 ) => Promise<CompleteOnboardingResult> = authedAction(
   inputSchema,
-  async ({ user, payload, input }): Promise<CompleteOnboardingResult> => {
+  async ({ user, input }): Promise<CompleteOnboardingResult> => {
     const slug = formatSlug(input.slug)
     if (validateSlugFormat(slug) !== null) {
       return {
@@ -77,26 +67,6 @@ export const completeOnboarding: (
       }
     }
 
-    try {
-      await payload.update({
-        collection: "users",
-        data: { slug },
-        id: user.id,
-        overrideAccess: true,
-      })
-    } catch (cause) {
-      if (isUniqueConstraintViolation(cause)) {
-        const suggestion = await suggestAvailableSlug({ base: slug })
-        return {
-          status: "error",
-          code: "SLUG_TAKEN",
-          message: "That slug is taken. Try another.",
-          suggestion,
-        }
-      }
-      throw cause
-    }
-
     const option = findLicenseOption(input.licenseOption)
     if (!option) {
       return {
@@ -106,19 +76,28 @@ export const completeOnboarding: (
       }
     }
 
-    await payload.create({
-      collection: "licenses",
-      data: {
-        expiresAt: input.expiresAt,
-        issuedAt: input.issuedAt,
+    const outcome = await saveOnboarding({
+      db,
+      license: {
+        expiresAt: new Date(input.expiresAt),
+        issuedAt: new Date(input.issuedAt),
         licenseNumber: input.licenseNumber.trim(),
         licenseType: option.licenseType,
-        practitioner: user.id,
         state: option.state,
-        status: "active",
       },
-      overrideAccess: true,
+      practitionerId: user.id,
+      slug,
     })
+
+    if (outcome.status === "slug-taken") {
+      const suggestion = await suggestAvailableSlug({ base: slug })
+      return {
+        status: "error",
+        code: "SLUG_TAKEN",
+        message: "That slug is taken. Try another.",
+        suggestion,
+      }
+    }
 
     return {
       status: "success",

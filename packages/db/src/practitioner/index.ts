@@ -1,3 +1,8 @@
+export type {
+  CompleteOnboardingResult,
+  FirstLicense,
+} from "./complete-onboarding"
+export { completeOnboarding } from "./complete-onboarding"
 export type { PractitionerData } from "./for-practitioner"
 export { forPractitioner } from "./for-practitioner"
 export type { NewCourse } from "./log-course"

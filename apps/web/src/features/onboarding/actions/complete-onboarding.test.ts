@@ -2,12 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { CompleteOnboardingInput } from "./complete-onboarding"
 
 const getSession = vi.fn()
-const find = vi.fn()
 const practitionerByBetterAuthId = vi.fn()
 const slugTaken = vi.fn()
-const update = vi.fn()
-const create = vi.fn()
-const payloadAuth = vi.fn(async () => ({ user: null }))
+const saveOnboarding = vi.fn()
 
 vi.mock("server-only", () => ({}))
 
@@ -15,23 +12,13 @@ vi.mock("next/headers", () => ({
   headers: vi.fn(async () => new Headers()),
 }))
 
-vi.mock("payload", () => ({
-  getPayload: vi.fn(async () => ({
-    auth: payloadAuth,
-    create,
-    find,
-    update,
-  })),
-}))
-
 vi.mock("@repo/db/client", () => ({ db: {} }))
 
 vi.mock("@repo/db/practitioner", () => ({
+  completeOnboarding: saveOnboarding,
   practitionerByBetterAuthId,
   slugTaken,
 }))
-
-vi.mock("~/payload.config", () => ({ default: {} }))
 
 vi.mock("~/features/auth/auth.server", () => ({
   auth: { api: { getSession } },
@@ -57,13 +44,9 @@ describe("completeOnboarding", () => {
   beforeEach(() => {
     vi.resetModules()
     getSession.mockReset()
-    find.mockReset()
     practitionerByBetterAuthId.mockReset()
     slugTaken.mockReset()
-    update.mockReset()
-    create.mockReset()
-    payloadAuth.mockReset()
-    payloadAuth.mockResolvedValue({ user: null })
+    saveOnboarding.mockReset()
   })
 
   it("rejects unauthenticated requests", async () => {
@@ -74,8 +57,7 @@ describe("completeOnboarding", () => {
     if (result.status === "error") {
       expect(result.code).toBe("UNAUTHENTICATED")
     }
-    expect(update).not.toHaveBeenCalled()
-    expect(create).not.toHaveBeenCalled()
+    expect(saveOnboarding).not.toHaveBeenCalled()
   })
 
   it("rejects reserved slugs with a suggestion", async () => {
@@ -89,17 +71,13 @@ describe("completeOnboarding", () => {
       expect(result.code).toBe("SLUG_RESERVED")
       expect(result.suggestion).toBe("admin-2")
     }
-    expect(update).not.toHaveBeenCalled()
+    expect(saveOnboarding).not.toHaveBeenCalled()
   })
 
   it("rejects taken slugs with a suggestion", async () => {
     stubSession()
     stubViewerLookup()
-    update.mockRejectedValueOnce(
-      new Error(
-        'duplicate key value violates unique constraint "users_slug_idx"'
-      )
-    )
+    saveOnboarding.mockResolvedValueOnce({ status: "slug-taken" })
     slugTaken.mockResolvedValueOnce(false)
     const { completeOnboarding } = await import("./complete-onboarding")
     const result = await completeOnboarding(validInput)
@@ -108,7 +86,6 @@ describe("completeOnboarding", () => {
       expect(result.code).toBe("SLUG_TAKEN")
       expect(result.suggestion).toBe("trevor-mathiak-2")
     }
-    expect(create).not.toHaveBeenCalled()
   })
 
   it("rejects expiration on or before issue date", async () => {
@@ -124,38 +101,31 @@ describe("completeOnboarding", () => {
     if (result.status === "error") {
       expect(result.code).toBe("INVALID_INPUT")
     }
-    expect(update).not.toHaveBeenCalled()
+    expect(saveOnboarding).not.toHaveBeenCalled()
   })
 
-  it("persists slug + creates a license on success", async () => {
+  it("sets the slug and creates the first license on success", async () => {
     stubSession()
     stubViewerLookup("payload-user-1")
-    update.mockResolvedValueOnce({})
-    create.mockResolvedValueOnce({ id: "license-1" })
+    saveOnboarding.mockResolvedValueOnce({ license: {}, status: "ok" })
     const { completeOnboarding } = await import("./complete-onboarding")
     const result = await completeOnboarding(validInput)
     expect(result).toEqual({
       data: { userSlug: "trevor-mathiak" },
       status: "success",
     })
-    expect(update).toHaveBeenCalledWith({
-      collection: "users",
-      data: { slug: "trevor-mathiak" },
-      id: "payload-user-1",
-      overrideAccess: true,
-    })
-    expect(create).toHaveBeenCalledWith({
-      collection: "licenses",
-      data: {
-        expiresAt: "2028-01-01",
-        issuedAt: "2026-01-01",
-        licenseNumber: "ABC-123",
-        licenseType: "LCSW",
-        practitioner: "payload-user-1",
-        state: "CA",
-        status: "active",
-      },
-      overrideAccess: true,
-    })
+    expect(saveOnboarding).toHaveBeenCalledWith(
+      expect.objectContaining({
+        license: {
+          expiresAt: new Date("2028-01-01T00:00:00.000Z"),
+          issuedAt: new Date("2026-01-01T00:00:00.000Z"),
+          licenseNumber: "ABC-123",
+          licenseType: "LCSW",
+          state: "CA",
+        },
+        practitionerId: "payload-user-1",
+        slug: "trevor-mathiak",
+      })
+    )
   })
 })

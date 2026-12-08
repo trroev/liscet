@@ -20,10 +20,6 @@ vi.mock("@repo/db/practitioner", () => ({ logCourse: saveCourse }))
 
 vi.mock("@sentry/nextjs", () => ({ captureException: vi.fn() }))
 
-vi.mock("payload", () => ({ getPayload: vi.fn(async () => ({})) }))
-
-vi.mock("~/payload.config", () => ({ default: {} }))
-
 const { logCourse } = await import("./log-course")
 
 const makeFile = (

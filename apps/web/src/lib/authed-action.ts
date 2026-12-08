@@ -2,12 +2,9 @@ import "server-only"
 
 import type { Practitioner } from "@repo/db/types/Practitioner"
 import { scopeSentry } from "@repo/logger/observability"
-import type { Payload } from "payload"
-import { getPayload } from "payload"
 import type { z } from "zod"
 import { viewer } from "~/lib/queries/current-viewer"
 import { withErrorPolicy } from "~/lib/server-action"
-import config from "~/payload.config"
 
 export type AuthedActionError = {
   readonly status: "error"
@@ -17,7 +14,6 @@ export type AuthedActionError = {
 
 type AuthedContext<TInput> = {
   readonly user: Practitioner
-  readonly payload: Payload
   readonly input: TInput
 }
 
@@ -40,9 +36,9 @@ const invalidInput = (message: string | undefined): AuthedActionError => ({
 /**
  * Wrap a server action's real logic in the shared auth + validation + error
  * policy. Resolves the signed-in practitioner (returning the canonical
- * `UNAUTHENTICATED` result without invoking the handler when absent), opens
- * Payload, and runs `withErrorPolicy`. The handler receives a typed
- * `{ user, payload, input }` context and contains only feature logic.
+ * `UNAUTHENTICATED` result without invoking the handler when absent), and
+ * runs `withErrorPolicy`. The handler receives a typed `{ user, input }`
+ * context and contains only feature logic.
  *
  * Schema overload: validates the raw input against `schema`, returning the
  * canonical `INVALID_INPUT` result on failure and passing the parsed value as
@@ -83,7 +79,6 @@ export function authedAction(
         resolvedInput = parsed.data
       }
 
-      const payload = await getPayload({ config })
-      return handler({ input: resolvedInput, payload, user: current.user })
+      return handler({ input: resolvedInput, user: current.user })
     })
 }
