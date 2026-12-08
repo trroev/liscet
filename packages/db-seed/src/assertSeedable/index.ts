@@ -4,13 +4,13 @@ const DEFAULT_POSTGRES_PORT = "5432"
 const NEON_POOLER_SUFFIX = "-pooler"
 
 /**
- * Identifies the database a connection string points at: host, port and
- * database name, ignoring credentials and query options. Neon serves one
+ * The location a connection string points at, as a comparison key: host, port
+ * and database name, ignoring credentials and query options. Neon serves one
  * endpoint at both `ep-…-pooler.<region>` (pooled) and `ep-….<region>`
  * (direct), so the `-pooler` suffix is dropped. Returns `null` for a string
  * that is not a URL.
  */
-const databaseIdentity = (connectionString: string): string | null => {
+const databaseLocation = (connectionString: string): string | null => {
   if (!URL.canParse(connectionString)) {
     return null
   }
@@ -25,15 +25,15 @@ const databaseIdentity = (connectionString: string): string | null => {
   return `${host}:${url.port || DEFAULT_POSTGRES_PORT}${url.pathname}`
 }
 
-const targetsProductionDatabase = ({
+const isProductionTarget = ({
   databaseUrl,
   productionDatabaseUrl,
 }: SeedTarget): boolean => {
   const production =
     productionDatabaseUrl === null
       ? null
-      : databaseIdentity(productionDatabaseUrl)
-  const target = databaseIdentity(databaseUrl)
+      : databaseLocation(productionDatabaseUrl)
+  const target = databaseLocation(databaseUrl)
   return production === null || target === null || target === production
 }
 
@@ -66,7 +66,7 @@ export const assertSeedable = (target: SeedTarget): void => {
     )
   }
 
-  if (targetsProductionDatabase(target)) {
+  if (isProductionTarget(target)) {
     throw new Error(
       "db-seed refuses to run: DATABASE_URL is the production database, or the production database could not be resolved to rule it out."
     )

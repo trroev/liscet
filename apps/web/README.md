@@ -35,7 +35,7 @@ pnpm dev
 | `pnpm start` | Run the production build |
 | `pnpm typecheck` | `next typegen` then `tsc --noEmit` |
 | `pnpm test` | Vitest |
-| `pnpm seed` | Seed the fixture Practitioners (refuses the production database) |
+| `pnpm seed` | Seed the fixture Practitioners. Refuses the production database, and needs `DOTENV_PRIVATE_KEY_PRODUCTION` (in `.env.keys` or the environment) to prove the target is not production |
 | `pnpm rules:reevaluate` | Re-credit every License on a Rule Set after a version bump |
 
 `pnpm with-env <cmd>` is the shared wrapper for `dotenvx run
