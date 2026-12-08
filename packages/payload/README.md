@@ -15,7 +15,7 @@ apps.
 | Subpath | Owns |
 |---|---|
 | `@repo/payload` | `createPayloadConfig`, `cloudinaryAdapter`, collection slugs |
-| `@repo/payload/hooks/*` | Collection hooks (credit evaluation, cascade deletes, Blob cleanup) |
+| `@repo/payload/hooks/*` | Collection hooks (the user cascade delete, Blob cleanup). Credit evaluation lives in `@repo/db/evaluation` |
 
 ## ISR revalidation
 

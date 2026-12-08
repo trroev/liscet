@@ -1,7 +1,6 @@
+import { denyAll } from "@repo/payload/access/denyAll"
 import { isAdmin } from "@repo/payload/access/isAdmin"
 import { LICENSE_STATES } from "@repo/payload/fields/licenseStates"
-import { cascadeDeleteCourseCreditsOnLicenseDelete } from "@repo/payload/hooks/cascadeDeleteCourseCredits"
-import { evaluateCourseCreditsOnLicenseChange } from "@repo/payload/hooks/evaluateCourseCredits"
 import type { CollectionConfig } from "payload"
 import { validateCoTelehealthRegistration } from "./validate-co-telehealth-registration"
 
@@ -15,10 +14,10 @@ const LICENSE_STATUSES = [
 export const Licenses: CollectionConfig = {
   // Admin-or-deny; practitioner ownership is enforced in server actions.
   access: {
-    create: isAdmin,
-    delete: isAdmin,
+    create: denyAll,
+    delete: denyAll,
     read: isAdmin,
-    update: isAdmin,
+    update: denyAll,
   },
   admin: {
     defaultColumns: ["licenseNumber", "state", "licenseType", "expiresAt"],
@@ -128,10 +127,6 @@ export const Licenses: CollectionConfig = {
       type: "group",
     },
   ],
-  hooks: {
-    afterChange: [evaluateCourseCreditsOnLicenseChange],
-    beforeDelete: [cascadeDeleteCourseCreditsOnLicenseDelete],
-  },
   indexes: [{ fields: ["practitioner", "state", "licenseType"] }],
   labels: {
     plural: "Licenses",

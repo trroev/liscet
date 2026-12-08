@@ -2,13 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import { z } from "zod"
 
 const viewer = vi.fn()
-const getPayload = vi.fn()
 const captureException = vi.fn()
 const scopeSentry = vi.fn()
 
 vi.mock("server-only", () => ({}))
-vi.mock("~/payload.config", () => ({ default: {} }))
-vi.mock("payload", () => ({ getPayload }))
 vi.mock("~/lib/queries/current-viewer", () => ({ viewer }))
 vi.mock("@sentry/nextjs", () => ({ captureException }))
 vi.mock("@repo/logger/observability", () => ({ scopeSentry }))
@@ -16,11 +13,8 @@ vi.mock("next/navigation", () => ({ unstable_rethrow: vi.fn() }))
 
 const { authedAction } = await import("./authed-action")
 
-const payload = { find: vi.fn() }
-
 beforeEach(() => {
   vi.clearAllMocks()
-  getPayload.mockResolvedValue(payload)
 })
 
 const stubUser = (id = "user-1"): void => {
@@ -28,7 +22,7 @@ const stubUser = (id = "user-1"): void => {
 }
 
 describe("authedAction", () => {
-  it("invokes the handler with user, payload, and validated input on success", async () => {
+  it("invokes the handler with user and validated input on success", async () => {
     stubUser("user-7")
     const handler = vi.fn(async () => ({ status: "success", data: 1 }))
     const action = authedAction(z.object({ n: z.number() }), handler)
@@ -38,7 +32,6 @@ describe("authedAction", () => {
     expect(result).toEqual({ status: "success", data: 1 })
     expect(handler).toHaveBeenCalledWith({
       input: { n: 5 },
-      payload,
       user: { id: "user-7" },
     })
     expect(scopeSentry).toHaveBeenCalledWith({ practitionerId: "user-7" })
@@ -57,11 +50,10 @@ describe("authedAction", () => {
       status: "error",
     })
     expect(handler).not.toHaveBeenCalled()
-    expect(getPayload).not.toHaveBeenCalled()
     expect(scopeSentry).not.toHaveBeenCalled()
   })
 
-  it("treats a session without a Payload user as unauthenticated for product actions", async () => {
+  it("treats a session without a Practitioner as unauthenticated for product actions", async () => {
     viewer.mockResolvedValueOnce({ session: { id: "ba-1" }, user: null })
     const handler = vi.fn()
     const action = authedAction(handler)

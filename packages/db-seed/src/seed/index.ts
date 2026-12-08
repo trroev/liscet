@@ -1,5 +1,8 @@
+import { recreditLicense } from "@repo/db/evaluation"
+import { logCourse } from "@repo/db/practitioner"
+import { courses, licenses, users } from "@repo/db/schema"
+import type { Database } from "@repo/db/types/Database"
 import { assertSeedable } from "@repo/db-seed/assertSeedable"
-import { findOrCreate } from "@repo/db-seed/findOrCreate"
 import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
 import type {
   SeedAuth,
@@ -9,167 +12,193 @@ import type {
   SeedSummary,
 } from "@repo/db-seed/types"
 import { createLogger } from "@repo/logger"
-import type { Payload } from "payload"
+import { and, eq } from "drizzle-orm"
 
 const log = createLogger({ name: "db-seed" })
 
-type SeedArgs = {
-  readonly payload: Payload
-  readonly auth: SeedAuth
+type SeedArgs = Readonly<{
+  db: Database
+  auth: SeedAuth
+}>
+
+type EnsurePractitionerResult = Readonly<{
+  practitionerId: string
+  created: boolean
+}>
+
+const practitionerIdByEmail = async ({
+  db,
+  email,
+}: Readonly<{ db: Database; email: string }>): Promise<string | null> => {
+  const [row] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, email))
+    .limit(1)
+  return row?.id ?? null
 }
 
-type EnsurePractitionerResult = {
-  readonly userId: string
-  readonly created: boolean
-}
-
-async function ensurePractitioner({
-  payload,
+/**
+ * Find the fixture's Practitioner by email, or sign them up. `signUpEmail`
+ * awaits BetterAuth's `user.create.after` hook, which mirrors the identity into
+ * `users`, so the row exists once it resolves.
+ */
+const ensurePractitioner = async ({
+  db,
   auth,
   practitioner,
-}: {
-  readonly payload: Payload
-  readonly auth: SeedAuth
-  readonly practitioner: SeedPractitioner
-}): Promise<EnsurePractitionerResult> {
-  const existing = await payload.find({
-    collection: "users",
-    where: { email: { equals: practitioner.email } },
-    limit: 1,
-    overrideAccess: true,
-    depth: 0,
+}: Readonly<{
+  db: Database
+  auth: SeedAuth
+  practitioner: SeedPractitioner
+}>): Promise<EnsurePractitionerResult> => {
+  const existingId = await practitionerIdByEmail({
+    db,
+    email: practitioner.email,
   })
-  const [found] = existing.docs
-  if (found !== undefined) {
-    return { userId: String(found.id), created: false }
+  if (existingId !== null) {
+    return { created: false, practitionerId: existingId }
   }
 
-  // signUpEmail fires the BetterAuth `databaseHooks.user.create.after` hook,
-  // which mirrors the identity into the Payload `users` collection. The hook
-  // is awaited, so by the time signUpEmail resolves the Payload user exists.
   await auth.api.signUpEmail({
     body: {
       email: practitioner.email,
-      password: practitioner.password,
       name: practitioner.displayName,
+      password: practitioner.password,
     },
   })
 
-  const synced = await payload.find({
-    collection: "users",
-    where: { email: { equals: practitioner.email } },
-    limit: 1,
-    overrideAccess: true,
-    depth: 0,
+  const practitionerId = await practitionerIdByEmail({
+    db,
+    email: practitioner.email,
   })
-  const [user] = synced.docs
-  if (user === undefined) {
+  if (practitionerId === null) {
     throw new Error(
-      `BetterAuth sign-up for ${practitioner.email} did not mirror to Payload users — check the auth.server databaseHooks.`
+      `BetterAuth sign-up for ${practitioner.email} did not create a Practitioner — check the seed script's databaseHooks.`
     )
   }
 
-  // The auth hook does not carry timezone — set it directly on the Payload doc.
-  await payload.update({
-    collection: "users",
-    id: user.id,
-    data: { timezone: practitioner.timezone },
-    overrideAccess: true,
-  })
+  await db
+    .update(users)
+    .set({ timezone: practitioner.timezone })
+    .where(eq(users.id, practitionerId))
 
-  return { userId: String(user.id), created: true }
+  return { created: true, practitionerId }
 }
 
-async function ensureLicense({
-  payload,
-  userId,
+const ensureLicense = async ({
+  db,
+  practitionerId,
   license,
-}: {
-  readonly payload: Payload
-  readonly userId: string
-  readonly license: SeedLicense
-}): Promise<{ readonly created: boolean }> {
-  const result = await findOrCreate({
-    payload,
-    collection: "licenses",
-    where: {
-      and: [
-        { practitioner: { equals: userId } },
-        { licenseNumber: { equals: license.licenseNumber } },
-      ],
-    },
-    data: {
-      practitioner: userId,
-      state: license.state,
-      licenseType: license.licenseType,
-      licenseNumber: license.licenseNumber,
-      status: license.status,
-      issuedAt: license.issuedAt,
-      expiresAt: license.expiresAt,
-      renewalCycleMonths: license.renewalCycleMonths,
-      ...(license.coTelehealth === undefined
-        ? {}
-        : {
-            coTelehealthRegistration: {
-              isRegistered: license.coTelehealth.isRegistered,
-              registrationNumber: license.coTelehealth.registrationNumber,
-              expiresAt: license.coTelehealth.expiresAt,
-            },
-          }),
-    },
+}: Readonly<{
+  db: Database
+  practitionerId: string
+  license: SeedLicense
+}>): Promise<Readonly<{ created: boolean }>> => {
+  const [existing] = await db
+    .select({ id: licenses.id })
+    .from(licenses)
+    .where(
+      and(
+        eq(licenses.practitionerId, practitionerId),
+        eq(licenses.licenseNumber, license.licenseNumber)
+      )
+    )
+    .limit(1)
+  if (existing !== undefined) {
+    return { created: false }
+  }
+
+  await db.transaction(async (tx) => {
+    const [created] = await tx
+      .insert(licenses)
+      .values({
+        coTelehealthRegistrationExpiresAt: license.coTelehealth
+          ? new Date(license.coTelehealth.expiresAt)
+          : null,
+        coTelehealthRegistrationIsRegistered:
+          license.coTelehealth?.isRegistered ?? false,
+        coTelehealthRegistrationRegistrationNumber:
+          license.coTelehealth?.registrationNumber ?? null,
+        expiresAt: new Date(license.expiresAt),
+        issuedAt: new Date(license.issuedAt),
+        licenseNumber: license.licenseNumber,
+        licenseType: license.licenseType,
+        practitionerId,
+        renewalCycleMonths: license.renewalCycleMonths,
+        state: license.state,
+        status: license.status,
+      })
+      .returning({ id: licenses.id })
+    if (created === undefined) {
+      throw new Error(`License ${license.licenseNumber} insert returned no row`)
+    }
+    await recreditLicense({ licenseId: created.id, tx })
   })
-  return { created: result.created }
+  return { created: true }
 }
 
-async function ensureCourse({
-  payload,
-  userId,
+const ensureCourse = async ({
+  db,
+  practitionerId,
   course,
-}: {
-  readonly payload: Payload
-  readonly userId: string
-  readonly course: SeedCourse
-}): Promise<{ readonly created: boolean }> {
-  const result = await findOrCreate({
-    payload,
-    collection: "courses",
-    where: {
-      and: [
-        { practitioner: { equals: userId } },
-        { title: { equals: course.title } },
-        { completedAt: { equals: course.completedAt } },
-      ],
-    },
-    data: {
-      practitioner: userId,
-      title: course.title,
-      provider: course.provider,
-      completedAt: course.completedAt,
-      hours: course.hours,
-      subjectCategories: [...course.subjectCategories],
+}: Readonly<{
+  db: Database
+  practitionerId: string
+  course: SeedCourse
+}>): Promise<Readonly<{ created: boolean }>> => {
+  const completedAt = new Date(course.completedAt)
+  const [existing] = await db
+    .select({ id: courses.id })
+    .from(courses)
+    .where(
+      and(
+        eq(courses.practitionerId, practitionerId),
+        eq(courses.title, course.title),
+        eq(courses.completedAt, completedAt)
+      )
+    )
+    .limit(1)
+  if (existing !== undefined) {
+    return { created: false }
+  }
+
+  await logCourse({
+    course: {
+      completedAt,
       format: course.format,
-      source: "manual",
+      hours: course.hours,
+      provider: course.provider,
+      subjectCategories: course.subjectCategories,
+      title: course.title,
     },
+    db,
+    practitionerId,
   })
-  return { created: result.created }
+  return { created: true }
 }
 
-export async function seed({ payload, auth }: SeedArgs): Promise<SeedSummary> {
+/**
+ * Seed every fixture Practitioner with their License and Courses, crediting
+ * them through the same evaluation service the app uses. Idempotent: rows that
+ * already exist are skipped.
+ */
+export const seed = async ({ db, auth }: SeedArgs): Promise<SeedSummary> => {
   assertSeedable()
 
   const summary = {
-    practitionersCreated: 0,
-    practitionersSkipped: 0,
-    licensesCreated: 0,
-    licensesSkipped: 0,
     coursesCreated: 0,
     coursesSkipped: 0,
+    licensesCreated: 0,
+    licensesSkipped: 0,
+    practitionersCreated: 0,
+    practitionersSkipped: 0,
   }
 
   for (const practitioner of SEED_PRACTITIONERS) {
-    const { userId, created } = await ensurePractitioner({
-      payload,
+    const { practitionerId, created } = await ensurePractitioner({
       auth,
+      db,
       practitioner,
     })
     if (created) {
@@ -179,9 +208,9 @@ export async function seed({ payload, auth }: SeedArgs): Promise<SeedSummary> {
     }
 
     const licenseResult = await ensureLicense({
-      payload,
-      userId,
+      db,
       license: practitioner.license,
+      practitionerId,
     })
     if (licenseResult.created) {
       summary.licensesCreated += 1
@@ -190,7 +219,7 @@ export async function seed({ payload, auth }: SeedArgs): Promise<SeedSummary> {
     }
 
     for (const course of practitioner.courses) {
-      const courseResult = await ensureCourse({ payload, userId, course })
+      const courseResult = await ensureCourse({ course, db, practitionerId })
       if (courseResult.created) {
         summary.coursesCreated += 1
       } else {
@@ -199,7 +228,7 @@ export async function seed({ payload, auth }: SeedArgs): Promise<SeedSummary> {
     }
 
     log
-      .withMetadata({ email: practitioner.email, userId, created })
+      .withMetadata({ created, email: practitioner.email, practitionerId })
       .info("seeded practitioner")
   }
 

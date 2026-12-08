@@ -1,7 +1,7 @@
 import "server-only"
 
 import { env } from "@repo/env/blob"
-import { issueSignedToken, presignUrl, put } from "@vercel/blob"
+import { del, issueSignedToken, presignUrl, put } from "@vercel/blob"
 
 /**
  * Uploads certificate bytes as a PRIVATE Vercel Blob. Private blobs are not
@@ -28,6 +28,15 @@ export const uploadCertificateBlob = async ({
     token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
   })
   return { pathname }
+}
+
+/** Deletes a private certificate blob, e.g. when the Course write rolls back. */
+export const deleteCertificateBlob = async ({
+  pathname,
+}: {
+  readonly pathname: string
+}): Promise<void> => {
+  await del(pathname, { token: env.BLOB_PRIVATE_READ_WRITE_TOKEN })
 }
 
 /**

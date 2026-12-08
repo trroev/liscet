@@ -13,9 +13,10 @@ Consumed by `@repo/auth` and `apps/web`.
 | Subpath | Owns |
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
-| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates), plus the `practitionerByBetterAuthId` and `slugTaken` lookups |
-| `@repo/db/notifications` | The notification cron's reads: every Active License with its Practitioner, paged, and `notificationLogged` for idempotency |
-| `@repo/db/evaluation` | `summarizeLicenseFromRows`: runs the rules engine over a License's persisted Course Credits |
+| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates); the `practitionerByBetterAuthId` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt` |
+| `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
+| `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
+| `@repo/db/testing` | The PGlite harness and fixture builders, for other packages' integration tests |
 | `@repo/db/types/*` | One directory per type: `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see: `Practitioner`, `License`, `Course`, `CourseCredit`, `CourseCreditWithLicense`, `CertificateResult` |
 | `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
 | `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
@@ -29,6 +30,21 @@ caller-supplied id: another Practitioner's rows come back empty or
 `not-found`. The notification reads are the one deliberate cross-Practitioner
 path. Payload `hasMany` text fields (`subjectCategories`, `creditedCategories`)
 live in the `*_texts` side tables and are flattened back into arrays here.
+
+## Writes and credit evaluation
+
+Each write that changes what a Course earns opens one transaction, makes its
+change, then re-credits inside it: `logCourse` calls `recreditCourse` (the
+Course against every Active License), and `updateLicense` and
+`completeOnboarding` call `recreditLicense` (every Course against the
+License). Re-crediting deletes the scope's stale Course Credits and upserts
+the current ones, sequentially, and throws on failure, so a failed evaluation
+rolls the whole write back and the caller sees the error. The renewal cycle
+comes from the Rule Set, never from the License's stored
+`renewalCycleMonths`. Writes are owner-scoped by construction: `updateLicense`
+filters its `UPDATE` on the Practitioner id and returns `null` for a License
+the Practitioner does not hold. `completeOnboarding` returns `slug-taken`
+when another Practitioner holds the slug, with nothing written.
 
 ## Schema ownership
 
@@ -52,7 +68,10 @@ Tests run against [PGlite](https://pglite.dev), an in-process Postgres.
 in-memory database (call it once per test file, in `beforeAll`), and
 `src/testing/fixtures.ts` has small builders for a Practitioner, License,
 Course and Course Credit. Test files run one at a time (`fileParallelism: false`): each boots its own PGlite instance and generates the schema, which starves CI runners when done in parallel. The harness lives here rather than in
-`@repo/testing`, which depends on `@repo/auth` and so on this package. No real database or `DATABASE_URL` is needed.
+`@repo/testing`, which depends on `@repo/auth` and so on this package; other
+packages import it as `@repo/db/testing` (`@repo/db-seed` does). No real
+database or `DATABASE_URL` is needed. Rollback tests make evaluation fail by
+wrapping `evaluateCourse` in a `vi.fn` and throwing once.
 
 `packages/db` is coverage-gated in Codecov alongside `rules-engine` (ADR 0003).
 `src/client` and `src/testing` are excluded from coverage.

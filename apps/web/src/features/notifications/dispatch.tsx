@@ -6,6 +6,7 @@ import type { LicenseWithPractitioner } from "@repo/db/notifications"
 import {
   activeLicensesWithPractitioner,
   notificationLogged,
+  recordNotification,
 } from "@repo/db/notifications"
 import { forPractitioner } from "@repo/db/practitioner"
 import type { Practitioner } from "@repo/db/types/Practitioner"
@@ -31,7 +32,6 @@ import {
 } from "@repo/utils/renewalThreshold"
 import { stateToTimezone } from "@repo/utils/stateToTimezone"
 import { captureException } from "@sentry/nextjs"
-import type { Payload } from "payload"
 
 const SHORTFALL_WINDOW_DAYS = 60 as const
 
@@ -46,13 +46,11 @@ type DispatchSummary = {
 
 type DispatchInput = {
   readonly now: Date
-  readonly payload: Payload
 }
 
 type ProcessInput = {
   readonly license: LicenseWithPractitioner
   readonly now: Date
-  readonly payload: Payload
 }
 
 const log = createLogger({ name: "cron.notifications" })
@@ -73,7 +71,6 @@ const resolvePractitioner = (
 const processRenewal = async ({
   license,
   now,
-  payload,
 }: ProcessInput): Promise<"sent" | "skipped"> => {
   const practitioner = resolvePractitioner(license)
 
@@ -129,16 +126,13 @@ const processRenewal = async ({
     throw new Error(`Resend rejected the renewal email: ${error.message}`)
   }
 
-  await payload.create({
-    collection: "notification-log",
-    data: {
-      license: license.id,
-      notificationType,
-      practitioner: practitioner.id,
-      sentAt: now.toISOString(),
-      sentForDate: calendarDateInTimezone(now, timezone),
-    },
-    overrideAccess: true,
+  await recordNotification({
+    db,
+    licenseId: license.id,
+    notificationType,
+    practitionerId: practitioner.id,
+    sentAt: now,
+    sentForDate: calendarDateInTimezone(now, timezone),
   })
 
   log
@@ -154,7 +148,6 @@ const processRenewal = async ({
 const processShortfall = async ({
   license,
   now,
-  payload,
 }: ProcessInput): Promise<"sent" | "skipped"> => {
   const practitioner = resolvePractitioner(license)
 
@@ -230,16 +223,13 @@ const processShortfall = async ({
     )
   }
 
-  await payload.create({
-    collection: "notification-log",
-    data: {
-      license: license.id,
-      notificationType: "category-shortfall",
-      practitioner: practitioner.id,
-      sentAt: now.toISOString(),
-      sentForDate,
-    },
-    overrideAccess: true,
+  await recordNotification({
+    db,
+    licenseId: license.id,
+    notificationType: "category-shortfall",
+    practitionerId: practitioner.id,
+    sentAt: now,
+    sentForDate,
   })
 
   log
@@ -256,7 +246,6 @@ const processShortfall = async ({
 const processCoTelehealth = async ({
   license,
   now,
-  payload,
 }: ProcessInput): Promise<"sent" | "skipped"> => {
   const practitioner = resolvePractitioner(license)
 
@@ -321,16 +310,13 @@ const processCoTelehealth = async ({
     )
   }
 
-  await payload.create({
-    collection: "notification-log",
-    data: {
-      license: license.id,
-      notificationType,
-      practitioner: practitioner.id,
-      sentAt: now.toISOString(),
-      sentForDate: calendarDateInTimezone(now, timezone),
-    },
-    overrideAccess: true,
+  await recordNotification({
+    db,
+    licenseId: license.id,
+    notificationType,
+    practitionerId: practitioner.id,
+    sentAt: now,
+    sentForDate: calendarDateInTimezone(now, timezone),
   })
 
   log
@@ -342,7 +328,6 @@ const processCoTelehealth = async ({
 
 const dispatchRenewalNotifications = async ({
   now,
-  payload,
 }: DispatchInput): Promise<DispatchSummary> => {
   const summary = { failed: 0, scanned: 0, sent: 0, skipped: 0 }
   let offset = 0
@@ -364,7 +349,7 @@ const dispatchRenewalNotifications = async ({
         processCoTelehealth,
       ]) {
         try {
-          const outcome = await process({ license, now, payload })
+          const outcome = await process({ license, now })
           summary[outcome] += 1
         } catch (error) {
           summary.failed += 1

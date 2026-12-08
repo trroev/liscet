@@ -1,129 +1,53 @@
+import { forPractitioner } from "@repo/db/practitioner"
+import { users } from "@repo/db/schema"
+import type { TestDatabaseHandle, TestDb } from "@repo/db/testing"
+import { createTestDatabase } from "@repo/db/testing"
 import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
 import type { SeedAuth } from "@repo/db-seed/types"
-import type { Payload } from "payload"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { eq } from "drizzle-orm"
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest"
 import { seed } from "./index"
 
 const PRODUCTION_ABORT_PATTERN = /must not run in production/iu
 
-type Doc = { readonly id: string; readonly collection?: string }
-type Store = Map<string, Array<Doc & Record<string, unknown>>>
+const COURSE_COUNT = SEED_PRACTITIONERS.reduce(
+  (sum, practitioner) => sum + practitioner.courses.length,
+  0
+)
 
-const buildPayload = ({
-  startEmpty = true,
-}: {
-  readonly startEmpty?: boolean
-} = {}): {
-  payload: Payload
-  store: Store
-} => {
-  const store: Store = new Map()
-  store.set("users", [])
-  store.set("licenses", [])
-  store.set("courses", [])
-
-  if (!startEmpty) {
-    // Seed the store with existing matching docs to exercise the skip branch.
-    for (const practitioner of SEED_PRACTITIONERS) {
-      const userId = `user-${practitioner.email}`
-      store.get("users")?.push({
-        id: userId,
-        email: practitioner.email,
-        displayName: practitioner.displayName,
-      })
-      store.get("licenses")?.push({
-        id: `lic-${practitioner.license.licenseNumber}`,
-        practitioner: userId,
-        licenseNumber: practitioner.license.licenseNumber,
-      })
-      for (const course of practitioner.courses) {
-        store.get("courses")?.push({
-          id: `course-${userId}-${course.title}`,
-          practitioner: userId,
-          title: course.title,
-          completedAt: course.completedAt,
-        })
-      }
-    }
-  }
-
-  const matchesWhere = (
-    doc: Record<string, unknown>,
-    where: Record<string, unknown> | undefined
-  ): boolean => {
-    if (where === undefined) {
-      return true
-    }
-    const and = (where.and as
-      | ReadonlyArray<Record<string, unknown>>
-      | undefined) ?? [where]
-    for (const clause of and) {
-      for (const [field, condition] of Object.entries(clause)) {
-        const equalsValue = (condition as { equals?: unknown }).equals
-        if (doc[field] !== equalsValue) {
-          return false
-        }
-      }
-    }
-    return true
-  }
-
-  const find = vi.fn(({ collection, where }: Record<string, unknown>) => {
-    const docs = store.get(collection as string) ?? []
-    const matches = docs.filter((d) =>
-      matchesWhere(d, where as Record<string, unknown> | undefined)
-    )
-    return Promise.resolve({ docs: matches })
-  })
-
-  let nextId = 0
-  const create = vi.fn(({ collection, data }: Record<string, unknown>) => {
-    nextId += 1
-    const doc = {
-      id: `gen-${collection}-${nextId}`,
-      ...(data as Record<string, unknown>),
-    }
-    store.get(collection as string)?.push(doc)
-    return Promise.resolve(doc)
-  })
-
-  const update = vi.fn(({ collection, id, data }: Record<string, unknown>) => {
-    const docs = store.get(collection as string) ?? []
-    const idx = docs.findIndex((d) => d.id === id)
-    if (idx !== -1) {
-      docs[idx] = {
-        ...docs[idx],
-        ...(data as Record<string, unknown>),
-      } as Doc
-    }
-    return Promise.resolve(docs[idx])
-  })
-
-  return {
-    payload: { find, create, update } as unknown as Payload,
-    store,
-  }
-}
-
-const buildAuth = ({ payload }: { readonly payload: Payload }): SeedAuth => ({
+/** Signs up like BetterAuth with its create hook, which mirrors into `users`. */
+const buildAuth = (db: TestDb): SeedAuth => ({
   api: {
     signUpEmail: vi.fn(async ({ body }) => {
-      // Mimic the after-create hook by inserting a Payload users row.
-      await payload.create({
-        collection: "users",
-        data: {
-          email: body.email,
-          displayName: body.name,
-          betterAuthId: `auth-${body.email}`,
-        },
-        overrideAccess: true,
+      await db.insert(users).values({
+        betterAuthId: `auth-${body.email}`,
+        displayName: body.name,
+        email: body.email,
       })
-      return { user: { id: `auth-${body.email}`, email: body.email } }
+      return {}
     }),
   },
 })
 
 describe("seed", () => {
+  let testDatabase: TestDatabaseHandle
+
+  beforeAll(async () => {
+    testDatabase = await createTestDatabase()
+  })
+
+  afterAll(async () => {
+    await testDatabase.close()
+  })
+
   afterEach(() => {
     vi.unstubAllEnvs()
   })
@@ -131,60 +55,55 @@ describe("seed", () => {
   it("hard-aborts with a clear error when NODE_ENV is production", async () => {
     vi.stubEnv("VERCEL_ENV", "")
     vi.stubEnv("NODE_ENV", "production")
-    const { payload } = buildPayload()
-    const auth = buildAuth({ payload })
+    const auth = buildAuth(testDatabase.db)
 
-    await expect(seed({ payload, auth })).rejects.toThrow(
+    await expect(seed({ auth, db: testDatabase.db })).rejects.toThrow(
       PRODUCTION_ABORT_PATTERN
     )
     expect(auth.api.signUpEmail).not.toHaveBeenCalled()
   })
 
-  it("creates one practitioner, license, and three courses per fixture on a clean DB", async () => {
-    const { payload } = buildPayload()
-    const auth = buildAuth({ payload })
+  it("creates every fixture and evaluates its credits, then is idempotent", async () => {
+    const { db } = testDatabase
+    const auth = buildAuth(db)
 
-    const summary = await seed({ payload, auth })
+    const first = await seed({ auth, db })
 
-    expect(summary.practitionersCreated).toBe(SEED_PRACTITIONERS.length)
-    expect(summary.practitionersSkipped).toBe(0)
-    expect(summary.licensesCreated).toBe(SEED_PRACTITIONERS.length)
-    expect(summary.licensesSkipped).toBe(0)
-    expect(summary.coursesCreated).toBe(
-      SEED_PRACTITIONERS.reduce((sum, p) => sum + p.courses.length, 0)
-    )
-    expect(summary.coursesSkipped).toBe(0)
-    expect(auth.api.signUpEmail).toHaveBeenCalledTimes(
-      SEED_PRACTITIONERS.length
-    )
-  })
+    expect(first).toEqual({
+      coursesCreated: COURSE_COUNT,
+      coursesSkipped: 0,
+      licensesCreated: SEED_PRACTITIONERS.length,
+      licensesSkipped: 0,
+      practitionersCreated: SEED_PRACTITIONERS.length,
+      practitionersSkipped: 0,
+    })
 
-  it("is idempotent: a second run creates nothing", async () => {
-    const { payload } = buildPayload()
-    const auth = buildAuth({ payload })
+    const [ca] = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, "seed-ca@liscet.dev"))
+    expect(ca?.timezone).toBe("America/Los_Angeles")
+    const reads = forPractitioner({ db, practitionerId: ca?.id ?? "" })
+    const [caLicense] = await reads.licenses()
+    expect(caLicense).toMatchObject({
+      coTelehealthRegistrationIsRegistered: true,
+      licenseNumber: "CA-LCSW-100001",
+    })
+    expect(await reads.creditsForLicense(caLicense?.id ?? "")).toEqual([
+      expect.objectContaining({ creditedCategories: ["telehealth"] }),
+    ])
 
-    await seed({ payload, auth })
     vi.mocked(auth.api.signUpEmail).mockClear()
-    const second = await seed({ payload, auth })
+    const second = await seed({ auth, db })
 
-    expect(second.practitionersCreated).toBe(0)
-    expect(second.practitionersSkipped).toBe(SEED_PRACTITIONERS.length)
-    expect(second.licensesCreated).toBe(0)
-    expect(second.licensesSkipped).toBe(SEED_PRACTITIONERS.length)
-    expect(second.coursesCreated).toBe(0)
-    expect(second.coursesSkipped).toBe(
-      SEED_PRACTITIONERS.reduce((sum, p) => sum + p.courses.length, 0)
-    )
+    expect(second).toEqual({
+      coursesCreated: 0,
+      coursesSkipped: COURSE_COUNT,
+      licensesCreated: 0,
+      licensesSkipped: SEED_PRACTITIONERS.length,
+      practitionersCreated: 0,
+      practitionersSkipped: SEED_PRACTITIONERS.length,
+    })
     expect(auth.api.signUpEmail).not.toHaveBeenCalled()
-  })
-
-  it("does not call signUpEmail when the Payload user already exists", async () => {
-    const { payload } = buildPayload({ startEmpty: false })
-    const auth = buildAuth({ payload })
-
-    const summary = await seed({ payload, auth })
-
-    expect(auth.api.signUpEmail).not.toHaveBeenCalled()
-    expect(summary.practitionersCreated).toBe(0)
   })
 })

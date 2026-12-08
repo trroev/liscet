@@ -7,12 +7,6 @@ const presignCertificateUrl = vi.fn()
 
 vi.mock("server-only", () => ({}))
 
-vi.mock("payload", () => ({
-  getPayload: vi.fn(async () => ({})),
-}))
-
-vi.mock("~/payload.config", () => ({ default: {} }))
-
 vi.mock("~/lib/queries/current-viewer", () => ({ viewer }))
 
 vi.mock("@repo/db/client", () => ({ db: {} }))

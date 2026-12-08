@@ -2,14 +2,19 @@
 
 import "server-only"
 
+import { db } from "@repo/db/client"
+import { logCourse as saveCourse } from "@repo/db/practitioner"
 import { authedAction } from "~/lib/authed-action"
-import { uploadCertificateBlob } from "../lib/certificate-blob"
+import {
+  deleteCertificateBlob,
+  uploadCertificateBlob,
+} from "../lib/certificate-blob"
 import { certificateFileSchema } from "../lib/certificate-upload"
 import { logCourseSchema } from "../lib/schema"
 import type { LogCourseResult } from "../lib/types"
 
 export const logCourse = authedAction<FormData, LogCourseResult>(
-  async ({ user, payload, input: formData }) => {
+  async ({ user, input: formData }) => {
     const providerEntry = formData.get("provider")
     const parsed = logCourseSchema.safeParse({
       completedAt: formData.get("completedAt"),
@@ -28,7 +33,7 @@ export const logCourse = authedAction<FormData, LogCourseResult>(
     }
     const values = parsed.data
 
-    let certificateId: string | undefined
+    let certificate: { blobPathname: string } | undefined
     const certificateEntry = formData.get("certificate")
     if (certificateEntry instanceof File && certificateEntry.size > 0) {
       const parsedFile = certificateFileSchema.safeParse(certificateEntry)
@@ -42,39 +47,33 @@ export const logCourse = authedAction<FormData, LogCourseResult>(
       }
 
       const file = parsedFile.data
-      const buffer = Buffer.from(await file.arrayBuffer())
-      const filename = file.name || "certificate"
-      const contentType = file.type || "application/octet-stream"
-
       const { pathname } = await uploadCertificateBlob({
-        buffer,
-        contentType,
-        filename,
+        buffer: Buffer.from(await file.arrayBuffer()),
+        contentType: file.type || "application/octet-stream",
+        filename: file.name || "certificate",
       })
-      const media = await payload.create({
-        collection: "media",
-        data: { alt: `${values.title} certificate`, blobPathname: pathname },
-        overrideAccess: true,
-      })
-      certificateId = String(media.id)
+      certificate = { blobPathname: pathname }
     }
 
-    const course = await payload.create({
-      collection: "courses",
-      data: {
-        completedAt: values.completedAt,
+    const course = await saveCourse({
+      certificate,
+      course: {
+        completedAt: new Date(values.completedAt),
         format: values.format,
         hours: values.hours,
-        practitioner: user.id,
-        provider: values.provider || undefined,
-        source: "manual",
+        provider: values.provider || null,
         subjectCategories: values.subjectCategories,
         title: values.title,
-        ...(certificateId ? { certificate: certificateId } : {}),
       },
-      overrideAccess: true,
+      db,
+      practitionerId: user.id,
+    }).catch(async (error: unknown) => {
+      if (certificate) {
+        await deleteCertificateBlob({ pathname: certificate.blobPathname })
+      }
+      throw error
     })
 
-    return { status: "success", data: { courseId: String(course.id) } }
+    return { status: "success", data: { courseId: course.id } }
   }
 )

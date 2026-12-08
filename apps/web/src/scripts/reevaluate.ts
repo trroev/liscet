@@ -1,9 +1,9 @@
-import config from "@payload-config"
+import { db } from "@repo/db/client"
+import type { ReconcileSummary } from "@repo/db/evaluation"
+import { licenseIdsForRuleSet, recreditLicense } from "@repo/db/evaluation"
 import { createLogger } from "@repo/logger"
-import { recreditScope } from "@repo/payload/evaluation"
 import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
 import { RULE_SETS } from "@repo/rules-engine/rule-sets"
-import { getPayload } from "payload"
 
 const log = createLogger({ name: "scripts.reevaluate" })
 
@@ -17,9 +17,8 @@ type CliArgs = {
 }
 
 /**
- * Parse `--key=value` / `--flag` tokens. `payload run` forwards everything
- * after a standalone `--` into the script's argv, so a bare `--` token may
- * lead the list and is ignored here.
+ * Parse `--key=value` / `--flag` tokens. `pnpm rules:reevaluate -- …` may
+ * forward a bare `--` token, which is ignored here.
  */
 function parseArgs(argv: ReadonlyArray<string>): CliArgs {
   const flags = new Map<string, string | boolean>()
@@ -58,6 +57,44 @@ function parseArgs(argv: ReadonlyArray<string>): CliArgs {
   }
 }
 
+class DryRunRollback extends Error {
+  readonly summary: ReconcileSummary
+
+  constructor(summary: ReconcileSummary) {
+    super("dry run")
+    this.summary = summary
+  }
+}
+
+/**
+ * Re-credit one License in its own transaction. A dry run rolls the
+ * transaction back, so the counts are real but nothing is written.
+ */
+const recredit = async ({
+  licenseId,
+  evaluatedAt,
+  dryRun,
+}: Readonly<{
+  licenseId: string
+  evaluatedAt: Date
+  dryRun: boolean
+}>): Promise<ReconcileSummary> => {
+  try {
+    return await db.transaction(async (tx) => {
+      const summary = await recreditLicense({ evaluatedAt, licenseId, tx })
+      if (dryRun) {
+        throw new DryRunRollback(summary)
+      }
+      return summary
+    })
+  } catch (error) {
+    if (error instanceof DryRunRollback) {
+      return error.summary
+    }
+    throw error
+  }
+}
+
 async function reevaluate(args: CliArgs): Promise<void> {
   const key = `${args.state}-${args.licenseType}`
   if (!(key in RULE_SETS)) {
@@ -72,32 +109,23 @@ async function reevaluate(args: CliArgs): Promise<void> {
     )
   }
 
-  const payload = await getPayload({ config })
   const evaluatedAt = new Date()
   const totals = { created: 0, credits: 0, deleted: 0, licenses: 0, updated: 0 }
 
-  let page = 1
-  while (true) {
-    const licenses = await payload.find({
-      collection: "licenses",
-      depth: 0,
+  for (let offset = 0; ; offset += LICENSE_PAGE_SIZE) {
+    const page = await licenseIdsForRuleSet({
+      db,
+      licenseType: ruleSet.licenseType,
       limit: LICENSE_PAGE_SIZE,
-      overrideAccess: true,
-      page,
-      where: {
-        and: [
-          { state: { equals: args.state } },
-          { licenseType: { equals: args.licenseType } },
-        ],
-      },
+      offset,
+      state: ruleSet.state,
     })
 
-    for (const license of licenses.docs) {
-      const summary = await recreditScope({
+    for (const licenseId of page) {
+      const summary = await recredit({
         dryRun: args.dryRun,
         evaluatedAt,
-        payload,
-        scope: { license, type: "license" },
+        licenseId,
       })
       totals.created += summary.created
       totals.updated += summary.updated
@@ -106,10 +134,9 @@ async function reevaluate(args: CliArgs): Promise<void> {
       totals.licenses += 1
     }
 
-    if (!licenses.hasNextPage) {
+    if (page.length < LICENSE_PAGE_SIZE) {
       break
     }
-    page += 1
   }
 
   log
@@ -125,5 +152,7 @@ try {
   await reevaluate(parseArgs(process.argv.slice(2)))
 } catch (err) {
   log.withError(err).error("rules:reevaluate failed")
-  process.exit(1)
+  process.exitCode = 1
+} finally {
+  await db.$client.end()
 }
