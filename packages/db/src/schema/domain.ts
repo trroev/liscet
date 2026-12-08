@@ -129,7 +129,7 @@ export const licenses = pgTable(
       name: "licenses_practitioner_id_user_id_fk",
       columns: [table.practitionerId],
       foreignColumns: [user.id],
-    }).onDelete("set null"),
+    }).onDelete("cascade"),
   ]
 )
 
@@ -160,7 +160,7 @@ export const courses = pgTable(
       name: "courses_practitioner_id_user_id_fk",
       columns: [table.practitionerId],
       foreignColumns: [user.id],
-    }).onDelete("set null"),
+    }).onDelete("cascade"),
     foreignKey({
       name: "courses_certificate_id_media_id_fk",
       columns: [table.certificateId],
@@ -213,12 +213,12 @@ export const courseCredits = pgTable(
       name: "course_credits_course_id_courses_id_fk",
       columns: [table.courseId],
       foreignColumns: [courses.id],
-    }).onDelete("set null"),
+    }).onDelete("cascade"),
     foreignKey({
       name: "course_credits_license_id_licenses_id_fk",
       columns: [table.licenseId],
       foreignColumns: [licenses.id],
-    }).onDelete("set null"),
+    }).onDelete("cascade"),
   ]
 )
 
@@ -267,12 +267,12 @@ export const notificationLog = pgTable(
       name: "notification_log_practitioner_id_user_id_fk",
       columns: [table.practitionerId],
       foreignColumns: [user.id],
-    }).onDelete("set null"),
+    }).onDelete("cascade"),
     foreignKey({
       name: "notification_log_license_id_licenses_id_fk",
       columns: [table.licenseId],
       foreignColumns: [licenses.id],
-    }).onDelete("set null"),
+    }).onDelete("cascade"),
   ]
 )
 

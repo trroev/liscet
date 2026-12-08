@@ -65,6 +65,11 @@ changes no migration covers.
   tables). Their shape was introspected from the previous schema and is
   reshaped by ordinary migrations in phase 6 of #159. `numeric` columns are
   read as numbers.
+- **Deletes cascade.** Every domain FK is `ON DELETE CASCADE`: deleting a
+  Practitioner (the BetterAuth `user` row) removes their Licenses, Courses and
+  notification log, and deleting a License or Course removes its Course
+  Credits (and a License its notifications). `src/schema/cascades.test.ts`
+  covers it.
 
 ## Testing
 
