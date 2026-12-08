@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { media } from "../schema"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
 import { createTestDatabase } from "../testing/create-test-database"
 import {
@@ -183,6 +184,192 @@ describe("forPractitioner", () => {
       }).creditsForLicense(othersLicense.id)
 
       expect(credits).toEqual([])
+    })
+  })
+
+  describe("creditsForCourses", () => {
+    it("returns each credit on the Practitioner's Courses with its License's label fields", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const license = await insertLicense({
+        db,
+        values: {
+          practitionerId: practitioner.id,
+          state: "CA",
+          licenseType: "LCSW",
+          licenseNumber: "ABC-123",
+        },
+      })
+      const course = await insertCourse({
+        db,
+        values: { practitionerId: practitioner.id },
+      })
+      const credit = await insertCourseCredit({
+        db,
+        values: {
+          courseId: course.id,
+          licenseId: license.id,
+          creditedCategories: ["law-and-ethics"],
+        },
+      })
+
+      const credits = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).creditsForCourses([course.id])
+
+      expect(credits).toEqual([
+        expect.objectContaining({
+          id: credit.id,
+          courseId: course.id,
+          creditedCategories: ["law-and-ethics"],
+          license: {
+            id: license.id,
+            licenseNumber: "ABC-123",
+            licenseType: "LCSW",
+            state: "CA",
+          },
+        }),
+      ])
+    })
+
+    it("returns nothing for another Practitioner's Courses", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const other = await insertPractitioner({ db })
+      const othersLicense = await insertLicense({
+        db,
+        values: { practitionerId: other.id },
+      })
+      const othersCourse = await insertCourse({
+        db,
+        values: { practitionerId: other.id },
+      })
+      await insertCourseCredit({
+        db,
+        values: { courseId: othersCourse.id, licenseId: othersLicense.id },
+      })
+
+      const credits = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).creditsForCourses([othersCourse.id])
+
+      expect(credits).toEqual([])
+    })
+
+    it("returns nothing when given no Courses", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+
+      const credits = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).creditsForCourses([])
+
+      expect(credits).toEqual([])
+    })
+  })
+
+  describe("certificateFor", () => {
+    const insertCertificate = async (blobPathname: string | null) => {
+      const [row] = await testDatabase.db
+        .insert(media)
+        .values({ alt: "Certificate", blobPathname })
+        .returning()
+      if (row === undefined) {
+        throw new Error("media insert returned no row")
+      }
+      return row
+    }
+
+    it("returns the blob pathname of the Practitioner's own certificate", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const certificate = await insertCertificate("certificates/cert-abc.pdf")
+      const course = await insertCourse({
+        db,
+        values: {
+          practitionerId: practitioner.id,
+          certificateId: certificate.id,
+        },
+      })
+
+      const result = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).certificateFor(course.id)
+
+      expect(result).toEqual({
+        blobPathname: "certificates/cert-abc.pdf",
+        status: "ok",
+      })
+    })
+
+    it("reports a Course without a certificate", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const course = await insertCourse({
+        db,
+        values: { practitionerId: practitioner.id },
+      })
+
+      const result = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).certificateFor(course.id)
+
+      expect(result).toEqual({ status: "no-certificate" })
+    })
+
+    it("reports a certificate with no stored blob as not found", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const certificate = await insertCertificate(null)
+      const course = await insertCourse({
+        db,
+        values: {
+          practitionerId: practitioner.id,
+          certificateId: certificate.id,
+        },
+      })
+
+      const result = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).certificateFor(course.id)
+
+      expect(result).toEqual({ status: "not-found" })
+    })
+
+    it("reports a malformed Course id as not found", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+
+      const result = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).certificateFor("not-a-uuid")
+
+      expect(result).toEqual({ status: "not-found" })
+    })
+
+    it("reports another Practitioner's certificate as not found", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const other = await insertPractitioner({ db })
+      const certificate = await insertCertificate("certificates/theirs.pdf")
+      const othersCourse = await insertCourse({
+        db,
+        values: { practitionerId: other.id, certificateId: certificate.id },
+      })
+
+      const result = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).certificateFor(othersCourse.id)
+
+      expect(result).toEqual({ status: "not-found" })
     })
   })
 })
