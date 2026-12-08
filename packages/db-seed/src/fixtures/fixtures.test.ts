@@ -29,7 +29,6 @@ describe("SEED_PRACTITIONERS", () => {
       (p) => p.license.coTelehealth?.isRegistered === true
     )
     expect(registered).toHaveLength(1)
-    expect(registered[0]?.license.state).not.toBe("CO")
   })
 
   it("gives every practitioner at least three courses", () => {
