@@ -7,12 +7,12 @@ import { completeOnboarding as saveOnboarding } from "@repo/db/practitioner"
 import { isReservedSlug } from "@repo/utils/reservedSlug"
 import { z } from "zod"
 import { authedAction } from "~/lib/authed-action"
-import { findLicenseOption } from "../lib/license-options"
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
   isExpiryAfterIssue,
-  onboardingFields,
-} from "../lib/schema"
+  licenseFields,
+} from "~/lib/license-fields"
+import { findLicenseOption } from "~/lib/license-options"
 import {
   formatSlug,
   SLUG_MAX_LENGTH,
@@ -34,7 +34,7 @@ export type {
 
 const inputSchema = z
   .object({
-    ...onboardingFields,
+    ...licenseFields,
     slug: z
       .string()
       .min(SLUG_MIN_LENGTH, "Slug is too short.")

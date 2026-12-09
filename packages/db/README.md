@@ -12,7 +12,7 @@ Consumed by `@repo/auth` and `apps/web`.
 | Subpath | Owns |
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
-| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates, and the distinct Provider and title suggestions for logging a Course); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `deleteCourse`, `updateLicense`, `completeOnboarding`, `setDeletedAt` |
+| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates, and the distinct Provider and title suggestions for logging a Course); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `deleteCourse`, `addLicense`, `updateLicense`, `removeLicense`, `completeOnboarding`, `setDeletedAt` |
 | `@repo/db/practitioner-purge` | The Practitioner purge cron's read (Practitioners whose soft-delete mark is past a cutoff, with their certificate pathnames, paged by id) and its write, `purgePractitioner`, which deletes the `user` row only while the mark is still past the cutoff |
 | `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
 | `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
@@ -36,16 +36,20 @@ columns, read as arrays.
 
 Each write that changes what a Course earns opens one transaction, makes its
 change, then re-credits inside it: `logCourse` calls `recreditCourse` (the
-Course against every Active License), and `updateLicense` and
+Course against every Active License), and `addLicense`, `updateLicense` and
 `completeOnboarding` call `recreditLicense` (every Course against the
-License). Re-crediting deletes the scope's stale Course Credits and upserts
+License). `removeLicense` needs no re-credit: the License's Course Credits
+cascade with it. Re-crediting deletes the scope's stale Course Credits and upserts
 the current ones, sequentially, and throws on failure, so a failed evaluation
 rolls the whole write back and the caller sees the error. The Renewal Cycle
 comes only from the Rule Set, for evaluation and for the summary's renewal
 date alike; a License stores none. Writes are owner-scoped by construction: `updateLicense`
 filters its `UPDATE` on the Practitioner id and returns `null` for a License
-the Practitioner does not hold. `completeOnboarding` returns `slug-taken`
-when another Practitioner holds the slug, with nothing written.
+the Practitioner does not hold, and `removeLicense` returns `false` for one.
+`addLicense` returns `duplicate`, with nothing written, when the Practitioner
+already holds a License with that state and license type. `completeOnboarding`
+returns `slug-taken` when another Practitioner holds the slug, with nothing
+written.
 
 ## Schema ownership
 

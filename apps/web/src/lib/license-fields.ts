@@ -1,7 +1,8 @@
 import { z } from "zod"
 import { LICENSE_OPTION_VALUES } from "./license-options"
 
-export const onboardingFields = {
+/** The License fields a Practitioner enters at onboarding or when adding one. */
+export const licenseFields = {
   expiresAt: z.iso.date("Enter a valid expiration date."),
   issuedAt: z.iso.date("Enter a valid issue date."),
   licenseNumber: z.string().trim().min(1, "Enter your license number."),

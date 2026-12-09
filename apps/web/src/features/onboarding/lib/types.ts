@@ -1,5 +1,5 @@
 import type { ActionResult } from "~/lib/action-result"
-import type { LicenseOptionValue } from "./license-options"
+import type { LicenseOptionValue } from "~/lib/license-options"
 
 export type SlugAvailabilityReason = "format" | "reserved" | "taken"
 
