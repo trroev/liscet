@@ -35,6 +35,7 @@ export const CertificateDownload = ({
       <Button
         disabled={isPending}
         onClick={handleDownload}
+        size="sm"
         type="button"
         variant="outline"
       >

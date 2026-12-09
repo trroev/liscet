@@ -13,8 +13,8 @@ export const button = tv({
       secondary:
         "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
       outline:
-        "border-border text-text-primary hover:bg-surface border bg-transparent",
-      ghost: "text-text-primary hover:bg-surface bg-transparent",
+        "border-border text-text-primary hover:bg-text-primary/8 border bg-transparent",
+      ghost: "text-text-primary hover:bg-text-primary/8 bg-transparent",
       destructive:
         "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
     },
