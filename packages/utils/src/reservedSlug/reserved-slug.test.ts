@@ -6,6 +6,8 @@ describe("isReservedSlug", () => {
     expect(isReservedSlug("admin")).toBe(true)
     expect(isReservedSlug("sign-in")).toBe(true)
     expect(isReservedSlug("settings")).toBe(true)
+    expect(isReservedSlug("forgot-password")).toBe(true)
+    expect(isReservedSlug("reset-password")).toBe(true)
   })
 
   it("flags literal marketing routes that shadow a Practitioner's slug", () => {

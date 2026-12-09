@@ -4,6 +4,7 @@ import { formatLongDate } from "../../lib/format-long-date"
 import { DataExportRow } from "../DataExportRow"
 import { DeleteAccountDialog } from "../DeleteAccountDialog"
 import { DeletionBanner } from "../DeletionBanner"
+import { SetPasswordDialog } from "../SetPasswordDialog"
 import { SettingsGroup } from "../SettingsGroup"
 import { SettingsRow } from "../SettingsRow"
 
@@ -11,6 +12,7 @@ export type AccountPaneProps = {
   avatarUrl: string | null
   deletedAt: Date | null
   email: string
+  hasPassword: boolean
   initials: string
   memberSince: Date
   signOutSlot: React.ReactNode
@@ -20,6 +22,7 @@ export const AccountPane = ({
   avatarUrl,
   deletedAt,
   email,
+  hasPassword,
   initials,
   memberSince,
   signOutSlot,
@@ -44,6 +47,17 @@ export const AccountPane = ({
       </SettingsRow>
     </SettingsGroup>
 
+    {hasPassword ? null : (
+      <SettingsGroup title="Sign-in">
+        <SettingsRow
+          description="You sign in with Google. Set a password to also sign in with your email."
+          label="Password"
+        >
+          <SetPasswordDialog />
+        </SettingsRow>
+      </SettingsGroup>
+    )}
+
     <SettingsGroup title="Session">
       <SettingsRow
         description="Sign out of your account on this device."
@@ -60,7 +74,11 @@ export const AccountPane = ({
     {deletedAt ? null : (
       <SettingsGroup title="Danger zone" tone="destructive">
         <SettingsRow
-          description="Permanently delete your account and all of its data after a 30-day grace period."
+          description={
+            hasPassword
+              ? "Permanently delete your account and all of its data after a 30-day grace period."
+              : "Permanently delete your account and all of its data after a 30-day grace period. Set a password first: deleting asks you to confirm it."
+          }
           label="Delete account"
         >
           <DeleteAccountDialog />

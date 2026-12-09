@@ -57,6 +57,16 @@ type SignInSocialParams = {
   errorCallbackURL: string
 }
 
+type RequestPasswordResetParams = {
+  email: string
+  redirectTo: string
+}
+
+type ResetPasswordParams = {
+  newPassword: string
+  token: string
+}
+
 type SignInEmailData = Awaited<
   ReturnType<typeof rawAuthClient.signIn.email>
 >["data"]
@@ -67,6 +77,14 @@ type SignInSocialData = Awaited<
 
 type SignUpEmailData = Awaited<
   ReturnType<typeof rawAuthClient.signUp.email>
+>["data"]
+
+type RequestPasswordResetData = Awaited<
+  ReturnType<typeof rawAuthClient.requestPasswordReset>
+>["data"]
+
+type ResetPasswordData = Awaited<
+  ReturnType<typeof rawAuthClient.resetPassword>
 >["data"]
 
 export const authClient = {
@@ -83,4 +101,12 @@ export const authClient = {
     email: (params: SignUpEmailParams): Promise<AuthResult<SignUpEmailData>> =>
       toAuthResult(rawAuthClient.signUp.email(params)),
   },
+  requestPasswordReset: (
+    params: RequestPasswordResetParams
+  ): Promise<AuthResult<RequestPasswordResetData>> =>
+    toAuthResult(rawAuthClient.requestPasswordReset(params)),
+  resetPassword: (
+    params: ResetPasswordParams
+  ): Promise<AuthResult<ResetPasswordData>> =>
+    toAuthResult(rawAuthClient.resetPassword(params)),
 }

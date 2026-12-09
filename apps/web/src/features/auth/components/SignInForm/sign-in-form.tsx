@@ -6,6 +6,7 @@ import { Field } from "@repo/ui/components/Field"
 import { FormError } from "@repo/ui/components/FormError"
 import { Input } from "@repo/ui/components/Input"
 import { useForm } from "@tanstack/react-form"
+import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useState } from "react"
 import { match } from "ts-pattern"
@@ -104,6 +105,12 @@ export const SignInForm = () => {
             </Field>
           )}
         </form.Field>
+        <Link
+          className="text-body-sm text-text-secondary hover:text-text-primary self-end underline-offset-4 hover:underline"
+          href="/forgot-password"
+        >
+          Forgot or never set a password?
+        </Link>
         <FormError message={serverError} />
         <form.Subscribe
           selector={(state) => ({

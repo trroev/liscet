@@ -30,7 +30,6 @@ export function createAuth({
     database: createDatabaseAdapter(),
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
-    emailAndPassword: { enabled: true },
     socialProviders: {
       google: {
         clientId: env.GOOGLE_CLIENT_ID,
@@ -47,6 +46,11 @@ export function createAuth({
       },
     },
     ...options,
+    emailAndPassword: {
+      enabled: true,
+      revokeSessionsOnPasswordReset: true,
+      ...options?.emailAndPassword,
+    },
     plugins: [
       signupAllowlist({
         allowlist: [
