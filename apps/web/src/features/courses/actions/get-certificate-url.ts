@@ -7,6 +7,7 @@ import { forPractitioner } from "@repo/db/practitioner"
 import { match } from "ts-pattern"
 import { authedAction } from "~/lib/authed-action"
 import { presignCertificateUrl } from "../lib/certificate-blob"
+import { certificateKind } from "../lib/certificate-upload"
 import type { CertificateUrlResult } from "../lib/types"
 
 export const getCertificateUrl = authedAction<string, CertificateUrlResult>(
@@ -19,7 +20,10 @@ export const getCertificateUrl = authedAction<string, CertificateUrlResult>(
     return await match(certificate)
       .with({ status: "ok" }, async ({ blobPathname }) => {
         const url = await presignCertificateUrl({ pathname: blobPathname })
-        return { data: { url }, status: "success" } as const
+        return {
+          data: { kind: certificateKind(blobPathname), url },
+          status: "success",
+        } as const
       })
       .with(
         { status: "no-certificate" },

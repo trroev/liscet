@@ -94,10 +94,13 @@ describe("getCertificateUrl", () => {
 
     const result = await getCertificateUrl("course-1")
 
-    expect(result.status).toBe("success")
-    if (result.status === "success") {
-      expect(result.data.url).toContain("signed=1")
-    }
+    expect(result).toEqual({
+      data: {
+        kind: "pdf",
+        url: "https://store.blob.vercel-storage.com/media/cert-abc.pdf?signed=1",
+      },
+      status: "success",
+    })
     expect(presignCertificateUrl).toHaveBeenCalledWith({
       pathname: "media/cert-abc.pdf",
     })

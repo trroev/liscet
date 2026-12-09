@@ -6,8 +6,8 @@ import { CourseRow } from "./course-row"
 
 // @vitest-environment jsdom
 
-vi.mock("../CertificateDownload", () => ({
-  CertificateDownload: ({ courseId }: { courseId: string }) => (
+vi.mock("../CertificateViewer", () => ({
+  CertificateViewer: ({ courseId }: { courseId: string }) => (
     <div data-testid="certificate-download">{courseId}</div>
   ),
 }))
