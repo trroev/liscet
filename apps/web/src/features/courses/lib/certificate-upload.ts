@@ -45,3 +45,19 @@ export const certificatePathname = ({
     : "bin"
   return `certificates/${id}.${extension}`
 }
+
+export type CertificateKind = "image" | "pdf" | "other"
+
+const IMAGE_EXTENSIONS = new Set(["jpg", "jpeg", "png", "webp"])
+
+/**
+ * How to show a stored certificate, from its pathname's extension. Covers
+ * both generated pathnames and the original filenames stored before #236.
+ */
+export const certificateKind = (pathname: string): CertificateKind => {
+  const extension = pathname.split(".").at(-1)?.toLowerCase() ?? ""
+  if (extension === "pdf") {
+    return "pdf"
+  }
+  return IMAGE_EXTENSIONS.has(extension) ? "image" : "other"
+}

@@ -7,7 +7,7 @@ import {
   formatHours,
 } from "../../lib/format"
 import type { CourseCreditView, CourseView } from "../../lib/types"
-import { CertificateDownload } from "../CertificateDownload"
+import { CertificateViewer } from "../CertificateViewer"
 import { RemoveCourseDialog } from "../RemoveCourseDialog"
 
 export type CourseRowProps = {
@@ -103,7 +103,7 @@ export const CourseRow = ({
 
       <div className="flex flex-wrap items-start gap-3">
         {course.hasCertificate ? (
-          <CertificateDownload courseId={course.id} />
+          <CertificateViewer courseId={course.id} />
         ) : null}
         <div className="ml-auto flex items-center gap-2">
           <RemoveCourseDialog courseId={course.id} courseTitle={course.title} />
