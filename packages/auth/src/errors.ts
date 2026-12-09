@@ -50,6 +50,9 @@ const FRIENDLY_AUTH_MESSAGES = {
   USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL:
     "An account with that email already exists.",
   PASSWORD_TOO_SHORT: "Password must be at least 8 characters.",
+  PASSWORD_TOO_LONG: "Password is too long.",
+  PASSWORD_ALREADY_SET: "This account already has a password.",
+  INVALID_TOKEN: "This password link is invalid or has expired.",
   INVALID_EMAIL: "Enter a valid email address.",
   SIGNUP_NOT_ALLOWED: SIGNUP_NOT_ALLOWED_MESSAGE,
 } as const satisfies Record<string, string>
