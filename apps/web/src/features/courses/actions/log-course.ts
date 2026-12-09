@@ -50,7 +50,6 @@ export const logCourse = authedAction<FormData, LogCourseResult>(
       const { pathname } = await uploadCertificateBlob({
         buffer: Buffer.from(await file.arrayBuffer()),
         contentType: file.type || "application/octet-stream",
-        filename: file.name || "certificate",
       })
       certificate = { blobPathname: pathname }
     }

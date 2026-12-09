@@ -102,12 +102,10 @@ describe("logCourse", () => {
 
     await logCourse(formData)
 
-    expect(uploadCertificateBlob).toHaveBeenCalledWith(
-      expect.objectContaining({
-        contentType: "application/pdf",
-        filename: "cert.pdf",
-      })
-    )
+    expect(uploadCertificateBlob).toHaveBeenCalledWith({
+      buffer: expect.any(Buffer),
+      contentType: "application/pdf",
+    })
     expect(saveCourse).toHaveBeenCalledWith(
       expect.objectContaining({
         certificate: { blobPathname: "media/cert-abc.pdf" },

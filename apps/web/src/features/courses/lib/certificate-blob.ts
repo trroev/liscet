@@ -1,31 +1,36 @@
 import "server-only"
 
+import { randomUUID } from "node:crypto"
 import { env } from "@repo/env/blob"
 import { del, issueSignedToken, presignUrl, put } from "@vercel/blob"
+import { certificatePathname } from "./certificate-upload"
 
 /**
  * Uploads certificate bytes as a PRIVATE Vercel Blob. Private blobs are not
  * reachable via their raw URL — they can only be read through a short-lived
  * presigned URL (see {@link presignCertificateUrl}). Certificates are uploaded
  * with the `@vercel/blob` SDK against the private store
- * (`BLOB_PRIVATE_READ_WRITE_TOKEN`), and the returned pathname is stored on the
+ * (`BLOB_PRIVATE_READ_WRITE_TOKEN`), under a generated ASCII pathname (see
+ * {@link certificatePathname}), and the returned pathname is stored on the
  * Course.
  */
 export const uploadCertificateBlob = async ({
   buffer,
   contentType,
-  filename,
 }: {
   readonly buffer: Buffer
   readonly contentType: string
-  readonly filename: string
 }): Promise<{ pathname: string }> => {
-  const { pathname } = await put(filename, buffer, {
-    access: "private",
-    addRandomSuffix: true,
-    contentType,
-    token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
-  })
+  const { pathname } = await put(
+    certificatePathname({ contentType, id: randomUUID() }),
+    buffer,
+    {
+      access: "private",
+      addRandomSuffix: false,
+      contentType,
+      token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
+    }
+  )
   return { pathname }
 }
 
