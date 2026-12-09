@@ -1,7 +1,6 @@
 import { Heading, Text } from "@react-email/components"
 import type { CoTelehealthNotificationType } from "@repo/utils/coTelehealthThreshold"
 import type { LicenseState } from "@repo/utils/stateToTimezone"
-import { stateToTimezone } from "@repo/utils/stateToTimezone"
 import type { CSSProperties, ReactElement } from "react"
 import { BaseLayout } from "../../layouts/BaseLayout"
 import {
@@ -51,6 +50,14 @@ const footnoteStyle = {
   margin: "24px 0 0",
 } as const satisfies CSSProperties
 
+/** Expiration dates are calendar dates stored as UTC midnight. */
+const expiryFormatter = new Intl.DateTimeFormat("en-US", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+  year: "numeric",
+})
+
 const CoTelehealthReminder = ({
   daysRemaining,
   expiresAt,
@@ -59,41 +66,32 @@ const CoTelehealthReminder = ({
   practitionerName,
   registrationNumber,
   state,
-}: CoTelehealthReminderProps): ReactElement => {
-  const expiryFormatter = new Intl.DateTimeFormat("en-US", {
-    day: "numeric",
-    month: "long",
-    timeZone: stateToTimezone(state),
-    year: "numeric",
-  })
-
-  return (
-    <BaseLayout previewText={coTelehealthSubject(daysRemaining)}>
-      <Heading as="h1" style={headingStyle}>
-        Your Colorado telehealth registration expires in{" "}
-        {pluralizeDays(daysRemaining)}
-      </Heading>
-      <Text style={textStyle}>Hi {practitionerName},</Text>
-      <Text style={textStyle}>{CO_TELEHEALTH_TONE[notificationType]}</Text>
-      <Text style={detailStyle}>
-        Colorado telehealth registration on your {state} {licenseType} license
-        {registrationNumber ? (
-          <>
-            <br />
-            Registration #{registrationNumber}
-          </>
-        ) : null}
-        <br />
-        Expires {expiryFormatter.format(new Date(expiresAt))}
-      </Text>
-      <Text style={footnoteStyle}>
-        This is separate from your license renewal. If you have already renewed
-        your Colorado registration, no action is needed and you can ignore this
-        email.
-      </Text>
-    </BaseLayout>
-  )
-}
+}: CoTelehealthReminderProps): ReactElement => (
+  <BaseLayout previewText={coTelehealthSubject(daysRemaining)}>
+    <Heading as="h1" style={headingStyle}>
+      Your Colorado telehealth registration expires in{" "}
+      {pluralizeDays(daysRemaining)}
+    </Heading>
+    <Text style={textStyle}>Hi {practitionerName},</Text>
+    <Text style={textStyle}>{CO_TELEHEALTH_TONE[notificationType]}</Text>
+    <Text style={detailStyle}>
+      Colorado telehealth registration on your {state} {licenseType} license
+      {registrationNumber ? (
+        <>
+          <br />
+          Registration #{registrationNumber}
+        </>
+      ) : null}
+      <br />
+      Expires {expiryFormatter.format(new Date(expiresAt))}
+    </Text>
+    <Text style={footnoteStyle}>
+      This is separate from your license renewal. If you have already renewed
+      your Colorado registration, no action is needed and you can ignore this
+      email.
+    </Text>
+  </BaseLayout>
+)
 
 const CoTelehealthReminderPreview = (): ReactElement => (
   <CoTelehealthReminder
