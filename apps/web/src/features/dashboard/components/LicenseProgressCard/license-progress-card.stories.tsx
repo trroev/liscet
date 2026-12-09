@@ -28,7 +28,7 @@ const view = (summaryValue: ProgressSummary | null): LicenseSummaryView => ({
 })
 
 const meta = preview.meta({
-  args: { today: TODAY, userSlug: "trevor" },
+  args: { hasCourses: true, today: TODAY, userSlug: "trevor" },
   component: LicenseProgressCard,
   parameters: { layout: "padded" },
   title: "Features/Dashboard/LicenseProgressCard",
@@ -77,5 +77,9 @@ export const DueSoon = meta.story({
 })
 
 export const EmptyFirstRun = meta.story({
+  args: { hasCourses: false, view: view(summary({})) },
+})
+
+export const NothingCredited = meta.story({
   args: { view: view(summary({})) },
 })

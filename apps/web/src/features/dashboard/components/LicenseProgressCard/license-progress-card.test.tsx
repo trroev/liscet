@@ -11,6 +11,8 @@ import { LicenseProgressCard } from "./license-progress-card"
 
 const TODAY = new Date("2026-06-11T00:00:00.000Z")
 const RENEWS_AT = new Date("2027-06-11T00:00:00.000Z")
+const NOTHING_CREDITED_RE =
+  /none of your logged courses count toward this license yet/iu
 const RULES_UNAVAILABLE_RE =
   /progress tracking for this license isn't available/iu
 
@@ -44,6 +46,7 @@ describe("LicenseProgressCard", () => {
   it("renders the license label and an in-progress state", () => {
     renderWithProviders(
       <LicenseProgressCard
+        hasCourses
         today={TODAY}
         userSlug="trevor"
         view={view(
@@ -65,6 +68,7 @@ describe("LicenseProgressCard", () => {
   it("shows the first-course CTA when no hours are credited", () => {
     renderWithProviders(
       <LicenseProgressCard
+        hasCourses={false}
         today={TODAY}
         userSlug="trevor"
         view={view(summary())}
@@ -74,9 +78,28 @@ describe("LicenseProgressCard", () => {
     expect(cta).toHaveAttribute("href", "/trevor/courses/new")
   })
 
+  it("explains logged courses that earn nothing toward this license", () => {
+    renderWithProviders(
+      <LicenseProgressCard
+        hasCourses
+        today={TODAY}
+        userSlug="trevor"
+        view={view(summary())}
+      />
+    )
+    expect(screen.getByText(NOTHING_CREDITED_RE)).toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: "Review your courses" })
+    ).toHaveAttribute("href", "/trevor/courses")
+    expect(
+      screen.queryByRole("button", { name: "Log your first course" })
+    ).not.toBeInTheDocument()
+  })
+
   it("marks a complete license", () => {
     renderWithProviders(
       <LicenseProgressCard
+        hasCourses
         today={TODAY}
         userSlug="trevor"
         view={view(summary({ isComplete: true, totalCreditedHours: 40 }))}
@@ -87,7 +110,12 @@ describe("LicenseProgressCard", () => {
 
   it("renders a fallback when no rule set is available", () => {
     renderWithProviders(
-      <LicenseProgressCard today={TODAY} userSlug="trevor" view={view(null)} />
+      <LicenseProgressCard
+        hasCourses
+        today={TODAY}
+        userSlug="trevor"
+        view={view(null)}
+      />
     )
     expect(screen.getByText(RULES_UNAVAILABLE_RE)).toBeInTheDocument()
   })

@@ -47,6 +47,7 @@ export const DashboardView = ({
     <div className="space-y-5">
       {data.licenses.map((view) => (
         <LicenseProgressCard
+          hasCourses={data.hasCourses}
           key={view.id}
           today={today}
           userSlug={userSlug}

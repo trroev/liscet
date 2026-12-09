@@ -13,7 +13,7 @@ import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
 export const caLcswRuleSet = {
   state: "CA",
   licenseType: "LCSW",
-  version: 1,
+  version: 2,
   renewalCycleMonths: 24,
   totalHours: 36,
   acceptedFormats: ["live", "home-study", "in-person"],

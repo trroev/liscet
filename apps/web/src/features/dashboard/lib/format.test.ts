@@ -1,15 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { formatCategoryLabel, renewalUrgency } from "./format"
+import { renewalUrgency } from "./format"
 
 const TODAY = new Date("2026-06-11T00:00:00.000Z")
 const daysFromToday = (days: number): Date =>
   new Date(TODAY.getTime() + days * 86_400_000)
-
-describe("formatCategoryLabel", () => {
-  it("title-cases a kebab-case category key", () => {
-    expect(formatCategoryLabel("law-and-ethics")).toBe("Law And Ethics")
-  })
-})
 
 describe("renewalUrgency", () => {
   it("flags a past renewal date as overdue", () => {

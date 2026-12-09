@@ -1,6 +1,7 @@
 "use client"
 
 import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
+import type { SubjectCategory } from "@repo/rules-engine/types/RuleSet"
 import { Autocomplete } from "@repo/ui/components/Autocomplete"
 import { Button } from "@repo/ui/components/Button"
 import { Field } from "@repo/ui/components/Field"
@@ -20,7 +21,7 @@ import type {
   LogCourseInput,
   LogCourseResult,
 } from "../../lib/types"
-import { TagInput } from "../TagInput"
+import { SubjectCategoryPicker } from "../SubjectCategoryPicker"
 
 const fieldError = (meta: {
   isTouched: boolean
@@ -50,7 +51,7 @@ export const LogCourseFormView = ({
       format: "" as CourseFormatValue | "",
       hours: "",
       provider: "",
-      subjectCategories: [] as Array<string>,
+      subjectCategories: [] as Array<SubjectCategory>,
       title: "",
     },
     validators: { onChange: logCourseSchema },
@@ -180,14 +181,11 @@ export const LogCourseFormView = ({
         {(field) => (
           <Field
             error={fieldError(field.state.meta)}
-            hint="Add free-form tags. Press Enter after each one."
+            hint="Every course counts toward your total hours. Tick the topics it covers to also count it toward those requirements."
             label="Subject categories (optional)"
           >
-            <TagInput
-              aria-label="Subject categories"
-              id="subjectCategories"
+            <SubjectCategoryPicker
               onChange={field.handleChange}
-              placeholder="Add a subject category…"
               value={field.state.value}
             />
           </Field>

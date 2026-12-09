@@ -2,8 +2,13 @@ import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const activeLicenses = vi.fn()
+const courses = vi.fn()
 const creditsForLicense = vi.fn()
-const forPractitioner = vi.fn(() => ({ activeLicenses, creditsForLicense }))
+const forPractitioner = vi.fn(() => ({
+  activeLicenses,
+  courses,
+  creditsForLicense,
+}))
 const summarizeLicenseFromRows = vi.fn()
 
 vi.mock("server-only", () => ({}))
@@ -25,6 +30,8 @@ const license = {
 
 beforeEach(() => {
   activeLicenses.mockReset()
+  courses.mockReset()
+  courses.mockResolvedValue([])
   creditsForLicense.mockReset()
   forPractitioner.mockClear()
   summarizeLicenseFromRows.mockReset()
@@ -67,5 +74,14 @@ describe("getDashboardData", () => {
     const data = await getDashboardData("practitioner-1", TODAY)
 
     expect(data.licenses[0]?.summary).toBeNull()
+  })
+
+  it("reports whether the practitioner has logged any courses", async () => {
+    activeLicenses.mockResolvedValueOnce([])
+    courses.mockResolvedValueOnce([{ id: "course-1" }])
+
+    const data = await getDashboardData("practitioner-1", TODAY)
+
+    expect(data.hasCourses).toBe(true)
   })
 })

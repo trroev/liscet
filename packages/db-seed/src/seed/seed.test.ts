@@ -113,9 +113,13 @@ describe("seed", () => {
       coTelehealthRegistrationIsRegistered: true,
       licenseNumber: "CA-LCSW-100001",
     })
-    expect(await reads.creditsForLicense(caLicense?.id ?? "")).toEqual([
-      expect.objectContaining({ creditedCategories: ["telehealth"] }),
-    ])
+    const caCredits = await reads.creditsForLicense(caLicense?.id ?? "")
+    expect(caCredits).toHaveLength(3)
+    expect(caCredits).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ creditedCategories: ["telehealth"] }),
+      ])
+    )
 
     vi.mocked(auth.api.signUpEmail).mockClear()
     const second = await seed({ auth, db, target: localTarget })

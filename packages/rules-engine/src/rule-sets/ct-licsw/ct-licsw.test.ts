@@ -61,7 +61,7 @@ describe("ctLicswRuleSet", () => {
         ],
         "state": "CT",
         "totalHours": 15,
-        "version": 1,
+        "version": 2,
       }
     `)
   })
@@ -99,7 +99,7 @@ describe("ctLicswRuleSet", () => {
       licenseId: "license-1",
       creditedHours: 1,
       creditedCategories: ["cultural-competency"],
-      ruleSetVersion: 1,
+      ruleSetVersion: 2,
       evaluatedAt: EVALUATED_AT,
       completedAt: new Date("2025-06-01T00:00:00.000Z"),
       format: "live",

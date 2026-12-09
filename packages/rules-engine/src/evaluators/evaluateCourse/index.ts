@@ -56,8 +56,11 @@ const toApprovingBody = (
  * effects; `evaluatedAt` is injected so the result is deterministic.
  *
  * Returns `null` when the course does not qualify: an ineligible format, zero
- * (or negative) hours, or no category the rule set requires — as a category
- * minimum or a special requirement. A special-requirement category earns credit
+ * (or negative) hours, or completion before the renewal cycle under a rule set
+ * that allows no carry-over. A qualifying course always counts toward the
+ * total; its categories only decide which category minimums and special
+ * requirements it also advances, so `creditedCategories` may be empty. A
+ * special-requirement category earns credit
  * here regardless of its `effectiveFrom`; effectiveness gates the *minimum*
  * (in `summarizeLicense`), not whether the hours count at all.
  */
@@ -86,18 +89,18 @@ export function evaluateCourse({
   const creditedCategories = [...new Set(mappedCategories)].filter((category) =>
     requiredCategories.has(category)
   )
-  if (creditedCategories.length === 0) {
-    return null
-  }
 
   const renewalCycleStart = addMonths({
     date: license.expiresAt,
     months: -(license.renewalCycleMonths ?? ruleSet.renewalCycleMonths),
   })
 
-  // Courses completed before the cycle started are carried over from the prior
-  // cycle and capped when the rule set sets a cap.
+  // Courses completed before the cycle started carry over from the prior
+  // cycle only when the rule set allows it, capped at its limit.
   const isCarriedOver = course.completedAt < renewalCycleStart
+  if (isCarriedOver && ruleSet.carryOverMaxHours === null) {
+    return null
+  }
   const creditedHours =
     isCarriedOver && ruleSet.carryOverMaxHours !== null
       ? Math.min(course.hours, ruleSet.carryOverMaxHours)

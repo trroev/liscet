@@ -11,7 +11,7 @@ import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
 export const miLmswCRuleSet = {
   state: "MI",
   licenseType: "LMSW-C",
-  version: 1,
+  version: 2,
   renewalCycleMonths: 36,
   totalHours: 45,
   acceptedFormats: ["live", "home-study", "in-person"],

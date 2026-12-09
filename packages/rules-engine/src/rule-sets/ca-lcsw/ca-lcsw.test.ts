@@ -60,7 +60,7 @@ describe("caLcswRuleSet", () => {
         ],
         "state": "CA",
         "totalHours": 36,
-        "version": 1,
+        "version": 2,
       }
     `)
   })
@@ -90,7 +90,7 @@ describe("caLcswRuleSet", () => {
       licenseId: "license-1",
       creditedHours: 6,
       creditedCategories: ["law-and-ethics"],
-      ruleSetVersion: 1,
+      ruleSetVersion: 2,
       evaluatedAt: EVALUATED_AT,
       completedAt: new Date("2025-06-01T00:00:00.000Z"),
       format: "live",
@@ -132,7 +132,7 @@ describe("caLcswRuleSet", () => {
       licenseId: "license-1",
       creditedHours: 0,
       creditedCategories: [],
-      ruleSetVersion: 1,
+      ruleSetVersion: 2,
       evaluatedAt: EVALUATED_AT,
       completedAt: new Date("2025-06-01T00:00:00.000Z"),
       format: "live",

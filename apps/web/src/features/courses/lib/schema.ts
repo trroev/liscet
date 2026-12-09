@@ -1,3 +1,4 @@
+import { SUBJECT_CATEGORIES } from "@repo/rules-engine/types/RuleSet"
 import { z } from "zod"
 import type { CourseFormatValue } from "./course-format"
 import { COURSE_FORMAT_VALUES } from "./course-format"
@@ -28,7 +29,9 @@ export const logCourseSchema = z.object({
       `Enter at least ${MIN_COURSE_HOURS} hours.`
     ),
   provider: z.string().trim(),
-  subjectCategories: z.array(z.string().trim().min(1)),
+  subjectCategories: z.array(
+    z.enum(SUBJECT_CATEGORIES, "Choose subject categories from the list.")
+  ),
   title: z.string().trim().min(1, "Enter the course title."),
 })
 

@@ -44,8 +44,8 @@ const validFormData = (): FormData => {
   formData.set("completedAt", "2024-01-15")
   formData.set("hours", "2")
   formData.set("format", "live")
-  formData.append("subjectCategories", "Ethics")
-  formData.append("subjectCategories", "Boundaries")
+  formData.append("subjectCategories", "ethics")
+  formData.append("subjectCategories", "general")
   return formData
 }
 
@@ -70,6 +70,20 @@ describe("logCourse", () => {
     expect(saveCourse).not.toHaveBeenCalled()
   })
 
+  it("rejects a subject category the rules engine does not know", async () => {
+    stubViewer()
+    const formData = validFormData()
+    formData.append("subjectCategories", "basket-weaving")
+
+    const result = await logCourse(formData)
+
+    expect(result).toEqual({
+      status: "error",
+      message: "Choose subject categories from the list.",
+    })
+    expect(saveCourse).not.toHaveBeenCalled()
+  })
+
   it("logs a course for the viewer", async () => {
     stubViewer("practitioner-9")
     const result = await logCourse(validFormData())
@@ -82,7 +96,7 @@ describe("logCourse", () => {
           format: "live",
           hours: 2,
           provider: "State Board",
-          subjectCategories: ["Ethics", "Boundaries"],
+          subjectCategories: ["ethics", "general"],
           title: "Ethics 101",
         },
         practitionerId: "practitioner-9",
