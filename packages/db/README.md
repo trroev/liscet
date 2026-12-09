@@ -12,7 +12,7 @@ Consumed by `@repo/auth` and `apps/web`.
 | Subpath | Owns |
 |---|---|
 | `@repo/db/client` | `db`: Drizzle over one `pg` pool per process, with the full schema. The pool logs, rather than throws, when Postgres closes an idle connection (e.g. Neon scaling to zero) |
-| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates, and the distinct Provider and title suggestions for logging a Course); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `deleteCourse`, `addLicense`, `updateLicense`, `removeLicense`, `completeOnboarding`, `setDeletedAt` |
+| `@repo/db/practitioner` | `forPractitioner({ db, practitionerId })`, the Practitioner-scoped reads (Licenses, Courses with subject categories, Course Credits, certificates, and the distinct Provider and title suggestions for logging a Course); the `practitionerById` and `slugTaken` lookups; and the Practitioner's writes: `logCourse`, `updateCourse`, `deleteCourse`, `addLicense`, `updateLicense`, `removeLicense`, `completeOnboarding`, `setDeletedAt` |
 | `@repo/db/practitioner-purge` | The Practitioner purge cron's read (Practitioners whose soft-delete mark is past a cutoff, with their certificate pathnames, paged by id) and its write, `purgePractitioner`, which deletes the `user` row only while the mark is still past the cutoff |
 | `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
 | `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
@@ -35,7 +35,7 @@ columns, read as arrays.
 ## Writes and credit evaluation
 
 Each write that changes what a Course earns opens one transaction, makes its
-change, then re-credits inside it: `logCourse` calls `recreditCourse` (the
+change, then re-credits inside it: `logCourse` and `updateCourse` call `recreditCourse` (the
 Course against every Active License), and `addLicense`, `updateLicense` and
 `completeOnboarding` call `recreditLicense` (every Course against the
 License). `removeLicense` needs no re-credit: the License's Course Credits
@@ -79,7 +79,8 @@ changes no migration covers.
 - **Certificates** are a nullable `certificate_blob_pathname` on `courses`,
   pointing into the single private Blob store. The database cannot delete a
   blob, so whatever deletes a Course must delete its blob too, with the
-  private token: `deleteCourse` returns the pathname for that. The
+  private token: `deleteCourse` returns the pathname for that, and
+  `updateCourse` returns the one an edit replaced or removed. The
   Practitioner hard delete reads their Courses' pathnames with
   `practitionersDueForPurge` and deletes the blobs before `purgePractitioner`
   deletes the `user` row, since the cascade leaves the blobs behind.

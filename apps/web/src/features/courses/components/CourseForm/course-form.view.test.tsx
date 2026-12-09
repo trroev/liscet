@@ -6,8 +6,8 @@ import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
 import { renderWithProviders, userEvent } from "@repo/testing/render"
 import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import type { LogCourseResult } from "../../lib/types"
-import { LogCourseFormView } from "./log-course-form.view"
+import type { EditCourseInput, LogCourseResult } from "../../lib/types"
+import { CourseFormView } from "./course-form.view"
 
 afterEach(() => {
   cleanup()
@@ -44,14 +44,15 @@ const fillValidForm = async (
   await user.click(screen.getByRole("checkbox", { name: "General" }))
 }
 
-describe("LogCourseFormView", () => {
+describe("CourseFormView", () => {
   it("shows inline validation errors and does not submit when empty", async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn(ok)
     renderWithProviders(
-      <LogCourseFormView
+      <CourseFormView
         onSubmit={onSubmit}
         onSuccess={vi.fn()}
+        submitLabel="Log course"
         suggestions={NO_SUGGESTIONS}
       />
     )
@@ -69,9 +70,10 @@ describe("LogCourseFormView", () => {
     const onSubmit = vi.fn(ok)
     const onSuccess = vi.fn()
     renderWithProviders(
-      <LogCourseFormView
+      <CourseFormView
         onSubmit={onSubmit}
         onSuccess={onSuccess}
+        submitLabel="Log course"
         suggestions={NO_SUGGESTIONS}
       />
     )
@@ -99,9 +101,10 @@ describe("LogCourseFormView", () => {
         Promise.resolve({ status: "error", message: "Something went wrong." })
     )
     renderWithProviders(
-      <LogCourseFormView
+      <CourseFormView
         onSubmit={onSubmit}
         onSuccess={vi.fn()}
+        submitLabel="Log course"
         suggestions={NO_SUGGESTIONS}
       />
     )
@@ -115,9 +118,10 @@ describe("LogCourseFormView", () => {
   it("fills an empty Provider from the past Course whose title is picked, and nothing else", async () => {
     const user = userEvent.setup()
     renderWithProviders(
-      <LogCourseFormView
+      <CourseFormView
         onSubmit={vi.fn(ok)}
         onSuccess={vi.fn()}
+        submitLabel="Log course"
         suggestions={PAST_COURSES}
       />
     )
@@ -138,9 +142,10 @@ describe("LogCourseFormView", () => {
   it("leaves a Provider the Practitioner typed when a past title is picked", async () => {
     const user = userEvent.setup()
     renderWithProviders(
-      <LogCourseFormView
+      <CourseFormView
         onSubmit={vi.fn(ok)}
         onSuccess={vi.fn()}
+        submitLabel="Log course"
         suggestions={PAST_COURSES}
       />
     )
@@ -153,5 +158,72 @@ describe("LogCourseFormView", () => {
     )
 
     expect(screen.getByLabelText("Provider (optional)")).toHaveValue("Relias")
+  })
+
+  describe("editing a Course", () => {
+    const INITIAL_VALUES = {
+      completedAt: "2024-01-15",
+      format: "live",
+      hours: "2",
+      provider: "PESI",
+      subjectCategories: ["ethics"],
+      title: "Ethics 101",
+    } as const
+
+    const renderEdit = (
+      onSubmit: (input: EditCourseInput) => Promise<LogCourseResult>
+    ): void => {
+      renderWithProviders(
+        <CourseFormView
+          hasCertificate
+          initialValues={{
+            ...INITIAL_VALUES,
+            subjectCategories: [...INITIAL_VALUES.subjectCategories],
+          }}
+          onSubmit={onSubmit}
+          onSuccess={vi.fn()}
+          submitLabel="Save changes"
+          suggestions={NO_SUGGESTIONS}
+        />
+      )
+    }
+
+    it("submits the saved values and keeps the certificate when nothing changes", async () => {
+      const user = userEvent.setup()
+      const onSubmit = vi.fn(ok)
+      renderEdit(onSubmit)
+
+      await user.click(screen.getByRole("button", { name: "Save changes" }))
+
+      await waitFor(() =>
+        expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
+          certificate: null,
+          completedAt: "2024-01-15",
+          format: "live",
+          hours: 2,
+          provider: "PESI",
+          removeCertificate: false,
+          subjectCategories: ["ethics"],
+          title: "Ethics 101",
+        })
+      )
+    })
+
+    it("asks to remove the attached certificate when ticked", async () => {
+      const user = userEvent.setup()
+      const onSubmit = vi.fn(ok)
+      renderEdit(onSubmit)
+
+      await user.click(
+        screen.getByRole("checkbox", { name: "Remove certificate" })
+      )
+      await user.click(screen.getByRole("button", { name: "Save changes" }))
+
+      await waitFor(() =>
+        expect(onSubmit).toHaveBeenCalledWith(
+          expect.objectContaining({ removeCertificate: true })
+        )
+      )
+    })
   })
 })

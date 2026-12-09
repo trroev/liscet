@@ -1,4 +1,6 @@
 import { Badge } from "@repo/ui/components/Badge"
+import { Button } from "@repo/ui/components/Button"
+import Link from "next/link"
 import {
   formatCourseDate,
   formatCourseFormat,
@@ -10,6 +12,7 @@ import { DeleteCourseDialog } from "../DeleteCourseDialog"
 
 export type CourseRowProps = {
   course: CourseView
+  userSlug: string
 }
 
 type DetailProps = {
@@ -49,7 +52,10 @@ const CreditRow = ({
   </li>
 )
 
-export const CourseRow = ({ course }: CourseRowProps): React.JSX.Element => {
+export const CourseRow = ({
+  course,
+  userSlug,
+}: CourseRowProps): React.JSX.Element => {
   const titleId = `course-${course.id}-title`
 
   return (
@@ -99,7 +105,15 @@ export const CourseRow = ({ course }: CourseRowProps): React.JSX.Element => {
         {course.hasCertificate ? (
           <CertificateDownload courseId={course.id} />
         ) : null}
-        <div className="ml-auto">
+        <div className="ml-auto flex flex-wrap gap-3">
+          <Button
+            nativeButton={false}
+            render={<Link href={`/${userSlug}/courses/${course.id}/edit`} />}
+            size="sm"
+            variant="ghost"
+          >
+            Edit
+          </Button>
           <DeleteCourseDialog courseId={course.id} courseTitle={course.title} />
         </div>
       </div>

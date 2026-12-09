@@ -419,4 +419,37 @@ describe("forPractitioner", () => {
       expect(result).toEqual({ status: "not-found" })
     })
   })
+  describe("course", () => {
+    it("returns one of the Practitioner's own Courses", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const course = await insertCourse({
+        db,
+        values: { practitionerId: practitioner.id, title: "Ethics 101" },
+      })
+
+      const result = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).course(course.id)
+
+      expect(result).toEqual(
+        expect.objectContaining({ id: course.id, title: "Ethics 101" })
+      )
+    })
+
+    it("returns null for a malformed id or another Practitioner's Course", async () => {
+      const { db } = testDatabase
+      const practitioner = await insertPractitioner({ db })
+      const other = await insertPractitioner({ db })
+      const othersCourse = await insertCourse({
+        db,
+        values: { practitionerId: other.id },
+      })
+      const reads = forPractitioner({ db, practitionerId: practitioner.id })
+
+      expect(await reads.course("not-a-uuid")).toBeNull()
+      expect(await reads.course(othersCourse.id)).toBeNull()
+    })
+  })
 })

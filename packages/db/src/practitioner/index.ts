@@ -14,5 +14,10 @@ export { logCourse } from "./log-course"
 export { practitionerById, slugTaken } from "./lookups"
 export { removeLicense } from "./remove-license"
 export { setDeletedAt } from "./set-deleted-at"
+export type {
+  CertificateChange,
+  UpdateCourseResult,
+} from "./update-course"
+export { updateCourse } from "./update-course"
 export type { LicenseChanges } from "./update-license"
 export { updateLicense } from "./update-license"
