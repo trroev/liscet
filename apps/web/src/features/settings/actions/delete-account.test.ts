@@ -34,17 +34,31 @@ vi.mock("~/features/auth/auth.server", () => ({
   },
 }))
 
-const stubSession = (userId = "ba-user-1") => {
-  getSession.mockResolvedValueOnce({
+const HOUR_MS = 3_600_000
+
+const stubSession = ({
+  signedInHoursAgo = 1,
+  userId = "ba-user-1",
+}: {
+  signedInHoursAgo?: number
+  userId?: string
+} = {}) => {
+  getSession.mockResolvedValue({
+    session: { createdAt: new Date(Date.now() - signedInHoursAgo * HOUR_MS) },
     user: { id: userId, email: "u@e.co" },
   })
 }
 
 const stubUserLookup = () => {
   practitionerById.mockResolvedValueOnce({
+    email: "u@e.co",
     id: "ba-user-1",
     slug: "test-user",
   })
+}
+
+const stubNoPassword = () => {
+  findAccounts.mockResolvedValue([{ providerId: "google", password: null }])
 }
 
 describe("deleteAccount", () => {
@@ -59,7 +73,7 @@ describe("deleteAccount", () => {
   })
 
   it("should reject unauthenticated requests", async () => {
-    getSession.mockResolvedValueOnce(null)
+    getSession.mockResolvedValue(null)
     const { deleteAccount } = await import("./delete-account")
 
     const result = await deleteAccount({ password: "hunter22" })
@@ -72,35 +86,65 @@ describe("deleteAccount", () => {
     expect(setDeletedAt).not.toHaveBeenCalled()
   })
 
-  it("should reject an empty password without verifying", async () => {
+  it("should require the password from a Practitioner who has one", async () => {
     stubSession()
     stubUserLookup()
-    const { deleteAccount } = await import("./delete-account")
-
-    const result = await deleteAccount({ password: "" })
-
-    expect(result).toEqual({
-      code: "INVALID_INPUT",
-      status: "error",
-      message: "Password is required.",
-    })
-    expect(findAccounts).not.toHaveBeenCalled()
-    expect(setDeletedAt).not.toHaveBeenCalled()
-  })
-
-  it("should reject when the user has no credential account", async () => {
-    stubSession()
-    stubUserLookup()
-    findAccounts.mockResolvedValueOnce([
-      { providerId: "github", password: null },
+    findAccounts.mockResolvedValue([
+      { providerId: "credential", password: "hashed" },
     ])
     const { deleteAccount } = await import("./delete-account")
 
-    const result = await deleteAccount({ password: "hunter22" })
+    const result = await deleteAccount({ confirmEmail: "u@e.co" })
 
     expect(result).toEqual({
       status: "error",
-      message: "Password sign-in is not configured for this account.",
+      message: "Password is required.",
+    })
+    expect(verify).not.toHaveBeenCalled()
+    expect(setDeletedAt).not.toHaveBeenCalled()
+  })
+
+  it("should let a Practitioner without a password confirm with their email after a recent sign-in", async () => {
+    stubSession({ signedInHoursAgo: 23 })
+    stubUserLookup()
+    stubNoPassword()
+    const { deleteAccount } = await import("./delete-account")
+
+    const result = await deleteAccount({ confirmEmail: "  U@E.co " })
+
+    expect(result.status).toBe("success")
+    expect(setDeletedAt).toHaveBeenCalledWith(
+      expect.objectContaining({ practitionerId: "ba-user-1" })
+    )
+  })
+
+  it("should refuse an email that is not the Practitioner's", async () => {
+    stubSession()
+    stubUserLookup()
+    stubNoPassword()
+    const { deleteAccount } = await import("./delete-account")
+
+    const result = await deleteAccount({ confirmEmail: "someone@else.co" })
+
+    expect(result).toEqual({
+      status: "error",
+      message: "Type your account email exactly as shown.",
+    })
+    expect(setDeletedAt).not.toHaveBeenCalled()
+  })
+
+  it("should ask a Practitioner without a password to sign in again when the sign-in is over a day old", async () => {
+    stubSession({ signedInHoursAgo: 25 })
+    stubUserLookup()
+    stubNoPassword()
+    const { deleteAccount } = await import("./delete-account")
+
+    const result = await deleteAccount({ confirmEmail: "u@e.co" })
+
+    expect(result).toEqual({
+      status: "error",
+      message:
+        "For your security, sign out and sign in again, then delete your account.",
     })
     expect(setDeletedAt).not.toHaveBeenCalled()
   })
@@ -108,7 +152,7 @@ describe("deleteAccount", () => {
   it("should reject an incorrect password without soft-deleting", async () => {
     stubSession()
     stubUserLookup()
-    findAccounts.mockResolvedValueOnce([
+    findAccounts.mockResolvedValue([
       { providerId: "credential", password: "hashed" },
     ])
     verify.mockResolvedValueOnce(false)
@@ -124,7 +168,7 @@ describe("deleteAccount", () => {
   it("should set deletedAt when the password is correct", async () => {
     stubSession()
     stubUserLookup()
-    findAccounts.mockResolvedValueOnce([
+    findAccounts.mockResolvedValue([
       { providerId: "credential", password: "hashed" },
     ])
     verify.mockResolvedValueOnce(true)
