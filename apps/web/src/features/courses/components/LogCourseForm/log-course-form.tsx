@@ -4,7 +4,7 @@ import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
 import { useRouter } from "next/navigation"
 import { logCourse } from "../../actions/log-course"
 import type { LogCourseInput, LogCourseResult } from "../../lib/types"
-import { LogCourseFormView } from "./log-course-form.view"
+import { CourseFormView } from "../CourseForm"
 
 export type LogCourseFormProps = {
   userSlug: string
@@ -37,11 +37,12 @@ export const LogCourseForm = ({
 }: LogCourseFormProps): React.JSX.Element => {
   const router = useRouter()
   return (
-    <LogCourseFormView
+    <CourseFormView
       onSubmit={onSubmit}
       onSuccess={() => {
         router.push(`/${userSlug}`)
       }}
+      submitLabel="Log course"
       suggestions={suggestions}
     />
   )

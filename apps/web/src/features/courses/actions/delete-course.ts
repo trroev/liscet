@@ -4,25 +4,9 @@ import "server-only"
 
 import { db } from "@repo/db/client"
 import { deleteCourse as deleteCourseRow } from "@repo/db/practitioner"
-import { createLogger } from "@repo/logger"
-import { captureException } from "@repo/logger/observability"
 import type { ActionResult } from "~/lib/action-result"
 import { authedAction } from "~/lib/authed-action"
-import { deleteCertificateBlob } from "../lib/certificate-blob"
-
-const log = createLogger({ name: "courses.delete" })
-
-const deleteOrphanedCertificate = async (pathname: string): Promise<void> => {
-  try {
-    await deleteCertificateBlob({ pathname })
-  } catch (error) {
-    log
-      .withError(error)
-      .withMetadata({ pathname })
-      .error("certificate blob delete failed after its Course was deleted")
-    captureException(error)
-  }
-}
+import { deleteStaleCertificate } from "../lib/delete-stale-certificate"
 
 /**
  * Delete one of the signed-in Practitioner's Courses, its Course Credits with
@@ -41,7 +25,7 @@ export const deleteCourse = authedAction<string, ActionResult>(
       return { message: "Course not found.", status: "error" }
     }
     if (deleted.certificateBlobPathname !== null) {
-      await deleteOrphanedCertificate(deleted.certificateBlobPathname)
+      await deleteStaleCertificate(deleted.certificateBlobPathname)
     }
     return { data: undefined, status: "success" }
   }

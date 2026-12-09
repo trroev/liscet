@@ -9,61 +9,31 @@ import {
   deleteCertificateBlob,
   uploadCertificateBlob,
 } from "../lib/certificate-blob"
-import { certificateFileSchema } from "../lib/certificate-upload"
-import { logCourseSchema } from "../lib/schema"
+import { parseCourseFormData } from "../lib/parse-course-form-data"
 import type { LogCourseResult } from "../lib/types"
 
 export const logCourse = authedAction<FormData, LogCourseResult>(
   async ({ user, input: formData }) => {
-    const providerEntry = formData.get("provider")
-    const parsed = logCourseSchema.safeParse({
-      completedAt: formData.get("completedAt"),
-      format: formData.get("format"),
-      hours: formData.get("hours"),
-      provider: providerEntry ? String(providerEntry) : "",
-      subjectCategories: formData.getAll("subjectCategories").map(String),
-      title: formData.get("title"),
-    })
-    if (!parsed.success) {
-      return {
-        status: "error",
-        message:
-          parsed.error.issues[0]?.message ?? "Check the form for errors.",
-      }
+    const parsed = parseCourseFormData(formData)
+    if (parsed.status === "error") {
+      return parsed
     }
-    const values = parsed.data
 
-    let certificate: { blobPathname: string } | undefined
-    const certificateEntry = formData.get("certificate")
-    if (certificateEntry instanceof File && certificateEntry.size > 0) {
-      const parsedFile = certificateFileSchema.safeParse(certificateEntry)
-      if (!parsedFile.success) {
-        return {
-          status: "error",
-          message:
-            parsedFile.error.issues[0]?.message ??
-            "Upload a valid certificate file.",
+    const certificate = parsed.certificate
+      ? {
+          blobPathname: (
+            await uploadCertificateBlob({
+              buffer: Buffer.from(await parsed.certificate.arrayBuffer()),
+              contentType:
+                parsed.certificate.type || "application/octet-stream",
+            })
+          ).pathname,
         }
-      }
-
-      const file = parsedFile.data
-      const { pathname } = await uploadCertificateBlob({
-        buffer: Buffer.from(await file.arrayBuffer()),
-        contentType: file.type || "application/octet-stream",
-      })
-      certificate = { blobPathname: pathname }
-    }
+      : undefined
 
     const course = await saveCourse({
       certificate,
-      course: {
-        completedAt: new Date(values.completedAt),
-        format: values.format,
-        hours: values.hours,
-        provider: values.provider || null,
-        subjectCategories: values.subjectCategories,
-        title: values.title,
-      },
+      course: parsed.course,
       db,
       practitionerId: user.id,
     }).catch(async (error: unknown) => {

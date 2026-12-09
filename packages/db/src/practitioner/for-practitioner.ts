@@ -21,6 +21,8 @@ export type PractitionerData = Readonly<{
   activeLicenses: () => Promise<Array<License>>
   licenses: () => Promise<Array<License>>
   courses: () => Promise<Array<Course>>
+  /** One of the Practitioner's Courses, or `null` when they hold no such Course. */
+  course: (courseId: string) => Promise<Course | null>
   courseSuggestions: () => Promise<CourseSuggestions>
   creditsForLicense: (licenseId: string) => Promise<Array<CourseCredit>>
   creditsForCourses: (
@@ -86,6 +88,23 @@ export const forPractitioner = ({
         .from(courses)
         .where(eq(courses.practitionerId, practitionerId))
         .orderBy(desc(courses.completedAt)),
+
+    course: async (courseId) => {
+      if (!isUuid(courseId)) {
+        return null
+      }
+      const [course] = await db
+        .select()
+        .from(courses)
+        .where(
+          and(
+            eq(courses.id, courseId),
+            eq(courses.practitionerId, practitionerId)
+          )
+        )
+        .limit(1)
+      return course ?? null
+    },
 
     courseSuggestions: async () =>
       toCourseSuggestions(

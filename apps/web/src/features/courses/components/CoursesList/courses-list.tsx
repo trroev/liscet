@@ -32,7 +32,7 @@ export const CoursesList = ({
   return (
     <div className="space-y-5">
       {courses.map((course) => (
-        <CourseRow course={course} key={course.id} />
+        <CourseRow course={course} key={course.id} userSlug={userSlug} />
       ))}
     </div>
   )

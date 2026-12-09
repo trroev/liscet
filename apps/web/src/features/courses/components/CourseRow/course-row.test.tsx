@@ -34,7 +34,7 @@ describe("CourseRow", () => {
   })
 
   it("shows a not-yet-credited badge when there are no credits", () => {
-    render(<CourseRow course={baseCourse} />)
+    render(<CourseRow course={baseCourse} userSlug="jane" />)
     expect(screen.getByText("Not yet credited")).toBeInTheDocument()
   })
 
@@ -53,6 +53,7 @@ describe("CourseRow", () => {
             },
           ],
         }}
+        userSlug="jane"
       />
     )
 
@@ -61,10 +62,17 @@ describe("CourseRow", () => {
   })
 
   it("renders the certificate download only when a certificate exists", () => {
-    const { rerender } = render(<CourseRow course={baseCourse} />)
+    const { rerender } = render(
+      <CourseRow course={baseCourse} userSlug="jane" />
+    )
     expect(screen.queryByTestId("certificate-download")).not.toBeInTheDocument()
 
-    rerender(<CourseRow course={{ ...baseCourse, hasCertificate: true }} />)
+    rerender(
+      <CourseRow
+        course={{ ...baseCourse, hasCertificate: true }}
+        userSlug="jane"
+      />
+    )
     expect(screen.getByTestId("certificate-download")).toHaveTextContent(
       "course-1"
     )
