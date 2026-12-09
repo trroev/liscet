@@ -39,7 +39,7 @@ export const DeleteCourseDialog = ({
     <Dialog.Root onOpenChange={handleOpenChange} open={isOpen}>
       <Dialog.Trigger
         render={
-          <Button size="sm" variant="ghost">
+          <Button size="sm" variant="destructive">
             Delete
           </Button>
         }
