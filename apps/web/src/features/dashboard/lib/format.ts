@@ -6,12 +6,6 @@ export type RenewalUrgency = {
   variant: "info" | "warning" | "destructive"
 }
 
-export const formatCategoryLabel = (category: string): string =>
-  category
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ")
-
 export const renewalUrgency = (renewsAt: Date, today: Date): RenewalUrgency => {
   const days = Math.floor((renewsAt.getTime() - today.getTime()) / MS_PER_DAY)
   if (days < 0) {

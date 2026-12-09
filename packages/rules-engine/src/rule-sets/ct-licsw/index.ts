@@ -8,7 +8,7 @@ import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
 export const ctLicswRuleSet = {
   state: "CT",
   licenseType: "LICSW",
-  version: 1,
+  version: 2,
   renewalCycleMonths: 12,
   totalHours: 15,
   acceptedFormats: ["live", "home-study", "in-person"],

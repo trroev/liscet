@@ -5,11 +5,14 @@ import { ProgressCircle } from "@repo/ui/components/ProgressCircle"
 import { Separator } from "@repo/ui/components/Separator"
 import Link from "next/link"
 import { formatLicenseLabel } from "~/lib/license-label"
-import { formatCategoryLabel, renewalUrgency } from "../../lib/format"
+import { formatCategoryLabel } from "~/lib/subject-categories"
+import { renewalUrgency } from "../../lib/format"
 import type { LicenseSummaryView } from "../../lib/types"
 import { CategoryProgressRow } from "../CategoryProgressRow"
 
 export type LicenseProgressCardProps = {
+  /** Whether the practitioner has logged any course, credited or not. */
+  hasCourses: boolean
   view: LicenseSummaryView
   userSlug: string
   today: Date
@@ -26,6 +29,7 @@ const Panel = ({
 )
 
 export const LicenseProgressCard = ({
+  hasCourses,
   view,
   userSlug,
   today,
@@ -147,19 +151,37 @@ export const LicenseProgressCard = ({
       ) : (
         <>
           <Separator />
-          <div className="space-y-3">
-            <p className="text-body-sm text-text-secondary font-sans">
-              No courses logged yet. Log your first course to start tracking
-              progress toward this license&apos;s requirements.
-            </p>
-            <Button
-              nativeButton={false}
-              render={<Link href={`/${userSlug}/courses/new`} />}
-              size="sm"
-            >
-              Log your first course
-            </Button>
-          </div>
+          {hasCourses ? (
+            <div className="space-y-3">
+              <p className="text-body-sm text-text-secondary font-sans">
+                None of your logged courses count toward this license yet. A
+                course counts when it was completed in this renewal cycle, in a
+                format this license accepts.
+              </p>
+              <Button
+                nativeButton={false}
+                render={<Link href={`/${userSlug}/courses`} />}
+                size="sm"
+                variant="outline"
+              >
+                Review your courses
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-body-sm text-text-secondary font-sans">
+                No courses logged yet. Log your first course to start tracking
+                progress toward this license&apos;s requirements.
+              </p>
+              <Button
+                nativeButton={false}
+                render={<Link href={`/${userSlug}/courses/new`} />}
+                size="sm"
+              >
+                Log your first course
+              </Button>
+            </div>
+          )}
         </>
       )}
     </Panel>

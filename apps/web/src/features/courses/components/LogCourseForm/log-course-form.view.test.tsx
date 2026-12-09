@@ -40,6 +40,8 @@ const fillValidForm = async (
   formatTrigger.focus()
   await user.keyboard("{Enter}")
   await user.click(screen.getByRole("option", { name: "Live" }))
+  await user.click(screen.getByRole("checkbox", { name: "Ethics" }))
+  await user.click(screen.getByRole("checkbox", { name: "General" }))
 }
 
 describe("LogCourseFormView", () => {
@@ -83,6 +85,7 @@ describe("LogCourseFormView", () => {
         completedAt: "2024-01-15",
         format: "live",
         hours: 2,
+        subjectCategories: ["general", "ethics"],
         title: "Ethics 101",
       })
     )

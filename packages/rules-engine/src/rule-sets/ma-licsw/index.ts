@@ -11,7 +11,7 @@ import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
 export const maLicswRuleSet = {
   state: "MA",
   licenseType: "LICSW",
-  version: 1,
+  version: 2,
   renewalCycleMonths: 24,
   totalHours: 30,
   acceptedFormats: ["live", "home-study", "in-person"],

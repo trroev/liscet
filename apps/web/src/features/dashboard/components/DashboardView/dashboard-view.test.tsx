@@ -54,6 +54,7 @@ afterEach(() => {
 describe("DashboardView", () => {
   it("renders a card per license from initial data", () => {
     renderView({
+      hasCourses: false,
       licenses: [
         {
           id: "license-1",
@@ -68,7 +69,7 @@ describe("DashboardView", () => {
   })
 
   it("shows an add-license prompt when there are no active licenses", () => {
-    renderView({ licenses: [] })
+    renderView({ hasCourses: false, licenses: [] })
     const cta = screen.getByRole("button", { name: "Add a license" })
     expect(cta).toHaveAttribute("href", "/trevor/licenses")
   })

@@ -15,7 +15,10 @@ export const getDashboardData = async (
   today: Date
 ): Promise<DashboardData> => {
   const data = forPractitioner({ db, practitionerId })
-  const activeLicenses = await data.activeLicenses()
+  const [activeLicenses, courses] = await Promise.all([
+    data.activeLicenses(),
+    data.courses(),
+  ])
 
   const licenses = await Promise.all(
     activeLicenses.map(async (license): Promise<LicenseSummaryView> => {
@@ -30,5 +33,5 @@ export const getDashboardData = async (
     })
   )
 
-  return { licenses }
+  return { hasCourses: courses.length > 0, licenses }
 }

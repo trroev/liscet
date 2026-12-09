@@ -72,9 +72,33 @@ describe("evaluateCourse", () => {
     expect(result).toBeNull()
   })
 
-  it("returns null when no category is required by the rule set", () => {
+  it("credits a course with no category the rule set requires toward the total only", () => {
     const result = evaluateCourse({
       course: buildCourse({ subjectCategories: ["clinical", "telehealth"] }),
+      license,
+      ruleSet,
+      evaluatedAt: EVALUATED_AT,
+    })
+
+    expect(result).toMatchObject({ creditedCategories: [], creditedHours: 10 })
+  })
+
+  it("credits an uncategorised course toward the total only", () => {
+    const result = evaluateCourse({
+      course: buildCourse({ subjectCategories: [] }),
+      license,
+      ruleSet,
+      evaluatedAt: EVALUATED_AT,
+    })
+
+    expect(result).toMatchObject({ creditedCategories: [], creditedHours: 10 })
+  })
+
+  it("returns null for a course from before the cycle when the rule set allows no carry-over", () => {
+    const result = evaluateCourse({
+      course: buildCourse({
+        completedAt: new Date("2024-11-01T00:00:00.000Z"),
+      }),
       license,
       ruleSet,
       evaluatedAt: EVALUATED_AT,

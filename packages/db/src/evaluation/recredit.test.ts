@@ -111,11 +111,15 @@ describe("credit evaluation", () => {
       })
       const mi = await insertLicense({
         db,
-        values: { practitionerId: practitioner.id },
+        values: {
+          expiresAt: new Date("2028-12-31T00:00:00.000Z"),
+          practitionerId: practitioner.id,
+        },
       })
       const course = await insertCourse({
         db,
         values: {
+          completedAt: new Date("2025-06-01T00:00:00.000Z"),
           hours: 2,
           practitionerId: practitioner.id,
           subjectCategories: ["law-and-ethics"],
@@ -171,11 +175,19 @@ describe("credit evaluation", () => {
           subjectCategories: ["ethics"],
         },
       })
-      await insertCourse({
+      const uncategorised = await insertCourse({
         db,
         values: {
           practitionerId: practitioner.id,
           subjectCategories: ["basket-weaving"],
+        },
+      })
+      await insertCourse({
+        db,
+        values: {
+          completedAt: new Date("2023-06-01T00:00:00.000Z"),
+          practitionerId: practitioner.id,
+          subjectCategories: ["ethics"],
         },
       })
 
@@ -183,13 +195,24 @@ describe("credit evaluation", () => {
         recreditLicense({ licenseId: license.id, tx })
       )
 
-      expect(summary).toEqual({ created: 1, deleted: 0, updated: 0 })
-      expect(
-        await forPractitioner({
-          db,
-          practitionerId: practitioner.id,
-        }).creditsForLicense(license.id)
-      ).toEqual([expect.objectContaining({ courseId: ethics.id })])
+      expect(summary).toEqual({ created: 2, deleted: 0, updated: 0 })
+      const credits = await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).creditsForLicense(license.id)
+      expect(credits).toHaveLength(2)
+      expect(credits).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            courseId: ethics.id,
+            creditedCategories: ["ethics"],
+          }),
+          expect.objectContaining({
+            courseId: uncategorised.id,
+            creditedCategories: [],
+          }),
+        ])
+      )
     })
 
     it("clears every credit when the License goes inactive", async () => {
