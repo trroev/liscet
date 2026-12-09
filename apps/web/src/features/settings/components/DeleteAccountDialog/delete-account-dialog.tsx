@@ -7,7 +7,15 @@ import { useState } from "react"
 import { HARD_DELETE_AFTER_DAYS } from "../../lib/deletion-schedule"
 import { DeleteAccountForm } from "./delete-account-form"
 
-export const DeleteAccountDialog = () => {
+export type DeleteAccountDialogProps = {
+  email: string
+  hasPassword: boolean
+}
+
+export const DeleteAccountDialog = ({
+  email,
+  hasPassword,
+}: DeleteAccountDialogProps) => {
   const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
 
@@ -28,9 +36,18 @@ export const DeleteAccountDialog = () => {
           <Dialog.Description>
             Your account and all of its data will be permanently deleted{" "}
             {HARD_DELETE_AFTER_DAYS} days from now. You can cancel anytime
-            before then. Confirm your password to continue.
+            before then.{" "}
+            {hasPassword
+              ? "Confirm your password to continue."
+              : "Type your account email to continue."}
           </Dialog.Description>
-          {isOpen ? <DeleteAccountForm onDeleted={handleDeleted} /> : null}
+          {isOpen ? (
+            <DeleteAccountForm
+              email={email}
+              hasPassword={hasPassword}
+              onDeleted={handleDeleted}
+            />
+          ) : null}
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

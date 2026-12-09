@@ -74,14 +74,10 @@ export const AccountPane = ({
     {deletedAt ? null : (
       <SettingsGroup title="Danger zone" tone="destructive">
         <SettingsRow
-          description={
-            hasPassword
-              ? "Permanently delete your account and all of its data after a 30-day grace period."
-              : "Permanently delete your account and all of its data after a 30-day grace period. Set a password first: deleting asks you to confirm it."
-          }
+          description="Permanently delete your account and all of its data after a 30-day grace period."
           label="Delete account"
         >
-          <DeleteAccountDialog />
+          <DeleteAccountDialog email={email} hasPassword={hasPassword} />
         </SettingsRow>
       </SettingsGroup>
     )}

@@ -36,7 +36,7 @@ describe("DeleteAccountDialog", () => {
 
   it("should block submission when the password is empty", async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DeleteAccountDialog />)
+    renderWithProviders(<DeleteAccountDialog email="u@e.co" hasPassword />)
 
     const dialog = await openDialog(user)
     await user.click(dialog.getByRole("button", { name: "Delete account" }))
@@ -51,7 +51,7 @@ describe("DeleteAccountDialog", () => {
       message: "Incorrect password.",
     })
     const user = userEvent.setup()
-    renderWithProviders(<DeleteAccountDialog />)
+    renderWithProviders(<DeleteAccountDialog email="u@e.co" hasPassword />)
 
     const dialog = await openDialog(user)
     await user.type(dialog.getByLabelText("Password"), "wrong")
@@ -69,7 +69,7 @@ describe("DeleteAccountDialog", () => {
       data: { deletedAt: "2026-06-12T00:00:00.000Z" },
     })
     const user = userEvent.setup()
-    renderWithProviders(<DeleteAccountDialog />)
+    renderWithProviders(<DeleteAccountDialog email="u@e.co" hasPassword />)
 
     const dialog = await openDialog(user)
     await user.type(dialog.getByLabelText("Password"), "hunter22")
@@ -83,6 +83,26 @@ describe("DeleteAccountDialog", () => {
     })
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    })
+  })
+
+  it("should confirm with the account email when the Practitioner has no password", async () => {
+    deleteAccount.mockResolvedValueOnce({
+      status: "success",
+      data: { deletedAt: "2026-06-12T00:00:00.000Z" },
+    })
+    const user = userEvent.setup()
+    renderWithProviders(
+      <DeleteAccountDialog email="u@e.co" hasPassword={false} />
+    )
+
+    const dialog = await openDialog(user)
+    expect(dialog.queryByLabelText("Password")).not.toBeInTheDocument()
+    await user.type(dialog.getByLabelText("Type u@e.co to confirm"), "u@e.co")
+    await user.click(dialog.getByRole("button", { name: "Delete account" }))
+
+    await waitFor(() => {
+      expect(deleteAccount).toHaveBeenCalledWith({ confirmEmail: "u@e.co" })
     })
   })
 })

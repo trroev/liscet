@@ -12,15 +12,29 @@ import { useActionForm } from "~/lib/use-action-form"
 import type { DeleteAccountData } from "../../actions/delete-account"
 import { deleteAccount } from "../../actions/delete-account"
 
-const deleteAccountSchema = z.object({
-  password: z.string().min(1, "Password is required."),
+const passwordSchema = z.object({
+  confirmation: z.string().min(1, "Password is required."),
+})
+
+const emailSchema = z.object({
+  confirmation: z.string().trim().min(1, "Email is required."),
 })
 
 export type DeleteAccountFormProps = {
+  email: string
+  hasPassword: boolean
   onDeleted: VoidFunction
 }
 
-export const DeleteAccountForm = ({ onDeleted }: DeleteAccountFormProps) => {
+/**
+ * Confirms deletion with the Practitioner's password, or, for one without a
+ * password (a Google sign-up), by typing their account email.
+ */
+export const DeleteAccountForm = ({
+  email,
+  hasPassword,
+  onDeleted,
+}: DeleteAccountFormProps) => {
   const { serverError, submit } = useActionForm<DeleteAccountData>({
     onSuccess: () => {
       onDeleted()
@@ -31,10 +45,16 @@ export const DeleteAccountForm = ({ onDeleted }: DeleteAccountFormProps) => {
   })
 
   const form = useForm({
-    defaultValues: { password: "" },
-    validators: { onChange: deleteAccountSchema },
+    defaultValues: { confirmation: "" },
+    validators: { onChange: hasPassword ? passwordSchema : emailSchema },
     onSubmit: async ({ value }) => {
-      await submit(() => deleteAccount({ password: value.password }))
+      await submit(() =>
+        deleteAccount(
+          hasPassword
+            ? { password: value.confirmation }
+            : { confirmEmail: value.confirmation }
+        )
+      )
     },
   })
 
@@ -48,7 +68,7 @@ export const DeleteAccountForm = ({ onDeleted }: DeleteAccountFormProps) => {
         form.handleSubmit()
       }}
     >
-      <form.Field name="password">
+      <form.Field name="confirmation">
         {(field) => (
           <Field
             error={
@@ -56,16 +76,16 @@ export const DeleteAccountForm = ({ onDeleted }: DeleteAccountFormProps) => {
                 ? field.state.meta.errors[0]?.message
                 : undefined
             }
-            label="Password"
+            label={hasPassword ? "Password" : `Type ${email} to confirm`}
           >
             <Input
-              autoComplete="current-password"
-              id="delete-account-password"
+              autoComplete={hasPassword ? "current-password" : "off"}
+              id="delete-account-confirmation"
               name={field.name}
               onBlur={field.handleBlur}
               onChange={(e) => field.handleChange(e.target.value)}
               required
-              type="password"
+              type={hasPassword ? "password" : "email"}
               value={field.state.value}
             />
           </Field>
