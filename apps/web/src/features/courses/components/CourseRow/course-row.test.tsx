@@ -12,8 +12,8 @@ vi.mock("../CertificateDownload", () => ({
   ),
 }))
 
-vi.mock("../DeleteCourseDialog", () => ({
-  DeleteCourseDialog: () => null,
+vi.mock("../RemoveCourseDialog", () => ({
+  RemoveCourseDialog: () => null,
 }))
 
 const baseCourse: CourseView = {

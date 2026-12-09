@@ -8,15 +8,15 @@ import { COURSES_QUERY_KEY, DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { deleteCourse } from "../../actions/delete-course"
 
-export type DeleteCourseDialogProps = {
+export type RemoveCourseDialogProps = {
   courseId: string
   courseTitle: string
 }
 
-export const DeleteCourseDialog = ({
+export const RemoveCourseDialog = ({
   courseId,
   courseTitle,
-}: DeleteCourseDialogProps): React.JSX.Element => {
+}: RemoveCourseDialogProps): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
   const { clearServerError, serverError, submit } = useActionForm({
@@ -29,7 +29,7 @@ export const DeleteCourseDialog = ({
     setIsOpen(open)
   }
 
-  const handleDelete = (): void => {
+  const handleRemove = (): void => {
     startTransition(async () => {
       await submit(() => deleteCourse(courseId))
     })
@@ -40,17 +40,17 @@ export const DeleteCourseDialog = ({
       <Dialog.Trigger
         render={
           <Button size="sm" variant="destructive">
-            Delete
+            Remove
           </Button>
         }
       />
       <Dialog.Portal>
         <Dialog.Backdrop />
         <Dialog.Popup size="sm">
-          <Dialog.Title>Delete course</Dialog.Title>
+          <Dialog.Title>Remove course</Dialog.Title>
           <Dialog.Description>
-            {courseTitle}, its credited hours and its certificate will be
-            permanently deleted. This can&apos;t be undone.
+            Remove {courseTitle}? Its credited hours and its certificate are
+            deleted too. This can&apos;t be undone.
           </Dialog.Description>
           <div className="mt-4 flex flex-col gap-4">
             <FormError message={serverError} />
@@ -58,11 +58,11 @@ export const DeleteCourseDialog = ({
               <Dialog.Close render={<Button variant="ghost">Cancel</Button>} />
               <Button
                 disabled={isPending}
-                onClick={handleDelete}
+                onClick={handleRemove}
                 type="button"
                 variant="destructive"
               >
-                {isPending ? "Deleting…" : "Delete course"}
+                {isPending ? "Removing…" : "Remove course"}
               </Button>
             </div>
           </div>
