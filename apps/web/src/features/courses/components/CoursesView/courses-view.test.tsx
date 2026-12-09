@@ -54,12 +54,12 @@ const renderView = (courses: Array<CourseView>): void => {
   )
 }
 
-const confirmDelete = async (title: string): Promise<void> => {
+const confirmRemove = async (title: string): Promise<void> => {
   const user = userEvent.setup()
   const row = screen.getByRole("region", { name: title })
-  await user.click(within(row).getByRole("button", { name: "Delete" }))
+  await user.click(within(row).getByRole("button", { name: "Remove" }))
   const dialog = within(await screen.findByRole("dialog"))
-  await user.click(dialog.getByRole("button", { name: "Delete course" }))
+  await user.click(dialog.getByRole("button", { name: "Remove course" }))
 }
 
 describe("CoursesView", () => {
@@ -72,11 +72,11 @@ describe("CoursesView", () => {
     cleanup()
   })
 
-  it("does not delete until the Practitioner confirms", async () => {
+  it("does not remove until the Practitioner confirms", async () => {
     const user = userEvent.setup()
     renderView([ethics])
 
-    await user.click(screen.getByRole("button", { name: "Delete" }))
+    await user.click(screen.getByRole("button", { name: "Remove" }))
     const dialog = within(await screen.findByRole("dialog"))
     await user.click(dialog.getByRole("button", { name: "Cancel" }))
 
@@ -87,12 +87,12 @@ describe("CoursesView", () => {
     expect(screen.getByText("Ethics 101")).toBeInTheDocument()
   })
 
-  it("deletes the confirmed Course and drops it from the list", async () => {
+  it("removes the confirmed Course and drops it from the list", async () => {
     deleteCourse.mockResolvedValueOnce({ data: undefined, status: "success" })
     getCourses.mockResolvedValueOnce({ courses: [trauma] })
     renderView([ethics, trauma])
 
-    await confirmDelete("Ethics 101")
+    await confirmRemove("Ethics 101")
 
     expect(deleteCourse).toHaveBeenCalledWith("course-1")
     await waitFor(() => {
@@ -102,14 +102,14 @@ describe("CoursesView", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("shows the action's error and keeps the Course listed when the delete fails", async () => {
+  it("shows the action's error and keeps the Course listed when the removal fails", async () => {
     deleteCourse.mockResolvedValueOnce({
       message: "Course not found.",
       status: "error",
     })
     renderView([ethics])
 
-    await confirmDelete("Ethics 101")
+    await confirmRemove("Ethics 101")
 
     const dialog = within(screen.getByRole("dialog"))
     expect(await dialog.findByRole("alert")).toHaveTextContent(

@@ -8,7 +8,7 @@ import {
 } from "../../lib/format"
 import type { CourseCreditView, CourseView } from "../../lib/types"
 import { CertificateDownload } from "../CertificateDownload"
-import { DeleteCourseDialog } from "../DeleteCourseDialog"
+import { RemoveCourseDialog } from "../RemoveCourseDialog"
 
 export type CourseRowProps = {
   course: CourseView
@@ -105,16 +105,16 @@ export const CourseRow = ({
         {course.hasCertificate ? (
           <CertificateDownload courseId={course.id} />
         ) : null}
-        <div className="ml-auto flex flex-wrap gap-3">
+        <div className="ml-auto flex items-center gap-2">
+          <RemoveCourseDialog courseId={course.id} courseTitle={course.title} />
           <Button
             nativeButton={false}
             render={<Link href={`/${userSlug}/courses/${course.id}/edit`} />}
             size="sm"
-            variant="ghost"
+            variant="outline"
           >
             Edit
           </Button>
-          <DeleteCourseDialog courseId={course.id} courseTitle={course.title} />
         </div>
       </div>
     </section>
