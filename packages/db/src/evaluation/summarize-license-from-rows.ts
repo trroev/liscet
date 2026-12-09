@@ -15,7 +15,7 @@ type SummarizeLicenseFromRowsArgs = Readonly<{
 
 /**
  * Run the rules engine's `summarizeLicense` over a License's persisted Course
- * Credits. The Renewal Cycle comes from the Rule Set. Returns `null` when no
+ * Credits; the License renews on its `expiresAt`. Returns `null` when no
  * Rule Set ships for the License.
  */
 export const summarizeLicenseFromRows = ({
@@ -31,10 +31,10 @@ export const summarizeLicenseFromRows = ({
   return summarizeLicense({
     credits: creditRows.map(toCreditResult),
     license: {
+      expiresAt: license.expiresAt,
       id: license.id,
       issuedAt: license.issuedAt,
       reactivationDate: license.reactivationDate,
-      renewalCycleMonths: ruleSet.renewalCycleMonths,
     },
     ruleSet,
     today,

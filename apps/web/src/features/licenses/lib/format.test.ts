@@ -1,16 +1,5 @@
 import { describe, expect, it } from "vitest"
-import {
-  formatLicenseDate,
-  renewalUrgency,
-  statusBadge,
-  toDateInputValue,
-} from "./format"
-
-describe("formatLicenseDate", () => {
-  it("formats an ISO timestamp in UTC, avoiding timezone drift", () => {
-    expect(formatLicenseDate("2027-03-01T00:00:00.000Z")).toBe("Mar 1, 2027")
-  })
-})
+import { renewalUrgency, statusBadge, toDateInputValue } from "./format"
 
 describe("toDateInputValue", () => {
   it("reduces an ISO timestamp to a yyyy-mm-dd date input value", () => {

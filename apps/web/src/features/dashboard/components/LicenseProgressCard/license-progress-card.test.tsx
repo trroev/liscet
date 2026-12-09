@@ -62,6 +62,7 @@ describe("LicenseProgressCard", () => {
     expect(screen.getByText("California — LCSW")).toBeInTheDocument()
     expect(screen.getByText("In progress")).toBeInTheDocument()
     expect(screen.getByText("12 / 40 hrs")).toBeInTheDocument()
+    expect(screen.getByText("Renews Jun 11, 2027")).toBeInTheDocument()
     expect(screen.getByText("Law And Ethics")).toBeInTheDocument()
   })
 

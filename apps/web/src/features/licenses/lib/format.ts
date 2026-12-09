@@ -14,14 +14,6 @@ export type RenewalUrgency = {
   variant: "info" | "warning" | "destructive"
 }
 
-export const formatLicenseDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-    year: "numeric",
-  })
-
 export const toDateInputValue = (iso: string): string =>
   new Date(iso).toISOString().slice(0, 10)
 

@@ -60,33 +60,20 @@ describe("summarizeLicenseFromRows", () => {
     })
   })
 
-  it.each([
-    {
-      licenseType: "LICSW",
-      renewsAt: new Date("2026-01-01T00:00:00.000Z"),
-      state: "CT",
-    },
-    {
-      licenseType: "LMSW-C",
-      renewsAt: new Date("2028-01-01T00:00:00.000Z"),
-      state: "MI",
-    },
-  ] as const)(
-    "renews a $state License on its Rule Set's cycle",
-    ({ licenseType, renewsAt, state }) => {
-      const summary = summarizeLicenseFromRows({
-        creditRows: [],
-        license: license({
-          issuedAt: new Date("2025-01-01T00:00:00.000Z"),
-          licenseType,
-          state,
-        }),
-        today: new Date("2025-07-01T00:00:00.000Z"),
-      })
+  it("renews a License on its expiration date, whatever its issue date", () => {
+    const summary = summarizeLicenseFromRows({
+      creditRows: [],
+      license: license({
+        expiresAt: new Date("2027-06-30T00:00:00.000Z"),
+        issuedAt: new Date("2015-03-01T00:00:00.000Z"),
+        licenseType: "LICSW",
+        state: "CT",
+      }),
+      today: new Date("2026-12-09T00:00:00.000Z"),
+    })
 
-      expect(summary?.renewsAt).toEqual(renewsAt)
-    }
-  )
+    expect(summary?.renewsAt).toEqual(new Date("2027-06-30T00:00:00.000Z"))
+  })
 
   it("returns null when no Rule Set ships for the License", () => {
     const summary = summarizeLicenseFromRows({

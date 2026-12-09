@@ -8,9 +8,9 @@ const TODAY = new Date("2025-06-01T00:00:00.000Z")
 const EVALUATED_AT = new Date("2025-06-01T00:00:00.000Z")
 
 const license = {
+  expiresAt: new Date("2027-01-01T00:00:00.000Z"),
   id: "license-1",
   issuedAt: ISSUED_AT,
-  renewalCycleMonths: 24,
 }
 
 const ruleSet: RuleSet = {
@@ -518,29 +518,18 @@ describe("summarizeLicense", () => {
     expect(exceeded.isComplete).toBe(true)
   })
 
-  it("derives renewsAt from issuedAt plus the license renewal cycle, ignoring today", () => {
-    const summary = summarizeLicense({
-      license,
-      credits: [],
-      today: TODAY,
-      ruleSet,
-    })
-
-    expect(summary.renewsAt).toEqual(new Date("2027-01-01T00:00:00.000Z"))
-  })
-
-  it("clamps renewsAt to the last day of the month when the issue day overflows", () => {
+  it("renews on the license's expiration date, whatever its issue date", () => {
     const summary = summarizeLicense({
       license: {
+        expiresAt: new Date("2027-06-30T00:00:00.000Z"),
         id: "license-2",
-        issuedAt: new Date("2025-01-31T00:00:00.000Z"),
-        renewalCycleMonths: 1,
+        issuedAt: new Date("2015-03-01T00:00:00.000Z"),
       },
       credits: [],
       today: TODAY,
       ruleSet,
     })
 
-    expect(summary.renewsAt).toEqual(new Date("2025-02-28T00:00:00.000Z"))
+    expect(summary.renewsAt).toEqual(new Date("2027-06-30T00:00:00.000Z"))
   })
 })

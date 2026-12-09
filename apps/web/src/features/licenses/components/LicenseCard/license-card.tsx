@@ -1,10 +1,7 @@
 import { Badge } from "@repo/ui/components/Badge"
+import { formatCalendarDate } from "~/lib/format-calendar-date"
 import { formatLicenseLabel } from "~/lib/license-label"
-import {
-  formatLicenseDate,
-  renewalUrgency,
-  statusBadge,
-} from "../../lib/format"
+import { renewalUrgency, statusBadge } from "../../lib/format"
 import type { LicenseView } from "../../lib/types"
 import { EditLicenseDialog } from "../EditLicenseDialog"
 import { RemoveLicenseDialog } from "../RemoveLicenseDialog"
@@ -59,11 +56,11 @@ export const LicenseCard = ({
       <dl className="grid grid-cols-2 gap-4">
         <Detail
           label="Issue date"
-          value={formatLicenseDate(license.issuedAt)}
+          value={formatCalendarDate(license.issuedAt)}
         />
         <Detail
           label="Renewal date"
-          value={formatLicenseDate(license.expiresAt)}
+          value={formatCalendarDate(license.expiresAt)}
         />
       </dl>
 

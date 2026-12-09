@@ -4,6 +4,7 @@ import { Button } from "@repo/ui/components/Button"
 import { ProgressCircle } from "@repo/ui/components/ProgressCircle"
 import { Separator } from "@repo/ui/components/Separator"
 import Link from "next/link"
+import { formatCalendarDate } from "~/lib/format-calendar-date"
 import { formatLicenseLabel } from "~/lib/license-label"
 import { formatCategoryLabel } from "~/lib/subject-categories"
 import { renewalUrgency } from "../../lib/format"
@@ -98,7 +99,7 @@ export const LicenseProgressCard = ({
               {summary.totalCreditedHours} / {summary.requiredHours} hrs
             </p>
             <p className="text-body-sm text-text-muted font-sans">
-              Renews {renewsAt.toLocaleDateString()}
+              Renews {formatCalendarDate(renewsAt)}
             </p>
           </div>
         </div>

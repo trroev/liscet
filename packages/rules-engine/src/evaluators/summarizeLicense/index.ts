@@ -9,7 +9,6 @@ import type {
   RuleSet,
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
-import { addMonths } from "@repo/rules-engine/utils/addMonths"
 import { currentRecurrenceWindowStart } from "@repo/rules-engine/utils/currentRecurrenceWindowStart"
 import { evaluateConstraint } from "@repo/rules-engine/utils/evaluateConstraint"
 import { isRequirementEffective } from "@repo/rules-engine/utils/isRequirementEffective"
@@ -17,7 +16,8 @@ import { isRequirementEffective } from "@repo/rules-engine/utils/isRequirementEf
 type SummarizedLicense = {
   readonly id: string
   readonly issuedAt: Date
-  readonly renewalCycleMonths: number
+  /** The end of the current Renewal Cycle: the License renews on this date. */
+  readonly expiresAt: Date
   /**
    * Date the license was reactivated after lapsing, if ever. Supersedes
    * `issuedAt` as the date special requirements are gated against.
@@ -40,8 +40,9 @@ type SummarizeLicenseArgs = {
  *
  * A credit contributes its full `creditedHours` to every category it credits,
  * so one course can advance several category minimums at once; `creditedHours`
- * is summed once for `totalCreditedHours`. `renewsAt` is derived from the
- * license's own `issuedAt` and renewal cycle, never from wall-clock time.
+ * is summed once for `totalCreditedHours`. `renewsAt` is the license's
+ * `expiresAt`, the end of the Renewal Cycle that `evaluateCourse` credits
+ * against, never wall-clock time.
  *
  * Special requirements are gated on the license's renewal/reactivation date:
  * the license's `reactivationDate` when present, otherwise `issuedAt` (the date
@@ -167,9 +168,6 @@ export function summarizeLicense({
     formatConstraintProgress,
     approvingBodyCapProgress,
     isComplete,
-    renewsAt: addMonths({
-      date: license.issuedAt,
-      months: license.renewalCycleMonths,
-    }),
+    renewsAt: license.expiresAt,
   }
 }
