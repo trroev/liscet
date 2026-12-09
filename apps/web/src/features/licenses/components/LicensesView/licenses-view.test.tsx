@@ -17,6 +17,14 @@ vi.mock("../../actions/update-license", () => ({
   updateLicense: vi.fn(),
 }))
 
+vi.mock("../../actions/add-license", () => ({
+  addLicense: vi.fn(),
+}))
+
+vi.mock("../../actions/remove-license", () => ({
+  removeLicense: vi.fn(),
+}))
+
 const { LicensesView } = await import("./licenses-view")
 
 const renderView = (data: LicensesData): void => {

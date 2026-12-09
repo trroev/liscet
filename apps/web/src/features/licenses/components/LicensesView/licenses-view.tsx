@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query"
 import { LICENSES_QUERY_KEY } from "~/lib/query-keys"
 import { getLicenses } from "../../actions/get-licenses"
 import type { LicensesData } from "../../lib/types"
+import { AddLicenseDialog } from "../AddLicenseDialog"
 import { LicenseCard } from "../LicenseCard"
 
 export type LicensesViewProps = {
@@ -22,19 +23,20 @@ export const LicensesView = ({
   })
   const today = new Date(nowIso)
 
-  if (data.licenses.length === 0) {
-    return (
-      <p className="border-border bg-surface text-body-sm text-text-secondary rounded-lg border border-dashed p-6 font-sans">
-        You don&apos;t have any licenses yet.
-      </p>
-    )
-  }
-
   return (
     <div className="space-y-5">
-      {data.licenses.map((license) => (
-        <LicenseCard key={license.id} license={license} today={today} />
-      ))}
+      <div className="flex justify-end">
+        <AddLicenseDialog heldLicenses={data.licenses} />
+      </div>
+      {data.licenses.length === 0 ? (
+        <p className="border-border bg-surface text-body-sm text-text-secondary rounded-lg border border-dashed p-6 font-sans">
+          You don&apos;t have any licenses yet.
+        </p>
+      ) : (
+        data.licenses.map((license) => (
+          <LicenseCard key={license.id} license={license} today={today} />
+        ))
+      )}
     </div>
   )
 }

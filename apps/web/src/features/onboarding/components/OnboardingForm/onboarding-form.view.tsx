@@ -11,17 +11,14 @@ import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { match } from "ts-pattern"
 import { z } from "zod"
-import { useActionForm } from "~/lib/use-action-form"
-import type { LicenseOptionValue } from "../../lib/license-options"
-import {
-  LICENSE_OPTION_VALUES,
-  LICENSE_OPTIONS,
-} from "../../lib/license-options"
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
   isExpiryAfterIssue,
-  onboardingFields,
-} from "../../lib/schema"
+  licenseFields,
+} from "~/lib/license-fields"
+import type { LicenseOptionValue } from "~/lib/license-options"
+import { LICENSE_OPTION_VALUES, LICENSE_OPTIONS } from "~/lib/license-options"
+import { useActionForm } from "~/lib/use-action-form"
 import { formatSlug, validateSlugFormat } from "../../lib/slug"
 import type {
   CheckSlugAvailabilityResult,
@@ -35,7 +32,7 @@ type Step = 1 | 2 | 3
 
 const onboardingSchema = z
   .object({
-    ...onboardingFields,
+    ...licenseFields,
     slug: z
       .string()
       .refine(

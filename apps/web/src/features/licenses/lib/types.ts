@@ -1,4 +1,5 @@
 import type { License } from "@repo/db/types/License"
+import type { LicenseOptionValue } from "~/lib/license-options"
 
 export type LicenseView = {
   id: string
@@ -16,5 +17,12 @@ export type LicensesData = {
 
 export type UpdateLicenseInput = {
   licenseId: string
+  expiresAt: string
+}
+
+export type AddLicenseInput = {
+  licenseOption: LicenseOptionValue
+  licenseNumber: string
+  issuedAt: string
   expiresAt: string
 }

@@ -1,3 +1,5 @@
+export type { AddLicenseResult, NewLicense } from "./add-license"
+export { addLicense } from "./add-license"
 export type {
   CompleteOnboardingResult,
   FirstLicense,
@@ -10,6 +12,7 @@ export { forPractitioner } from "./for-practitioner"
 export type { NewCourse } from "./log-course"
 export { logCourse } from "./log-course"
 export { practitionerById, slugTaken } from "./lookups"
+export { removeLicense } from "./remove-license"
 export { setDeletedAt } from "./set-deleted-at"
 export type { LicenseChanges } from "./update-license"
 export { updateLicense } from "./update-license"

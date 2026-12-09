@@ -1,15 +1,13 @@
 import { describe, expect, it } from "vitest"
-import { onboardingFields } from "./schema"
+import { licenseFields } from "./license-fields"
 
-describe("onboardingFields.licenseOption", () => {
+describe("licenseFields.licenseOption", () => {
   it("accepts a shipped Rule Set key", () => {
-    expect(onboardingFields.licenseOption.safeParse("CT-LICSW").success).toBe(
-      true
-    )
+    expect(licenseFields.licenseOption.safeParse("CT-LICSW").success).toBe(true)
   })
 
   it("rejects a license type with no shipped Rule Set", () => {
-    const result = onboardingFields.licenseOption.safeParse("TX-LPC")
+    const result = licenseFields.licenseOption.safeParse("TX-LPC")
 
     expect(result.success).toBe(false)
     expect(result.error?.issues[0]?.message).toBe(

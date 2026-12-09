@@ -7,6 +7,7 @@ import {
 } from "../../lib/format"
 import type { LicenseView } from "../../lib/types"
 import { EditLicenseDialog } from "../EditLicenseDialog"
+import { RemoveLicenseDialog } from "../RemoveLicenseDialog"
 
 export type LicenseCardProps = {
   license: LicenseView
@@ -33,12 +34,19 @@ export const LicenseCard = ({
 }: LicenseCardProps): React.JSX.Element => {
   const status = statusBadge(license.status)
   const urgency = renewalUrgency(new Date(license.expiresAt), today)
+  const titleId = `license-${license.id}-title`
 
   return (
-    <section className="border-border bg-surface space-y-5 rounded-lg border p-5 sm:p-6">
+    <section
+      aria-labelledby={titleId}
+      className="border-border bg-surface space-y-5 rounded-lg border p-5 sm:p-6"
+    >
       <header className="flex flex-wrap-reverse items-end justify-between gap-x-4 gap-y-2">
         <div className="space-y-1">
-          <h2 className="font-display text-heading-md text-text-primary">
+          <h2
+            className="font-display text-heading-md text-text-primary"
+            id={titleId}
+          >
             {formatLicenseLabel(license)}
           </h2>
           <p className="text-body-sm text-text-muted font-sans">
@@ -61,7 +69,10 @@ export const LicenseCard = ({
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Badge variant={urgency.variant}>{urgency.label}</Badge>
-        <EditLicenseDialog license={license} />
+        <div className="flex items-center gap-2">
+          <RemoveLicenseDialog license={license} />
+          <EditLicenseDialog license={license} />
+        </div>
       </div>
     </section>
   )

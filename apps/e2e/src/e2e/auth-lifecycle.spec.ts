@@ -8,6 +8,8 @@ import { SiteHeader } from "../page-objects/site-header"
 
 const SIGN_OUT_BUTTON = /sign out/iu
 const LICENSE_OPTION_LABEL = "California — LCSW"
+const ADDED_LICENSE_LABEL = "Connecticut — LICSW"
+const LICENSE_PICKER = /license type/iu
 
 const uniqueSlug = (): string => `e2e-user-${randomBytes(3).toString("hex")}`
 
@@ -42,6 +44,49 @@ test("auth lifecycle: sign-up, onboarding, account settings, sign-out", async ({
   })
 
   await page.waitForURL(`/${slug}`)
+  await expect(
+    page.getByRole("heading", { name: LICENSE_OPTION_LABEL })
+  ).toBeVisible()
+
+  await page.goto(`/${slug}/licenses`)
+  await page.getByRole("button", { name: "Add license" }).click()
+  const addDialog = page.getByRole("dialog")
+  await addDialog.getByRole("combobox", { name: LICENSE_PICKER }).click()
+  await page.getByRole("option", { name: ADDED_LICENSE_LABEL }).click()
+  await addDialog.getByLabel("License number").fill("LICSW-42")
+  await addDialog
+    .getByLabel("Issue date")
+    .fill(
+      isoDate(new Date(now.getFullYear() - 1, now.getMonth(), now.getDate()))
+    )
+  await addDialog
+    .getByLabel("Expiration date")
+    .fill(
+      isoDate(new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()))
+    )
+  await addDialog.getByRole("button", { name: "Add license" }).click()
+  await expect(addDialog).toBeHidden()
+  await expect(
+    page.getByRole("heading", { name: ADDED_LICENSE_LABEL })
+  ).toBeVisible()
+
+  await page.goto(`/${slug}`)
+  await expect(
+    page.getByRole("heading", { name: ADDED_LICENSE_LABEL })
+  ).toBeVisible()
+
+  await page.goto(`/${slug}/licenses`)
+  await page
+    .getByRole("region", { name: ADDED_LICENSE_LABEL })
+    .getByRole("button", { name: "Remove" })
+    .click()
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Remove license" })
+    .click()
+  await expect(
+    page.getByRole("heading", { name: ADDED_LICENSE_LABEL })
+  ).toHaveCount(0)
   await expect(
     page.getByRole("heading", { name: LICENSE_OPTION_LABEL })
   ).toBeVisible()
