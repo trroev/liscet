@@ -113,8 +113,8 @@ describe("caLcswRuleSet", () => {
     const summary = summarizeLicense({
       license: {
         id: "license-1",
+        expiresAt: new Date("2022-06-01T00:00:00.000Z"),
         issuedAt: new Date("2020-06-01T00:00:00.000Z"),
-        renewalCycleMonths: 24,
       },
       credits: [],
       today: EVALUATED_AT,
@@ -143,8 +143,8 @@ describe("caLcswRuleSet", () => {
     const summary = summarizeLicense({
       license: {
         id: "license-1",
+        expiresAt: new Date("2026-01-01T00:00:00.000Z"),
         issuedAt: new Date("2024-01-01T00:00:00.000Z"),
-        renewalCycleMonths: 24,
       },
       credits: [
         buildCredit({
