@@ -13,7 +13,6 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  /* COLORS — neutral scale (warm-tinted) */
   --color-neutral-50: oklch(0.985 0.003 80);
   --color-neutral-100: oklch(0.96 0.005 80);
   --color-neutral-200: oklch(0.92 0.006 80);
@@ -25,7 +24,6 @@
   --color-neutral-800: oklch(0.25 0.007 60);
   --color-neutral-900: oklch(0.16 0.006 60);
 
-  /* COLORS — accent scale (v2: vivid bluish indigo, hue 264) */
   --color-accent-50: oklch(0.97 0.015 264);
   --color-accent-100: oklch(0.93 0.035 264);
   --color-accent-200: oklch(0.87 0.065 264);
@@ -37,7 +35,6 @@
   --color-accent-800: oklch(0.38 0.16 264);
   --color-accent-900: oklch(0.3 0.11 264);
 
-  /* COLORS — cyan secondary (v2: bright sky-cyan, hue 212) */
   --color-cyan-50: oklch(0.98 0.012 212);
   --color-cyan-100: oklch(0.95 0.035 212);
   --color-cyan-200: oklch(0.9 0.07 212);
@@ -49,7 +46,6 @@
   --color-cyan-800: oklch(0.4 0.08 212);
   --color-cyan-900: oklch(0.31 0.06 212);
 
-  /* TYPOGRAPHY — families (CSS vars wired via next/font) */
   --font-display:
     var(--font-geist), "SF Pro Display", -apple-system, BlinkMacSystemFont,
     "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans",
@@ -66,7 +62,6 @@
   --font-weight-semibold: 590;
   --font-weight-bold: 680;
 
-  /* TYPOGRAPHY — scale */
   --text-display: 4.5rem;
   --text-display--line-height: 1.05;
   --text-heading-xl: 3rem;
@@ -96,7 +91,6 @@
   */
   --spacing-page-margin: clamp(1rem, -2rem + 8vw, 5rem);
 
-  /* RADIUS */
   --radius-sm: 0.125rem;
   --radius-md: 0.25rem;
   --radius-lg: 0.5rem;
@@ -104,7 +98,6 @@
 }
 
 :root {
-  /* SEMANTIC — light */
   --semantic-background: var(--color-neutral-50);
   --semantic-surface: oklch(1 0 0);
   --semantic-surface-raised: oklch(0.99 0.003 80);
@@ -160,7 +153,6 @@
 }
 
 @theme inline {
-  /* COLORS — semantic (re-exported so they remain reactive to [data-theme="dark"]) */
   --color-background: var(--semantic-background);
   --color-surface: var(--semantic-surface);
   --color-surface-raised: var(--semantic-surface-raised);

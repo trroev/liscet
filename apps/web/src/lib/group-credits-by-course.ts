@@ -1,6 +1,5 @@
 import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
 
-/** Indexes Course Credits by the Course they were earned from. */
 export const groupCreditsByCourse = (
   credits: ReadonlyArray<CourseCreditWithLicense>
 ): ReadonlyMap<string, ReadonlyArray<CourseCreditWithLicense>> => {

@@ -5,15 +5,6 @@ import { env } from "@repo/env/blob"
 import { del, issueSignedToken, presignUrl, put } from "@vercel/blob"
 import { certificatePathname } from "./certificate-upload"
 
-/**
- * Uploads certificate bytes as a PRIVATE Vercel Blob. Private blobs are not
- * reachable via their raw URL — they can only be read through a short-lived
- * presigned URL (see {@link presignCertificateUrl}). Certificates are uploaded
- * with the `@vercel/blob` SDK against the private store
- * (`BLOB_PRIVATE_READ_WRITE_TOKEN`), under a generated ASCII pathname (see
- * {@link certificatePathname}), and the returned pathname is stored on the
- * Course.
- */
 export const uploadCertificateBlob = async ({
   buffer,
   contentType,
@@ -34,10 +25,6 @@ export const uploadCertificateBlob = async ({
   return { pathname }
 }
 
-/**
- * Deletes a private certificate blob with the private-store token, when its
- * Course is deleted or the Course write rolls back.
- */
 export const deleteCertificateBlob = async ({
   pathname,
 }: {
@@ -46,11 +33,6 @@ export const deleteCertificateBlob = async ({
   await del(pathname, { token: env.BLOB_PRIVATE_READ_WRITE_TOKEN })
 }
 
-/**
- * Mints a short-lived presigned GET URL for a private certificate blob, signed
- * with `BLOB_PRIVATE_READ_WRITE_TOKEN`. The URL expires after
- * `BLOB_SIGNED_URL_TTL_SECONDS` (default 300s).
- */
 export const presignCertificateUrl = async ({
   pathname,
 }: {

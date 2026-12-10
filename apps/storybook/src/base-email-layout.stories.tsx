@@ -5,8 +5,6 @@ import { preview } from "@repo/ui/storybook/preview"
 import type { ReactElement } from "react"
 import { useEffect, useState } from "react"
 
-// Self-contained wordmark so the logo slot renders without a network fetch in
-// the Storybook iframe. Real emails point `logo` at a hosted image.
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 120 32"><rect width="32" height="32" rx="8" fill="#2258e5"/><text x="16" y="22" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">L</text><text x="42" y="22" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2258e5">Liscet</text></svg>`
 const logoDataUri = `data:image/svg+xml,${encodeURIComponent(logoSvg)}`
 

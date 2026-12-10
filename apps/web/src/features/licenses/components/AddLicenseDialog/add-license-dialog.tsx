@@ -7,7 +7,6 @@ import type { LicenseView } from "../../lib/types"
 import { AddLicenseForm } from "./add-license-form"
 
 export type AddLicenseDialogProps = {
-  /** Licenses the Practitioner holds, left out of the picker. */
   heldLicenses: ReadonlyArray<Pick<LicenseView, "licenseType" | "state">>
 }
 

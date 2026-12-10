@@ -4,7 +4,6 @@ import { scopeSentry } from "@repo/logger/observability"
 import { useEffect } from "react"
 
 type SentryUserProps = {
-  /** Canonical practitioner id, resolved server-side; `null` when signed out. */
   practitionerId: string | null
 }
 

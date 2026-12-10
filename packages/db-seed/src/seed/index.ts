@@ -40,10 +40,6 @@ const practitionerIdByEmail = async ({
   return row?.id ?? null
 }
 
-/**
- * Find the fixture's Practitioner by email, or sign them up. The BetterAuth
- * `user` row `signUpEmail` creates is the Practitioner.
- */
 const ensurePractitioner = async ({
   db,
   auth,
@@ -178,12 +174,6 @@ const ensureCourse = async ({
   return { created: true }
 }
 
-/**
- * Seed every fixture Practitioner with their License and Courses, crediting
- * them through the same evaluation service the app uses. Idempotent: rows that
- * already exist are skipped. `target` describes the database `db` connects to;
- * nothing is written unless {@link assertSeedable} proves it is not production.
- */
 export const seed = async ({
   db,
   auth,

@@ -35,7 +35,6 @@ describe("currentRecurrenceWindowStart", () => {
   })
 
   it("advances to the next window start exactly on the boundary", () => {
-    // 72 months after 2020-01-01 is 2026-01-01.
     expect(
       currentRecurrenceWindowStart({
         recurrence: { everyMonths: 72 },
@@ -56,7 +55,6 @@ describe("currentRecurrenceWindowStart", () => {
   })
 
   it("advances multiple windows in", () => {
-    // Third window starts 144 months after anchor: 2032-01-01.
     expect(
       currentRecurrenceWindowStart({
         recurrence: { everyMonths: 72 },

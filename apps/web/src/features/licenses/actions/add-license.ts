@@ -24,10 +24,6 @@ const inputSchema = z
   .object(licenseFields)
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
 
-/**
- * Add a License for the signed-in Practitioner. Their logged Courses are
- * credited to it in the same write.
- */
 export const addLicense = authedAction(
   inputSchema,
   async ({ user, input }): Promise<ActionResult<LicenseView>> => {

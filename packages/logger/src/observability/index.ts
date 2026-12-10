@@ -16,25 +16,10 @@ type LicenseContext = {
 }
 
 type ScopeSentryArgs = {
-  /**
-   * Canonical Practitioner (`users` row) id. `null` clears the user; omit
-   * the key to leave the current user untouched.
-   */
   readonly practitionerId?: string | null
-  /**
-   * License dimension for the current scope. `null` clears it; omit the key to
-   * leave the current context untouched.
-   */
   readonly license?: LicenseContext | null
 }
 
-/**
- * The single helper for attaching practitioner identity and license context to
- * Sentry. Shared by the client `SentryUser` and the server-action wrapper so
- * identity/context resolution is never inlined per call site.
- * Sets only the keys provided, so a caller can scope the user, the license, or
- * both.
- */
 export function scopeSentry({
   practitionerId,
   license,

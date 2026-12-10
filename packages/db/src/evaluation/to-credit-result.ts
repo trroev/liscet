@@ -6,11 +6,6 @@ import type {
 } from "@repo/rules-engine/types/RuleSet"
 import type { CourseCredit } from "../types/CourseCredit"
 
-/**
- * Reconstruct a persisted Course Credit into the rules engine's result shape.
- * The engine wrote these columns from validated unions; the columns widen to
- * `string`, so narrow them back here.
- */
 export const toCreditResult = (row: CourseCredit): CourseCreditResult => ({
   approvingBody: row.approvingBody as ApprovingBody | null,
   completedAt: row.completedAt,

@@ -52,12 +52,6 @@ const isSlugConflict = (error: unknown): boolean => {
   return false
 }
 
-/**
- * Set the Practitioner's slug and create their first License, credited, in one
- * transaction. A slug another Practitioner holds returns `slug-taken` with
- * nothing written; any other failure, evaluation included, rolls back and is
- * rethrown.
- */
 export const completeOnboarding = async ({
   db,
   practitionerId,

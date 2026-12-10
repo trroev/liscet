@@ -1,7 +1,3 @@
-/**
- * Slugs a Practitioner may not claim, because an app route or a literal
- * marketing route already shadows the `/[userSlug]` dynamic segment there.
- */
 export const RESERVED_SLUGS = [
   "about",
   "admin",

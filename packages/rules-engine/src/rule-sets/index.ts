@@ -9,10 +9,6 @@ export { ctLicswRuleSet } from "@repo/rules-engine/rule-sets/ct-licsw"
 export { maLicswRuleSet } from "@repo/rules-engine/rule-sets/ma-licsw"
 export { miLmswCRuleSet } from "@repo/rules-engine/rule-sets/mi-lmsw-c"
 
-/**
- * Every shipped rule set, keyed by `${state}-${licenseType}` for lookup in
- * hooks. `RuleSetKey` gives consumers a precise lookup type.
- */
 export const RULE_SETS = {
   "CA-LCSW": caLcswRuleSet,
   "MA-LICSW": maLicswRuleSet,

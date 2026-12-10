@@ -5,13 +5,11 @@ import type { Database } from "../types/Database"
 import { isUuid } from "./is-uuid"
 import type { NewCourse } from "./log-course"
 
-/** What an edit does to the Course's certificate. */
 export type CertificateChange =
   | Readonly<{ action: "keep" }>
   | Readonly<{ action: "remove" }>
   | Readonly<{
       action: "replace"
-      /** The new certificate, already uploaded to the private Blob store. */
       blobPathname: string
     }>
 
@@ -44,11 +42,6 @@ type UpdateCourseArgs = Readonly<{
   certificate: CertificateChange
 }>
 
-/**
- * Edit one of the Practitioner's Courses and re-credit it to their Active
- * Licenses, in one transaction. If evaluation fails, nothing is saved and the
- * error is rethrown.
- */
 export const updateCourse = ({
   db,
   practitionerId,

@@ -39,9 +39,7 @@ const EMPTY_VALUES: CourseFormValues = {
 }
 
 export type CourseFormViewProps = {
-  /** Whether the Course being edited already has a certificate attached. */
   hasCertificate?: boolean
-  /** The Course being edited; omit to log a new one. */
   initialValues?: CourseFormValues
   onSubmit: (input: EditCourseInput) => Promise<LogCourseResult>
   onSuccess: () => void
@@ -49,7 +47,6 @@ export type CourseFormViewProps = {
   suggestions: CourseSuggestions
 }
 
-/** The Course fields and certificate, shared by logging and editing a Course. */
 export const CourseFormView = ({
   hasCertificate = false,
   initialValues = EMPTY_VALUES,

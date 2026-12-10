@@ -5,7 +5,6 @@ import { Client } from "pg"
 import type { TestEnv } from "./test-env"
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-// apps/e2e/src/fixtures -> repo root
 const repoRoot = path.resolve(dirname, "../../../..")
 
 const createPostgresDatabase = async ({

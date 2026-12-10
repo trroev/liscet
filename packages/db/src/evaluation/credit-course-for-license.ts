@@ -5,7 +5,6 @@ import type { License } from "../types/License"
 import { ruleSetKeyFor } from "./rule-set-key"
 import { toEvaluatedCourse } from "./to-evaluated-course"
 
-/** A Course Credit as the evaluation service writes it. */
 export type CreditToPersist = Readonly<{
   courseId: string
   licenseId: string
@@ -25,11 +24,6 @@ type CreditCourseForLicenseArgs = Readonly<{
   evaluatedAt: Date
 }>
 
-/**
- * Evaluate one Course against one License and shape the result for
- * persistence. Returns `null` when no Rule Set ships for the License or the
- * Course earns no credit. The renewal cycle comes from the Rule Set.
- */
 export const creditCourseForLicense = ({
   license,
   course,

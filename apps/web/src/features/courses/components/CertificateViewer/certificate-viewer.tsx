@@ -49,11 +49,6 @@ const CertificatePreview = ({
     ))
     .exhaustive()
 
-/**
- * Opens a Course's certificate in a lightbox, through a short-lived signed
- * URL fetched on each open. Images and PDFs show inline; anything else
- * falls back to the new-tab link.
- */
 export const CertificateViewer = ({
   courseId,
 }: CertificateViewerProps): React.JSX.Element => {

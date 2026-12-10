@@ -8,7 +8,6 @@ import type { CreditToPersist } from "./credit-course-for-license"
 import { creditCourseForLicense } from "./credit-course-for-license"
 import { ruleSetKeyFor } from "./rule-set-key"
 
-/** How many Course Credits a re-credit inserted, rewrote and removed. */
 export type ReconcileSummary = Readonly<{
   created: number
   updated: number
@@ -16,12 +15,7 @@ export type ReconcileSummary = Readonly<{
 }>
 
 type RecreditArgs = Readonly<{
-  /**
-   * The transaction of the write that triggered evaluation, so a failure here
-   * rolls that write back.
-   */
   tx: Database
-  /** Stamped on every credit. The reevaluate script shares one per batch. */
   evaluatedAt?: Date
 }>
 
@@ -102,10 +96,6 @@ const loadCourse = async ({
   return course
 }
 
-/**
- * Re-credit one Course across its Practitioner's Active Licenses. Throws on
- * failure, so the caller's transaction rolls back.
- */
 export const recreditCourse = async ({
   tx,
   courseId,
@@ -127,11 +117,6 @@ export const recreditCourse = async ({
   })
 }
 
-/**
- * Re-credit one License across all of its Practitioner's Courses. An inactive
- * License, or one with no shipped Rule Set, ends up with no credits. Throws on
- * failure, so the caller's transaction rolls back.
- */
 export const recreditLicense = async ({
   tx,
   licenseId,

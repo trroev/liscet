@@ -14,8 +14,6 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 // completes before Playwright launches the web server, which needs a migrated
 // schema already in place.
 const testEnv = getOrInitTestEnv()
-// Only the run-initializing evaluation provisions; worker/retry processes
-// re-import this config but inherit the per-run env and must not re-create it.
 if (testEnv.isInitialRun) {
   await provisionTestDatabase(testEnv)
 }

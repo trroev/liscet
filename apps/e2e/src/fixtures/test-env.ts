@@ -2,10 +2,6 @@ import { randomBytes } from "node:crypto"
 
 const DEFAULT_BASE_URL = "http://localhost:3000"
 
-/**
- * The most attempts any one test gets: the first run plus CI's single retry.
- * `playwright.config.ts` derives `retries` from it.
- */
 export const E2E_MAX_ATTEMPTS = 2
 
 /**
@@ -16,20 +12,11 @@ export const E2E_MAX_ATTEMPTS = 2
 export const e2eSignupEmail = (retry: number): string =>
   `e2e-${retry}@example.test`
 
-/**
- * The `SIGNUP_ALLOWLIST` for the web server under test (ADR 0004): one
- * address per attempt.
- */
 export const E2E_SIGNUP_ALLOWLIST = Array.from(
   { length: E2E_MAX_ATTEMPTS },
   (_, retry) => e2eSignupEmail(retry)
 ).join(",")
 
-/**
- * Environment-variable names the harness uses to carry per-run state from
- * config evaluation through `globalSetup` and into `globalTeardown`. Centralised
- * so the setup and teardown sides cannot drift apart.
- */
 const TEST_ENV_KEYS = {
   dbName: "E2E_RUN_DB_NAME",
   dbUri: "E2E_DB_URI",
@@ -86,16 +73,6 @@ const buildAdminUri = ({ baseUri }: { readonly baseUri: string }): string => {
   return url.toString()
 }
 
-/**
- * Resolve (and on first call, initialise) the per-run database.
- *
- * The active connection string is rewritten to a fresh per-run database BEFORE
- * `@repo/env/database` is first evaluated: that module captures its runtime env
- * eagerly on import, so the rewrite must precede any import that pulls it in.
- *
- * Idempotent: the first call performs the rewrite and persists per-run state in
- * `process.env`; later same-process calls (e.g. from `globalSetup`) read it back.
- */
 export const getOrInitTestEnv = (): InitTestEnv => {
   const existingDbName = process.env[TEST_ENV_KEYS.dbName]
   const existingUri = process.env[TEST_ENV_KEYS.dbUri]

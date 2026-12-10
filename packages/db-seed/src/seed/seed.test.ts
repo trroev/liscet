@@ -31,7 +31,6 @@ const COURSE_COUNT = SEED_PRACTITIONERS.reduce(
   0
 )
 
-/** Signs up like BetterAuth, which creates the `user` row. */
 const buildAuth = (db: TestDb): SeedAuth => ({
   api: {
     signUpEmail: vi.fn(async ({ body }) => {

@@ -22,7 +22,6 @@ export const practitionerById = async ({
   return practitioner ?? null
 }
 
-/** Slugs are unique across every Practitioner, not scoped to one. */
 export const slugTaken = async ({
   db,
   slug,

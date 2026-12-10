@@ -33,18 +33,6 @@ const invalidInput = (message: string | undefined): AuthedActionError => ({
   status: "error",
 })
 
-/**
- * Wrap a server action's real logic in the shared auth + validation + error
- * policy. Resolves the signed-in practitioner (returning the canonical
- * `UNAUTHENTICATED` result without invoking the handler when absent), and
- * runs `withErrorPolicy`. The handler receives a typed `{ user, input }`
- * context and contains only feature logic.
- *
- * Schema overload: validates the raw input against `schema`, returning the
- * canonical `INVALID_INPUT` result on failure and passing the parsed value as
- * `input`. Schema-less overload: passes the raw input through untouched for
- * actions that self-validate (FormData/file uploads) or take no input.
- */
 export function authedAction<TSchema extends z.ZodType, TResult>(
   schema: TSchema,
   handler: AuthedHandler<z.output<TSchema>, TResult>

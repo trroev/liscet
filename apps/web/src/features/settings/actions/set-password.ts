@@ -20,10 +20,6 @@ const setPasswordSchema = z.object({
 export type SetPasswordInput = z.infer<typeof setPasswordSchema>
 export type SetPasswordResult = ActionResult<void>
 
-/**
- * Adds a password to a Practitioner who signed up through Google, so they can
- * also sign in by email and confirm account deletion.
- */
 export const setPassword = authedAction(
   setPasswordSchema,
   async ({ user, input }): Promise<SetPasswordResult> => {

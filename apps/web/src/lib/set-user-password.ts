@@ -10,11 +10,6 @@ type SetUserPasswordInput = {
 
 export type SetUserPasswordOutcome = "set" | "already-set"
 
-/**
- * Adds a password to the signed-in user's account, so a user who signed up
- * through Google can also sign in by email. better-auth refuses when the
- * account already has one; changing a password is a different flow.
- */
 export const setUserPassword = async ({
   newPassword,
 }: SetUserPasswordInput): Promise<SetUserPasswordOutcome> => {

@@ -9,12 +9,6 @@ type VerifyUserPasswordInput = {
 
 export type VerifyUserPasswordOutcome = "valid" | "invalid" | "unavailable"
 
-/**
- * Checks a plaintext password against the BetterAuth credential account for
- * the given user, using BetterAuth's own hasher (never a raw DB comparison).
- * Returns "unavailable" when the user has no password-based credential
- * account to verify against.
- */
 export const verifyUserPassword = async ({
   betterAuthId,
   password,

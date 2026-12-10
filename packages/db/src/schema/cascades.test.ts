@@ -22,7 +22,6 @@ const NOTIFICATION = {
   sentForDate: "2026-12-01",
 } as const
 
-/** A Practitioner with a License, a Course, its Course Credit and a notification. */
 const insertOwnedRecords = async (db: TestDb) => {
   const practitioner = await insertPractitioner({ db })
   const license = await insertLicense({

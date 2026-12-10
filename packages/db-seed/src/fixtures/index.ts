@@ -12,8 +12,6 @@ export const SEED_PRACTITIONERS = [
       state: "CA",
       licenseType: "LCSW",
       licenseNumber: "CA-LCSW-100001",
-      // CA license expiring within ~67 days of 2026-06-09 — exercises the
-      // renewal-90d notification window in dev.
       issuedAt: "2024-08-15",
       expiresAt: "2026-08-15",
       status: "active",

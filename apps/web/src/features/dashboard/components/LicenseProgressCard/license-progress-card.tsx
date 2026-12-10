@@ -12,7 +12,6 @@ import type { LicenseSummaryView } from "../../lib/types"
 import { CategoryProgressRow } from "../CategoryProgressRow"
 
 export type LicenseProgressCardProps = {
-  /** Whether the practitioner has logged any course, credited or not. */
   hasCourses: boolean
   view: LicenseSummaryView
   userSlug: string

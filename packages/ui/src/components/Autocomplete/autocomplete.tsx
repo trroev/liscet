@@ -16,11 +16,6 @@ export type AutocompleteProps = Omit<
   onSuggestionSelect?: (suggestion: string) => void
 }
 
-/**
- * A free-text input that suggests matching values as the user types. Any
- * value can still be entered, and Escape never clears it. With no
- * suggestions it renders a plain `Input`.
- */
 export const Autocomplete = ({
   suggestions,
   value,

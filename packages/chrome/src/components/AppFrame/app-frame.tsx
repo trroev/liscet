@@ -20,13 +20,6 @@ export type AppFrameProps = {
   themeToggleSlot?: React.ReactNode
 }
 
-/**
- * Linear-style inverted-L shell for authenticated product screens: a dim left
- * sidebar (primary nav + user menu), a compact top bar (theme toggle + detail
- * panel trigger), and a right slide-in detail panel that screens fill via
- * `DetailPanelContent`. Nav items are data-driven — the frame holds no route
- * knowledge. The marketing `AppShell` remains the chrome for public routes.
- */
 export const AppFrame = ({
   auth,
   children,

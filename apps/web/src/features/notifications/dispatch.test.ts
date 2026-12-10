@@ -126,10 +126,6 @@ const summaryWith = (
 
 type Logged = (notificationType: string) => boolean
 
-/**
- * Serves `pages` of Active Licenses by offset and answers the idempotency
- * lookup with `isLogged`, keyed by notification type.
- */
 const setup = ({
   isLogged = () => false,
   pages,
@@ -147,13 +143,11 @@ const setup = ({
   )
 }
 
-/** Renewal reminders report as already sent, isolating the shortfall warning. */
 const onlyShortfallUnlogged =
   (shortfallLogged = false): Logged =>
   (type) =>
     type === "category-shortfall" ? shortfallLogged : true
 
-/** Isolates the CO telehealth track from the renewal and shortfall tracks. */
 const coTelehealth =
   ({ coLogged = false, renewalLogged = true } = {}): Logged =>
   (type) =>

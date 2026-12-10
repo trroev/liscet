@@ -8,11 +8,6 @@ export type LicenseWithPractitioner = License & {
   readonly practitioner: Practitioner
 }
 
-/**
- * One page of every Active License, across all Practitioners, with its
- * Practitioner joined. The only cross-Practitioner read: it feeds the
- * notification cron, which acts for the system rather than a Practitioner.
- */
 export const activeLicensesWithPractitioner = ({
   db,
   limit,
@@ -33,10 +28,6 @@ export const activeLicensesWithPractitioner = ({
 export type NotificationType =
   (typeof notificationLog.$inferSelect)["notificationType"]
 
-/**
- * Whether a notification was already logged for a Practitioner's License. With
- * `sentForDate` (a `YYYY-MM-DD` calendar date) it matches that day only.
- */
 export const notificationLogged = async ({
   db,
   practitionerId,
