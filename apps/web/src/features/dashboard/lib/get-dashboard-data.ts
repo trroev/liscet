@@ -5,11 +5,6 @@ import { summarizeLicenseFromRows } from "@repo/db/evaluation"
 import { forPractitioner } from "@repo/db/practitioner"
 import type { DashboardData, LicenseSummaryView } from "./types"
 
-/**
- * Aggregate a practitioner's active licenses into per-license progress
- * summaries for the dashboard. `summary` is null when no rule set ships for
- * the license's state + license type.
- */
 export const getDashboardData = async (
   practitionerId: string,
   today: Date

@@ -4,10 +4,6 @@ export type RuleSetLicenseType = "LCSW" | "LICSW" | "LMSW-C"
 
 export type CourseFormat = "live" | "home-study" | "in-person"
 
-/**
- * Closed union by design: adding a state that needs a new category is a
- * deliberate edit here, never a free-form string.
- */
 export type SubjectCategory =
   | "general"
   | "law-and-ethics"
@@ -23,10 +19,6 @@ export type SubjectCategory =
   | "domestic-sexual-violence"
   | "veterans-mental-health"
 
-/**
- * Runtime value set mirroring the `SubjectCategory` union — the single source
- * of truth for mapping raw, unnormalized course tags onto the closed union.
- */
 export const SUBJECT_CATEGORIES = [
   "general",
   "law-and-ethics",
@@ -65,17 +57,8 @@ export type FormatConstraint =
       readonly fraction: number
     }
 
-/**
- * Closed union by design: the accrediting organizations whose approval a state
- * recognizes for provider-based hour caps. Adding a body is a deliberate edit
- * here, never a free-form string.
- */
 export type ApprovingBody = "APA" | "NBCC" | "NHA" | "ANCC" | "ACCME"
 
-/**
- * Runtime value set mirroring `ApprovingBody` — the single source of truth for
- * mapping a raw, unnormalized course provider onto the closed union.
- */
 export const APPROVING_BODIES = [
   "APA",
   "NBCC",
@@ -122,11 +105,9 @@ export type RuleSet = {
   readonly version: number
   readonly renewalCycleMonths: number
   readonly totalHours: number
-  /** Formats eligible to earn credit at all; gates before any credit calculation. */
   readonly acceptedFormats: ReadonlyArray<CourseFormat>
   readonly categoryMinimums: ReadonlyArray<CategoryMinimum>
   readonly formatConstraints: ReadonlyArray<FormatConstraint>
-  /** Caps keyed to a course's approving body; orthogonal to `formatConstraints`. */
   readonly approvingBodyCaps: ReadonlyArray<ApprovingBodyCap>
   readonly specialRequirements: ReadonlyArray<SpecialRequirement>
   /** `null` = no carry-over allowed. */

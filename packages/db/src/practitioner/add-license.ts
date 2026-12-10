@@ -21,13 +21,6 @@ type AddLicenseArgs = Readonly<{
   license: NewLicense
 }>
 
-/**
- * Add an Active License for the Practitioner and credit their existing
- * Courses to it, in one transaction. A Practitioner who already holds a
- * License with the same state and license type gets `duplicate` with nothing
- * written. If evaluation fails, the insert is rolled back and the error
- * rethrown.
- */
 export const addLicense = async ({
   db,
   practitionerId,

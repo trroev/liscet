@@ -28,10 +28,6 @@ const toLicenseOption = (value: LicenseOptionValue): LicenseOption => {
   }
 }
 
-/**
- * One option per shipped Rule Set, sorted by label. Shipping a Rule Set makes
- * it selectable at onboarding with no change here.
- */
 export const LICENSE_OPTIONS: ReadonlyArray<LicenseOption> = Object.keys(
   RULE_SETS
 )

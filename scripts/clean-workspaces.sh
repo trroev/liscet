@@ -14,7 +14,6 @@
 # absent paths, so the script is idempotent and safe to re-run.
 set -euo pipefail
 
-# Resolve the repo root from this script's location so it works from any cwd.
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 

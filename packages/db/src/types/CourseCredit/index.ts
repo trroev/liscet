@@ -3,7 +3,6 @@ import type { License } from "../License"
 
 export type CourseCredit = typeof courseCredits.$inferSelect
 
-/** The License fields a Course Credit is labelled with. */
 export type CreditedLicense = Pick<
   License,
   "id" | "state" | "licenseType" | "licenseNumber"

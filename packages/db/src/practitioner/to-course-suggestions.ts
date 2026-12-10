@@ -23,11 +23,6 @@ const distinctBy = <TItem>({
   })
 }
 
-/**
- * Reduce a Practitioner's Courses, most recent first, to distinct Provider and
- * title suggestions. Values that differ only in case or surrounding spaces
- * count as one, keeping the most recent spelling.
- */
 export const toCourseSuggestions = (
   courses: ReadonlyArray<TitleSuggestion>
 ): CourseSuggestions => ({

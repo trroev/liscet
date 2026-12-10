@@ -26,10 +26,6 @@ export type DeleteAccountFormProps = {
   onDeleted: VoidFunction
 }
 
-/**
- * Confirms deletion with the Practitioner's password, or, for one without a
- * password (a Google sign-up), by typing their account email.
- */
 export const DeleteAccountForm = ({
   email,
   hasPassword,

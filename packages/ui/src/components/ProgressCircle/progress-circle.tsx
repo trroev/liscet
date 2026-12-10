@@ -11,11 +11,8 @@ const CHECK_SCALE = 0.7
 export type ProgressCircleProps = {
   /** Completion ratio in the range 0–1; values outside are clamped. */
   value: number
-  /** Accessible label describing what the progress represents. */
   label: string
-  /** Rendered width/height in pixels. */
   size?: number
-  /** Force the completed treatment regardless of `value`. */
   isComplete?: boolean
   className?: string
 }

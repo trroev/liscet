@@ -21,10 +21,6 @@ export type FriendlyMessageLookup<TCode extends string> = <
   fallback?: string
 }) => string
 
-/**
- * Builds a lookup from an error code to user-facing copy. Unknown or missing
- * codes resolve to the per-call `fallback` when given, otherwise the builder's.
- */
 export const createFriendlyMessageLookup =
   <const TMessages extends Record<string, string>>({
     messages,

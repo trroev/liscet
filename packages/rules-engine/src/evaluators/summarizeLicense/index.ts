@@ -16,19 +16,13 @@ import { isRequirementEffective } from "@repo/rules-engine/utils/isRequirementEf
 type SummarizedLicense = {
   readonly id: string
   readonly issuedAt: Date
-  /** The end of the current Renewal Cycle: the License renews on this date. */
   readonly expiresAt: Date
-  /**
-   * Date the license was reactivated after lapsing, if ever. Supersedes
-   * `issuedAt` as the date special requirements are gated against.
-   */
   readonly reactivationDate?: Date | null
 }
 
 type SummarizeLicenseArgs = {
   readonly license: SummarizedLicense
   readonly credits: Array<CourseCreditResult>
-  /** Wall-clock reference for selecting the current recurrence window. */
   readonly today: Date
   readonly ruleSet: RuleSet
 }
@@ -148,8 +142,6 @@ export function summarizeLicense({
   const meetsMinimum = (progress: CategoryProgress): boolean =>
     progress.credited >= progress.required
 
-  // Only `min-hours` constraints block completion; exceeding a `max-*` cap is
-  // surfaced via `satisfied` but limits credit rather than eligibility.
   const formatMinimumsMet = formatConstraintProgress.every(
     (progress) => progress.kind !== "min-hours" || progress.satisfied
   )

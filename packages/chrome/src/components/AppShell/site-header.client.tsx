@@ -43,9 +43,7 @@ export const SiteHeader = ({
             rafId = null
           })
         })
-        .with(P.number, () => {
-          // already scheduled this frame — drop the event
-        })
+        .with(P.number, () => undefined)
         .exhaustive()
     }
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -53,9 +51,7 @@ export const SiteHeader = ({
       window.removeEventListener("scroll", handleScroll)
       match(rafId)
         .with(P.number, (id) => window.cancelAnimationFrame(id))
-        .with(null, () => {
-          // nothing pending
-        })
+        .with(null, () => undefined)
         .exhaustive()
     }
   }, [])

@@ -1,7 +1,6 @@
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
 import type { Course } from "../types/Course"
 
-/** Shape a persisted Course into the rules engine's input. */
 export const toEvaluatedCourse = (
   course: Pick<
     Course,

@@ -9,15 +9,9 @@ import { toCreditResult } from "./to-credit-result"
 type SummarizeLicenseFromRowsArgs = Readonly<{
   license: License
   creditRows: ReadonlyArray<CourseCredit>
-  /** Wall-clock reference for selecting the current recurrence window. */
   today: Date
 }>
 
-/**
- * Run the rules engine's `summarizeLicense` over a License's persisted Course
- * Credits; the License renews on its `expiresAt`. Returns `null` when no
- * Rule Set ships for the License.
- */
 export const summarizeLicenseFromRows = ({
   license,
   creditRows,

@@ -3,7 +3,7 @@
 liscet was forked from `next-payload-starter`, and until now reusable changes were expected to go back upstream. It also inherited governance designed for a team. liscet is now standalone and owes nothing upstream; the starter may copy from liscet if it wants to. Governance is cut to what one maintainer needs:
 
 - One `main` ruleset: CI must pass and force-pushes are blocked. This replaces the separate merge-protection, review and tag rulesets, the `apply-rulesets` script, and the signed-commit and review requirements.
-- The catalog-drift check (`check-catalog.mjs`) is removed.
+- The catalog-drift check (`check-catalog.mjs`) is removed. Instead, `catalogMode: prefer` in `pnpm-workspace.yaml` makes `pnpm add` write `catalog:` for any dependency the catalog already owns, which keeps drift out in the first place. It governs only the `pnpm add` flow: nothing fails CI on a literal version added by hand. `strict` was rejected because it forces *every* dependency into the catalog when it is added, a broader rule than this repo follows.
 - Codecov gates only `packages/rules-engine`, the one place where correctness is critical. *Amended:* `packages/db` joins the gate, because it owns credit reconciliation and Practitioner scoping once Payload is replaced (#159).
 - Near-empty config packages (`tsconfig`, `vitest-config`, `tailwind`, `types`, `storybook-config`, `observability`) are folded into `apps/web` or the root config. `chrome` and `ui` are folded in gradually, as their code is touched.
 

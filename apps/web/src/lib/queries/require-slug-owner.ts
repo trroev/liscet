@@ -6,12 +6,6 @@ import { notFound, redirect } from "next/navigation"
 import type { OnboardedViewer } from "./current-viewer"
 import { requireViewer } from "./current-viewer"
 
-/**
- * Page-level guard for `/{userSlug}` screens. Requires an onboarded viewer
- * (via `requireViewer({ onboarded: true })`), then verifies the route's slug
- * belongs to them: another user's slug redirects to the viewer's own space, and
- * an unknown slug renders not-found.
- */
 export const requireSlugOwner = async ({
   userSlug,
 }: {

@@ -6,10 +6,6 @@ export type ParsedCourseFormData =
   | Readonly<{ status: "ok"; course: NewCourse; certificate: File | null }>
   | Readonly<{ status: "error"; message: string }>
 
-/**
- * Validates the Course fields and optional certificate a course form posts,
- * shared by logging and editing a Course.
- */
 export const parseCourseFormData = (
   formData: FormData
 ): ParsedCourseFormData => {

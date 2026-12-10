@@ -171,9 +171,6 @@ describe("evaluateCourse", () => {
   })
 
   it("derives the cycle start in UTC at a month boundary (no local-time drift)", () => {
-    // expiresAt Mar 31 − 1 month clamps to Feb 28 in UTC. The old local-time
-    // setMonth math overflowed Feb 31 into early March, which would have placed
-    // this Mar 1 course in the *prior* cycle and capped it. UTC keeps it current.
     const cappedRuleSet: RuleSet = { ...ruleSet, carryOverMaxHours: 4 }
     const result = evaluateCourse({
       course: buildCourse({

@@ -12,7 +12,6 @@ const createDatabaseAdapter = (): BetterAuthOptions["database"] =>
   drizzleAdapter(db, { provider: "pg", schema })
 
 type CreateAuthInput = {
-  /** BetterAuth options layered over the shared defaults. */
   readonly options?: Readonly<Partial<BetterAuthOptions>>
   /**
    * Emails allowed to sign up on top of `SIGNUP_ALLOWLIST`. Only for a

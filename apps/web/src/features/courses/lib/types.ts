@@ -5,7 +5,6 @@ import type { CertificateKind } from "./certificate-upload"
 import type { CourseFormatValue } from "./course-format"
 import type { LogCourseValues } from "./schema"
 
-/** The course form's raw field values, before validation. */
 export type CourseFormValues = {
   completedAt: string
   format: CourseFormatValue | ""

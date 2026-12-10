@@ -34,12 +34,6 @@ const isSuppressionEvent = (
 ): event is ResendWebhookEvent & { type: SuppressionEventType } =>
   (SUPPRESSION_EVENT_TYPES as ReadonlyArray<string>).includes(event.type)
 
-/**
- * Verifies a Resend webhook request using its Svix signature headers and
- * returns the validated event payload. Throws when the signature is invalid or
- * the payload does not match the expected shape — callers should treat a throw
- * as a 401.
- */
 const verifyResendWebhook = ({
   headers,
   payload,

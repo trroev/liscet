@@ -12,11 +12,6 @@ export type EditCourseData = {
   suggestions: CourseSuggestions
 }
 
-/**
- * Read one of the Practitioner's Courses for the edit form, with the Provider
- * and title suggestions, or `null` when they hold no such Course. Ownership is
- * enforced by `forPractitioner`.
- */
 export const getEditCourseData = async ({
   courseId,
   practitionerId,

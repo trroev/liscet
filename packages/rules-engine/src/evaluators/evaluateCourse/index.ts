@@ -13,13 +13,7 @@ import { addMonths } from "@repo/rules-engine/utils/addMonths"
 
 type EvaluatedLicense = {
   readonly id: string
-  /** License expiry; the renewal cycle ends here and is measured back from it. */
   readonly expiresAt: Date
-  /**
-   * Cycle length in months. Falls back to the rule set's own
-   * `renewalCycleMonths` when unset — the rule set owns the authoritative
-   * length, not a global default.
-   */
   readonly renewalCycleMonths?: number | null
 }
 
@@ -95,8 +89,6 @@ export function evaluateCourse({
     months: -(license.renewalCycleMonths ?? ruleSet.renewalCycleMonths),
   })
 
-  // Courses completed before the cycle started carry over from the prior
-  // cycle only when the rule set allows it, capped at its limit.
   const isCarriedOver = course.completedAt < renewalCycleStart
   if (isCarriedOver && ruleSet.carryOverMaxHours === null) {
     return null

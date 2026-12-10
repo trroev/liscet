@@ -14,11 +14,6 @@ type UpdateLicenseArgs = Readonly<{
   values: LicenseChanges
 }>
 
-/**
- * Update one of the Practitioner's Licenses and re-credit it, in one
- * transaction. Returns `null` when the Practitioner holds no such License. If
- * evaluation fails, the update is rolled back and the error rethrown.
- */
 export const updateLicense = async ({
   db,
   practitionerId,

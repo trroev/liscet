@@ -16,15 +16,9 @@ type LogCourseArgs = Readonly<{
   db: Database
   practitionerId: string
   course: NewCourse
-  /** The certificate already uploaded to the private Blob store. */
   certificate?: Readonly<{ blobPathname: string }>
 }>
 
-/**
- * Log a Course for a Practitioner and credit it to their Active Licenses, in
- * one transaction. If evaluation fails, nothing is saved and the error is
- * rethrown.
- */
 export const logCourse = ({
   db,
   practitionerId,

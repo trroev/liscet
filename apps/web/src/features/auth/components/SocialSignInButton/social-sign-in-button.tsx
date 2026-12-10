@@ -21,7 +21,6 @@ const PROVIDER_ICONS = {
 
 export type SocialSignInButtonProps = {
   provider: SocialProvider
-  /** Same-origin path the user lands on after the OAuth round-trip. */
   callbackUrl: string
 }
 

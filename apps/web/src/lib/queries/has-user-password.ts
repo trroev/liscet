@@ -6,10 +6,6 @@ type HasUserPasswordInput = {
   readonly betterAuthId: string
 }
 
-/**
- * Whether the user can sign in with a password, which a user who signed up
- * through Google cannot until they set one.
- */
 export const hasUserPassword = async ({
   betterAuthId,
 }: HasUserPasswordInput): Promise<boolean> => {

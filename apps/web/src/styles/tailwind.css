@@ -39,7 +39,6 @@
     isolation: isolate;
   }
 
-  /* Custom scrollbar styles for WebKit browsers and Firefox */
   ::-webkit-scrollbar {
     width: 5px;
   }

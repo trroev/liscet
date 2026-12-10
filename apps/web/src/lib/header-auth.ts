@@ -15,12 +15,6 @@ export type BuildSignedInAuthInput = {
   imageUrl: Practitioner["image"]
 }
 
-/**
- * Builds the `SignedInAuth` chrome state from a display name and the OAuth
- * profile image, wiring the shared sign-out action. Without an image the chrome
- * shows initials. Callers supply the display name because its canonical source
- * differs (better-auth session vs Practitioner).
- */
 export const buildSignedInAuth = ({
   displayName,
   imageUrl,

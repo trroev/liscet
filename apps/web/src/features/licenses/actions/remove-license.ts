@@ -14,10 +14,6 @@ const inputSchema = z.object({
 
 export type RemoveLicenseInput = z.infer<typeof inputSchema>
 
-/**
- * Remove one of the signed-in Practitioner's Licenses and its Course Credits.
- * Their Courses stay.
- */
 export const removeLicense = authedAction(
   inputSchema,
   async ({ user, input }): Promise<ActionResult<void>> => {

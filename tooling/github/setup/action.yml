@@ -8,14 +8,6 @@ runs:
       with:
         run_install: false
 
-    # `cache: pnpm` caches the pnpm content-addressable store keyed on the
-    # lockfile — that is the install-time speedup. On a warm store,
-    # `pnpm install --frozen-lockfile` does no network work and just links
-    # packages into node_modules. We deliberately do NOT cache node_modules
-    # itself: in a pnpm monorepo it is a large web of symlinks plus the .pnpm
-    # virtual store, and its cache-save Post step contends across the six
-    # parallel jobs (measured: it stalls CI). Store cache + --prefer-offline is
-    # the correct, contention-free speedup.
     - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version-file: ".nvmrc"

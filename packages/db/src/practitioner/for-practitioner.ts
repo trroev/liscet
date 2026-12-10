@@ -21,7 +21,6 @@ export type PractitionerData = Readonly<{
   activeLicenses: () => Promise<Array<License>>
   licenses: () => Promise<Array<License>>
   courses: () => Promise<Array<Course>>
-  /** One of the Practitioner's Courses, or `null` when they hold no such Course. */
   course: (courseId: string) => Promise<Course | null>
   courseSuggestions: () => Promise<CourseSuggestions>
   creditsForLicense: (licenseId: string) => Promise<Array<CourseCredit>>

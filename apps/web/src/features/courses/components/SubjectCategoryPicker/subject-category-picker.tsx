@@ -10,10 +10,6 @@ export type SubjectCategoryPickerProps = {
   readonly value: ReadonlyArray<SubjectCategory>
 }
 
-/**
- * Checkboxes for every subject category the rules engine recognises. The
- * selection is reported in canonical order, whatever order it was ticked in.
- */
 export const SubjectCategoryPicker = ({
   onChange,
   value,

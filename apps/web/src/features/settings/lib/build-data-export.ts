@@ -45,10 +45,6 @@ type ExportedLicense = Readonly<{
   }> | null
 }>
 
-/**
- * A Practitioner's full data export, named in glossary terms. Calendar dates
- * are `YYYY-MM-DD`; `exportedAt` and `evaluatedAt` are ISO timestamps.
- */
 export type DataExport = Readonly<{
   exportedAt: string
   practitioner: Readonly<{
@@ -119,7 +115,6 @@ const toExportedCourse = ({
   title: course.title,
 })
 
-/** Builds the Practitioner's full data export from their own records. */
 export const buildDataExport = async ({
   practitioner,
 }: Readonly<{ practitioner: ExportedPractitioner }>): Promise<DataExport> => {

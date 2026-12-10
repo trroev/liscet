@@ -283,8 +283,6 @@ describe("summarizeLicense", () => {
     ],
   }
 
-  // License issued 2025-01-01; first 72-month window is [2025-01-01, 2031-01-01),
-  // the second [2031-01-01, 2037-01-01).
   const fullBaseCredits = [
     buildCredit({
       courseId: "course-general",
@@ -457,7 +455,6 @@ describe("summarizeLicense", () => {
       ruleSet: formatMaxRuleSet,
     })
     expect(exceeded.formatConstraintProgress[0]?.satisfied).toBe(false)
-    // A max cap limits credit, not eligibility — total is met, so still complete.
     expect(exceeded.isComplete).toBe(true)
   })
 

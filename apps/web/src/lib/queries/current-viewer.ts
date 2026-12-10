@@ -22,23 +22,13 @@ export type Viewer = {
   readonly user: Practitioner | null
 }
 
-/** A viewer guaranteed to have a linked Practitioner. */
 export type AuthedViewer = {
   readonly session: SessionUser
   readonly user: Practitioner
 }
 
-/** An `AuthedViewer` that has finished onboarding, so `slug` is set. */
 export type OnboardedViewer = AuthedViewer & { readonly slug: string }
 
-/**
- * Resolves the current viewer from request headers: the better-auth session
- * and its linked Practitioner. Returns `null` when no session is present.
- *
- * This is the single seam every authed surface crosses — layout, public
- * chrome, pages, and actions. Request-scoped via `cache`, so repeated calls
- * within one render resolve the session and lookup once.
- */
 export const viewer = cache(async (): Promise<Viewer | null> => {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session) {
@@ -53,12 +43,6 @@ type RequireViewerOptions = {
   readonly callbackUrl?: string
 }
 
-/**
- * Gate for authed surfaces. Redirects to `/sign-in` (optionally with a
- * `callbackUrl`) when there is no session or no linked Practitioner. With
- * `onboarded: true` it additionally redirects unfinished practitioners to
- * `/onboarding`, so callers can rely on `slug` being set.
- */
 export function requireViewer(options: {
   readonly onboarded: true
   readonly callbackUrl?: string

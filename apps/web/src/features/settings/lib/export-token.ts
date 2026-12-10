@@ -28,10 +28,6 @@ export const signExportToken = ({
   return `${body}.${signBody(body)}`
 }
 
-/**
- * Verifies an export download token: signature (timing-safe), payload shape,
- * and expiry. Returns the payload on success, null on any failure.
- */
 export const verifyExportToken = ({
   token,
 }: {

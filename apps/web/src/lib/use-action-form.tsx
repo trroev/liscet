@@ -31,11 +31,6 @@ export type UseActionForm<
   submit: (action: () => Promise<TResult>) => Promise<void>
 }
 
-/**
- * Owns the shared submit ritual for `ActionResult`-returning mutations: resets
- * the error, awaits the action, branches the result exhaustively, invalidates
- * the declared query keys on success, and surfaces the message on error.
- */
 export const useActionForm = <
   TData = void,
   TResult extends ActionResult<TData> = ActionResult<TData>,

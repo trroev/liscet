@@ -6,11 +6,6 @@ import { groupCreditsByCourse } from "~/lib/group-credits-by-course"
 import { toCourseView } from "./to-course-view"
 import type { CoursesData } from "./types"
 
-/**
- * Read every course a practitioner has logged, newest completion first, along
- * with the Course Credits each course earned per license. Ownership is
- * enforced by `forPractitioner`.
- */
 export const getCoursesData = async (
   practitionerId: string
 ): Promise<CoursesData> => {

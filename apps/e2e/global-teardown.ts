@@ -11,7 +11,6 @@ const dropPostgresDatabase = async ({
   const client = new Client({ connectionString: adminUri })
   await client.connect()
   try {
-    // A failed run may never have created the db; nothing to drop then.
     const existing = await client.query(
       "SELECT 1 FROM pg_database WHERE datname = $1",
       [dbName]

@@ -3,7 +3,6 @@ import { AuthDivider } from "../AuthDivider"
 import { SocialSignInButton } from "../SocialSignInButton"
 
 export type AuthFormLayoutProps = {
-  /** Same-origin path the social sign-in lands on after the OAuth round-trip. */
   callbackUrl: string
   children: ReactNode
 }

@@ -16,9 +16,7 @@ const submitNoOp = (): Promise<CompleteOnboardingResult> =>
     status: "success",
   })
 
-const navigateNoOp = (): void => {
-  // Storybook stand-in for `router.push`; intentionally silent.
-}
+const navigateNoOp = (): void => undefined
 
 const availableSlug = (): Promise<CheckSlugAvailabilityResult> =>
   Promise.resolve({ data: { available: true }, status: "success" })

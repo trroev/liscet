@@ -1,10 +1,5 @@
 import type { RuleSetState } from "@repo/rules-engine/types/RuleSet"
 
-/**
- * Display name for every state a shipped Rule Set covers. Keyed by
- * `RuleSetState`, so a Rule Set for a new state does not compile until its
- * state has a name here.
- */
 const STATE_NAMES = {
   CA: "California",
   CT: "Connecticut",

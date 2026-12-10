@@ -26,7 +26,6 @@ export type DeleteAccountResult = ActionResult<DeleteAccountData>
 
 const normalizeEmail = (email: string): string => email.trim().toLowerCase()
 
-/** Why a password does not confirm deletion, or `null` when it does. */
 const passwordRefusal = async ({
   betterAuthId,
   password,
@@ -48,10 +47,6 @@ const passwordRefusal = async ({
     .exhaustive()
 }
 
-/**
- * Why a Practitioner without a password may not delete yet, or `null` when
- * they may: they must type their own email, from a sign-in under a day old.
- */
 const passwordlessRefusal = async ({
   confirmEmail,
   email,
@@ -71,11 +66,6 @@ const passwordlessRefusal = async ({
   return null
 }
 
-/**
- * Schedule the signed-in Practitioner's account for deletion. A Practitioner
- * with a password confirms it; one without (a Google sign-up) types their
- * account email instead, from a sign-in made within the last day.
- */
 export const deleteAccount = authedAction(
   deleteAccountSchema,
   async ({ user, input }): Promise<DeleteAccountResult> => {
