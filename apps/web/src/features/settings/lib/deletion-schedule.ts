@@ -7,10 +7,10 @@ export const HARD_DELETE_AFTER_DAYS = 30
 export const getScheduledHardDeleteDate = ({
   deletedAt,
 }: {
-  deletedAt: Date
+  readonly deletedAt: Date
 }): Date => {
   const scheduledFor = new Date(deletedAt)
-  scheduledFor.setDate(scheduledFor.getDate() + HARD_DELETE_AFTER_DAYS)
+  scheduledFor.setUTCDate(scheduledFor.getUTCDate() + HARD_DELETE_AFTER_DAYS)
   return scheduledFor
 }
 
@@ -21,6 +21,6 @@ export const getScheduledHardDeleteDate = ({
  */
 export const getHardDeleteCutoff = ({ now }: { readonly now: Date }): Date => {
   const cutoff = new Date(now)
-  cutoff.setDate(cutoff.getDate() - HARD_DELETE_AFTER_DAYS)
+  cutoff.setUTCDate(cutoff.getUTCDate() - HARD_DELETE_AFTER_DAYS)
   return cutoff
 }
