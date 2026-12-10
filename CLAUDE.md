@@ -21,7 +21,7 @@ Liscet is a standalone product (ADR 0003): tooling, conventions and architecture
 
 ## Commands and gates
 
-`pnpm lint` / `pnpm format` (one root Biome pass, deliberately not a turbo task), `pnpm typecheck`, `pnpm test`, `pnpm e2e` (wraps dotenvx; the package is `@repo/e2e`), `pnpm coverage`.
+`pnpm lint` / `pnpm format` (one root Biome pass plus the `pnpm comments` ratchet, deliberately not a turbo task), `pnpm typecheck`, `pnpm test`, `pnpm e2e` (wraps dotenvx; the package is `@repo/e2e`), `pnpm coverage`.
 
 - **Pre-commit hook** runs `biome check --write` on staged files, then `turbo run typecheck --affected`. Never bypass it with `--no-verify`; fix the error.
 - **Migrations:** after editing `packages/db/src/schema`, run `pnpm --filter @repo/db db:generate` and commit the migration with the change. `src/schema/migrations.test.ts` fails CI on uncovered schema drift.
