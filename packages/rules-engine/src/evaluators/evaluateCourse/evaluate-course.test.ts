@@ -1,11 +1,12 @@
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
 import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
 import { describe, expect, it } from "vitest"
+import type { EvaluatedLicense } from "./index"
 import { evaluateCourse } from "./index"
 
 const EVALUATED_AT = new Date("2026-01-01T00:00:00.000Z")
 
-const license = {
+const license: EvaluatedLicense = {
   id: "license-1",
   expiresAt: new Date("2027-01-01T00:00:00.000Z"),
 }

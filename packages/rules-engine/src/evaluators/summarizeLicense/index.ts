@@ -13,7 +13,7 @@ import { currentRecurrenceWindowStart } from "@repo/rules-engine/utils/currentRe
 import { evaluateConstraint } from "@repo/rules-engine/utils/evaluateConstraint"
 import { isRequirementEffective } from "@repo/rules-engine/utils/isRequirementEffective"
 
-type SummarizedLicense = {
+export type SummarizedLicense = {
   readonly id: string
   readonly issuedAt: Date
   readonly expiresAt: Date

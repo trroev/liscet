@@ -1,13 +1,14 @@
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
 import { describe, expect, it } from "vitest"
+import type { SummarizedLicense } from "./index"
 import { summarizeLicense } from "./index"
 
 const ISSUED_AT = new Date("2025-01-01T00:00:00.000Z")
 const TODAY = new Date("2025-06-01T00:00:00.000Z")
 const EVALUATED_AT = new Date("2025-06-01T00:00:00.000Z")
 
-const license = {
+const license: SummarizedLicense = {
   expiresAt: new Date("2027-01-01T00:00:00.000Z"),
   id: "license-1",
   issuedAt: ISSUED_AT,
@@ -210,7 +211,7 @@ describe("summarizeLicense", () => {
   })
 
   it("includes an effective special requirement and keeps the license incomplete until it is met", () => {
-    const reactivatedLicense = {
+    const reactivatedLicense: SummarizedLicense = {
       ...license,
       reactivationDate: new Date("2026-06-01T00:00:00.000Z"),
     }
@@ -239,7 +240,7 @@ describe("summarizeLicense", () => {
   })
 
   it("counts a met effective special requirement toward completion", () => {
-    const reactivatedLicense = {
+    const reactivatedLicense: SummarizedLicense = {
       ...license,
       reactivationDate: new Date("2026-06-01T00:00:00.000Z"),
     }

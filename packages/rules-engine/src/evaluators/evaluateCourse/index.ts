@@ -11,7 +11,7 @@ import {
 } from "@repo/rules-engine/types/RuleSet"
 import { addMonths } from "@repo/rules-engine/utils/addMonths"
 
-type EvaluatedLicense = {
+export type EvaluatedLicense = {
   readonly id: string
   readonly expiresAt: Date
 }
