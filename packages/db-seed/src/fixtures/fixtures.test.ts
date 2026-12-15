@@ -1,3 +1,4 @@
+import { licenseState } from "@repo/db/schema"
 import type { SeedPractitioner } from "@repo/db-seed/types"
 import { describe, expect, it } from "vitest"
 import { SEED_PRACTITIONERS } from "./index"
@@ -10,7 +11,7 @@ const practitioners: ReadonlyArray<SeedPractitioner> = SEED_PRACTITIONERS
 describe("SEED_PRACTITIONERS", () => {
   it("covers every v1 home state exactly once", () => {
     const states = practitioners.map((p) => p.license.state)
-    expect(states).toEqual(["CA", "MA", "MI", "CT"])
+    expect(states).toEqual(licenseState.enumValues)
     expect(new Set(states).size).toBe(states.length)
   })
 

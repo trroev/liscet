@@ -1,4 +1,11 @@
-export type RuleSetState = "CA" | "MA" | "MI" | "CT"
+export const RULE_SET_STATES = [
+  "CA",
+  "MA",
+  "MI",
+  "CT",
+] as const satisfies ReadonlyArray<string>
+
+export type RuleSetState = (typeof RULE_SET_STATES)[number]
 
 export type RuleSetLicenseType = "LCSW" | "LICSW" | "LMSW-C"
 

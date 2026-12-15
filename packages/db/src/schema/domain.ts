@@ -3,7 +3,10 @@ import type {
   CourseFormat,
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
-import { COURSE_FORMATS } from "@repo/rules-engine/types/RuleSet"
+import {
+  COURSE_FORMATS,
+  RULE_SET_STATES,
+} from "@repo/rules-engine/types/RuleSet"
 import { relations, sql } from "drizzle-orm"
 import {
   boolean,
@@ -37,12 +40,7 @@ const auditTimestamps = {
 
 export const courseFormat = pgEnum("enum_courses_format", COURSE_FORMATS)
 
-export const licenseState = pgEnum("enum_licenses_state", [
-  "CA",
-  "MA",
-  "MI",
-  "CT",
-])
+export const licenseState = pgEnum("enum_licenses_state", RULE_SET_STATES)
 
 export const licenseStatus = pgEnum("enum_licenses_status", [
   "active",
