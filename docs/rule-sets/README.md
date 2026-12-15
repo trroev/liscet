@@ -25,7 +25,7 @@ fields, so the markdown and the type never drift:
 | Doc section | `RuleSet` field | Notes |
 | --- | --- | --- |
 | Header line (state / license) | `state`, `licenseType` | |
-| `Version` in header line | `version` | Increments when rules change; old versions stay valid via `RuleSetVersions`. |
+| `Version` in header line | `version` | Increments when rules change. A Course Credit keeps the version it was evaluated under until it is deliberately re-evaluated. |
 | Renewal cycle | `renewalCycleMonths` | Length of one renewal period in months. |
 | Total hours | `totalHours` | Hours required across the full cycle. |
 | Category minimums | `categoryMinimums[]` | One row per `{ category, minHours }`, recurring every cycle. |
@@ -37,8 +37,8 @@ fields, so the markdown and the type never drift:
 | Partner confirmation | *(none)* | Sign-off checklist for the state's partner. |
 
 Any requirement that does **not** fit a `RuleSet` field must not be jammed into
-one. Surface it as an issue to extend the type deliberately — see the type's
-header comment.
+one. Surface it as an issue to extend the type deliberately — see "Constrain the
+shape" in the [`rules-engine` README](../../packages/rules-engine/README.md#design).
 
 ## v1 states
 
