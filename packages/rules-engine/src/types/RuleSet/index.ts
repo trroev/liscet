@@ -18,7 +18,7 @@ export const SUBJECT_CATEGORIES = [
   "anti-discrimination",
   "domestic-sexual-violence",
   "veterans-mental-health",
-] as const
+] as const satisfies ReadonlyArray<string>
 
 export type SubjectCategory = (typeof SUBJECT_CATEGORIES)[number]
 
@@ -44,7 +44,13 @@ export type FormatConstraint =
       readonly fraction: number
     }
 
-export const APPROVING_BODIES = ["APA", "NBCC", "NHA", "ANCC", "ACCME"] as const
+export const APPROVING_BODIES = [
+  "APA",
+  "NBCC",
+  "NHA",
+  "ANCC",
+  "ACCME",
+] as const satisfies ReadonlyArray<string>
 
 export type ApprovingBody = (typeof APPROVING_BODIES)[number]
 
