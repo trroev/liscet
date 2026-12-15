@@ -25,7 +25,7 @@ Coverage gates logic; the compiler and E2E verify wiring and markup. Only `packa
 ## Placement and naming
 
 - Components (`packages/ui`, `packages/chrome`, `apps/web/src/components`, `apps/web/src/features/*/components`): one PascalCase directory per component holding kebab-case files and an `index.ts` barrel, e.g. `Button/{button.tsx, button.variants.ts, index.ts}`. A `<name>.variants.ts` exists only when the component has `tailwind-variants` variants.
-- Types: PascalCase directories (`src/types/RuleSet/`). Utils: camelCase directories with an `index.ts` (`src/formatDate/index.ts`).
+- Types: a shape that other modules' non-test code imports gets a PascalCase directory (`src/types/RuleSet/`). A type used only by its own function and tests is exported from that function's module (`EvaluatedLicense` in `evaluateCourse/index.ts`). Utils: camelCase directories with an `index.ts` (`src/formatDate/index.ts`).
 - Imports across directories use the package's path alias (`@repo/ui/utils/cn`); siblings in one directory use `./`. Inside `apps/web/src/features/<name>`, imports stay relative; other code reaches a feature only through its barrel.
 - Domain concepts use the names in `GLOSSARY.md`.
 
