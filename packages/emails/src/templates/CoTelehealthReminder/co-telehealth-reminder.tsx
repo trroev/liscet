@@ -1,6 +1,6 @@
 import { Heading, Text } from "@react-email/components"
+import type { RuleSetState } from "@repo/rules-engine/types/RuleSet"
 import type { CoTelehealthNotificationType } from "@repo/utils/coTelehealthThreshold"
-import type { LicenseState } from "@repo/utils/stateToTimezone"
 import type { CSSProperties, ReactElement } from "react"
 import { BaseLayout } from "../../layouts/BaseLayout"
 import {
@@ -16,7 +16,7 @@ type CoTelehealthReminderProps = {
   readonly notificationType: CoTelehealthNotificationType
   readonly practitionerName: string
   readonly registrationNumber?: string
-  readonly state: LicenseState
+  readonly state: RuleSetState
 }
 
 const headingStyle = {

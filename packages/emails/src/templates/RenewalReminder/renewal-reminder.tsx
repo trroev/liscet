@@ -1,6 +1,6 @@
 import { Heading, Text } from "@react-email/components"
+import type { RuleSetState } from "@repo/rules-engine/types/RuleSet"
 import type { RenewalNotificationType } from "@repo/utils/renewalThreshold"
-import type { LicenseState } from "@repo/utils/stateToTimezone"
 import type { CSSProperties, ReactElement } from "react"
 import { BaseLayout } from "../../layouts/BaseLayout"
 import { pluralizeDays, RENEWAL_TONE, renewalSubject } from "./content"
@@ -12,7 +12,7 @@ type RenewalReminderProps = {
   readonly licenseType: string
   readonly notificationType: RenewalNotificationType
   readonly practitionerName: string
-  readonly state: LicenseState
+  readonly state: RuleSetState
 }
 
 const headingStyle = {

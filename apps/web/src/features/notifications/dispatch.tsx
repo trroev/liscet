@@ -30,8 +30,8 @@ import {
   activeRenewalThreshold,
   renewalNotificationType,
 } from "@repo/utils/renewalThreshold"
-import { stateToTimezone } from "@repo/utils/stateToTimezone"
 import { captureException } from "@sentry/nextjs"
+import { stateToTimezone } from "./lib/state-to-timezone"
 
 const SHORTFALL_WINDOW_DAYS = 60 as const
 

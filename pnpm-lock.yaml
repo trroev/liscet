@@ -575,6 +575,9 @@ importers:
       '@repo/env':
         specifier: workspace:*
         version: link:../env
+      '@repo/rules-engine':
+        specifier: workspace:*
+        version: link:../rules-engine
       '@repo/utils':
         specifier: workspace:*
         version: link:../utils
