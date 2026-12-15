@@ -14,7 +14,6 @@ import { addMonths } from "@repo/rules-engine/utils/addMonths"
 type EvaluatedLicense = {
   readonly id: string
   readonly expiresAt: Date
-  readonly renewalCycleMonths?: number | null
 }
 
 type EvaluateCourseArgs = {
@@ -86,7 +85,7 @@ export function evaluateCourse({
 
   const renewalCycleStart = addMonths({
     date: license.expiresAt,
-    months: -(license.renewalCycleMonths ?? ruleSet.renewalCycleMonths),
+    months: -ruleSet.renewalCycleMonths,
   })
 
   const isCarriedOver = course.completedAt < renewalCycleStart

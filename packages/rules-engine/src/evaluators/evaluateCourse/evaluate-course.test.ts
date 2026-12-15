@@ -8,7 +8,6 @@ const EVALUATED_AT = new Date("2026-01-01T00:00:00.000Z")
 const license = {
   id: "license-1",
   expiresAt: new Date("2027-01-01T00:00:00.000Z"),
-  renewalCycleMonths: 24,
 }
 
 const ruleSet: RuleSet = {
@@ -171,7 +170,11 @@ describe("evaluateCourse", () => {
   })
 
   it("derives the cycle start in UTC at a month boundary (no local-time drift)", () => {
-    const cappedRuleSet: RuleSet = { ...ruleSet, carryOverMaxHours: 4 }
+    const monthlyRuleSet: RuleSet = {
+      ...ruleSet,
+      renewalCycleMonths: 1,
+      carryOverMaxHours: 4,
+    }
     const result = evaluateCourse({
       course: buildCourse({
         completedAt: new Date("2026-03-01T00:00:00.000Z"),
@@ -180,26 +183,22 @@ describe("evaluateCourse", () => {
       license: {
         id: "license-1",
         expiresAt: new Date("2026-03-31T12:00:00.000Z"),
-        renewalCycleMonths: 1,
       },
-      ruleSet: cappedRuleSet,
+      ruleSet: monthlyRuleSet,
       evaluatedAt: EVALUATED_AT,
     })
 
     expect(result?.creditedHours).toBe(10)
   })
 
-  it("falls back to the rule set's cycle length when the license field is unset", () => {
+  it("carries over a course completed the day before the cycle starts", () => {
     const cappedRuleSet: RuleSet = { ...ruleSet, carryOverMaxHours: 4 }
     const result = evaluateCourse({
       course: buildCourse({
         completedAt: new Date("2024-12-31T00:00:00.000Z"),
         hours: 10,
       }),
-      license: {
-        id: "license-1",
-        expiresAt: new Date("2027-01-01T00:00:00.000Z"),
-      },
+      license,
       ruleSet: cappedRuleSet,
       evaluatedAt: EVALUATED_AT,
     })
