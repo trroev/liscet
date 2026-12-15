@@ -1,11 +1,15 @@
-export const COURSE_FORMATS = [
-  { label: "Live", value: "live" },
-  { label: "Home Study", value: "home-study" },
-  { label: "In Person", value: "in-person" },
-] as const satisfies ReadonlyArray<{ label: string; value: string }>
+import type { CourseFormat } from "@repo/rules-engine/types/RuleSet"
+import { COURSE_FORMATS } from "@repo/rules-engine/types/RuleSet"
 
-export type CourseFormatValue = (typeof COURSE_FORMATS)[number]["value"]
+export const COURSE_FORMAT_LABELS = {
+  live: "Live",
+  "home-study": "Home Study",
+  "in-person": "In Person",
+} as const satisfies Readonly<Record<CourseFormat, string>>
 
-export const COURSE_FORMAT_VALUES = COURSE_FORMATS.map(
-  (format) => format.value
-) as ReadonlyArray<CourseFormatValue>
+export const COURSE_FORMAT_OPTIONS: ReadonlyArray<
+  Readonly<{ label: string; value: CourseFormat }>
+> = COURSE_FORMATS.map((value) => ({
+  label: COURSE_FORMAT_LABELS[value],
+  value,
+}))

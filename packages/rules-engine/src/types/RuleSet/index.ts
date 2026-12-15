@@ -2,7 +2,13 @@ export type RuleSetState = "CA" | "MA" | "MI" | "CT"
 
 export type RuleSetLicenseType = "LCSW" | "LICSW" | "LMSW-C"
 
-export type CourseFormat = "live" | "home-study" | "in-person"
+export const COURSE_FORMATS = [
+  "live",
+  "home-study",
+  "in-person",
+] as const satisfies ReadonlyArray<string>
+
+export type CourseFormat = (typeof COURSE_FORMATS)[number]
 
 export const SUBJECT_CATEGORIES = [
   "general",

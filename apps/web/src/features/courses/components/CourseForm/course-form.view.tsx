@@ -1,6 +1,7 @@
 "use client"
 
 import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
+import type { CourseFormat } from "@repo/rules-engine/types/RuleSet"
 import { Autocomplete } from "@repo/ui/components/Autocomplete"
 import { Button } from "@repo/ui/components/Button"
 import { Checkbox } from "@repo/ui/components/Checkbox"
@@ -13,8 +14,7 @@ import { useId, useState } from "react"
 import { COURSES_QUERY_KEY, DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { CERTIFICATE_MIME_TYPES } from "../../lib/certificate-upload"
-import type { CourseFormatValue } from "../../lib/course-format"
-import { COURSE_FORMATS } from "../../lib/course-format"
+import { COURSE_FORMAT_OPTIONS } from "../../lib/course-format"
 import { logCourseSchema } from "../../lib/schema"
 import type {
   CourseFormValues,
@@ -180,9 +180,9 @@ export const CourseFormView = ({
               aria-label="Format"
               id="format"
               onValueChange={(value) =>
-                field.handleChange(value as CourseFormatValue)
+                field.handleChange(value as CourseFormat)
               }
-              options={COURSE_FORMATS}
+              options={COURSE_FORMAT_OPTIONS}
               placeholder="Select…"
               value={field.state.value}
             />
