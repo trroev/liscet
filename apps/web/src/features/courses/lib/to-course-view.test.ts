@@ -22,7 +22,7 @@ const baseCredit: CourseCreditWithLicense = {
   completedAt: new Date("2027-03-01T00:00:00.000Z"),
   courseId: "course-1",
   createdAt: new Date("2027-03-02T00:00:00.000Z"),
-  creditedCategories: ["Ethics"],
+  creditedCategories: ["ethics"],
   creditedHours: 3,
   evaluatedAt: new Date("2027-03-02T00:00:00.000Z"),
   format: "live",
@@ -47,7 +47,7 @@ describe("toCourseView", () => {
       completedAt: "2027-03-01T00:00:00.000Z",
       credits: [
         {
-          creditedCategories: ["Ethics"],
+          creditedCategories: ["ethics"],
           creditedHours: 3,
           id: "credit-1",
           licenseLabel: "CA LCSW",

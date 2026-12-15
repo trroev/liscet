@@ -1,19 +1,14 @@
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
-import type {
-  ApprovingBody,
-  CourseFormat,
-  SubjectCategory,
-} from "@repo/rules-engine/types/RuleSet"
 import type { CourseCredit } from "../types/CourseCredit"
 
 export const toCreditResult = (row: CourseCredit): CourseCreditResult => ({
-  approvingBody: row.approvingBody as ApprovingBody | null,
+  approvingBody: row.approvingBody,
   completedAt: row.completedAt,
   courseId: row.courseId,
-  creditedCategories: row.creditedCategories as ReadonlyArray<SubjectCategory>,
+  creditedCategories: row.creditedCategories,
   creditedHours: row.creditedHours,
   evaluatedAt: row.evaluatedAt,
-  format: row.format as CourseFormat,
+  format: row.format,
   licenseId: row.licenseId,
   ruleSetVersion: row.ruleSetVersion,
 })
