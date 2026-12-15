@@ -1,3 +1,4 @@
+import type { Course } from "@repo/db/types/Course"
 import type { License } from "@repo/db/types/License"
 
 export type SeedLicense = {
@@ -20,7 +21,7 @@ export type SeedCourse = {
   readonly completedAt: string
   readonly hours: number
   readonly subjectCategories: ReadonlyArray<string>
-  readonly format: "live" | "home-study" | "in-person"
+  readonly format: Course["format"]
 }
 
 export type SeedPractitioner = {

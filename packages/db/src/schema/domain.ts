@@ -3,6 +3,7 @@ import type {
   CourseFormat,
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
+import { COURSE_FORMATS } from "@repo/rules-engine/types/RuleSet"
 import { relations, sql } from "drizzle-orm"
 import {
   boolean,
@@ -34,11 +35,7 @@ const auditTimestamps = {
   createdAt: timestamptz("created_at").defaultNow().notNull(),
 }
 
-export const courseFormat = pgEnum("enum_courses_format", [
-  "live",
-  "home-study",
-  "in-person",
-])
+export const courseFormat = pgEnum("enum_courses_format", COURSE_FORMATS)
 
 export const licenseState = pgEnum("enum_licenses_state", [
   "CA",

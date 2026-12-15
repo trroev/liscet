@@ -1,13 +1,15 @@
 import type { Course } from "@repo/db/types/Course"
-import type { SubjectCategory } from "@repo/rules-engine/types/RuleSet"
+import type {
+  CourseFormat,
+  SubjectCategory,
+} from "@repo/rules-engine/types/RuleSet"
 import type { ActionResult } from "~/lib/action-result"
 import type { CertificateKind } from "./certificate-upload"
-import type { CourseFormatValue } from "./course-format"
 import type { LogCourseValues } from "./schema"
 
 export type CourseFormValues = {
   completedAt: string
-  format: CourseFormatValue | ""
+  format: CourseFormat | ""
   hours: string
   provider: string
   subjectCategories: Array<SubjectCategory>
