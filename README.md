@@ -142,7 +142,7 @@ Per-package READMEs:
 
 Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biome.json`:
 
-- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,auth,db}`
+- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,auth,db,rules-engine,emails,db-seed}`
 - `packages/ui` may not import from `packages/chrome` or any app
 - `packages/chrome` may not import from any app
 - `apps/web/src/features/**` may not import via the `~/features/*` alias at all (cross-feature imports are banned, and intra-feature imports must use relative paths) and may not import from `~/app/**`
