@@ -20,7 +20,9 @@ A documented set is encoded into a typed config object (issues #20 / #21) only
 ## Field mapping
 
 Each state doc uses fixed section headings that correspond directly to `RuleSet`
-fields, so the markdown and the type never drift:
+fields. `pnpm lint` fails when a doc's version differs from its encoded Rule Set,
+or when an encoded Rule Set has no doc. It compares nothing else, so update the
+other sections by hand when a Rule Set changes.
 
 | Doc section | `RuleSet` field | Notes |
 | --- | --- | --- |
@@ -28,8 +30,10 @@ fields, so the markdown and the type never drift:
 | `Version` in header line | `version` | Increments when rules change. A Course Credit keeps the version it was evaluated under until it is deliberately re-evaluated. |
 | Renewal cycle | `renewalCycleMonths` | Length of one renewal period in months. |
 | Total hours | `totalHours` | Hours required across the full cycle. |
+| Accepted formats | `acceptedFormats[]` | Delivery formats that can earn credit. A course in any other format earns none. |
 | Category minimums | `categoryMinimums[]` | One row per `{ category, minHours }`, recurring every cycle. |
 | Format constraints | `formatConstraints[]` | `min-hours` / `max-hours` / `max-fraction` over a set of formats. |
+| Approving-body caps | `approvingBodyCaps[]` | `max-hours` / `max-fraction` over a set of approving bodies. |
 | Special requirements | `specialRequirements[]` | Non-cycle cadence: `one-time` or `{ everyMonths }`. |
 | Carry-over | `carryOverMaxHours` | `null` = no carry-over allowed. |
 | Record retention | *(none)* | Informational only — how long to keep certificates. Not evaluated. |

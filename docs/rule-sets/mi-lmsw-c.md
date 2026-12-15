@@ -1,6 +1,6 @@
 # Michigan — LMSW-C CE Rule Set
 
-**Status:** 🟡 Pending partner confirmation · **Version:** 1 · **Researched:** 2026-06-08
+**Status:** 🟡 Pending partner confirmation · **Version:** 2 · **Researched:** 2026-06-08
 
 Governing board: Michigan Dept. of Licensing and Regulatory Affairs (LARA),
 Board of Social Work.
@@ -12,6 +12,13 @@ Board of Social Work.
 ## Total hours
 
 `totalHours: 45` — completed each renewal period.
+
+## Accepted formats
+
+`live`, `home-study` and `in-person`. A course in any other format earns no
+credit.
+
+`acceptedFormats: ["live", "home-study", "in-person"]`
 
 ## Category minimums
 
@@ -31,6 +38,12 @@ Board of Social Work.
 | Kind | Formats | Value | Notes |
 | --- | --- | --- | --- |
 | `min-hours` | `live`, `in-person` | 22.5 | At least half of the 45 hours must be live/synchronous (in person or live online). |
+
+## Approving-body caps
+
+None.
+
+`approvingBodyCaps: []`
 
 ## Special requirements
 
@@ -57,6 +70,7 @@ single retention window — confirm current rule with partner.
 ## Partner confirmation
 
 - [ ] Total hours and triennial cycle confirmed
+- [ ] Accepted formats (live, home-study, in-person) confirmed
 - [ ] Ethics / pain & symptom management minimums confirmed
 - [ ] Human-trafficking requirement: per-cycle vs. one-time confirmed
 - [ ] ≥50% live/synchronous format floor confirmed

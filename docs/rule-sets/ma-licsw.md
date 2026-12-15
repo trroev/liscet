@@ -1,6 +1,6 @@
 # Massachusetts — LICSW CE Rule Set
 
-**Status:** 🟡 Pending partner confirmation · **Version:** 1 · **Researched:** 2026-06-08
+**Status:** 🟡 Pending partner confirmation · **Version:** 2 · **Researched:** 2026-06-08
 
 Governing board: Massachusetts Board of Registration of Social Workers.
 
@@ -11,6 +11,13 @@ Governing board: Massachusetts Board of Registration of Social Workers.
 ## Total hours
 
 `totalHours: 30` — completed each renewal period.
+
+## Accepted formats
+
+`live`, `home-study` and `in-person`. A course in any other format earns no
+credit.
+
+`acceptedFormats: ["live", "home-study", "in-person"]`
 
 ## Category minimums
 
@@ -72,6 +79,7 @@ Retain CE certificates for at least **2 renewal cycles (4 years)**.
 ## Partner confirmation
 
 - [ ] Total hours and renewal cycle confirmed
+- [ ] Accepted formats (live, home-study, in-person) confirmed
 - [ ] Clinical / ethics minimums confirmed
 - [ ] Anti-racism / anti-discrimination / domestic-sexual-violence minimums confirmed
 - [ ] 25% approved-provider cap confirmed (and how it should be modeled)
