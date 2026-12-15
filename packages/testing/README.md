@@ -13,7 +13,7 @@ config lives in the root `vitest.shared.ts`, not here.
 | Subpath | Owns |
 |---|---|
 | `@repo/testing/render` | `renderWithProviders(ui, options)`, `userEvent`, Next.js navigation factories |
-| `@repo/testing/factories` | Typed fixture factories (`postFixture`, `userFixture`, …) |
+| `@repo/testing/factories` | Typed fixture factories, such as `buildUser` |
 | `@repo/testing/msw` | Shared MSW request handlers |
 | `@repo/testing/msw/setup` | MSW server setup for Vitest |
 
@@ -29,6 +29,7 @@ const { getByRole } = renderWithProviders(<SignInForm />, {
 
 ## Constraints
 
-- `@repo/auth` is a runtime dep, so this package pulls in MongoDB transitively.
-  That is fine in test environments; do not import it from production code.
+- Inside this package, import only types from the `@repo/auth` root. A value
+  import opens the shared `@repo/db/client` Postgres pool in every test that
+  uses these helpers. `@repo/auth/session` is safe.
 - `vitest` is a peer dep — install it in the consuming package.

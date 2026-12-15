@@ -30,9 +30,9 @@ const session = await auth.api.getSession({ headers })
 
 ```ts
 // Client: typed wrapper that returns { status, ... } instead of throwing
-import { signInEmail } from "@repo/auth/client"
+import { authClient } from "@repo/auth/client"
 
-const result = await signInEmail({ email, password })
+const result = await authClient.signIn.email({ email, password })
 if (result.status === "error") setFormError(result.friendlyMessage)
 ```
 

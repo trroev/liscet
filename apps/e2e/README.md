@@ -29,7 +29,7 @@ runs migrations into it before launching the web server.
 
 - `src/e2e/` — Test specs.
 - `src/page-objects/` — Page-object wrappers around the app's screens.
-- `src/fixtures/` — Per-run Postgres provisioning, env resolution, seed factories.
+- `src/fixtures/` — Per-run Postgres provisioning and env resolution.
 - `global-setup.ts` / `global-teardown.ts` — One-time provisioning hooks
   referenced by `playwright.config.ts`.
 

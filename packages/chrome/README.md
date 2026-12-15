@@ -1,8 +1,7 @@
 # `@repo/chrome`
 
-App-shell components used by `apps/web` and `apps/storybook`: the top-level
-`AppShell`, the responsive `MobileNav` and `MobileAuth` drawers, the `UserMenu`
-dropdown, and small Cloudinary-URL utilities. Built on top of
+App-shell components used by `apps/web` and `apps/storybook`: the page shells
+and the navigation, account menu and panels inside them. Built on top of
 [`@repo/ui`](../ui/README.md) primitives.
 
 **Layer position:** upper. May import from `@repo/ui` and `@repo/utils`. May
@@ -10,22 +9,20 @@ dropdown, and small Cloudinary-URL utilities. Built on top of
 
 ## Exports
 
-| Subpath | Owns |
-|---|---|
-| `@repo/chrome/components/AppShell` | `<AppShell>` |
-| `@repo/chrome/components/MobileNav` | `<MobileNav>` |
-| `@repo/chrome/components/MobileAuth` | `<MobileAuth>` |
-| `@repo/chrome/components/UserMenu` | `<UserMenu>` |
-| `@repo/chrome/utils/transformCloudinary` | `transformCloudinary(url, opts)` |
-| `@repo/chrome/types/HeaderAuth` | `HeaderAuth`, `SignedInAuth` — the auth state the shell renders; the app builds it |
+Each component directory under `src/components/` is imported as
+`@repo/chrome/components/<Name>`, and each type under `src/types/` as
+`@repo/chrome/types/<Name>`. `HeaderAuth` is the auth state the shell renders;
+the app builds it.
 
 ## Usage
 
 ```tsx
 import { AppShell } from "@repo/chrome/components/AppShell"
+import type { ReactNode } from "react"
+import { resolveHeaderAuth } from "~/lib/header-auth"
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return <AppShell>{children}</AppShell>
+export default async function Layout({ children }: { children: ReactNode }) {
+  return <AppShell auth={await resolveHeaderAuth()}>{children}</AppShell>
 }
 ```
 
