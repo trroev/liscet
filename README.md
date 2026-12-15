@@ -117,6 +117,8 @@ liscet/
 │   ├── auth/                 # better-auth configuration
 │   ├── chrome/               # App shell (header, nav, user menu)
 │   ├── db/                   # Drizzle schema, migrations, shared client
+│   ├── db-seed/              # Fixture Practitioners and the seeder behind `pnpm seed`
+│   ├── emails/               # React Email templates and the typed Resend sender
 │   ├── env/                  # Per-subsystem env validation
 │   ├── logger/               # Structured logger (pino via LogLayer)
 │   ├── rules-engine/         # Pure CE-credit evaluation + state rule sets
@@ -127,16 +129,13 @@ liscet/
 │   └── github/               # Composite GitHub Actions
 └── docs/
     ├── adr/                  # Architecture decision records
+    ├── agents/               # Issue tracker, triage and domain-doc conventions for agents
     ├── rule-sets/            # Human-readable state CE requirements
     ├── design.md             # Design direction
     └── observability.md
 ```
 
-Per-package READMEs:
-
-- Apps — [`web`](./apps/web/README.md), [`storybook`](./apps/storybook/README.md), [`e2e`](./apps/e2e/README.md)
-- Packages — [`auth`](./packages/auth/README.md), [`chrome`](./packages/chrome/README.md), [`db`](./packages/db/README.md), [`env`](./packages/env/README.md), [`logger`](./packages/logger/README.md), [`rules-engine`](./packages/rules-engine/README.md), [`testing`](./packages/testing/README.md), [`ui`](./packages/ui/README.md), [`utils`](./packages/utils/README.md)
-- CI — [`tooling/github`](./tooling/github/README.md)
+Where an app, package or tooling directory has a README, it sits at the root of that directory.
 
 ### Import boundaries
 

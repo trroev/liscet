@@ -76,7 +76,6 @@
         "packages/ui/src/components/*/index.ts",
         "packages/ui/src/utils/*/index.ts",
         "packages/chrome/src/components/*/index.ts",
-        "packages/chrome/src/utils/*/index.ts",
         "packages/testing/src/render/index.tsx",
         "packages/testing/src/msw/index.ts",
         "packages/logger/src/index.ts",

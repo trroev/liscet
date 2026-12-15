@@ -17,7 +17,7 @@ Consumed by `@repo/auth` and `apps/web`.
 | `@repo/db/notifications` | The notification cron's reads (every Active License with its Practitioner, paged, and `notificationLogged` for idempotency) and its write, `recordNotification` |
 | `@repo/db/evaluation` | The credit-evaluation service (`recreditCourse`, `recreditLicense`), its pure mappers, `licenseIdsForRuleSet` for the reevaluate script, and `summarizeLicenseFromRows`, which runs the rules engine over a License's persisted Course Credits |
 | `@repo/db/testing` | The PGlite harness and fixture builders, for other packages' integration tests |
-| `@repo/db/types/*` | One directory per type: `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see: `Practitioner`, `License`, `Course`, `CourseCredit`, `CourseCreditWithLicense`, `CourseSuggestions`, `CertificateResult` |
+| `@repo/db/types/*` | `Database` (any Drizzle handle over the schema, including PGlite and transactions) and the row types callers see, imported by directory under `src/types/`. A directory can export more than one type: `CourseCreditWithLicense`, a `CourseCredit` with its License, comes from `@repo/db/types/CourseCredit` |
 | `@repo/db/schema` | Every table: BetterAuth's and the domain's, plus `schema` / `Schema` |
 | `@repo/db/schema/auth` | The BetterAuth tables only (`user`, `session`, `account`, `verification`) |
 

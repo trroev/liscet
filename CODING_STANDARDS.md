@@ -29,7 +29,7 @@ Coverage gates logic; the compiler and E2E verify wiring and markup. Only `packa
 - Types: a shape that other modules' non-test code imports gets a PascalCase directory (`src/types/RuleSet/`). A type used only by its own function and tests is exported from that function's module (`EvaluatedLicense` in `evaluateCourse/index.ts`). Utils: camelCase directories with an `index.ts` (`src/formatDate/index.ts`).
 - Imports across directories use the package's path alias (`@repo/ui/utils/cn`); siblings in one directory use `./`. Inside `apps/web/src/features/<name>`, imports stay relative; other code imports a feature's modules by path (`~/features/auth/components/SignInForm`).
 - Domain concepts use the names in `GLOSSARY.md`.
-- A README records what the directory and `package.json` can't show. Flag hand-kept lists of exports or components: they go stale.
+- A README records what the directory and `package.json` can't show. Flag hand-kept lists of exports, components or packages: they go stale. A table or tree is fine when its entries explain something the directory and `package.json` can't show.
 
 ## Runtime conventions
 
