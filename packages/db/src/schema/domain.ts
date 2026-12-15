@@ -1,3 +1,8 @@
+import type {
+  ApprovingBody,
+  CourseFormat,
+  SubjectCategory,
+} from "@repo/rules-engine/types/RuleSet"
 import { relations, sql } from "drizzle-orm"
 import {
   boolean,
@@ -147,12 +152,13 @@ export const courseCredits = pgTable(
     licenseId: uuid("license_id").notNull(),
     creditedHours: numeric("credited_hours", { mode: "number" }).notNull(),
     completedAt: calendarDate("completed_at").notNull(),
-    format: varchar("format").notNull(),
+    format: varchar("format").$type<CourseFormat>().notNull(),
     creditedCategories: text("credited_categories")
       .array()
+      .$type<Array<SubjectCategory>>()
       .default(sql`'{}'::text[]`)
       .notNull(),
-    approvingBody: varchar("approving_body"),
+    approvingBody: varchar("approving_body").$type<ApprovingBody>(),
     evaluatedAt: timestamptz("evaluated_at").notNull(),
     ruleSetKey: varchar("rule_set_key").notNull(),
     ruleSetVersion: numeric("rule_set_version", { mode: "number" }).notNull(),

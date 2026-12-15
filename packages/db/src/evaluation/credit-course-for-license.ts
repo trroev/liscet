@@ -1,22 +1,13 @@
 import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { RULE_SETS } from "@repo/rules-engine/rule-sets"
+import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type { Course } from "../types/Course"
 import type { License } from "../types/License"
 import { ruleSetKeyFor } from "./rule-set-key"
 import { toEvaluatedCourse } from "./to-evaluated-course"
 
-export type CreditToPersist = Readonly<{
-  courseId: string
-  licenseId: string
-  creditedHours: number
-  creditedCategories: ReadonlyArray<string>
-  evaluatedAt: Date
-  completedAt: Date
-  format: string
-  approvingBody: string | null
-  ruleSetKey: string
-  ruleSetVersion: number
-}>
+export type CreditToPersist = CourseCreditResult &
+  Readonly<{ ruleSetKey: string }>
 
 type CreditCourseForLicenseArgs = Readonly<{
   license: License
