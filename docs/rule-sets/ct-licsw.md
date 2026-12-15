@@ -1,6 +1,6 @@
 # Connecticut — LICSW CE Rule Set
 
-**Status:** 🟡 Pending partner confirmation · **Version:** 1 · **Researched:** 2026-06-08
+**Status:** 🟡 Pending partner confirmation · **Version:** 2 · **Researched:** 2026-06-08
 
 Governing board: Connecticut Department of Public Health (DPH), Practitioner
 Licensing.
@@ -13,6 +13,13 @@ Licensing.
 
 `totalHours: 15` — completed each registration period.
 
+## Accepted formats
+
+`live`, `home-study` and `in-person`. A course in any other format earns no
+credit.
+
+`acceptedFormats: ["live", "home-study", "in-person"]`
+
 ## Category minimums
 
 | Category (`SubjectCategory`) | Min hours | Notes |
@@ -24,6 +31,12 @@ Licensing.
 | Kind | Formats | Value | Notes |
 | --- | --- | --- | --- |
 | `max-hours` | `home-study` | 10 | At most 10 of the 15 hours may be online/home-study, so at least 5 must be in-person or synchronous online. |
+
+## Approving-body caps
+
+None.
+
+`approvingBodyCaps: []`
 
 ## Special requirements
 
@@ -50,6 +63,7 @@ date the activity satisfies.
 ## Partner confirmation
 
 - [ ] Total hours and annual cycle confirmed
+- [ ] Accepted formats (live, home-study, in-person) confirmed
 - [ ] Cultural-competency minimum confirmed
 - [ ] ≤10h online/home-study cap confirmed
 - [ ] Veterans requirement cadence (first renewal, then every 6 years) confirmed

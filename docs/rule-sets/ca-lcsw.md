@@ -1,6 +1,6 @@
 # California — LCSW CE Rule Set
 
-**Status:** 🟡 Pending partner confirmation · **Version:** 1 · **Researched:** 2026-06-08
+**Status:** 🟡 Pending partner confirmation · **Version:** 2 · **Researched:** 2026-06-08
 
 Governing board: California Board of Behavioral Sciences (BBS).
 
@@ -13,6 +13,13 @@ after the prior expiration date through the current expiration date.
 
 `totalHours: 36` — completed each renewal period.
 
+## Accepted formats
+
+`live`, `home-study` and `in-person`. A course in any other format earns no
+credit.
+
+`acceptedFormats: ["live", "home-study", "in-person"]`
+
 ## Category minimums
 
 | Category (`SubjectCategory`) | Min hours | Notes |
@@ -24,6 +31,12 @@ after the prior expiration date through the current expiration date.
 None. (BBS does not cap online/home-study hours for LCSW renewal.)
 
 `formatConstraints: []`
+
+## Approving-body caps
+
+None.
+
+`approvingBodyCaps: []`
 
 ## Special requirements
 
@@ -52,6 +65,7 @@ period in which they were earned. Do not submit certificates with renewal.
 ## Partner confirmation
 
 - [ ] Total hours and renewal cycle confirmed
+- [ ] Accepted formats (live, home-study, in-person) confirmed
 - [ ] Law & Ethics minimum confirmed
 - [ ] Suicide-risk one-time requirement and trigger date confirmed
 - [ ] Telehealth one-time requirement and trigger date confirmed

@@ -27,7 +27,9 @@ calls this first so installs and Node versions stay identical across jobs.
 
 Two checks in one job:
 
-- `pnpm lint` — Biome (via ultracite) across the repo in one root pass.
+- `pnpm lint` — Biome (via ultracite) across the repo in one root pass, then
+  the comment ratchet (`pnpm comments`) and the check that each state doc's
+  version matches its encoded Rule Set (`pnpm rule-set-docs`).
   It is deliberately *not* a turbo task: no package defines a `lint` script
   and `turbo.json` has no `lint` entry.
 - `pnpm boundaries` — Turborepo's `turbo boundaries`, catching imports of
