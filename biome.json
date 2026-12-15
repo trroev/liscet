@@ -148,9 +148,15 @@
                       "@repo/auth",
                       "@repo/auth/**",
                       "@repo/db",
-                      "@repo/db/**"
+                      "@repo/db/**",
+                      "@repo/rules-engine",
+                      "@repo/rules-engine/**",
+                      "@repo/emails",
+                      "@repo/emails/**",
+                      "@repo/db-seed",
+                      "@repo/db-seed/**"
                     ],
-                    "message": "Foundation packages (utils, env, logger) must not import from higher layers (ui, chrome, auth, db). Move shared code down the stack instead."
+                    "message": "Foundation packages (utils, env, logger) must not import from higher layers (ui, chrome, auth, db, rules-engine, emails, db-seed). Move shared code down the stack instead."
                   }
                 ]
               }
