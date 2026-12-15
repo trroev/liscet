@@ -9,11 +9,8 @@ styled with Tailwind v4 and `tailwind-variants`. Used by `@repo/chrome`,
 
 ## Exports
 
-`@repo/ui/components/<Name>` for each component directory under `src/components/`:
-`Autocomplete`, `Avatar`, `Badge`, `Button`, `Card`, `Checkbox`, `Dialog`,
-`Field`, `Input`, `Label`, `Menu`, `NavigationMenu`, `Pagination`,
-`RadioGroup`, `Select`, `Separator`, `Skeleton`, `Spinner`, `Switch`, `Tabs`,
-`Textarea`, `Toggle`, `ToggleGroup`, `Tooltip`.
+Each component directory under `src/components/` is imported as
+`@repo/ui/components/<Name>`.
 
 Plus shared helpers:
 
