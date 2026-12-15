@@ -1,3 +1,4 @@
+import type { EvaluatedLicense } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
@@ -7,7 +8,7 @@ import { caLcswRuleSet } from "./index"
 
 const EVALUATED_AT = new Date("2026-01-01T00:00:00.000Z")
 
-const license = {
+const license: EvaluatedLicense = {
   id: "license-1",
   expiresAt: new Date("2027-01-01T00:00:00.000Z"),
 }
