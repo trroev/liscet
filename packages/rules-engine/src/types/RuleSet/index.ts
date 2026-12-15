@@ -4,21 +4,6 @@ export type RuleSetLicenseType = "LCSW" | "LICSW" | "LMSW-C"
 
 export type CourseFormat = "live" | "home-study" | "in-person"
 
-export type SubjectCategory =
-  | "general"
-  | "law-and-ethics"
-  | "ethics"
-  | "clinical"
-  | "cultural-competency"
-  | "suicide-risk"
-  | "telehealth"
-  | "human-trafficking"
-  | "pain-symptom-management"
-  | "anti-racism"
-  | "anti-discrimination"
-  | "domestic-sexual-violence"
-  | "veterans-mental-health"
-
 export const SUBJECT_CATEGORIES = [
   "general",
   "law-and-ethics",
@@ -33,7 +18,9 @@ export const SUBJECT_CATEGORIES = [
   "anti-discrimination",
   "domestic-sexual-violence",
   "veterans-mental-health",
-] as const satisfies ReadonlyArray<SubjectCategory>
+] as const
+
+export type SubjectCategory = (typeof SUBJECT_CATEGORIES)[number]
 
 export type CategoryMinimum = {
   readonly category: SubjectCategory
@@ -57,15 +44,9 @@ export type FormatConstraint =
       readonly fraction: number
     }
 
-export type ApprovingBody = "APA" | "NBCC" | "NHA" | "ANCC" | "ACCME"
+export const APPROVING_BODIES = ["APA", "NBCC", "NHA", "ANCC", "ACCME"] as const
 
-export const APPROVING_BODIES = [
-  "APA",
-  "NBCC",
-  "NHA",
-  "ANCC",
-  "ACCME",
-] as const satisfies ReadonlyArray<ApprovingBody>
+export type ApprovingBody = (typeof APPROVING_BODIES)[number]
 
 /**
  * Caps keyed to a course's *approving body* (accrediting organization) rather

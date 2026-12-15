@@ -8,7 +8,7 @@ Decides how much continuing-education credit a **Course** earns toward a **Licen
 
 **Pure.** The package has no Next.js, database or network imports. Every function is synchronous and deterministic: wall-clock values (`evaluatedAt`, `today`) are passed in. That makes it independently testable, and it is the only package gated on coverage (ADR 0003).
 
-**Constrain the shape.** The `RuleSet` type is deliberately not a DSL. When a state needs something the type can't express, extend the type on purpose, with a new field and tests, and never squeeze the requirement into an existing field. Closed unions (`SubjectCategory`, `ApprovingBody`, `CourseFormat`) are part of that: a new value is an edit to the type, never a free-form string.
+**Constrain the shape.** The `RuleSet` type is deliberately not a DSL. When a state needs something the type can't express, extend the type on purpose, with a new field and tests, and never squeeze the requirement into an existing field. Closed unions (`SubjectCategory`, `ApprovingBody`, `CourseFormat`) are part of that: a new value is an edit to `src/types/RuleSet`, never a free-form string.
 
 **Rule Sets are reviewed code.** Each Rule Set is written up in [`docs/rule-sets/`](../../docs/rule-sets/README.md) first and encoded only after the state's therapist partner confirms it. Partners suggest changes and the developer merges them as code, with diffs and tests (ADR 0002).
 
