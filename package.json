@@ -31,7 +31,7 @@
     "typecheck": "turbo run typecheck"
   },
   "lint-staged": {
-    "*.{ts,tsx,json}": "pnpm exec biome check --write --no-errors-on-unmatched"
+    "*.{ts,tsx,mjs,css,json}": "pnpm exec biome check --write --no-errors-on-unmatched"
   },
   "dependencies": {
     "@dotenvx/dotenvx": "catalog:"
