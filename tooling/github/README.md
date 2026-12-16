@@ -42,7 +42,9 @@ not built output, so typechecks run in parallel while a dependency-source
 change still busts the cache. Keep it that way.
 
 All three call `--affected` so they only re-run packages whose source (or
-dependency source) changed since the merge base. `SKIP_ENV_VALIDATION=true`
+dependency source) changed since the merge base. The root `test` script runs
+the `scripts/` tests first, whatever `--affected` selects: they belong to no
+workspace package, so turbo has no task for them. `SKIP_ENV_VALIDATION=true`
 is set for the typecheck job so nothing that evaluates `@repo/env` needs real
 credentials. The coverage job uploads
 `packages/rules-engine/coverage/lcov.info` and `packages/db/coverage/lcov.info`,
