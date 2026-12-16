@@ -123,6 +123,16 @@ describe("relative links", () => {
     )
   })
 
+  it("passes a target inside the vendored agent skills", () => {
+    expect(
+      runCheck({
+        ".claude/skills/some-skill/SKILL.md": "",
+        "packages/ui/README.md":
+          "[skill](/.claude/skills/some-skill/SKILL.md) [all](/.claude/skills)",
+      })
+    ).toEqual(PASSED)
+  })
+
   it("leaves the vendored agent skills alone", () => {
     expect(
       runCheck({ ".claude/skills/some-skill/README.md": "[gone](./gone.md)" })

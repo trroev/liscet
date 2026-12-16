@@ -36,9 +36,7 @@ const TREE_INDENT_WIDTH = 4
 const listTrackedFiles = () =>
   execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
     .split("\0")
-    .filter(
-      (file) => file && existsSync(file) && !file.startsWith(VENDORED_SKILLS)
-    )
+    .filter((file) => file && existsSync(file))
 
 const withParentDirectories = (files) => {
   const paths = new Set(files)
@@ -290,8 +288,9 @@ const findMissingTreeEntries = ({ readme, packages }) => {
 }
 
 const main = () => {
-  const files = listTrackedFiles()
-  const paths = withParentDirectories(files)
+  const trackedFiles = listTrackedFiles()
+  const paths = withParentDirectories(trackedFiles)
+  const files = trackedFiles.filter((file) => !file.startsWith(VENDORED_SKILLS))
   const packages = readPackages(files)
   const knownNames = readKnownNames(files)
   const problems = files
