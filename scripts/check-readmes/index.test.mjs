@@ -88,6 +88,9 @@ describe("relative links", () => {
     ["an external site", "[site](https://example.com/missing.md)"],
     ["a heading on the page", "[below](#below)"],
     ["a link shown as code", "`[gone](./gone.md)`"],
+    ["a target in angle brackets", "[env](<../env/package.json>)"],
+    ["a URL-encoded target", "[env](../env/package%2Ejson)"],
+    ["a footnote", "Text.[^1]\n\n[^1]: See this note."],
   ])("passes %s", (_, text) => {
     expect(runCheck({ "packages/ui/README.md": text })).toEqual(PASSED)
   })
@@ -148,6 +151,8 @@ describe("@repo/* import paths", () => {
     "@repo/ui/components/<Name>",
     "@repo/ui/components/*",
     "@repo/env/app",
+    "@repo/ui/{components/Button,components/<Name>}",
+    "@repo/{ui,env}",
   ])("passes %s", (specifier) => {
     expect(
       runCheck({ "packages/ui/README.md": `Import \`${specifier}\`.` })
@@ -170,6 +175,37 @@ describe("@repo/* import paths", () => {
     ).toEqual(
       failedWith(`packages/ui/README.md:3: unresolvable import ${specifier}`)
     )
+  })
+
+  it("fails only the missing members of a brace list", () => {
+    expect(
+      runCheck({
+        "packages/ui/README.md":
+          "`@repo/env/{app,gone}` and `@repo/{ui,missing}`",
+      })
+    ).toEqual(
+      failedWith(
+        "packages/ui/README.md:1: unresolvable import @repo/env/gone",
+        "packages/ui/README.md:1: unresolvable import @repo/missing"
+      )
+    )
+  })
+
+  it("prefers an exact export, then the longest wildcard", () => {
+    expect(
+      runCheck({
+        "packages/ui/package.json": JSON.stringify({
+          name: "@repo/ui",
+          exports: {
+            "./*": "./src/*.ts",
+            "./components/*": "./src/components/*/index.ts",
+            "./components/Special": "./src/node.ts",
+          },
+        }),
+        "packages/ui/README.md":
+          "`@repo/ui/components/Special` `@repo/ui/components/Button`",
+      })
+    ).toEqual(PASSED)
   })
 
   it("fails a path in a code block", () => {
@@ -217,23 +253,38 @@ describe("camelCase and PascalCase names", () => {
     }
   )
 
+  it.each([
+    ["fenced with tildes", "~~~ts\nmadeUpName()\n~~~"],
+    ["opened on a bullet's line", "- ```ts\n  madeUpName()\n  ```\n\nText.\n"],
+    [
+      "opened on a numbered item's line",
+      "1. ```ts\n   madeUpName()\n   ```\n\nText.\n",
+    ],
+  ])("fails a name in a code block %s", (_, text) => {
+    expect(runCheck({ "packages/ui/README.md": text })).toEqual(
+      failedWith("packages/ui/README.md:2: unknown name madeUpName")
+    )
+  })
+
   it("fails a name that is only part of a longer one", () => {
     expect(runCheck({ "packages/ui/README.md": "`buttonStyle`" })).toEqual(
       failedWith("packages/ui/README.md:1: unknown name buttonStyle")
     )
   })
 
-  it.each(["README.md", "docs/guide.md", "apps/web/page.mdx"])(
-    "fails a name found only in %s",
-    (file) => {
-      expect(
-        runCheck({
-          [file]: `${ROOT_README}\nmadeUpName\n`,
-          "packages/ui/README.md": "`madeUpName`",
-        })
-      ).toEqual(failedWith("packages/ui/README.md:1: unknown name madeUpName"))
-    }
-  )
+  it.each([
+    "README.md",
+    "docs/guide.md",
+    "apps/web/page.mdx",
+    "pnpm-lock.yaml",
+  ])("fails a name found only in %s", (file) => {
+    expect(
+      runCheck({
+        [file]: `${ROOT_README}\nmadeUpName\n`,
+        "packages/ui/README.md": "`madeUpName`",
+      })
+    ).toEqual(failedWith("packages/ui/README.md:1: unknown name madeUpName"))
+  })
 
   it("passes names a README's own code block declares, but not elsewhere", () => {
     const declarations = [
@@ -301,5 +352,19 @@ describe("the root README's structure tree", () => {
         "README.md:3: structure tree has no entry for @repo/emails (packages/emails)"
       )
     )
+  })
+  it.each([
+    ["two spaces", "  "],
+    ["six spaces", "      "],
+  ])("reads entries indented by %s", (_, indent) => {
+    const tree = [
+      "```",
+      "fixture/",
+      "└── packages/",
+      `${indent}├── env/`,
+      `${indent}└── ui/`,
+      "```",
+    ].join("\n")
+    expect(runCheck({ "README.md": tree })).toEqual(PASSED)
   })
 })

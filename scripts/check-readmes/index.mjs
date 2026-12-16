@@ -11,18 +11,20 @@ const VENDORED_SKILLS = ".claude/skills/"
 const NOT_SOURCE = /(?:\.mdx?|(?:^|\/)pnpm-lock\.yaml)$/iu
 const README = /(?:^|\/)readme\.md$/iu
 const FENCE =
-  /^[ \t>]*(?<fence>`{3,}|~{3,})(?<info>[^`\n]*)\n(?<body>[\s\S]*?)(?:^[ \t>]*\k<fence>[`~]*[ \t]*$|(?![\s\S]))/gmu
+  /^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*(?<fence>`{3,}|~{3,})(?<info>[^`\n]*)\n(?<body>[\s\S]*?)(?:^[ \t>]*\k<fence>[`~]*[ \t]*$|(?![\s\S]))/gmu
 const INLINE_CODE =
   /(?<!`)(?<ticks>`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\k<ticks>(?!`)/gu
 const INLINE_LINK =
   /\]\(\s*(?:<(?<angled>[^>\n]*)>|(?<bare>(?:[^()\s]|\([^()\s]*\))+))/gu
-const REFERENCE_LINK = /^ {0,3}\[[^\]\n]+\]:\s*<?(?<bare>[^\s>]+)/gmu
+const REFERENCE_LINK = /^ {0,3}\[(?!\^)[^\]\n]+\]:\s*<?(?<bare>[^\s>]+)/gmu
 const EXTERNAL_LINK = /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/iu
 const LINK_SUFFIX = /[?#].*$/u
 const TRAILING_SLASH = /\/$/u
 const NOT_NEWLINE = /[^\n]/gu
 const IMPORT_PATH =
-  /(?<![\w/])(?<name>@repo\/[\w-]+)(?<subpath>(?:\/(?:[\w.*-]|<[\w-]+>)+)*)/gu
+  /(?<![\w/])@repo\/(?:[\w-]|\{[\w-]+(?:,[\w-]+)+\})+(?:\/(?:[\w.*-]|<[\w-]+>|\{[\w.*/<>-]+(?:,[\w.*/<>-]+)+\})+)*/gu
+const BRACE_LIST = /\{(?<members>[^}]+)\}/u
+const PACKAGE_NAME = /^@repo\/[\w-]+/u
 const TRAILING_DOTS = /\.+$/u
 const PLACEHOLDER = /<[\w-]+>|\*+/gu
 const WORD = /[\w$]+/gu
@@ -31,7 +33,6 @@ const CASED_NAME =
 const SCRIPT_LANGUAGE = /^\s*(?:[cm]?[jt]s|[jt]sx|javascript|typescript)\b/iu
 const JSX_LANGUAGE = /^\s*[jt]sx\b/iu
 const TREE_ENTRY = /^(?<indent>[│\s]*)[├└]── (?<name>\S+)/u
-const TREE_INDENT_WIDTH = 4
 
 const listTrackedFiles = () =>
   execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
@@ -145,20 +146,37 @@ const findTargetGroups = ({ exports, subpath }) => {
     return exact.map((key) => listTargets(exports[key]))
   }
   const [longest] = Object.keys(exports)
-    .filter((key) => wildcardMatch({ key, subpath }) !== null)
-    .sort((a, b) => b.indexOf("*") - a.indexOf("*") || b.length - a.length)
+    .map((key) => ({ key, match: wildcardMatch({ key, subpath }) }))
+    .filter(({ match }) => match !== null)
+    .sort(
+      (a, b) =>
+        b.key.indexOf("*") - a.key.indexOf("*") || b.key.length - a.key.length
+    )
   if (longest === undefined) {
     return []
   }
-  const match = wildcardMatch({ key: longest, subpath })
   return [
-    listTargets(exports[longest]).map((target) =>
-      target.replaceAll("*", () => match)
+    listTargets(exports[longest.key]).map((target) =>
+      target.replaceAll("*", () => longest.match)
     ),
   ]
 }
 
-const isResolvable = ({ name, subpath, packages, files }) => {
+const expandBraces = (specifier) => {
+  const list = specifier.match(BRACE_LIST)
+  if (list === null) {
+    return [specifier]
+  }
+  return list.groups.members
+    .split(",")
+    .flatMap((member) =>
+      expandBraces(specifier.replace(BRACE_LIST, () => member))
+    )
+}
+
+const isResolvable = ({ specifier, packages, files }) => {
+  const [name] = specifier.match(PACKAGE_NAME)
+  const subpath = specifier.slice(name.length)
   const workspacePackage = packages.find((candidate) => candidate.name === name)
   if (workspacePackage === undefined || subpath === "") {
     return workspacePackage !== undefined
@@ -176,19 +194,18 @@ const isResolvable = ({ name, subpath, packages, files }) => {
 
 const findUnresolvableImports = ({ readme, packages, files }) =>
   [...readme.text.matchAll(IMPORT_PATH)]
-    .map(({ index, groups }) => ({
-      index,
-      name: groups.name,
-      subpath: groups.subpath.replace(TRAILING_DOTS, ""),
-    }))
-    .filter(
-      ({ name, subpath }) => !isResolvable({ name, subpath, packages, files })
+    .flatMap(({ 0: text, index }) =>
+      expandBraces(text.replace(TRAILING_DOTS, "")).map((specifier) => ({
+        index,
+        specifier,
+      }))
     )
-    .map(({ index, name, subpath }) =>
+    .filter(({ specifier }) => !isResolvable({ specifier, packages, files }))
+    .map(({ index, specifier }) =>
       problemAt({
         readme,
         index,
-        message: `unresolvable import ${name}${subpath}`,
+        message: `unresolvable import ${specifier}`,
       })
     )
 
@@ -265,9 +282,12 @@ const listTreePaths = (tree) => {
     if (entry === undefined) {
       return []
     }
-    ancestors.length = entry.indent.length / TREE_INDENT_WIDTH
-    ancestors.push(entry.name.replace(TRAILING_SLASH, ""))
-    return [ancestors.join("/")]
+    const indent = entry.indent.length
+    while (ancestors.length > 0 && ancestors.at(-1).indent >= indent) {
+      ancestors.pop()
+    }
+    ancestors.push({ indent, name: entry.name.replace(TRAILING_SLASH, "") })
+    return [ancestors.map(({ name }) => name).join("/")]
   })
 }
 
