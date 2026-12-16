@@ -196,6 +196,10 @@
                       "~/app/**"
                     ],
                     "message": "Code inside apps/web/src/features/** must not import via the `~/features/*` alias (cross-feature imports are banned, and intra-feature imports must use relative paths) and must not import from `~/app/**`. Hoist shared code into `~/lib` or `~/components`."
+                  },
+                  {
+                    "group": ["@repo/db-seed", "@repo/db-seed/**"],
+                    "message": "@repo/db-seed is a CLI-only seeder. It must only be imported from apps/web/src/scripts/** — never from app runtime code (routes, pages, layouts, features, components, lib)."
                   }
                 ]
               }
@@ -207,7 +211,6 @@
     {
       "includes": [
         "apps/web/src/app/**",
-        "apps/web/src/features/**",
         "apps/web/src/components/**",
         "apps/web/src/lib/**"
       ],
