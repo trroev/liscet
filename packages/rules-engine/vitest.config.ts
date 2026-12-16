@@ -10,9 +10,6 @@ export default mergeConfig(sharedConfig, {
       include: ["src/**/*.ts"],
       exclude: [
         "src/**/*.test.ts",
-        "src/index.ts",
-        "src/evaluators/index.ts",
-        "src/types/index.ts",
         "src/types/CourseCreditResult/index.ts",
         "src/types/EvaluatedCourse/index.ts",
         "src/types/ProgressSummary/index.ts",
