@@ -1,7 +1,6 @@
 {
   "PascalCase": "The naming convention itself, not a name in the code.",
   "ignoreCommand": "A Vercel setting the root README says the repo does without.",
-  "noConsole": "A Biome rule name, which no tracked config mentions.",
   "requestId": "A value the caller supplies in the logger README's example.",
   "setFormError": "The caller's own state setter in the auth README's example.",
   "utilName": "A placeholder for the new utility's name in the utils README."

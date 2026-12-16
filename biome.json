@@ -41,6 +41,9 @@
       "performance": {
         "noJsxPropsBind": "off",
         "noAwaitInLoops": "off"
+      },
+      "suspicious": {
+        "noConsole": "error"
       }
     }
   },
