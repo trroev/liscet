@@ -18,14 +18,16 @@
     "format": "pnpm exec biome format",
     "format:fix": "pnpm exec biome format --write",
     "preinstall": "only-allow pnpm",
-    "lint": "pnpm exec ultracite check && pnpm comments && pnpm rule-set-docs",
+    "lint": "pnpm exec ultracite check && pnpm comments && pnpm rule-set-docs && pnpm readmes",
     "lint:fix": "pnpm exec ultracite fix",
     "migrate": "cd apps/web && dotenvx run --convention=nextjs -- node ../../scripts/migrate-deploy.mjs",
     "prepare": "husky",
+    "readmes": "node scripts/check-readmes/index.mjs",
     "rule-set-docs": "node scripts/check-rule-set-docs.mjs",
     "seed": "pnpm --filter web run seed",
     "storybook": "turbo run storybook",
-    "test": "turbo run test",
+    "test": "pnpm test:scripts && turbo run test",
+    "test:scripts": "vitest run --dir scripts",
     "typecheck": "turbo run typecheck"
   },
   "lint-staged": {
