@@ -158,7 +158,7 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 |---|---|
 | `pnpm dev` | Start all apps in watch mode |
 | `pnpm build` | Build all apps and packages |
-| `pnpm lint` | Check linting and formatting (Biome via ultracite) |
+| `pnpm lint` | Run every lint check |
 | `pnpm lint:fix` | Auto-fix lint and formatting issues |
 | `pnpm format` | Check formatting only |
 | `pnpm format:fix` | Auto-fix formatting |
