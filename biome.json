@@ -75,34 +75,6 @@
     },
     {
       "includes": [
-        "apps/storybook/.storybook/preview.tsx",
-        "packages/ui/src/components/*/index.ts",
-        "packages/ui/src/utils/*/index.ts",
-        "packages/chrome/src/components/*/index.ts",
-        "packages/testing/src/render/index.tsx",
-        "packages/testing/src/msw/index.ts",
-        "packages/logger/src/index.ts",
-        "packages/logger/src/logger/index.ts",
-        "packages/logger/src/test-transport/index.ts",
-        "packages/rules-engine/src/*/index.ts",
-        "packages/db-seed/src/*/index.ts",
-        "packages/db-seed/src/types/*/index.ts",
-        "packages/emails/src/layouts/*/index.tsx",
-        "packages/emails/src/templates/*/index.tsx",
-        "apps/web/src/features/*/components/*/index.ts",
-        "apps/web/src/features/*/hooks/*/index.ts",
-        "apps/web/src/components/*/index.ts"
-      ],
-      "linter": {
-        "rules": {
-          "performance": {
-            "noBarrelFile": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
         "packages/ui/**",
         "packages/chrome/**",
         "packages/utils/**",
