@@ -45,3 +45,6 @@ yarn-error.log*
 .DS_Store
 *.pem
 ARCHITECTURE.md
+
+# Claude Code personal settings
+**/.claude/settings.local.json
