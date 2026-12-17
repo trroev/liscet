@@ -1,0 +1,9 @@
+language js
+
+or {
+  JsModuleSource() as $s,
+  JsImportCallExpression() as $s
+} where {
+  $s <: r"[\s\S]*[\"'](?:\.\.(?:\/|[\"'])){2}[\s\S]*",
+  register_diagnostic(span=$s, message="Relative imports must stay inside the feature. Hoist shared code into `~/lib` or `~/components` and import it through that alias. Code in `~/app` can't be imported from a feature.")
+}

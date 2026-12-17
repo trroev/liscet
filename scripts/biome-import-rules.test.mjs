@@ -14,7 +14,8 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url))
-const RULE = "lint/style/noRestrictedImports"
+const CATEGORIES = ["lint/style/noRestrictedImports", "plugin"]
+const LINKED_FOLDERS = ["node_modules", "tooling/biome"]
 
 const MESSAGES = {
   alias: "must not import via the `~/features/*` alias",
@@ -160,7 +161,10 @@ const lint = (linted) => {
     for (const name of ["biome.json", ".gitignore"]) {
       copyFileSync(join(ROOT, name), join(cwd, name))
     }
-    symlinkSync(join(ROOT, "node_modules"), join(cwd, "node_modules"))
+    for (const folder of LINKED_FOLDERS) {
+      mkdirSync(join(cwd, dirname(folder)), { recursive: true })
+      symlinkSync(join(ROOT, folder), join(cwd, folder))
+    }
     const files = Map.groupBy(linted, ({ file }) => file)
     for (const [file, imports] of files) {
       mkdirSync(join(cwd, dirname(file)), { recursive: true })
@@ -178,7 +182,8 @@ const lint = (linted) => {
       throw new Error(`Biome printed no report:\n${stderr}`)
     }
     const errors = JSON.parse(stdout).diagnostics.filter(
-      ({ category, severity }) => category === RULE && severity === "error"
+      ({ category, severity }) =>
+        CATEGORIES.includes(category) && severity === "error"
     )
     return ({ file, specifier }) => {
       const line =
