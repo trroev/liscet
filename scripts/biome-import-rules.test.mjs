@@ -106,6 +106,19 @@ const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
   ]
 })
 
+const DEEPER_FOLDER = `${FEATURE}/components/CourseForm/parts/fields`
+
+const deeperFeatureSamples = rejected({
+  files: filesIn(DEEPER_FOLDER),
+  message: MESSAGES.relative,
+  specifiers: [
+    importPath({
+      folder: DEEPER_FOLDER,
+      target: "apps/web/src/features/licenses/lib/format",
+    }),
+  ],
+})
+
 const webAppSamples = [
   ...rejected({
     files: [
@@ -211,13 +224,18 @@ const lint = (linted) => {
   }
 }
 
-const samples = [...featureSamples, ...webAppSamples, ...packageSamples]
+const samples = [
+  ...featureSamples,
+  ...deeperFeatureSamples,
+  ...webAppSamples,
+  ...packageSamples,
+]
 const messagesFor = lint(samples)
 
 const titled = (entries) =>
   entries.map((sample) => [sample.specifier, sample.file, sample])
 
-describe("noRestrictedImports", () => {
+describe("import rules", () => {
   it.each(titled(samples.filter(({ message }) => message)))(
     "rejects %s in %s",
     (_specifier, _file, sample) => {
