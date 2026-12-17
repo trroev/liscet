@@ -1,3 +1,4 @@
+import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
 import type {
   ApprovingBody,
   CourseFormat,
@@ -162,7 +163,7 @@ export const courseCredits = pgTable(
       .notNull(),
     approvingBody: varchar("approving_body").$type<ApprovingBody>(),
     evaluatedAt: timestamptz("evaluated_at").notNull(),
-    ruleSetKey: varchar("rule_set_key").notNull(),
+    ruleSetKey: varchar("rule_set_key").$type<RuleSetKey>().notNull(),
     ruleSetVersion: numeric("rule_set_version", { mode: "number" }).notNull(),
     ...auditTimestamps,
   },
