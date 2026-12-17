@@ -11,10 +11,10 @@ import { Input } from "@repo/ui/components/Input"
 import { Select } from "@repo/ui/components/Select"
 import { useForm } from "@tanstack/react-form"
 import { useId, useState } from "react"
+import { COURSE_FORMAT_OPTIONS } from "~/lib/course-format"
 import { COURSES_QUERY_KEY, DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { CERTIFICATE_MIME_TYPES } from "../../lib/certificate-upload"
-import { COURSE_FORMAT_OPTIONS } from "../../lib/course-format"
 import { logCourseSchema } from "../../lib/schema"
 import type {
   CourseFormValues,

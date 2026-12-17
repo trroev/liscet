@@ -1,7 +1,7 @@
 import { TZDate } from "@date-fns/tz"
 import type { Course } from "@repo/db/types/Course"
 import { format as formatDate } from "date-fns/format"
-import { COURSE_FORMAT_LABELS } from "./course-format"
+import { COURSE_FORMAT_LABELS } from "~/lib/course-format"
 
 export const formatCourseDate = (iso: string): string =>
   formatDate(new TZDate(iso, "UTC"), "MMM d, yyyy")
