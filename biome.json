@@ -8,6 +8,7 @@
   "files": {
     "includes": ["!packages/db/drizzle"]
   },
+  "plugins": ["./tooling/biome/feature-relative-imports.grit"],
   "javascript": {
     "formatter": {
       "semicolons": "asNeeded"
@@ -196,109 +197,6 @@
                       "~/app/**"
                     ],
                     "message": "Code inside apps/web/src/features/** must not import via the `~/features/*` alias (cross-feature imports are banned, and intra-feature imports must use relative paths) and must not import from `~/app/**`. Hoist shared code into `~/lib` or `~/components`."
-                  },
-                  {
-                    "group": ["../../../..", "../../../../**"],
-                    "message": "Relative imports must stay inside the feature. Hoist shared code into `~/lib` or `~/components` and import it through that alias. Code in `~/app` can't be imported from a feature."
-                  },
-                  {
-                    "group": ["@repo/db-seed", "@repo/db-seed/**"],
-                    "message": "@repo/db-seed is a CLI-only seeder. Inside apps/web, it must only be imported from apps/web/src/scripts/**."
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/web/src/features/*/*"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": [
-                      "~/features",
-                      "~/features/**",
-                      "~/app",
-                      "~/app/**"
-                    ],
-                    "message": "Code inside apps/web/src/features/** must not import via the `~/features/*` alias (cross-feature imports are banned, and intra-feature imports must use relative paths) and must not import from `~/app/**`. Hoist shared code into `~/lib` or `~/components`."
-                  },
-                  {
-                    "group": ["..", "../**"],
-                    "message": "Relative imports must stay inside the feature. Hoist shared code into `~/lib` or `~/components` and import it through that alias. Code in `~/app` can't be imported from a feature."
-                  },
-                  {
-                    "group": ["@repo/db-seed", "@repo/db-seed/**"],
-                    "message": "@repo/db-seed is a CLI-only seeder. Inside apps/web, it must only be imported from apps/web/src/scripts/**."
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/web/src/features/*/*/*"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": [
-                      "~/features",
-                      "~/features/**",
-                      "~/app",
-                      "~/app/**"
-                    ],
-                    "message": "Code inside apps/web/src/features/** must not import via the `~/features/*` alias (cross-feature imports are banned, and intra-feature imports must use relative paths) and must not import from `~/app/**`. Hoist shared code into `~/lib` or `~/components`."
-                  },
-                  {
-                    "group": ["../..", "../../**"],
-                    "message": "Relative imports must stay inside the feature. Hoist shared code into `~/lib` or `~/components` and import it through that alias. Code in `~/app` can't be imported from a feature."
-                  },
-                  {
-                    "group": ["@repo/db-seed", "@repo/db-seed/**"],
-                    "message": "@repo/db-seed is a CLI-only seeder. Inside apps/web, it must only be imported from apps/web/src/scripts/**."
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/web/src/features/*/*/*/*"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": [
-                      "~/features",
-                      "~/features/**",
-                      "~/app",
-                      "~/app/**"
-                    ],
-                    "message": "Code inside apps/web/src/features/** must not import via the `~/features/*` alias (cross-feature imports are banned, and intra-feature imports must use relative paths) and must not import from `~/app/**`. Hoist shared code into `~/lib` or `~/components`."
-                  },
-                  {
-                    "group": ["../../..", "../../../**"],
-                    "message": "Relative imports must stay inside the feature. Hoist shared code into `~/lib` or `~/components` and import it through that alias. Code in `~/app` can't be imported from a feature."
                   },
                   {
                     "group": ["@repo/db-seed", "@repo/db-seed/**"],

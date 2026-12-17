@@ -139,7 +139,7 @@ Where an app, package or tooling directory has a README, it sits at the root of 
 
 ### Import boundaries
 
-Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biome.json`:
+Layered dependencies are enforced by Biome in `biome.json`, through its `noRestrictedImports` rule and, for relative imports in features, the plugin in `tooling/biome/`:
 
 - `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,auth,db,rules-engine,emails,db-seed}`
 - `packages/ui` may not import from `packages/chrome` or any app
@@ -147,9 +147,9 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 - `apps/web/src/features/**` may not import via the `~/features/*` alias at all (cross-feature imports are banned, and intra-feature imports must use relative paths) and may not import from `~/app/**`
 - Relative imports in `apps/web/src/features/<name>/**` may not leave the feature: another feature and `app` are off limits, and `lib` and `components` are imported through `~/lib` and `~/components`
 
-**Adding a new feature requires no `biome.json` edits** — the `apps/web/src/features/**` overrides apply to every feature.
+**Adding a new feature requires no `biome.json` edits** — the features override and plugin apply to every feature.
 
-There is one features override per folder depth, because how many `../` it takes to leave a feature depends on how deep the file is. Biome replaces a rule's options instead of merging them, so each override repeats every features ban: change all four together. They are exact up to four folders below `features/` (such as `courses/components/CourseForm/parts/`). In a deeper file, leaving the feature still fails, but so does a same-feature import that climbs four or more folders; add an override for that depth if you need one.
+The relative-import ban is a GritQL plugin with one pattern per folder depth, because how many `../` it takes to leave a feature depends on how deep the file is. It reads the file's path from `$filename`, which works but isn't in Biome's docs, so a Biome update could break it; the test below fails if that happens. It is exact up to four folders below `features/` (such as `courses/components/CourseForm/parts/`). In a deeper file, leaving the feature still fails, but so does a same-feature import that climbs four or more folders; if you need one, limit the last pattern to its own depth and add another for the files below it.
 
 `scripts/biome-import-rules.test.mjs` (run by `pnpm test:scripts`) lints sample imports with the real `biome.json` and fails when a ban stops working. When you add or change a ban, update its samples there.
 

@@ -8,13 +8,14 @@ import {
   writeFileSync,
 } from "node:fs"
 import { tmpdir } from "node:os"
-import { dirname, join } from "node:path"
+import { basename, dirname, join } from "node:path"
 import { relative } from "node:path/posix"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url))
-const RULE = "lint/style/noRestrictedImports"
+const CATEGORIES = ["lint/style/noRestrictedImports", "plugin"]
+const LINKED_FOLDERS = ["node_modules", "tooling/biome"]
 
 const MESSAGES = {
   alias: "must not import via the `~/features/*` alias",
@@ -39,6 +40,16 @@ const rejected = ({ files, message, specifiers }) =>
 const allowed = ({ files, specifiers }) =>
   samplesFor({ files, message: null, specifiers })
 
+const asDynamicImports = (entries) =>
+  entries.map((sample) => ({
+    ...sample,
+    file: join(dirname(sample.file), `dynamic-${basename(sample.file)}`),
+    isDynamic: true,
+  }))
+
+const importStatement = ({ isDynamic, specifier }) =>
+  isDynamic ? `import("${specifier}")\n` : `import "${specifier}"\n`
+
 const filesIn = (folder) => [`${folder}/sample.ts`, `${folder}/sample.tsx`]
 
 const FEATURE = "apps/web/src/features/courses"
@@ -62,12 +73,7 @@ const importPath = ({ folder, target }) => {
 
 const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
   const files = filesIn(folder)
-  return [
-    ...rejected({
-      files,
-      message: MESSAGES.alias,
-      specifiers: [...withSubpath("~/features"), ...withSubpath("~/app")],
-    }),
+  const relativeImports = [
     ...rejected({
       files,
       message: MESSAGES.relative,
@@ -77,11 +83,6 @@ const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
         "apps/web/src/app/page",
       ].map((target) => importPath({ folder, target })),
     }),
-    ...rejected({
-      files,
-      message: MESSAGES.seeder,
-      specifiers: withSubpath("@repo/db-seed"),
-    }),
     ...allowed({
       files,
       specifiers: foldersUpToFeature(folder).map((parent) =>
@@ -89,6 +90,33 @@ const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
       ),
     }),
   ]
+  return [
+    ...relativeImports,
+    ...asDynamicImports(relativeImports),
+    ...rejected({
+      files,
+      message: MESSAGES.alias,
+      specifiers: [...withSubpath("~/features"), ...withSubpath("~/app")],
+    }),
+    ...rejected({
+      files,
+      message: MESSAGES.seeder,
+      specifiers: withSubpath("@repo/db-seed"),
+    }),
+  ]
+})
+
+const DEEPER_FOLDER = `${FEATURE}/components/CourseForm/parts/fields`
+
+const deeperFeatureSamples = rejected({
+  files: filesIn(DEEPER_FOLDER),
+  message: MESSAGES.relative,
+  specifiers: [
+    importPath({
+      folder: DEEPER_FOLDER,
+      target: "apps/web/src/features/licenses/lib/format",
+    }),
+  ],
 })
 
 const webAppSamples = [
@@ -160,14 +188,14 @@ const lint = (linted) => {
     for (const name of ["biome.json", ".gitignore"]) {
       copyFileSync(join(ROOT, name), join(cwd, name))
     }
-    symlinkSync(join(ROOT, "node_modules"), join(cwd, "node_modules"))
+    for (const folder of LINKED_FOLDERS) {
+      mkdirSync(join(cwd, dirname(folder)), { recursive: true })
+      symlinkSync(join(ROOT, folder), join(cwd, folder))
+    }
     const files = Map.groupBy(linted, ({ file }) => file)
     for (const [file, imports] of files) {
       mkdirSync(join(cwd, dirname(file)), { recursive: true })
-      writeFileSync(
-        join(cwd, file),
-        imports.map(({ specifier }) => `import "${specifier}"\n`).join("")
-      )
+      writeFileSync(join(cwd, file), imports.map(importStatement).join(""))
     }
     const { stderr, stdout } = spawnSync(
       join(ROOT, "node_modules/.bin/biome"),
@@ -178,7 +206,8 @@ const lint = (linted) => {
       throw new Error(`Biome printed no report:\n${stderr}`)
     }
     const errors = JSON.parse(stdout).diagnostics.filter(
-      ({ category, severity }) => category === RULE && severity === "error"
+      ({ category, severity }) =>
+        CATEGORIES.includes(category) && severity === "error"
     )
     return ({ file, specifier }) => {
       const line =
@@ -195,13 +224,18 @@ const lint = (linted) => {
   }
 }
 
-const samples = [...featureSamples, ...webAppSamples, ...packageSamples]
+const samples = [
+  ...featureSamples,
+  ...deeperFeatureSamples,
+  ...webAppSamples,
+  ...packageSamples,
+]
 const messagesFor = lint(samples)
 
 const titled = (entries) =>
   entries.map((sample) => [sample.specifier, sample.file, sample])
 
-describe("noRestrictedImports", () => {
+describe("import rules", () => {
   it.each(titled(samples.filter(({ message }) => message)))(
     "rejects %s in %s",
     (_specifier, _file, sample) => {
