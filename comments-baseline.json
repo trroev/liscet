@@ -78,7 +78,7 @@
   "packages/rules-engine/src/rule-sets/ct-licsw/index.ts": 1,
   "packages/rules-engine/src/rule-sets/ma-licsw/index.ts": 1,
   "packages/rules-engine/src/types/EvaluatedCourse/index.ts": 1,
-  "packages/rules-engine/src/types/ProgressSummary/index.ts": 4,
+  "packages/rules-engine/src/types/ProgressSummary/index.ts": 2,
   "packages/rules-engine/src/types/RuleSet/index.ts": 3,
   "packages/rules-engine/src/utils/addMonths/index.ts": 1,
   "packages/rules-engine/src/utils/currentRecurrenceWindowStart/index.ts": 1,

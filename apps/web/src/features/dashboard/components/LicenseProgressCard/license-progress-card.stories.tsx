@@ -76,6 +76,29 @@ export const DueSoon = meta.story({
   },
 })
 
+export const OverCap = meta.story({
+  args: {
+    view: view(
+      summary({
+        categoryProgress: [
+          { category: "cultural-competency", credited: 1, required: 1 },
+        ],
+        formatConstraintProgress: [
+          {
+            creditedHours: 12,
+            formats: ["home-study"],
+            kind: "max-hours",
+            limitHours: 10,
+            satisfied: false,
+          },
+        ],
+        requiredHours: 15,
+        totalCreditedHours: 13,
+      })
+    ),
+  },
+})
+
 export const EmptyFirstRun = meta.story({
   args: { hasCourses: false, view: view(summary({})) },
 })

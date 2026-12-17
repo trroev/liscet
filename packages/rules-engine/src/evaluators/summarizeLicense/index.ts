@@ -1,17 +1,34 @@
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type {
+  ApprovingBodyCapProgress,
   CategoryProgress,
-  ConstraintProgress,
+  FormatConstraintProgress,
   ProgressSummary,
 } from "@repo/rules-engine/types/ProgressSummary"
 import type {
+  ApprovingBody,
   CourseFormat,
   RuleSet,
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
 import { currentRecurrenceWindowStart } from "@repo/rules-engine/utils/currentRecurrenceWindowStart"
 import { evaluateConstraint } from "@repo/rules-engine/utils/evaluateConstraint"
+import { hoursWithinCaps } from "@repo/rules-engine/utils/hoursWithinCaps"
 import { isRequirementEffective } from "@repo/rules-engine/utils/isRequirementEffective"
+import { sumCreditedHours } from "@repo/rules-engine/utils/sumCreditedHours"
+
+type CreditFilter = (credit: CourseCreditResult) => boolean
+
+const isInFormats =
+  (formats: ReadonlyArray<CourseFormat>): CreditFilter =>
+  (credit) =>
+    formats.includes(credit.format)
+
+const isApprovedBy =
+  (approvingBodies: ReadonlyArray<ApprovingBody>): CreditFilter =>
+  (credit) =>
+    credit.approvingBody !== null &&
+    approvingBodies.includes(credit.approvingBody)
 
 export type SummarizedLicense = {
   readonly id: string
@@ -33,10 +50,10 @@ type SummarizeLicenseArgs = {
  * computed on every read rather than persisted.
  *
  * A credit contributes its full `creditedHours` to every category it credits,
- * so one course can advance several category minimums at once; `creditedHours`
- * is summed once for `totalCreditedHours`. `renewsAt` is the license's
- * `expiresAt`, the end of the Renewal Cycle that `evaluateCourse` credits
- * against, never wall-clock time.
+ * so one course can advance several category minimums at once; it counts once
+ * toward `totalCreditedHours`, and only up to each max cap. `renewsAt` is the
+ * license's `expiresAt`, the end of the Renewal Cycle that `evaluateCourse`
+ * credits against, never wall-clock time.
  *
  * Special requirements are gated on the license's renewal/reactivation date:
  * the license's `reactivationDate` when present, otherwise `issuedAt` (the date
@@ -59,22 +76,17 @@ export function summarizeLicense({
   today,
   ruleSet,
 }: SummarizeLicenseArgs): ProgressSummary {
-  const totalCreditedHours = credits.reduce(
-    (sum, credit) => sum + credit.creditedHours,
-    0
-  )
-
   const creditedHoursIn = (
     category: SubjectCategory,
     since: Date | null = null
   ): number =>
-    credits
-      .filter(
+    sumCreditedHours(
+      credits.filter(
         (credit) =>
           credit.creditedCategories.includes(category) &&
           (since === null || credit.completedAt >= since)
       )
-      .reduce((sum, credit) => sum + credit.creditedHours, 0)
+    )
 
   const categoryProgress: ReadonlyArray<CategoryProgress> =
     ruleSet.categoryMinimums.map((minimum) => ({
@@ -102,42 +114,51 @@ export function summarizeLicense({
         required: requirement.minHours,
       }))
 
-  const creditedHoursForFormats = (
-    formats: ReadonlyArray<CourseFormat>
-  ): number =>
-    credits
-      .filter((credit) => formats.includes(credit.format))
-      .reduce((sum, credit) => sum + credit.creditedHours, 0)
-
-  const formatConstraintProgress: ReadonlyArray<ConstraintProgress> =
-    ruleSet.formatConstraints.map((constraint) =>
-      evaluateConstraint({
+  const formatConstraintProgress: ReadonlyArray<FormatConstraintProgress> =
+    ruleSet.formatConstraints.map((constraint) => ({
+      formats: constraint.formats,
+      ...evaluateConstraint({
         kind: constraint.kind,
-        creditedHours: creditedHoursForFormats(constraint.formats),
+        creditedHours: sumCreditedHours(
+          credits.filter(isInFormats(constraint.formats))
+        ),
         limitHours:
           constraint.kind === "max-fraction"
             ? constraint.fraction * ruleSet.totalHours
             : constraint.hours,
-      })
-    )
+      }),
+    }))
 
-  const approvingBodyCapProgress: ReadonlyArray<ConstraintProgress> =
-    ruleSet.approvingBodyCaps.map((cap) =>
-      evaluateConstraint({
+  const approvingBodyCapProgress: ReadonlyArray<ApprovingBodyCapProgress> =
+    ruleSet.approvingBodyCaps.map((cap) => ({
+      approvingBodies: cap.approvingBodies,
+      ...evaluateConstraint({
         kind: cap.kind,
-        creditedHours: credits
-          .filter(
-            (credit) =>
-              credit.approvingBody !== null &&
-              cap.approvingBodies.includes(credit.approvingBody)
-          )
-          .reduce((sum, credit) => sum + credit.creditedHours, 0),
+        creditedHours: sumCreditedHours(
+          credits.filter(isApprovedBy(cap.approvingBodies))
+        ),
         limitHours:
           cap.kind === "max-fraction"
             ? cap.fraction * ruleSet.totalHours
             : cap.hours,
-      })
-    )
+      }),
+    }))
+
+  const totalCreditedHours = hoursWithinCaps({
+    credits,
+    caps: [
+      ...formatConstraintProgress
+        .filter((progress) => progress.kind !== "min-hours")
+        .map(({ formats, limitHours }) => ({
+          limitHours,
+          covers: isInFormats(formats),
+        })),
+      ...approvingBodyCapProgress.map(({ approvingBodies, limitHours }) => ({
+        limitHours,
+        covers: isApprovedBy(approvingBodies),
+      })),
+    ],
+  })
 
   const meetsMinimum = (progress: CategoryProgress): boolean =>
     progress.credited >= progress.required

@@ -16,6 +16,8 @@ const NOTHING_CREDITED_RE =
 const RULES_UNAVAILABLE_RE =
   /progress tracking for this license isn't available/iu
 
+const OVER_CAP_RE = /count toward this total/iu
+
 const summary = (
   overrides: Partial<ProgressSummary> = {}
 ): ProgressSummary => ({
@@ -107,6 +109,81 @@ describe("LicenseProgressCard", () => {
       />
     )
     expect(screen.getByText("Complete")).toBeInTheDocument()
+  })
+
+  it("explains the hours each exceeded cap leaves out of the total", () => {
+    renderWithProviders(
+      <LicenseProgressCard
+        hasCourses
+        today={TODAY}
+        userSlug="trevor"
+        view={view(
+          summary({
+            approvingBodyCapProgress: [
+              {
+                approvingBodies: ["APA", "NBCC"],
+                creditedHours: 9,
+                kind: "max-fraction",
+                limitHours: 7.5,
+                satisfied: false,
+              },
+            ],
+            formatConstraintProgress: [
+              {
+                creditedHours: 12,
+                formats: ["home-study"],
+                kind: "max-hours",
+                limitHours: 10,
+                satisfied: false,
+              },
+            ],
+            totalCreditedHours: 17.5,
+          })
+        )}
+      />
+    )
+    expect(
+      screen.getByText(
+        "At most 10 of your 12 Home Study hours count toward this total."
+      )
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        "At most 7.5 of your 9 hours approved by APA or NBCC count toward this total."
+      )
+    ).toBeInTheDocument()
+  })
+
+  it("says nothing about caps that aren't exceeded or unmet format minimums", () => {
+    renderWithProviders(
+      <LicenseProgressCard
+        hasCourses
+        today={TODAY}
+        userSlug="trevor"
+        view={view(
+          summary({
+            formatConstraintProgress: [
+              {
+                creditedHours: 10,
+                formats: ["home-study"],
+                kind: "max-hours",
+                limitHours: 10,
+                satisfied: true,
+              },
+              {
+                creditedHours: 4,
+                formats: ["live", "in-person"],
+                kind: "min-hours",
+                limitHours: 22.5,
+                satisfied: false,
+              },
+            ],
+            totalCreditedHours: 14,
+          })
+        )}
+      />
+    )
+    expect(screen.queryByText(OVER_CAP_RE)).not.toBeInTheDocument()
   })
 
   it("renders a fallback when no rule set is available", () => {

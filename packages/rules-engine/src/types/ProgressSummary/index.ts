@@ -1,4 +1,8 @@
-import type { SubjectCategory } from "@repo/rules-engine/types/RuleSet"
+import type {
+  ApprovingBody,
+  CourseFormat,
+  SubjectCategory,
+} from "@repo/rules-engine/types/RuleSet"
 
 export type CategoryProgress = {
   readonly category: SubjectCategory
@@ -19,6 +23,14 @@ export type ConstraintProgress = {
   readonly satisfied: boolean
 }
 
+export type FormatConstraintProgress = ConstraintProgress & {
+  readonly formats: ReadonlyArray<CourseFormat>
+}
+
+export type ApprovingBodyCapProgress = ConstraintProgress & {
+  readonly approvingBodies: ReadonlyArray<ApprovingBody>
+}
+
 export type ProgressSummary = {
   readonly totalCreditedHours: number
   readonly requiredHours: number
@@ -30,18 +42,8 @@ export type ProgressSummary = {
    * conditional and may recur; an unmet entry here keeps `isComplete` false.
    */
   readonly specialRequirementProgress: ReadonlyArray<CategoryProgress>
-  /**
-   * Aggregate format-constraint results (credited hours by delivery format). An
-   * unmet `min-hours` constraint keeps `isComplete` false; an exceeded `max-*`
-   * cap is surfaced (`satisfied: false`) but does not block completion.
-   */
-  readonly formatConstraintProgress: ReadonlyArray<ConstraintProgress>
-  /**
-   * Aggregate approving-body cap results (credited hours by approving body). All
-   * approving-body caps are `max-*`, so they surface excess but never block
-   * `isComplete`.
-   */
-  readonly approvingBodyCapProgress: ReadonlyArray<ConstraintProgress>
+  readonly formatConstraintProgress: ReadonlyArray<FormatConstraintProgress>
+  readonly approvingBodyCapProgress: ReadonlyArray<ApprovingBodyCapProgress>
   readonly isComplete: boolean
   readonly renewsAt: Date
 }

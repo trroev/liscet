@@ -1,5 +1,6 @@
 import type { EvaluatedLicense } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
+import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
 import { describe, expect, it } from "vitest"
 import { ctLicswRuleSet } from "./index"
@@ -105,5 +106,41 @@ describe("ctLicswRuleSet", () => {
       format: "live",
       approvingBody: null,
     })
+  })
+
+  it("isn't complete on home-study hours over the cap", () => {
+    const courses = [
+      buildCourse({
+        hours: 12,
+        format: "home-study",
+        subjectCategories: ["veterans-mental-health"],
+      }),
+      buildCourse({ hours: 3 }),
+    ]
+    const credits = courses
+      .map((course) =>
+        evaluateCourse({
+          course,
+          license,
+          ruleSet: ctLicswRuleSet,
+          evaluatedAt: EVALUATED_AT,
+        })
+      )
+      .filter((credit) => credit !== null)
+
+    const summary = summarizeLicense({
+      license: { ...license, issuedAt: new Date("2025-01-01T00:00:00.000Z") },
+      credits,
+      today: new Date("2025-07-01T00:00:00.000Z"),
+      ruleSet: ctLicswRuleSet,
+    })
+
+    expect(
+      summary.categoryProgress.every(
+        (progress) => progress.credited >= progress.required
+      )
+    ).toBe(true)
+    expect(summary.totalCreditedHours).toBe(13)
+    expect(summary.isComplete).toBe(false)
   })
 })
