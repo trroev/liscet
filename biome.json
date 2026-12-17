@@ -199,7 +199,7 @@
                   },
                   {
                     "group": ["@repo/db-seed", "@repo/db-seed/**"],
-                    "message": "@repo/db-seed is a CLI-only seeder. It must only be imported from apps/web/src/scripts/** — never from app runtime code (routes, pages, layouts, features, components, lib)."
+                    "message": "@repo/db-seed is a CLI-only seeder. Inside apps/web, it must only be imported from apps/web/src/scripts/**."
                   }
                 ]
               }
@@ -210,9 +210,9 @@
     },
     {
       "includes": [
-        "apps/web/src/app/**",
-        "apps/web/src/components/**",
-        "apps/web/src/lib/**"
+        "apps/web/**",
+        "!apps/web/src/features/**",
+        "!apps/web/src/scripts/**"
       ],
       "linter": {
         "rules": {
@@ -223,7 +223,7 @@
                 "patterns": [
                   {
                     "group": ["@repo/db-seed", "@repo/db-seed/**"],
-                    "message": "@repo/db-seed is a CLI-only seeder. It must only be imported from apps/web/src/scripts/** — never from app runtime code (routes, pages, layouts, features, components, lib)."
+                    "message": "@repo/db-seed is a CLI-only seeder. Inside apps/web, it must only be imported from apps/web/src/scripts/**."
                   }
                 ]
               }
