@@ -396,6 +396,7 @@ describe("summarizeLicense", () => {
     expect(met.formatConstraintProgress).toEqual([
       {
         kind: "min-hours",
+        formats: ["live", "in-person"],
         creditedHours: 22.5,
         limitHours: 22.5,
         satisfied: true,
@@ -419,21 +420,23 @@ describe("summarizeLicense", () => {
     expect(unmet.isComplete).toBe(false)
   })
 
-  it("flags but does not block on a max-hours format cap (CT-style home-study ≤10)", () => {
+  it("counts hours under a max-hours format cap only up to the cap (CT-style home-study ≤10)", () => {
     const formatMaxRuleSet: RuleSet = {
       ...ruleSet,
       categoryMinimums: [],
-      totalHours: 5,
+      totalHours: 15,
       formatConstraints: [
         { kind: "max-hours", formats: ["home-study"], hours: 10 },
       ],
     }
+    const live = buildCredit({ creditedHours: 5, creditedCategories: [] })
 
     const within = summarizeLicense({
       license,
       credits: [
+        live,
         buildCredit({
-          creditedHours: 8,
+          creditedHours: 10,
           creditedCategories: [],
           format: "home-study",
         }),
@@ -442,10 +445,13 @@ describe("summarizeLicense", () => {
       ruleSet: formatMaxRuleSet,
     })
     expect(within.formatConstraintProgress[0]?.satisfied).toBe(true)
+    expect(within.totalCreditedHours).toBe(15)
+    expect(within.isComplete).toBe(true)
 
     const exceeded = summarizeLicense({
       license,
       credits: [
+        buildCredit({ creditedHours: 3, creditedCategories: [] }),
         buildCredit({
           creditedHours: 12,
           creditedCategories: [],
@@ -455,11 +461,39 @@ describe("summarizeLicense", () => {
       today: TODAY,
       ruleSet: formatMaxRuleSet,
     })
-    expect(exceeded.formatConstraintProgress[0]?.satisfied).toBe(false)
-    expect(exceeded.isComplete).toBe(true)
+    expect(exceeded.formatConstraintProgress).toEqual([
+      {
+        kind: "max-hours",
+        formats: ["home-study"],
+        creditedHours: 12,
+        limitHours: 10,
+        satisfied: false,
+      },
+    ])
+    expect(exceeded.totalCreditedHours).toBe(13)
+    expect(exceeded.isComplete).toBe(false)
   })
 
-  it("flags but does not block on a max-fraction approving-body cap (MA-style ≤25%)", () => {
+  it("resolves a max-fraction format cap against the required hours", () => {
+    const summary = summarizeLicense({
+      license,
+      credits: [
+        buildCredit({ creditedHours: 30, format: "home-study" }),
+        buildCredit({ creditedHours: 10 }),
+      ],
+      today: TODAY,
+      ruleSet: {
+        ...ruleSet,
+        formatConstraints: [
+          { kind: "max-fraction", formats: ["home-study"], fraction: 0.5 },
+        ],
+      },
+    })
+
+    expect(summary.totalCreditedHours).toBe(28)
+  })
+
+  it("counts hours under a max-fraction approving-body cap only up to the cap (MA-style ≤25%)", () => {
     const approvingBodyCapRuleSet: RuleSet = {
       ...ruleSet,
       categoryMinimums: [],
@@ -486,14 +520,9 @@ describe("summarizeLicense", () => {
       today: TODAY,
       ruleSet: approvingBodyCapRuleSet,
     })
-    expect(within.approvingBodyCapProgress).toEqual([
-      {
-        kind: "max-fraction",
-        creditedHours: 6,
-        limitHours: 7.5,
-        satisfied: true,
-      },
-    ])
+    expect(within.approvingBodyCapProgress[0]?.satisfied).toBe(true)
+    expect(within.totalCreditedHours).toBe(30)
+    expect(within.isComplete).toBe(true)
 
     const exceeded = summarizeLicense({
       license,
@@ -512,8 +541,72 @@ describe("summarizeLicense", () => {
       today: TODAY,
       ruleSet: approvingBodyCapRuleSet,
     })
-    expect(exceeded.approvingBodyCapProgress[0]?.satisfied).toBe(false)
-    expect(exceeded.isComplete).toBe(true)
+    expect(exceeded.approvingBodyCapProgress).toEqual([
+      {
+        kind: "max-fraction",
+        approvingBodies: ["APA"],
+        creditedHours: 9,
+        limitHours: 7.5,
+        satisfied: false,
+      },
+    ])
+    expect(exceeded.totalCreditedHours).toBe(28.5)
+    expect(exceeded.isComplete).toBe(false)
+  })
+
+  it("leaves out hours over both a format cap and an approving-body cap once", () => {
+    const summary = summarizeLicense({
+      license,
+      credits: [
+        buildCredit({
+          creditedHours: 12,
+          format: "home-study",
+          approvingBody: "APA",
+        }),
+      ],
+      today: TODAY,
+      ruleSet: {
+        ...ruleSet,
+        formatConstraints: [
+          { kind: "max-hours", formats: ["home-study"], hours: 10 },
+        ],
+        approvingBodyCaps: [
+          { kind: "max-hours", approvingBodies: ["APA"], hours: 8 },
+        ],
+      },
+    })
+
+    expect(summary.totalCreditedHours).toBe(8)
+  })
+
+  it("counts over-cap hours in full toward minimums", () => {
+    const summary = summarizeLicense({
+      license,
+      credits: [
+        buildCredit({
+          creditedHours: 12,
+          creditedCategories: ["general", "suicide-risk"],
+          format: "home-study",
+        }),
+      ],
+      today: TODAY,
+      ruleSet: {
+        ...ruleSet,
+        categoryMinimums: [{ category: "general", minHours: 12 }],
+        specialRequirements: [
+          { category: "suicide-risk", minHours: 12, recurrence: "one-time" },
+        ],
+        formatConstraints: [
+          { kind: "max-hours", formats: ["home-study"], hours: 10 },
+          { kind: "min-hours", formats: ["home-study"], hours: 12 },
+        ],
+      },
+    })
+
+    expect(summary.totalCreditedHours).toBe(10)
+    expect(summary.categoryProgress[0]?.credited).toBe(12)
+    expect(summary.specialRequirementProgress[0]?.credited).toBe(12)
+    expect(summary.formatConstraintProgress[1]?.satisfied).toBe(true)
   })
 
   it("renews on the license's expiration date, whatever its issue date", () => {

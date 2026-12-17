@@ -1,5 +1,6 @@
 import type { EvaluatedLicense } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
+import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
 import { describe, expect, it } from "vitest"
 import { maLicswRuleSet } from "./index"
@@ -117,5 +118,45 @@ describe("maLicswRuleSet", () => {
       format: "live",
       approvingBody: null,
     })
+  })
+
+  it("isn't complete on approved-provider hours over the cap", () => {
+    const courses = [
+      buildCourse({ hours: 10, approvingBody: "APA" }),
+      buildCourse({
+        hours: 20,
+        subjectCategories: [
+          "ethics",
+          "anti-racism",
+          "anti-discrimination",
+          "domestic-sexual-violence",
+        ],
+      }),
+    ]
+    const credits = courses
+      .map((course) =>
+        evaluateCourse({
+          course,
+          license,
+          ruleSet: maLicswRuleSet,
+          evaluatedAt: EVALUATED_AT,
+        })
+      )
+      .filter((credit) => credit !== null)
+
+    const summary = summarizeLicense({
+      license: { ...license, issuedAt: new Date("2025-01-01T00:00:00.000Z") },
+      credits,
+      today: new Date("2025-07-01T00:00:00.000Z"),
+      ruleSet: maLicswRuleSet,
+    })
+
+    expect(
+      summary.categoryProgress.every(
+        (progress) => progress.credited >= progress.required
+      )
+    ).toBe(true)
+    expect(summary.totalCreditedHours).toBe(27.5)
+    expect(summary.isComplete).toBe(false)
   })
 })
