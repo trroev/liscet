@@ -4,12 +4,15 @@ import { Button } from "@repo/ui/components/Button"
 import { ProgressCircle } from "@repo/ui/components/ProgressCircle"
 import { Separator } from "@repo/ui/components/Separator"
 import Link from "next/link"
+import { COURSE_FORMAT_LABELS } from "~/lib/course-format"
 import { formatCalendarDate } from "~/lib/format-calendar-date"
 import { formatLicenseLabel } from "~/lib/license-label"
 import { formatCategoryLabel } from "~/lib/subject-categories"
 import { renewalUrgency } from "../../lib/format"
 import type { LicenseSummaryView } from "../../lib/types"
 import { CategoryProgressRow } from "../CategoryProgressRow"
+
+const orList = new Intl.ListFormat("en-US", { type: "disjunction" })
 
 export type LicenseProgressCardProps = {
   hasCourses: boolean
@@ -65,6 +68,20 @@ export const LicenseProgressCard = ({
   const minHoursConstraints = summary.formatConstraintProgress.filter(
     (constraint) => constraint.kind === "min-hours"
   )
+  const exceededCapNotices = [
+    ...summary.formatConstraintProgress
+      .filter(({ kind, satisfied }) => kind !== "min-hours" && !satisfied)
+      .map(({ creditedHours, formats, limitHours }) => {
+        const labels = formats.map((format) => COURSE_FORMAT_LABELS[format])
+        return `At most ${limitHours} of your ${creditedHours} ${orList.format(labels)} hours count toward this total.`
+      }),
+    ...summary.approvingBodyCapProgress
+      .filter(({ satisfied }) => !satisfied)
+      .map(
+        ({ approvingBodies, creditedHours, limitHours }) =>
+          `At most ${limitHours} of your ${creditedHours} hours approved by ${orList.format(approvingBodies)} count toward this total.`
+      ),
+  ]
 
   return (
     <Panel>
@@ -104,6 +121,12 @@ export const LicenseProgressCard = ({
         </div>
         <Badge variant={urgency.variant}>{urgency.label}</Badge>
       </div>
+
+      {exceededCapNotices.map((notice) => (
+        <p className="text-body-sm text-text-secondary font-sans" key={notice}>
+          {notice}
+        </p>
+      ))}
 
       {hasCredits ? (
         <>

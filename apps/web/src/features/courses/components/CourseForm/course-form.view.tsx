@@ -194,7 +194,7 @@ export const CourseFormView = ({
         {(field) => (
           <Field
             error={fieldError(field.state.meta)}
-            hint="Every course counts toward your total hours. Tick the topics it covers to also count it toward those requirements."
+            hint="Every course counts toward your total hours, up to any limits your state sets. Tick the topics it covers to also count it toward those requirements."
             label="Subject categories (optional)"
           >
             <SubjectCategoryPicker
