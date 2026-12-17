@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 /**
  * Regression test for the BASE_URL collision. Vite reserves BASE_URL and
  * injects "/" into process.env when a Vitest config loads, which fails the URL
- * schemas in `@repo/env/app` and `@repo/env/fetch`. `sharedConfig` in the root
+ * schema in `@repo/env/app`. `sharedConfig` in the root
  * `vitest.shared.ts` overrides it with a valid placeholder URL; this locks the
  * override in.
  */

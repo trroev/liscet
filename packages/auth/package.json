@@ -21,8 +21,7 @@
     "@repo/db": "workspace:*",
     "@repo/env": "workspace:*",
     "@repo/logger": "workspace:*",
-    "better-auth": "catalog:",
-    "ts-pattern": "catalog:"
+    "better-auth": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

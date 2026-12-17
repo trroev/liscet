@@ -1,6 +1,6 @@
 # `@repo/logger`
 
-Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://loglayer.dev). The same `logger` / `createLogger` API resolves to a runtime-appropriate transport: on the server, [pino](https://getpino.io) — structured JSON in production, [pino-pretty](https://github.com/pinojs/pino-pretty) in development, with a `LOG_LEVEL` pulled from [`@repo/env/logger`](../env/README.md); in the browser, a `ConsoleTransport`. Default secret redaction applies in both.
+Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://loglayer.dev). The same `createLogger` API resolves to a runtime-appropriate transport: on the server, [pino](https://getpino.io) — structured JSON in production, [pino-pretty](https://github.com/pinojs/pino-pretty) in development, with a `LOG_LEVEL` pulled from [`@repo/env/logger`](../env/README.md); in the browser, a `ConsoleTransport`. Default secret redaction applies in both.
 
 `console.*` is banned across the repo by Biome's `noConsole` rule; this package is the replacement.
 
@@ -10,13 +10,13 @@ Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://logla
 
 | Subpath | Owns |
 |---|---|
-| `@repo/logger` | `logger` (shared singleton), `createLogger(options)` — server (`default`) and browser builds expose the identical surface |
+| `@repo/logger` | `createLogger(options)` — server (`default`) and browser builds expose the identical surface |
 | `@repo/logger/observability` | `captureException(err)`, `scopeSentry({ practitionerId, license })` — Sentry helpers that no-op when the SDK isn't initialized (e.g. in a plain `tsx` script) |
 
 ## Usage
 
 ```ts
-import { createLogger, logger } from "@repo/logger"
+import { createLogger } from "@repo/logger"
 
 // Per-module sub-logger — the `name` becomes a structured field.
 const log = createLogger({ name: "notifications.dispatch" })

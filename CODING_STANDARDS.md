@@ -34,7 +34,7 @@ Coverage gates logic; the compiler and E2E verify wiring and markup. Only `packa
 ## Runtime conventions
 
 - Logging goes through `@repo/logger`. A request- or job-scoped logger is made with `createLogger({ context })` or `.child()`, never by calling `.withContext()` on a long-lived logger (it mutates the receiver). Errors are reported with `captureException` / `scopeSentry` from `@repo/logger/observability`, not `@sentry/nextjs` directly.
-- HTTP calls that need a typed response use Better Fetch (`@better-fetch/fetch`, catalogued) with an `output` schema and `throw: false`, logging failures once at the call site. Plain `fetch` is fine otherwise.
+- HTTP calls that need a typed response use Better Fetch (`@better-fetch/fetch`) with an `output` schema and `throw: false`, logging failures once at the call site. Plain `fetch` is fine otherwise.
 - Server actions rely on Next.js's built-in `Origin` check for CSRF. A custom CSRF token layer is out of scope unless actions are exposed to another origin.
 - A new Practitioner field is a BetterAuth `additionalFields` entry in `createAuth` (`packages/auth/src/index.ts`) with `input: false`, written through `@repo/db/practitioner`. There is no mirror table.
 - No comments, JSDoc included. Say it in a name, a type or a test; record a decision as an ADR in `docs/adr/` and a hack as an issue. `pnpm comments` (part of `pnpm lint`) enforces this against `comments-baseline.json`, which only ratchets down: after deleting comments run `pnpm comments:ratchet`, and never raise a count. Tool directives (`biome-ignore`, `@ts-expect-error`, `@vitest-environment`, `@boundaries-ignore`, `@__PURE__`) are exempt.

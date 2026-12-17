@@ -13,8 +13,7 @@
   },
   "dependencies": {
     "@date-fns/tz": "catalog:",
-    "date-fns": "catalog:",
-    "ts-pattern": "catalog:"
+    "date-fns": "catalog:"
   },
   "devDependencies": {
     "typescript": "catalog:",

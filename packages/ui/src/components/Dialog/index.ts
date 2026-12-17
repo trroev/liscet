@@ -9,23 +9,15 @@ import {
   DialogTrigger,
 } from "./dialog"
 
-export {
-  DialogBackdrop,
-  type DialogBackdropProps,
-  DialogClose,
-  type DialogCloseProps,
-  DialogDescription,
-  type DialogDescriptionProps,
-  DialogPopup,
-  type DialogPopupProps,
-  DialogPortal,
-  type DialogPortalProps,
-  DialogRoot,
-  type DialogRootProps,
-  DialogTitle,
-  type DialogTitleProps,
-  DialogTrigger,
-  type DialogTriggerProps,
+export type {
+  DialogBackdropProps,
+  DialogCloseProps,
+  DialogDescriptionProps,
+  DialogPopupProps,
+  DialogPortalProps,
+  DialogRootProps,
+  DialogTitleProps,
+  DialogTriggerProps,
 } from "./dialog"
 export type { DialogPopupVariants } from "./dialog.variants"
 

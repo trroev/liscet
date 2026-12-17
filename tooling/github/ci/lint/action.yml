@@ -14,3 +14,7 @@ runs:
     - name: Boundaries
       shell: bash
       run: pnpm boundaries
+
+    - name: Knip
+      shell: bash
+      run: pnpm knip

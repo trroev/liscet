@@ -1,10 +1,9 @@
 # `storybook`
 
 [Storybook 10](https://storybook.js.org) workshop for the design system —
-hosts stories for [`@repo/ui`](../../packages/ui/README.md) and
-[`@repo/chrome`](../../packages/chrome/README.md) plus a couple of app-level
-welcome/tokens stories living in `src/`. The shared CSF-factories `preview`
-lives in `@repo/ui/storybook/preview`; `.storybook/preview.tsx` re-exports it
+hosts stories for [`@repo/ui`](../../packages/ui/README.md) and the feature
+components in `apps/web`, plus the app-level and email stories in `src/`. The
+shared CSF-factories `preview` lives in `@repo/ui/storybook/preview`; `.storybook/preview.tsx` re-exports it
 and loads the Tailwind styles from `apps/web/src/styles/`.
 
 ## Run locally

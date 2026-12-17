@@ -12,7 +12,7 @@ config lives in the root `vitest.shared.ts`, not here.
 
 | Subpath | Owns |
 |---|---|
-| `@repo/testing/render` | `renderWithProviders(ui, options)`, `userEvent`, Next.js navigation factories |
+| `@repo/testing/render` | `renderWithProviders(ui, options)`, `userEvent` |
 | `@repo/testing/factories` | Typed fixture factories, such as `buildUser` |
 | `@repo/testing/msw` | Shared MSW request handlers |
 | `@repo/testing/msw/setup` | MSW server setup for Vitest |

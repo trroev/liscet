@@ -1,0 +1,56 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "includeEntryExports": true,
+  "includeSubpathExports": true,
+  "ignoreExportsUsedInFile": true,
+  "exclude": ["types"],
+  "workspaces": {
+    ".": {
+      "project": ["**/*.{ts,mjs}!", "!scripts/**!", "!vitest.shared.ts!"]
+    },
+    "apps/e2e": {
+      "project": ["**/*.ts!", "!**!"],
+      "playwright": {
+        "config": [],
+        "entry": [
+          "playwright.config.ts",
+          "global-{setup,teardown}.ts",
+          "src/e2e/**/*.spec.ts"
+        ]
+      }
+    },
+    "apps/storybook": {
+      "project": ["**/*.{ts,tsx,css}!", "!**!"],
+      "ignoreDependencies": ["tailwindcss"]
+    },
+    "apps/web": {
+      "entry": ["src/scripts/*.ts!"],
+      "project": ["**/*.{ts,tsx,mjs,css,mdx}!", "!src/**/*.stories.tsx!"]
+    },
+    "packages/db": {
+      "entry": [],
+      "project": ["**/*.ts!", "!src/testing/**!"]
+    },
+    "packages/emails": {
+      "entry": [],
+      "ignoreDependencies": ["@react-email/ui"]
+    },
+    "packages/testing": {
+      "entry": [],
+      "project": ["**/*.{ts,tsx}!", "!**!"]
+    },
+    "packages/ui": {
+      "entry": [],
+      "project": [
+        "**/*.{ts,tsx}!",
+        "!src/{components,storybook}/**!",
+        "!test/**!"
+      ],
+      "ignoreFiles": ["src/components/{Card,Tooltip}/index.ts"]
+    },
+    "packages/*": {
+      "entry": []
+    }
+  },
+  "treatConfigHintsAsErrors": true
+}
