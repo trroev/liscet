@@ -151,6 +151,8 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 
 There is one features override per folder depth, because how many `../` it takes to leave a feature depends on how deep the file is. Biome replaces a rule's options instead of merging them, so each override repeats every features ban: change all four together. They are exact up to four folders below `features/` (such as `courses/components/CourseForm/parts/`). In a deeper file, leaving the feature still fails, but so does a same-feature import that climbs four or more folders; add an override for that depth if you need one.
 
+`scripts/biome-import-rules.test.mjs` (run by `pnpm test:scripts`) lints sample imports with the real `biome.json` and fails when a ban stops working. When you add or change a ban, update its samples there.
+
 `pnpm boundaries` (Turborepo's `turbo boundaries`, run in the CI lint job) complements Biome by catching imports of packages **not declared** in a `package.json`. See [`tooling/github/README.md`](./tooling/github/README.md) for the full CI layout.
 
 ---
