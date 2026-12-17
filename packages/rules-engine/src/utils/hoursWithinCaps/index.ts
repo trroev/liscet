@@ -1,4 +1,8 @@
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
+import {
+  roundHours,
+  sumCreditedHours,
+} from "@repo/rules-engine/utils/sumCreditedHours"
 
 export type HourCap = {
   readonly limitHours: number
@@ -16,7 +20,7 @@ export function hoursWithinCaps({
 }: HoursWithinCapsArgs): number {
   const [cap, ...otherCaps] = caps
   if (cap === undefined) {
-    return credits.reduce((sum, credit) => sum + credit.creditedHours, 0)
+    return sumCreditedHours(credits)
   }
 
   const hoursIgnoringCap = hoursWithinCaps({ credits, caps: otherCaps })
@@ -24,5 +28,8 @@ export function hoursWithinCaps({
     credits: credits.filter((credit) => !cap.covers(credit)),
     caps: otherCaps,
   })
-  return Math.min(hoursIgnoringCap, cap.limitHours + hoursOutsideCap)
+  return Math.min(
+    hoursIgnoringCap,
+    roundHours(cap.limitHours + hoursOutsideCap)
+  )
 }

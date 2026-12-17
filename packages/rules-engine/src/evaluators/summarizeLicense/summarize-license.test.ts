@@ -474,6 +474,41 @@ describe("summarizeLicense", () => {
     expect(exceeded.isComplete).toBe(false)
   })
 
+  it("doesn't flag a cap that fractional hours reach exactly", () => {
+    const summary = summarizeLicense({
+      license,
+      credits: [0.5, 3.9, 3.7, 1.9].map((creditedHours) =>
+        buildCredit({
+          creditedHours,
+          format: "home-study",
+          approvingBody: "APA",
+        })
+      ),
+      today: TODAY,
+      ruleSet: {
+        ...ruleSet,
+        categoryMinimums: [{ category: "general", minHours: 10 }],
+        formatConstraints: [
+          { kind: "max-hours", formats: ["home-study"], hours: 10 },
+        ],
+        approvingBodyCaps: [
+          { kind: "max-hours", approvingBodies: ["APA"], hours: 10 },
+        ],
+      },
+    })
+
+    expect(summary.formatConstraintProgress[0]).toMatchObject({
+      creditedHours: 10,
+      satisfied: true,
+    })
+    expect(summary.approvingBodyCapProgress[0]).toMatchObject({
+      creditedHours: 10,
+      satisfied: true,
+    })
+    expect(summary.categoryProgress[0]?.credited).toBe(10)
+    expect(summary.totalCreditedHours).toBe(10)
+  })
+
   it("resolves a max-fraction format cap against the required hours", () => {
     const summary = summarizeLicense({
       license,

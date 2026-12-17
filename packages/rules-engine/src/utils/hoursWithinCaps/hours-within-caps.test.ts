@@ -57,6 +57,16 @@ describe("hoursWithinCaps", () => {
     expect(hoursWithinCaps({ credits, caps: [homeStudyCap] })).toBe(13)
   })
 
+  it("adds a cap to the hours outside it without floating-point noise", () => {
+    const credits = [
+      buildCredit({ creditedHours: 1, approvingBody: "APA" }),
+      buildCredit({ creditedHours: 0.2 }),
+    ]
+    const caps = [{ ...apaCap, limitHours: 0.1 }]
+
+    expect(hoursWithinCaps({ credits, caps })).toBe(0.3)
+  })
+
   it("leaves out the excess of each cap when they cover different Courses", () => {
     const credits = [
       buildCredit({ creditedHours: 12, format: "home-study" }),
