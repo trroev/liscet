@@ -120,7 +120,7 @@ describe("maLicswRuleSet", () => {
     })
   })
 
-  it("isn't complete on approved-provider hours over the cap", () => {
+  it("isn't complete on approving-body hours over the cap", () => {
     const courses = [
       buildCourse({ hours: 10, approvingBody: "APA" }),
       buildCourse({
