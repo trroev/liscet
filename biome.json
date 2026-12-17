@@ -8,24 +8,7 @@
   "files": {
     "includes": ["!packages/db/drizzle"]
   },
-  "plugins": [
-    {
-      "path": "./tooling/biome/feature-depth-1.grit",
-      "includes": ["apps/web/src/features/*/*"]
-    },
-    {
-      "path": "./tooling/biome/feature-depth-2.grit",
-      "includes": ["apps/web/src/features/*/*/*"]
-    },
-    {
-      "path": "./tooling/biome/feature-depth-3.grit",
-      "includes": ["apps/web/src/features/*/*/*/*"]
-    },
-    {
-      "path": "./tooling/biome/feature-depth-4.grit",
-      "includes": ["apps/web/src/features/*/*/*/*/**"]
-    }
-  ],
+  "plugins": ["./tooling/biome/feature-relative-imports.grit"],
   "javascript": {
     "formatter": {
       "semicolons": "asNeeded"

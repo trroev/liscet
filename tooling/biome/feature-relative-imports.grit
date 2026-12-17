@@ -1,0 +1,26 @@
+language js
+
+or {
+  JsModuleSource() as $source,
+  JsImportCallExpression() as $source
+} where {
+  or {
+    and {
+      $filename <: r".*/apps/web/src/features/[^/]+/[^/]+",
+      $source <: r"[\s\S]*[\"'](?:\.\.(?:\/|[\"'])){1}[\s\S]*"
+    },
+    and {
+      $filename <: r".*/apps/web/src/features/[^/]+/[^/]+/[^/]+",
+      $source <: r"[\s\S]*[\"'](?:\.\.(?:\/|[\"'])){2}[\s\S]*"
+    },
+    and {
+      $filename <: r".*/apps/web/src/features/[^/]+/[^/]+/[^/]+/[^/]+",
+      $source <: r"[\s\S]*[\"'](?:\.\.(?:\/|[\"'])){3}[\s\S]*"
+    },
+    and {
+      $filename <: r".*/apps/web/src/features/[^/]+/[^/]+/[^/]+/[^/]+/.+",
+      $source <: r"[\s\S]*[\"'](?:\.\.(?:\/|[\"'])){4}[\s\S]*"
+    }
+  },
+  register_diagnostic(span=$source, message="Relative imports must stay inside the feature. Hoist shared code into `~/lib` or `~/components` and import it through that alias. Code in `~/app` can't be imported from a feature.")
+}

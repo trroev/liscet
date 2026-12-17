@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs"
 import { tmpdir } from "node:os"
-import { dirname, join } from "node:path"
+import { basename, dirname, join } from "node:path"
 import { relative } from "node:path/posix"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
@@ -40,6 +40,16 @@ const rejected = ({ files, message, specifiers }) =>
 const allowed = ({ files, specifiers }) =>
   samplesFor({ files, message: null, specifiers })
 
+const asDynamicImports = (entries) =>
+  entries.map((sample) => ({
+    ...sample,
+    file: join(dirname(sample.file), `dynamic-${basename(sample.file)}`),
+    isDynamic: true,
+  }))
+
+const importStatement = ({ isDynamic, specifier }) =>
+  isDynamic ? `import("${specifier}")\n` : `import "${specifier}"\n`
+
 const filesIn = (folder) => [`${folder}/sample.ts`, `${folder}/sample.tsx`]
 
 const FEATURE = "apps/web/src/features/courses"
@@ -63,12 +73,7 @@ const importPath = ({ folder, target }) => {
 
 const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
   const files = filesIn(folder)
-  return [
-    ...rejected({
-      files,
-      message: MESSAGES.alias,
-      specifiers: [...withSubpath("~/features"), ...withSubpath("~/app")],
-    }),
+  const relativeImports = [
     ...rejected({
       files,
       message: MESSAGES.relative,
@@ -78,16 +83,25 @@ const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
         "apps/web/src/app/page",
       ].map((target) => importPath({ folder, target })),
     }),
-    ...rejected({
-      files,
-      message: MESSAGES.seeder,
-      specifiers: withSubpath("@repo/db-seed"),
-    }),
     ...allowed({
       files,
       specifiers: foldersUpToFeature(folder).map((parent) =>
         importPath({ folder, target: `${parent}/types` })
       ),
+    }),
+  ]
+  return [
+    ...relativeImports,
+    ...asDynamicImports(relativeImports),
+    ...rejected({
+      files,
+      message: MESSAGES.alias,
+      specifiers: [...withSubpath("~/features"), ...withSubpath("~/app")],
+    }),
+    ...rejected({
+      files,
+      message: MESSAGES.seeder,
+      specifiers: withSubpath("@repo/db-seed"),
     }),
   ]
 })
@@ -168,10 +182,7 @@ const lint = (linted) => {
     const files = Map.groupBy(linted, ({ file }) => file)
     for (const [file, imports] of files) {
       mkdirSync(join(cwd, dirname(file)), { recursive: true })
-      writeFileSync(
-        join(cwd, file),
-        imports.map(({ specifier }) => `import "${specifier}"\n`).join("")
-      )
+      writeFileSync(join(cwd, file), imports.map(importStatement).join(""))
     }
     const { stderr, stdout } = spawnSync(
       join(ROOT, "node_modules/.bin/biome"),
