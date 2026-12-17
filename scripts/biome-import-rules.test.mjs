@@ -28,10 +28,18 @@ const MESSAGES = {
 
 const withSubpath = (name) => [name, `${name}/sample`]
 
-const rejected = (file, message, specifiers) =>
-  specifiers.map((specifier) => ({ file, message, specifier }))
+const samplesFor = ({ files, message, specifiers }) =>
+  files.flatMap((file) =>
+    specifiers.map((specifier) => ({ file, message, specifier }))
+  )
 
-const allowed = (file, specifiers) => rejected(file, null, specifiers)
+const rejected = ({ files, message, specifiers }) =>
+  samplesFor({ files, message, specifiers })
+
+const allowed = ({ files, specifiers }) =>
+  samplesFor({ files, message: null, specifiers })
+
+const filesIn = (folder) => [`${folder}/sample.ts`, `${folder}/sample.tsx`]
 
 const FEATURE = "apps/web/src/features/courses"
 
@@ -47,77 +55,94 @@ const foldersUpToFeature = (folder) =>
     ? [folder]
     : [folder, ...foldersUpToFeature(dirname(folder))]
 
-const importPath = (folder, target) => {
+const importPath = ({ folder, target }) => {
   const path = relative(folder, target)
   return path.startsWith("..") ? path : `./${path}`
 }
 
 const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
-  const file = `${folder}/sample.ts`
+  const files = filesIn(folder)
   return [
-    ...rejected(file, MESSAGES.alias, [
-      ...withSubpath("~/features"),
-      ...withSubpath("~/app"),
-    ]),
-    ...rejected(
-      file,
-      MESSAGES.relative,
-      [
+    ...rejected({
+      files,
+      message: MESSAGES.alias,
+      specifiers: [...withSubpath("~/features"), ...withSubpath("~/app")],
+    }),
+    ...rejected({
+      files,
+      message: MESSAGES.relative,
+      specifiers: [
         "apps/web/src/features",
         "apps/web/src/features/licenses/lib/format",
         "apps/web/src/app/page",
-      ].map((target) => importPath(folder, target))
-    ),
-    ...rejected(file, MESSAGES.seeder, withSubpath("@repo/db-seed")),
-    ...allowed(
-      file,
-      foldersUpToFeature(folder).map((parent) =>
-        importPath(folder, `${parent}/types`)
-      )
-    ),
+      ].map((target) => importPath({ folder, target })),
+    }),
+    ...rejected({
+      files,
+      message: MESSAGES.seeder,
+      specifiers: withSubpath("@repo/db-seed"),
+    }),
+    ...allowed({
+      files,
+      specifiers: foldersUpToFeature(folder).map((parent) =>
+        importPath({ folder, target: `${parent}/types` })
+      ),
+    }),
   ]
 })
 
 const webAppSamples = [
-  ...[
-    "apps/web/src/sample.ts",
-    "apps/web/src/app/sample.ts",
-    "apps/web/src/components/sample.ts",
-    "apps/web/src/lib/sample.ts",
-    "apps/web/test/sample.ts",
-  ].flatMap((file) =>
-    rejected(file, MESSAGES.seeder, withSubpath("@repo/db-seed"))
-  ),
-  ...allowed("apps/web/src/scripts/sample.ts", withSubpath("@repo/db-seed")),
+  ...rejected({
+    files: [
+      "apps/web/src",
+      "apps/web/src/app",
+      "apps/web/src/components",
+      "apps/web/src/lib",
+      "apps/web/test",
+    ].flatMap(filesIn),
+    message: MESSAGES.seeder,
+    specifiers: withSubpath("@repo/db-seed"),
+  }),
+  ...allowed({
+    files: filesIn("apps/web/src/scripts"),
+    specifiers: withSubpath("@repo/db-seed"),
+  }),
 ]
 
+const packageFiles = (name) =>
+  [`packages/${name}/src`, `packages/${name}/src/nested`].flatMap(filesIn)
+
 const packageSamples = [
-  ...["utils", "env", "logger"].flatMap((name) =>
-    rejected(
-      `packages/${name}/src/sample.ts`,
-      MESSAGES.foundation,
-      [
-        "@repo/ui",
-        "@repo/chrome",
-        "@repo/auth",
-        "@repo/db",
-        "@repo/rules-engine",
-        "@repo/emails",
-        "@repo/db-seed",
-      ].flatMap(withSubpath)
-    )
-  ),
-  ...rejected("packages/ui/src/sample.ts", MESSAGES.ui, [
-    ...withSubpath("@repo/chrome"),
-    "../../../apps/web/src/lib/sample",
-  ]),
-  ...rejected("packages/chrome/src/sample.ts", MESSAGES.chrome, [
-    "../../../apps/web/src/lib/sample",
-  ]),
-  ...rejected(
-    "packages/rules-engine/src/sample.ts",
-    MESSAGES.rulesEngine,
-    [
+  ...rejected({
+    files: ["utils", "env", "logger"].flatMap(packageFiles),
+    message: MESSAGES.foundation,
+    specifiers: [
+      "@repo/ui",
+      "@repo/chrome",
+      "@repo/auth",
+      "@repo/db",
+      "@repo/rules-engine",
+      "@repo/emails",
+      "@repo/db-seed",
+    ].flatMap(withSubpath),
+  }),
+  ...rejected({
+    files: packageFiles("ui"),
+    message: MESSAGES.ui,
+    specifiers: [
+      ...withSubpath("@repo/chrome"),
+      "../../../apps/web/src/lib/sample",
+    ],
+  }),
+  ...rejected({
+    files: packageFiles("chrome"),
+    message: MESSAGES.chrome,
+    specifiers: ["../../../apps/web/src/lib/sample"],
+  }),
+  ...rejected({
+    files: packageFiles("rules-engine"),
+    message: MESSAGES.rulesEngine,
+    specifiers: [
       "next",
       "react",
       "react-dom",
@@ -125,8 +150,8 @@ const packageSamples = [
       "@repo/chrome",
       "@repo/auth",
       "@repo/db",
-    ].flatMap(withSubpath)
-  ),
+    ].flatMap(withSubpath),
+  }),
 ]
 
 const lint = (linted) => {
