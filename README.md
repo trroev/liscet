@@ -145,8 +145,11 @@ Layered dependencies are enforced by Biome's `noRestrictedImports` rule in `biom
 - `packages/ui` may not import from `packages/chrome` or any app
 - `packages/chrome` may not import from any app
 - `apps/web/src/features/**` may not import via the `~/features/*` alias at all (cross-feature imports are banned, and intra-feature imports must use relative paths) and may not import from `~/app/**`
+- Relative imports in `apps/web/src/features/<name>/**` may not leave the feature: another feature and `app` are off limits, and `lib` and `components` are imported through `~/lib` and `~/components`
 
-**Adding a new feature requires no `biome.json` edits** — the single `apps/web/src/features/**` override applies to every feature.
+**Adding a new feature requires no `biome.json` edits** — the `apps/web/src/features/**` overrides apply to every feature.
+
+There is one features override per folder depth, because how many `../` it takes to leave a feature depends on how deep the file is. Biome replaces a rule's options instead of merging them, so each override repeats every features ban: change all four together. They are exact up to four folders below `features/` (such as `courses/components/CourseForm/parts/`). In a deeper file, leaving the feature still fails, but so does a same-feature import that climbs four or more folders; add an override for that depth if you need one.
 
 `pnpm boundaries` (Turborepo's `turbo boundaries`, run in the CI lint job) complements Biome by catching imports of packages **not declared** in a `package.json`. See [`tooling/github/README.md`](./tooling/github/README.md) for the full CI layout.
 
