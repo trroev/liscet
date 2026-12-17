@@ -41,6 +41,7 @@ const license: License = {
 }
 
 const course = (id: string): Course => ({
+  approvingBody: "NBCC",
   certificateBlobPathname: "certificates/cert-abc.pdf",
   completedAt: new Date("2025-06-01T12:00:00.000Z"),
   createdAt: new Date("2025-06-02T00:00:00.000Z"),
@@ -97,6 +98,7 @@ describe("buildDataExport", () => {
     expect(result).toEqual({
       courses: [
         {
+          approvingBody: "NBCC",
           ceHours: 6,
           completedOn: "2025-06-01",
           courseCredits: [

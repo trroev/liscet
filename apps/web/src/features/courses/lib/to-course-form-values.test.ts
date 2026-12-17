@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { toCourseFormValues } from "./to-course-form-values"
 
 const course = {
+  approvingBody: null,
   completedAt: new Date("2026-10-16T00:00:00.000Z"),
   format: "in-person",
   hours: 8,
@@ -14,6 +15,7 @@ const course = {
 describe("toCourseFormValues", () => {
   it("maps a saved Course onto the form's raw values", () => {
     expect(toCourseFormValues(course)).toEqual({
+      approvingBody: "",
       completedAt: "2026-10-16",
       format: "in-person",
       hours: "8",

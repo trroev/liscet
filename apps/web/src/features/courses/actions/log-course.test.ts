@@ -41,6 +41,7 @@ const validFormData = (): FormData => {
   const formData = new FormData()
   formData.set("title", "Ethics 101")
   formData.set("provider", "State Board")
+  formData.set("approvingBody", "NBCC")
   formData.set("completedAt", "2024-01-15")
   formData.set("hours", "2")
   formData.set("format", "live")
@@ -84,6 +85,20 @@ describe("logCourse", () => {
     expect(saveCourse).not.toHaveBeenCalled()
   })
 
+  it("rejects an Approving Body the rules engine does not know", async () => {
+    stubViewer()
+    const formData = validFormData()
+    formData.set("approvingBody", "NASW")
+
+    const result = await logCourse(formData)
+
+    expect(result).toEqual({
+      status: "error",
+      message: "Choose an approving body from the list.",
+    })
+    expect(saveCourse).not.toHaveBeenCalled()
+  })
+
   it("logs a course for the viewer", async () => {
     stubViewer("practitioner-9")
     const result = await logCourse(validFormData())
@@ -92,6 +107,7 @@ describe("logCourse", () => {
       expect.objectContaining({
         certificate: undefined,
         course: {
+          approvingBody: "NBCC",
           completedAt: new Date("2024-01-15T00:00:00.000Z"),
           format: "live",
           hours: 2,

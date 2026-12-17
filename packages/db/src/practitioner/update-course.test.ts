@@ -23,6 +23,7 @@ vi.mock(
 )
 
 const ethicsCourse = {
+  approvingBody: null,
   completedAt: new Date("2025-06-01T00:00:00.000Z"),
   format: "live",
   hours: 3,
@@ -32,6 +33,7 @@ const ethicsCourse = {
 } as const
 
 const editedCourse = {
+  approvingBody: "APA",
   completedAt: new Date("2025-07-01T00:00:00.000Z"),
   format: "in-person",
   hours: 5,
@@ -79,6 +81,7 @@ describe("updateCourse", () => {
     )
     expect(await reads.creditsForLicense(license.id)).toEqual([
       expect.objectContaining({
+        approvingBody: "APA",
         courseId: course.id,
         creditedCategories: [],
         creditedHours: 5,

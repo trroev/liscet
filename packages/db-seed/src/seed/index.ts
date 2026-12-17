@@ -161,6 +161,7 @@ const ensureCourse = async ({
 
   await logCourse({
     course: {
+      approvingBody: null,
       completedAt,
       format: course.format,
       hours: course.hours,

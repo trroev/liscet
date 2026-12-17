@@ -1,7 +1,11 @@
 "use client"
 
 import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
-import type { CourseFormat } from "@repo/rules-engine/types/RuleSet"
+import type {
+  ApprovingBody,
+  CourseFormat,
+} from "@repo/rules-engine/types/RuleSet"
+import { APPROVING_BODIES } from "@repo/rules-engine/types/RuleSet"
 import { Autocomplete } from "@repo/ui/components/Autocomplete"
 import { Button } from "@repo/ui/components/Button"
 import { Checkbox } from "@repo/ui/components/Checkbox"
@@ -29,7 +33,17 @@ const fieldError = (meta: {
   errors: ReadonlyArray<{ message?: string } | undefined>
 }): string | undefined => (meta.isTouched ? meta.errors[0]?.message : undefined)
 
+const NO_APPROVING_BODY_LABEL = "None or not sure"
+
+const APPROVING_BODY_OPTIONS: ReadonlyArray<
+  Readonly<{ label: string; value: ApprovingBody | "" }>
+> = [
+  { label: NO_APPROVING_BODY_LABEL, value: "" },
+  ...APPROVING_BODIES.map((value) => ({ label: value, value })),
+]
+
 const EMPTY_VALUES: CourseFormValues = {
+  approvingBody: "",
   completedAt: "",
   format: "",
   hours: "",
@@ -131,6 +145,27 @@ export const CourseFormView = ({
               onValueChange={field.handleChange}
               suggestions={suggestions.providers}
               type="text"
+              value={field.state.value}
+            />
+          </Field>
+        )}
+      </form.Field>
+
+      <form.Field name="approvingBody">
+        {(field) => (
+          <Field
+            error={fieldError(field.state.meta)}
+            hint="The organization that approved the course for continuing education, if your certificate names one of these. Some states limit how many of these hours count."
+            label="Approving body (optional)"
+          >
+            <Select
+              aria-label="Approving body (optional)"
+              id="approvingBody"
+              onValueChange={(value) =>
+                field.handleChange(value as ApprovingBody | "")
+              }
+              options={APPROVING_BODY_OPTIONS}
+              placeholder={NO_APPROVING_BODY_LABEL}
               value={field.state.value}
             />
           </Field>

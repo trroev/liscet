@@ -12,6 +12,7 @@ const ADDED_LICENSE_LABEL = "Connecticut — LICSW"
 const LICENSE_PICKER = /license type/iu
 const COURSE_TITLE = "E2E Ethics"
 const EDITED_COURSE_TITLE = "E2E Ethics Revised"
+const APPROVING_BODY_LABEL = "Approving body (optional)"
 const EDIT_COURSE_URL = /\/courses\/[\w-]+\/edit$/u
 
 const uniqueSlug = (): string => `e2e-user-${randomBytes(3).toString("hex")}`
@@ -104,6 +105,8 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   await page.getByLabel("Credit hours").fill("2")
   await page.getByRole("combobox", { name: "Format" }).click()
   await page.getByRole("option", { name: "Live" }).click()
+  await page.getByRole("combobox", { name: APPROVING_BODY_LABEL }).click()
+  await page.getByRole("option", { name: "APA" }).click()
   await page.getByRole("checkbox", { name: "Law And Ethics" }).click()
   await page.getByRole("button", { name: "Log course" }).click()
   await page.waitForURL(`/${slug}`)
@@ -117,6 +120,9 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   await expect(
     page.getByRole("checkbox", { name: "Law And Ethics" })
   ).toBeChecked()
+  await expect(
+    page.getByRole("combobox", { name: APPROVING_BODY_LABEL })
+  ).toHaveText("APA")
   await page.getByLabel("Course title").fill(EDITED_COURSE_TITLE)
   await page.getByLabel("Credit hours").fill("5")
   await page.getByRole("button", { name: "Save changes" }).click()
@@ -125,6 +131,11 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   await expect(editedCourse.getByText("Credited to")).toBeVisible()
   await expect(editedCourse.getByText("law-and-ethics")).toBeVisible()
   await expect(editedCourse.getByText("5 hours").first()).toBeVisible()
+  await editedCourse.getByRole("button", { name: "Edit" }).click()
+  await page.waitForURL(EDIT_COURSE_URL)
+  await expect(
+    page.getByRole("combobox", { name: APPROVING_BODY_LABEL })
+  ).toHaveText("APA")
 
   await page.goto("/profile")
   await page.waitForURL(`/${slug}/settings/account`)

@@ -79,6 +79,7 @@ describe("editCourse", () => {
       expect.objectContaining({
         certificate: { action: "keep" },
         course: {
+          approvingBody: null,
           completedAt: new Date("2024-02-01T00:00:00.000Z"),
           format: "in-person",
           hours: 5,

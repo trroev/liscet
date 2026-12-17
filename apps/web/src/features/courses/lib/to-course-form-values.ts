@@ -12,6 +12,7 @@ const isSubjectCategory = (value: string): value is SubjectCategory =>
  * credit, and the form can no longer submit them.
  */
 export const toCourseFormValues = (course: Course): CourseFormValues => ({
+  approvingBody: course.approvingBody ?? "",
   completedAt: course.completedAt.toISOString().slice(0, 10),
   format: course.format,
   hours: String(course.hours),

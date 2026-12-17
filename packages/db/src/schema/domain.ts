@@ -4,6 +4,7 @@ import type {
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
 import {
+  APPROVING_BODIES,
   COURSE_FORMATS,
   RULE_SET_STATES,
 } from "@repo/rules-engine/types/RuleSet"
@@ -37,6 +38,11 @@ const auditTimestamps = {
   updatedAt: timestamptz("updated_at").defaultNow().notNull(),
   createdAt: timestamptz("created_at").defaultNow().notNull(),
 }
+
+export const approvingBody = pgEnum(
+  "enum_courses_approving_body",
+  APPROVING_BODIES
+)
 
 export const courseFormat = pgEnum("enum_courses_format", COURSE_FORMATS)
 
@@ -113,6 +119,7 @@ export const courses = pgTable(
     practitionerId: text("practitioner_id").notNull(),
     title: varchar("title").notNull(),
     provider: varchar("provider"),
+    approvingBody: approvingBody("approving_body"),
     completedAt: calendarDate("completed_at").notNull(),
     hours: numeric("hours", { mode: "number" }).notNull(),
     format: courseFormat("format").notNull(),

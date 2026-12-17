@@ -4,10 +4,15 @@ import type { Course } from "../types/Course"
 export const toEvaluatedCourse = (
   course: Pick<
     Course,
-    "id" | "completedAt" | "hours" | "format" | "subjectCategories" | "provider"
+    | "id"
+    | "completedAt"
+    | "hours"
+    | "format"
+    | "subjectCategories"
+    | "approvingBody"
   >
 ): EvaluatedCourse => ({
-  approvingBody: course.provider,
+  approvingBody: course.approvingBody,
   completedAt: course.completedAt,
   courseId: course.id,
   format: course.format,

@@ -28,6 +28,9 @@ const submitViaFormData = (
   if (input.provider) {
     formData.set("provider", input.provider)
   }
+  if (input.approvingBody) {
+    formData.set("approvingBody", input.approvingBody)
+  }
   formData.set("completedAt", input.completedAt)
   formData.set("hours", String(input.hours))
   formData.set("format", input.format)

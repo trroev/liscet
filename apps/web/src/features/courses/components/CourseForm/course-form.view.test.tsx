@@ -162,6 +162,7 @@ describe("CourseFormView", () => {
 
   describe("editing a Course", () => {
     const INITIAL_VALUES = {
+      approvingBody: "APA",
       completedAt: "2024-01-15",
       format: "live",
       hours: "2",
@@ -197,6 +198,7 @@ describe("CourseFormView", () => {
 
       await waitFor(() =>
         expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
+          approvingBody: "APA",
           certificate: null,
           completedAt: "2024-01-15",
           format: "live",
@@ -206,6 +208,23 @@ describe("CourseFormView", () => {
           subjectCategories: ["ethics"],
           title: "Ethics 101",
         })
+      )
+    })
+
+    it("clears the Approving Body", async () => {
+      const user = userEvent.setup()
+      const onSubmit = vi.fn(ok)
+      renderEdit(onSubmit)
+
+      screen.getByLabelText("Approving body (optional)").focus()
+      await user.keyboard("{Enter}")
+      await user.click(screen.getByRole("option", { name: "None or not sure" }))
+      await user.click(screen.getByRole("button", { name: "Save changes" }))
+
+      await waitFor(() =>
+        expect(onSubmit).toHaveBeenCalledWith(
+          expect.objectContaining({ approvingBody: null })
+        )
       )
     })
 
