@@ -1,14 +1,7 @@
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
-import type {
-  ApprovingBody,
-  RuleSet,
-  SubjectCategory,
-} from "@repo/rules-engine/types/RuleSet"
-import {
-  APPROVING_BODIES,
-  SUBJECT_CATEGORIES,
-} from "@repo/rules-engine/types/RuleSet"
+import type { RuleSet, SubjectCategory } from "@repo/rules-engine/types/RuleSet"
+import { SUBJECT_CATEGORIES } from "@repo/rules-engine/types/RuleSet"
 import { addMonths } from "@repo/rules-engine/utils/addMonths"
 
 export type EvaluatedLicense = {
@@ -29,19 +22,6 @@ const KNOWN_CATEGORIES: ReadonlySet<SubjectCategory> = new Set(
 
 const isKnownCategory = (tag: string): tag is SubjectCategory =>
   KNOWN_CATEGORIES.has(tag as SubjectCategory)
-
-const KNOWN_APPROVING_BODIES: ReadonlySet<ApprovingBody> = new Set(
-  APPROVING_BODIES
-)
-
-const toApprovingBody = (
-  provider: string | null | undefined
-): ApprovingBody | null => {
-  const normalized = provider?.trim().toUpperCase()
-  return normalized && KNOWN_APPROVING_BODIES.has(normalized as ApprovingBody)
-    ? (normalized as ApprovingBody)
-    : null
-}
 
 /**
  * Decide whether a single completed course earns credit toward a license under
@@ -106,6 +86,6 @@ export function evaluateCourse({
     evaluatedAt,
     completedAt: course.completedAt,
     format: course.format,
-    approvingBody: toApprovingBody(course.approvingBody),
+    approvingBody: course.approvingBody,
   }
 }

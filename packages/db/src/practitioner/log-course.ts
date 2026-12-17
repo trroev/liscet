@@ -6,6 +6,7 @@ import type { Database } from "../types/Database"
 export type NewCourse = Readonly<{
   title: string
   provider: string | null
+  approvingBody: Course["approvingBody"]
   completedAt: Date
   hours: number
   format: Course["format"]

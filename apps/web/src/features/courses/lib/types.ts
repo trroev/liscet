@@ -1,5 +1,6 @@
 import type { Course } from "@repo/db/types/Course"
 import type {
+  ApprovingBody,
   CourseFormat,
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
@@ -8,6 +9,7 @@ import type { CertificateKind } from "./certificate-upload"
 import type { LogCourseValues } from "./schema"
 
 export type CourseFormValues = {
+  approvingBody: ApprovingBody | ""
   completedAt: string
   format: CourseFormat | ""
   hours: string

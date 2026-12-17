@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { toCourseView } from "./to-course-view"
 
 const baseCourse: Course = {
+  approvingBody: null,
   certificateBlobPathname: null,
   completedAt: new Date("2027-03-01T00:00:00.000Z"),
   createdAt: new Date("2027-03-02T00:00:00.000Z"),

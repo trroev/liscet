@@ -22,6 +22,7 @@ type ExportedCourse = Readonly<{
   id: string
   title: string
   provider: string | null
+  approvingBody: Course["approvingBody"]
   completedOn: string
   ceHours: number
   format: Course["format"]
@@ -104,6 +105,7 @@ const toExportedCourse = ({
   course: Course
   credits: ReadonlyArray<CourseCreditWithLicense>
 }>): ExportedCourse => ({
+  approvingBody: course.approvingBody,
   ceHours: course.hours,
   completedOn: toCalendarDate(course.completedAt),
   courseCredits: credits.map(toExportedCourseCredit),

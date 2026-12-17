@@ -1,4 +1,7 @@
-import type { CourseFormat } from "@repo/rules-engine/types/RuleSet"
+import type {
+  ApprovingBody,
+  CourseFormat,
+} from "@repo/rules-engine/types/RuleSet"
 
 export type EvaluatedCourse = {
   readonly courseId: string
@@ -6,6 +9,5 @@ export type EvaluatedCourse = {
   readonly hours: number
   readonly format: CourseFormat
   readonly subjectCategories: ReadonlyArray<string>
-  // Raw, unnormalized provider from Courses; the evaluator maps it to ApprovingBody.
-  readonly approvingBody?: string | null
+  readonly approvingBody: ApprovingBody | null
 }

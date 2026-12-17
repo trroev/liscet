@@ -11,6 +11,7 @@ export const parseCourseFormData = (
 ): ParsedCourseFormData => {
   const providerEntry = formData.get("provider")
   const parsed = logCourseSchema.safeParse({
+    approvingBody: formData.get("approvingBody") ?? "",
     completedAt: formData.get("completedAt"),
     format: formData.get("format"),
     hours: formData.get("hours"),
@@ -26,6 +27,7 @@ export const parseCourseFormData = (
   }
   const values = parsed.data
   const course: NewCourse = {
+    approvingBody: values.approvingBody,
     completedAt: new Date(values.completedAt),
     format: values.format,
     hours: values.hours,

@@ -1,4 +1,5 @@
 import {
+  APPROVING_BODIES,
   COURSE_FORMATS,
   SUBJECT_CATEGORIES,
 } from "@repo/rules-engine/types/RuleSet"
@@ -7,6 +8,12 @@ import { z } from "zod"
 export const MIN_COURSE_HOURS = 0.25
 
 export const logCourseSchema = z.object({
+  approvingBody: z
+    .union(
+      [z.enum(APPROVING_BODIES), z.literal("")],
+      "Choose an approving body from the list."
+    )
+    .transform((value) => (value === "" ? null : value)),
   completedAt: z.iso
     .date("Enter a valid completion date.")
     .refine(

@@ -1,5 +1,6 @@
 import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
+import { summarizeLicenseFromRows } from "../evaluation/summarize-license-from-rows"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
 import { createTestDatabase } from "../testing/create-test-database"
 import { insertLicense, insertPractitioner } from "../testing/fixtures"
@@ -18,6 +19,7 @@ vi.mock(
 )
 
 const ethicsCourse = {
+  approvingBody: null,
   completedAt: new Date("2025-06-01T00:00:00.000Z"),
   format: "live",
   hours: 3,
@@ -91,6 +93,69 @@ describe("logCourse", () => {
         practitionerId: practitioner.id,
       }).certificateFor(course.id)
     ).toEqual({ blobPathname: "certificates/ethics.pdf", status: "ok" })
+  })
+
+  it("counts a Course toward the Massachusetts cap by its Approving Body, whoever its Provider is", async () => {
+    const { db } = testDatabase
+    const practitioner = await insertPractitioner({ db })
+    const license = await insertLicense({
+      db,
+      values: {
+        licenseType: "LICSW",
+        practitionerId: practitioner.id,
+        state: "MA",
+      },
+    })
+
+    await logCourse({
+      course: {
+        ...ethicsCourse,
+        approvingBody: "APA",
+        hours: 10,
+        provider: "Boston Trauma Institute",
+      },
+      db,
+      practitionerId: practitioner.id,
+    })
+
+    const creditRows = await forPractitioner({
+      db,
+      practitionerId: practitioner.id,
+    }).creditsForLicense(license.id)
+    expect(
+      summarizeLicenseFromRows({
+        creditRows,
+        license,
+        today: new Date("2025-07-01T00:00:00.000Z"),
+      })
+    ).toMatchObject({
+      approvingBodyCapProgress: [
+        { creditedHours: 10, limitHours: 7.5, satisfied: false },
+      ],
+      totalCreditedHours: 7.5,
+    })
+  })
+
+  it("doesn't take the Approving Body from the Provider", async () => {
+    const { db } = testDatabase
+    const practitioner = await insertPractitioner({ db })
+    const license = await insertLicense({
+      db,
+      values: { practitionerId: practitioner.id },
+    })
+
+    await logCourse({
+      course: { ...ethicsCourse, provider: "APA" },
+      db,
+      practitionerId: practitioner.id,
+    })
+
+    expect(
+      await forPractitioner({
+        db,
+        practitionerId: practitioner.id,
+      }).creditsForLicense(license.id)
+    ).toEqual([expect.objectContaining({ approvingBody: null })])
   })
 
   it("rolls back the Course when evaluation fails", async () => {
