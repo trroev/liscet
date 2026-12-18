@@ -139,11 +139,19 @@ Where an app, package or tooling directory has a README, it sits at the root of 
 
 ### Import boundaries
 
-Layered dependencies are enforced by Biome in `biome.json`, through its `noRestrictedImports` rule and, for relative imports in features, the plugin in `tooling/biome/`:
+Which workspace packages a package may depend on is enforced by `pnpm boundaries` (Turborepo's `turbo boundaries`, run in the CI lint job). Each layered package has a tag in its own `turbo.json`, and the root `turbo.json` gives each tag an allow list under `boundaries.tags`:
 
-- `packages/{utils,env,logger}` may not import from `packages/{ui,chrome,auth,db,rules-engine,emails,db-seed}`
-- `packages/ui` may not import from `packages/chrome` or any app
-- `packages/chrome` may not import from any app
+- `foundation` (`packages/{utils,env,logger}`) may depend only on other `foundation` packages
+- `ui` (`packages/ui`) may depend only on `@repo/utils`
+- `rules-engine` (`packages/rules-engine`) may depend only on `foundation` packages
+
+The lists cover `devDependencies` too, and packages reached through another package. Anything not on a list is rejected, so a new package is off limits to these three until its tag is added to an allow list. The same command also rejects importing a package not declared in the importing package's `package.json`, and importing a file outside the importing package's directory. Turborepo marks boundaries as experimental; [ADR 0007](./docs/adr/0007-package-layering-with-turborepo-boundary-tags.md) records the choice and what would make us go back.
+
+Rules about app and feature paths, and about packages outside the workspace, are enforced by Biome in `biome.json`, through its `noRestrictedImports` rule and, for relative imports in features, the plugin in `tooling/biome/`:
+
+- `packages/ui` and `packages/chrome` may not import from any app
+- `packages/rules-engine` may not import Next.js or React
+- Inside `apps/web`, `@repo/db-seed` may be imported only from `apps/web/src/scripts/**`
 - `apps/web/src/features/**` may not import via the `~/features/*` alias at all (cross-feature imports are banned, and intra-feature imports must use relative paths) and may not import from `~/app/**`
 - Relative imports in `apps/web/src/features/<name>/**` may not leave the feature: another feature and `app` are off limits, and `lib` and `components` are imported through `~/lib` and `~/components`
 
@@ -153,7 +161,7 @@ The relative-import ban is a GritQL plugin with one pattern per folder depth, be
 
 `scripts/biome-import-rules.test.mjs` (run by `pnpm test:scripts`) lints sample imports with the real `biome.json` and fails when a ban stops working. When you add or change a ban, update its samples there.
 
-`pnpm boundaries` (Turborepo's `turbo boundaries`, run in the CI lint job) complements Biome by catching imports of packages **not declared** in a `package.json`. See [`tooling/github/README.md`](./tooling/github/README.md) for the full CI layout.
+See [`tooling/github/README.md`](./tooling/github/README.md) for the full CI layout.
 
 ---
 
@@ -170,7 +178,7 @@ The relative-import ban is a GritQL plugin with one pattern per folder depth, be
 | `pnpm typecheck` | Type-check all packages |
 | `pnpm test` | Run test suite |
 | `pnpm coverage` | Run `rules-engine` and `db` tests with coverage |
-| `pnpm boundaries` | `turbo boundaries` — undeclared-dep check |
+| `pnpm boundaries` | `turbo boundaries` — package layering tags and undeclared dependencies |
 | `pnpm knip` | Find unused files, exports and dependencies |
 | `pnpm migrate` | Apply pending Drizzle migrations |
 | `pnpm seed` | Seed the fixture Practitioners (refuses the production database) |

@@ -4,7 +4,7 @@ Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://logla
 
 `console.*` is banned across the repo by Biome's `noConsole` rule; this package is the replacement.
 
-**Layer position:** foundation. Imports no higher-layer package; see [Import boundaries](../../README.md#import-boundaries). Isomorphic: the package's `.` export carries a `browser` condition (`src/logger/browser.ts`) and a server `default` (`src/logger/node.ts`), so the same import is safe in client and server code. The browser build never imports pino or `@repo/env`, which would otherwise throw when a server-side env var is read on the client.
+**Layer position:** foundation. May depend only on other foundation packages; see [Import boundaries](../../README.md#import-boundaries). Isomorphic: the package's `.` export carries a `browser` condition (`src/logger/browser.ts`) and a server `default` (`src/logger/node.ts`), so the same import is safe in client and server code. The browser build never imports pino or `@repo/env`, which would otherwise throw when a server-side env var is read on the client.
 
 ## Exports
 

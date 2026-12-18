@@ -2,7 +2,7 @@
 
 Per-subsystem environment validation built on [`@t3-oss/env-nextjs`](https://env.t3.gg/). Each consumer imports only the subpath it needs — e.g. `@repo/env/auth`, `@repo/env/logger` — and validates only those keys at first access.
 
-**Layer position:** foundation. Imports no higher-layer package; see [Import boundaries](../../README.md#import-boundaries).
+**Layer position:** foundation. May depend only on other foundation packages; see [Import boundaries](../../README.md#import-boundaries).
 
 ## Layout
 

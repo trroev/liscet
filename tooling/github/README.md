@@ -30,9 +30,10 @@ Three checks in one job:
 - `pnpm lint` — every check in the root `lint` script, run once across the
   repo. It is deliberately *not* a turbo task: no package defines a `lint` script
   and `turbo.json` has no `lint` entry.
-- `pnpm boundaries` — Turborepo's `turbo boundaries`, catching imports of
-  packages **not declared** in a `package.json`. Complements Biome's
-  `noRestrictedImports` directional rules.
+- `pnpm boundaries` — Turborepo's `turbo boundaries`, enforcing the package
+  layering tags in `turbo.json` and catching imports of packages **not
+  declared** in a `package.json`. Biome's `noRestrictedImports` covers the app
+  and feature path rules.
 - `pnpm knip` — [knip](https://knip.dev), configured in `knip.json`. The first
   pass finds unused files, exports, dependencies and catalog entries. The second
   (`--production`) finds files that only tests use; its `!`-prefixed `project`

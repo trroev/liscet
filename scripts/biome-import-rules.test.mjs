@@ -20,11 +20,10 @@ const LINKED_FOLDERS = ["node_modules", "tooling/biome"]
 const MESSAGES = {
   alias: "must not import via the `~/features/*` alias",
   chrome: "@repo/chrome must not import from any app",
-  foundation: "Foundation packages (utils, env, logger) must not import",
   relative: "Relative imports must stay inside the feature",
   rulesEngine: "@repo/rules-engine is pure TypeScript",
   seeder: "@repo/db-seed is a CLI-only seeder",
-  ui: "@repo/ui must not depend on @repo/chrome or any app",
+  ui: "@repo/ui must not import from any app",
 }
 
 const withSubpath = (name) => [name, `${name}/sample`]
@@ -142,25 +141,9 @@ const packageFiles = (name) =>
 
 const packageSamples = [
   ...rejected({
-    files: ["utils", "env", "logger"].flatMap(packageFiles),
-    message: MESSAGES.foundation,
-    specifiers: [
-      "@repo/ui",
-      "@repo/chrome",
-      "@repo/auth",
-      "@repo/db",
-      "@repo/rules-engine",
-      "@repo/emails",
-      "@repo/db-seed",
-    ].flatMap(withSubpath),
-  }),
-  ...rejected({
     files: packageFiles("ui"),
     message: MESSAGES.ui,
-    specifiers: [
-      ...withSubpath("@repo/chrome"),
-      "../../../apps/web/src/lib/sample",
-    ],
+    specifiers: ["../../../apps/web/src/lib/sample"],
   }),
   ...rejected({
     files: packageFiles("chrome"),
@@ -170,15 +153,7 @@ const packageSamples = [
   ...rejected({
     files: packageFiles("rules-engine"),
     message: MESSAGES.rulesEngine,
-    specifiers: [
-      "next",
-      "react",
-      "react-dom",
-      "@repo/ui",
-      "@repo/chrome",
-      "@repo/auth",
-      "@repo/db",
-    ].flatMap(withSubpath),
+    specifiers: ["next", "react", "react-dom"].flatMap(withSubpath),
   }),
 ]
 
