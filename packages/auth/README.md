@@ -5,9 +5,8 @@ the server-side `betterAuth(...)` factory, exposes a typed React client with a
 friendlier `{ status, ... }` result shape, and ships a thin `SessionProvider` /
 `useSession` pair seeded by the server.
 
-**Layer position:** mid. Imports from foundation packages (`@repo/env`) and
-`@repo/db`, which owns the auth schema, its migrations and the shared client.
-Consumed by `apps/web` and `@repo/testing` (for `renderWithProviders`).
+`@repo/db` owns the auth schema, its migrations and the shared client. For
+what this package may import, see [Import boundaries](../../README.md#import-boundaries).
 
 ## Exports
 

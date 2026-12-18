@@ -3,9 +3,7 @@
 Drizzle schema, migrations and the shared Postgres client, plus every read and
 write the app makes against them.
 
-**Layer position:** mid. Imports from foundation packages only (`@repo/env`,
-`@repo/logger`) and the pure `@repo/rules-engine`.
-Consumed by `@repo/auth` and `apps/web`.
+For what this package may import, see [Import boundaries](../../README.md#import-boundaries).
 
 ## Exports
 

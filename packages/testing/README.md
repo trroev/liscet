@@ -5,8 +5,8 @@ factories, and a `renderWithProviders` helper that wraps components in
 `SessionProvider` from [`@repo/auth`](../auth/README.md). The shared Vitest
 config lives in the root `vitest.shared.ts`, not here.
 
-**Layer position:** dev-time tooling. May import from `@repo/auth` (to wire
-`SessionProvider`); not consumed by any production runtime.
+Dev-time only: no production runtime consumes it. For what it may import,
+see [Import boundaries](../../README.md#import-boundaries).
 
 ## Exports
 

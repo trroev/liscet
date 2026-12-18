@@ -44,9 +44,9 @@ pnpm dev
 ## Layout
 
 - `src/app/` — App Router routes and layouts.
-- `src/features/<name>/` — Self-contained feature modules. Cross-feature
-  imports are banned by Biome's `noRestrictedImports`; intra-feature imports
-  use relative paths only, and a relative path may not leave the feature.
+- `src/features/<name>/` — Self-contained feature modules. No cross-feature
+  imports; the full rules are in
+  [Import boundaries](../../README.md#import-boundaries).
 - `src/components/` — Shared in-app components that don't fit a single feature.
 - `src/lib/` — App-local helpers (server actions, auth glue).
 
