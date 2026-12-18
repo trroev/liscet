@@ -1,22 +1,25 @@
 {
   "skills": {
     "next-dev-loop": {
-      "commit": "21a62af8fb614f2a4337665b1c8fa76779ddf01c",
-      "computedHash": "b017504d5638aed70c9f9be8d2d5719de929144217beccef6a436a1a4df6f604",
+      "commit": "e15fac06a6bab6c205f49178219eedfce690d95e",
+      "computedHash": "7295a064e578716744de10dd24bff2b9a289354bb7c0fa525330201d44696b6c",
+      "installMode": "copy",
       "skillPath": "skills/next-dev-loop/SKILL.md",
       "source": "vercel/next.js",
       "sourceType": "github"
     },
     "turborepo": {
-      "commit": "3af5e977a3d47d357e170a3413dadc1d1e2898a3",
+      "commit": "f927dc7ef44dfde0391facff369a080ea2618494",
       "computedHash": "49bb6427015253ce5d93f15dfa6c9ade3f8528f0fbe54769b6da1e1458f058d4",
+      "installMode": "copy",
       "skillPath": "skills/turborepo/SKILL.md",
       "source": "vercel/turborepo",
       "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "installMode": "copy",
       "skillPath": "skills/react-best-practices/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
