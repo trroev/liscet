@@ -33,7 +33,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Lint
     timeout-minutes: 10
     steps:
@@ -43,7 +43,7 @@ jobs:
         uses: ./tooling/github/ci/lint
 
   typecheck:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Typecheck
     timeout-minutes: 10
     steps:
@@ -55,7 +55,7 @@ jobs:
         uses: ./tooling/github/ci/typecheck
 
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Test
     timeout-minutes: 10
     steps:
@@ -67,7 +67,7 @@ jobs:
         uses: ./tooling/github/ci/test
 
   coverage:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Coverage
     timeout-minutes: 10
     steps:
@@ -79,7 +79,7 @@ jobs:
         uses: ./tooling/github/ci/coverage
 
   e2e:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: E2E
     timeout-minutes: 20
     services:
