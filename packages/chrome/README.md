@@ -1,6 +1,6 @@
 # `@repo/chrome`
 
-App-shell components used by `apps/web` and `apps/storybook`: the page shells
+App-shell components used by `apps/web`: the page shells
 and the navigation, account menu and panels inside them. Built on top of
 [`@repo/ui`](../ui/README.md) primitives.
 

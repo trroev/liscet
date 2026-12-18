@@ -1,6 +1,5 @@
+import { Toggle as Component } from "@repo/ui/components/Toggle"
 import { preview } from "@repo/ui/storybook/preview"
-
-import { Toggle as Component } from "./toggle"
 
 const meta = preview.meta({
   args: { children: "Toggle" },
