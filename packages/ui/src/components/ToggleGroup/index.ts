@@ -1,10 +1,8 @@
 import { ToggleGroupItem, ToggleGroupRoot } from "./toggle-group"
 
-export {
-  ToggleGroupItem,
-  type ToggleGroupItemProps,
-  ToggleGroupRoot,
-  type ToggleGroupRootProps,
+export type {
+  ToggleGroupItemProps,
+  ToggleGroupRootProps,
 } from "./toggle-group"
 
 export const ToggleGroup = {

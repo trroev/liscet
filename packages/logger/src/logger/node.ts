@@ -22,5 +22,4 @@ const root = buildRootLogger({
   level: env.LOG_LEVEL,
 })
 
-export const logger = root
 export const createLogger = buildCreateLogger(root)

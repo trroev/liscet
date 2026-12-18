@@ -17,5 +17,4 @@ const root = buildRootLogger({
   level: resolveBrowserLevel(),
 })
 
-export const logger = root
 export const createLogger = buildCreateLogger(root)

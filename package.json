@@ -18,6 +18,7 @@
     "format": "pnpm exec biome format",
     "format:fix": "pnpm exec biome format --write",
     "preinstall": "only-allow pnpm",
+    "knip": "knip && knip --production --include files",
     "lint": "pnpm exec ultracite check && pnpm comments && pnpm rule-set-docs && pnpm readmes",
     "lint:fix": "pnpm exec ultracite fix",
     "migrate": "cd apps/web && dotenvx run --convention=nextjs -- node ../../scripts/migrate-deploy.mjs",
@@ -39,6 +40,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "husky": "^9.1.7",
+    "knip": "^6.56.2",
     "lint-staged": "^17.0.5",
     "only-allow": "^1.2.1",
     "portless": "catalog:",

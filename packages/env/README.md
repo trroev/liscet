@@ -13,7 +13,6 @@ Per-subsystem environment validation built on [`@t3-oss/env-nextjs`](https://env
 | `@repo/env/blob` | `BLOB_PRIVATE_READ_WRITE_TOKEN`, `BLOB_SIGNED_URL_TTL_SECONDS` |
 | `@repo/env/database` | `DATABASE_URL` (Postgres connection string, required) |
 | `@repo/env/email` | `RESEND_API_KEY`, `RESEND_FROM_ADDRESS`, `RESEND_WEBHOOK_SECRET` |
-| `@repo/env/fetch` | `BASE_URL` (optional) |
 | `@repo/env/logger` | `LOG_LEVEL`, `NODE_ENV` (with default) |
 | `./shared` (internal) | `baseEnvOptions`, `baseUrlSchema`, `nodeEnvSchema`, `resolveBaseUrl()` |
 

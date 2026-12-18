@@ -171,6 +171,7 @@ The relative-import ban is a GritQL plugin with one pattern per folder depth, be
 | `pnpm test` | Run test suite |
 | `pnpm coverage` | Run `rules-engine` and `db` tests with coverage |
 | `pnpm boundaries` | `turbo boundaries` — undeclared-dep check |
+| `pnpm knip` | Find unused files, exports and dependencies |
 | `pnpm migrate` | Apply pending Drizzle migrations |
 | `pnpm seed` | Seed the fixture Practitioners (refuses the production database) |
 

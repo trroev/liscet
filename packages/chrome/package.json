@@ -16,20 +16,16 @@
   "dependencies": {
     "@remixicon/react": "catalog:",
     "@repo/ui": "workspace:*",
-    "@repo/utils": "workspace:*",
-    "schema-dts": "catalog:",
     "ts-pattern": "catalog:"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",
-    "@types/jest-axe": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "jest-axe": "catalog:",
     "jsdom": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

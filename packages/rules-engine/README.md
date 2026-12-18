@@ -20,7 +20,7 @@ Modules are imported by path (`@repo/rules-engine/<dir>/<name>`). There is no ro
 | --- | --- |
 | `evaluators/evaluateCourse` | `evaluateCourse({ course, license, ruleSet, evaluatedAt })` returns the **Course Credit** one Course earns toward one License, or `null` when it earns nothing (format not accepted, no positive hours, or completed before the **Renewal Cycle** under a Rule Set that allows no **Carry-over**). |
 | `evaluators/summarizeLicense` | `summarizeLicense({ license, credits, today, ruleSet })` aggregates a License's Course Credits into the `ProgressSummary` the dashboard shows. |
-| `rule-sets` | `RULE_SETS`, every shipped Rule Set keyed by `${state}-${licenseType}`, plus the individual Rule Sets. |
+| `rule-sets` | `RULE_SETS`, every shipped Rule Set keyed by `${state}-${licenseType}`. |
 | `types/*` | Imported by directory under `src/types/`, such as `@repo/rules-engine/types/RuleSet`. A directory can export more than the type it is named after: the closed unions above, and the arrays they derive from (such as `SUBJECT_CATEGORIES`), come from `types/RuleSet`. |
 
 ## Semantics

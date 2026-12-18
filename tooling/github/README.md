@@ -10,7 +10,7 @@ action so the steps for that job live next to the script they run.
 tooling/github/
 ├── setup/                  # Common: pnpm + Node + frozen-lockfile install
 └── ci/
-    ├── lint/               # pnpm lint, boundaries
+    ├── lint/               # pnpm lint, boundaries, knip
     ├── typecheck/          # pnpm typecheck --affected
     ├── test/               # pnpm test --affected
     ├── coverage/           # pnpm coverage --affected + rules-engine/db Codecov uploads
@@ -25,7 +25,7 @@ calls this first so installs and Node versions stay identical across jobs.
 
 ## `ci/lint/`
 
-Two checks in one job:
+Three checks in one job:
 
 - `pnpm lint` — every check in the root `lint` script, run once across the
   repo. It is deliberately *not* a turbo task: no package defines a `lint` script
@@ -33,6 +33,13 @@ Two checks in one job:
 - `pnpm boundaries` — Turborepo's `turbo boundaries`, catching imports of
   packages **not declared** in a `package.json`. Complements Biome's
   `noRestrictedImports` directional rules.
+- `pnpm knip` — [knip](https://knip.dev), configured in `knip.json`. The first
+  pass finds unused files, exports, dependencies and catalog entries. The second
+  (`--production`) finds files that only tests use; its `!`-prefixed `project`
+  patterns leave out test and tooling code and the `packages/ui` components.
+  Packages set `entry: []` because knip otherwise trusts `src/index.ts` and
+  misses an unused one. Unused exported types are not reported. An ignore that is
+  no longer needed fails the check.
 
 ## `ci/typecheck/`, `ci/test/`, `ci/coverage/`
 

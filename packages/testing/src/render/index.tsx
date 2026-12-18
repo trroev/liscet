@@ -6,13 +6,6 @@ import { render } from "@testing-library/react"
 import type { ComponentType, ReactElement, ReactNode } from "react"
 
 export { default as userEvent } from "@testing-library/user-event"
-export {
-  createNextNavigationState,
-  type NextNavigationState,
-  nextImageFactory,
-  nextLinkFactory,
-  nextNavigationFactory,
-} from "./next-mocks"
 
 type RenderWithProvidersOptions = {
   initialUser?: User | null
