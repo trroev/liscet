@@ -4,8 +4,9 @@ Shared React component primitives — thin wrappers over [Base UI](https://base-
 styled with Tailwind v4 and `tailwind-variants`. Used by `@repo/chrome`,
 `apps/web`, and `apps/storybook`.
 
-**Layer position:** middle-foundation. May import from `@repo/utils` only. May
-**not** import from `@repo/chrome` or any app.
+**Layer position:** middle-foundation. May depend on `@repo/utils` only, and
+may **not** import from any app; see
+[Import boundaries](../../README.md#import-boundaries).
 
 ## Exports
 

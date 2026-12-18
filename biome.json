@@ -102,45 +102,6 @@
       }
     },
     {
-      "includes": [
-        "packages/utils/**",
-        "packages/env/**",
-        "packages/logger/**"
-      ],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": [
-                      "@repo/ui",
-                      "@repo/ui/**",
-                      "@repo/chrome",
-                      "@repo/chrome/**",
-                      "@repo/auth",
-                      "@repo/auth/**",
-                      "@repo/db",
-                      "@repo/db/**",
-                      "@repo/rules-engine",
-                      "@repo/rules-engine/**",
-                      "@repo/emails",
-                      "@repo/emails/**",
-                      "@repo/db-seed",
-                      "@repo/db-seed/**"
-                    ],
-                    "message": "Foundation packages (utils, env, logger) must not import from higher layers (ui, chrome, auth, db, rules-engine, emails, db-seed). Move shared code down the stack instead."
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
       "includes": ["packages/ui/**"],
       "linter": {
         "rules": {
@@ -150,8 +111,8 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@repo/chrome", "@repo/chrome/**", "**/apps/**"],
-                    "message": "@repo/ui must not depend on @repo/chrome or any app. UI primitives are the lowest visual layer."
+                    "group": ["**/apps/**"],
+                    "message": "@repo/ui must not import from any app. Apps depend on ui, never the other way around."
                   }
                 ]
               }
@@ -249,17 +210,9 @@
                       "react",
                       "react/**",
                       "react-dom",
-                      "react-dom/**",
-                      "@repo/ui",
-                      "@repo/ui/**",
-                      "@repo/chrome",
-                      "@repo/chrome/**",
-                      "@repo/auth",
-                      "@repo/auth/**",
-                      "@repo/db",
-                      "@repo/db/**"
+                      "react-dom/**"
                     ],
-                    "message": "@repo/rules-engine is pure TypeScript — no Next, no React, no UI/chrome/auth/db workspace packages. Only @repo/{utils,env,logger} foundation packages may be imported."
+                    "message": "@repo/rules-engine is pure TypeScript — no Next or React. Its workspace dependencies are limited by Turborepo boundary tags in turbo.json."
                   }
                 ]
               }

@@ -38,6 +38,25 @@
     "PORTLESS",
     "SKIP_ENV_VALIDATION"
   ],
+  "boundaries": {
+    "tags": {
+      "foundation": {
+        "dependencies": {
+          "allow": ["foundation"]
+        }
+      },
+      "ui": {
+        "dependencies": {
+          "allow": ["@repo/utils"]
+        }
+      },
+      "rules-engine": {
+        "dependencies": {
+          "allow": ["foundation"]
+        }
+      }
+    }
+  },
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

@@ -34,7 +34,7 @@ Liscet is a standalone product (ADR 0003): tooling, conventions and architecture
 - Each package's `vitest.config.ts` merges the root `vitest.shared.ts` under a `// @boundaries-ignore` comment. Test helpers live in `packages/testing`, except the PGlite harness in `packages/db/src/testing`.
 - Tailwind design tokens and utilities live in `apps/web/src/styles/`; Storybook's CSF-factories `preview` lives in `@repo/ui/storybook/preview`.
 - Root `tsconfig.*.json` and `vitest.shared.ts` are turbo `globalDependencies`: editing them busts every cache.
-- Layering is enforced by Biome (`noRestrictedImports` and the plugin in `tooling/biome/`) and `pnpm boundaries`. A new feature under `apps/web/src/features/` needs no `biome.json` edit.
+- Package layering is enforced by `pnpm boundaries` through Turborepo tags in each package's `turbo.json` and allow lists in the root `turbo.json`; app and feature paths by Biome (`noRestrictedImports` and the plugin in `tooling/biome/`). A new feature under `apps/web/src/features/` needs no `biome.json` edit.
 - The BetterAuth `user` row *is* the Practitioner; every domain FK is `ON DELETE CASCADE` on `user.id`.
 - `.claude/skills/` is managed by the `skills` CLI and pinned in `skills-lock.json`; never edit a skill by hand. Add with `pnpm exec skills add <owner/repo> --skill <name> -a claude-code -y --no-gitignore`; update with `pnpm exec skills update -p -y`.
 
