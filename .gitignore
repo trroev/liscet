@@ -46,5 +46,8 @@ yarn-error.log*
 *.pem
 ARCHITECTURE.md
 
+# skills CLI: `skills update` also writes an unused copy of each skill here
+/.agents/
+
 # Claude Code personal settings
 **/.claude/settings.local.json
