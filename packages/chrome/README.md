@@ -4,8 +4,7 @@ App-shell components used by `apps/web`: the page shells
 and the navigation, account menu and panels inside them. Built on top of
 [`@repo/ui`](../ui/README.md) primitives.
 
-**Layer position:** upper. May import from `@repo/ui` and `@repo/utils`. May
-**not** import from any app — Biome's `noRestrictedImports` enforces this.
+May **not** import from any app; see [Import boundaries](../../README.md#import-boundaries).
 
 ## Exports
 
