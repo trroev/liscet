@@ -17,6 +17,10 @@ The first run downloads browsers. Tests assume Docker Postgres is up
 creates a uniquely-named scratch database against `DATABASE_URL`'s host and
 runs migrations into it before launching the web server.
 
+To run outside the dotenvx setup (a throwaway checkout, say), use the
+non-secret dummy values CI sets on the `e2e` job's `env:` block in
+`.github/workflows/ci.yml`.
+
 ## Scripts
 
 | Script | Description |
