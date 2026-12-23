@@ -24,7 +24,7 @@ Liscet is a standalone product (ADR 0003): tooling, conventions and architecture
 
 `pnpm lint` / `pnpm format` (deliberately not a turbo task; the checks `lint` runs are in `package.json`), `pnpm knip` (unused files, exports and dependencies; config in `knip.json`), `pnpm typecheck`, `pnpm test`, `pnpm e2e` (wraps dotenvx; the package is `@repo/e2e`), `pnpm coverage`.
 
-- **Pre-commit hook** runs `biome check --write` on staged files, then `turbo run typecheck --affected`. Never bypass it with `--no-verify`; fix the error.
+- **Pre-commit hook** runs `biome check --write --error-on-warnings` on staged files, then `turbo run typecheck --affected`. Never bypass it with `--no-verify`; fix the error.
 - **Migrations:** after editing `packages/db/src/schema`, run `pnpm --filter @repo/db db:generate` and commit the migration with the change. `src/schema/migrations.test.ts` fails CI on uncovered schema drift.
 - **Coverage:** Codecov gates only `packages/rules-engine` and `packages/db`; the rules live in `codecov.yml`.
 - **Env files:** `apps/web/.env.*` are dotenvx-encrypted and `.env.keys` holds private keys. Ask the user before reading keys or editing those files; auto mode blocks it.

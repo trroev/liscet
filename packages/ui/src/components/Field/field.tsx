@@ -1,8 +1,9 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { Field as BaseField } from "@base-ui/react/field"
 import { cn } from "@repo/ui/utils/cn"
-import type { ReactNode } from "react"
 
 export type FieldProps = Omit<
   React.ComponentProps<typeof BaseField.Root>,
@@ -29,7 +30,6 @@ export const Field = ({
     {...props}
   >
     {label ? (
-      // biome-ignore lint/a11y/noLabelWithoutControl: Base UI associates Field.Label with the field control through context
       <BaseField.Label className="text-body-sm text-text-primary font-sans leading-none data-disabled:cursor-not-allowed data-disabled:opacity-50">
         {label}
       </BaseField.Label>

@@ -1,25 +1,28 @@
 "use client"
 
+import { useEffect, useState } from "react"
+
 import { RiComputerLine, RiMoonLine, RiSunLine } from "@remixicon/react"
 import { Menu } from "@repo/ui/components/Menu"
 import { cn } from "@repo/ui/utils/cn"
 import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
 import { match } from "ts-pattern"
 
-const THEMES = ["light", "dark", "system"] as const satisfies ReadonlyArray<
-  "light" | "dark" | "system"
->
+const THEMES = ["light", "dark", "system"] as const satisfies readonly (
+  | "light"
+  | "dark"
+  | "system"
+)[]
 
 type Theme = (typeof THEMES)[number]
 
 const isTheme = (value: string): value is Theme =>
-  (THEMES as ReadonlyArray<string>).includes(value)
+  (THEMES as readonly string[]).includes(value)
 
 const triggerClass = cn(
   "text-text-secondary inline-flex size-10 items-center justify-center rounded-md",
   "hover:bg-surface hover:text-text-primary",
-  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
 )
 
 export const ThemeToggle = (): React.JSX.Element => {

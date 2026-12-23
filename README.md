@@ -20,7 +20,7 @@ Domain terms are defined in [`GLOSSARY.md`](./GLOSSARY.md), and architecture dec
 | Forms | TanStack Form |
 | Validation | Zod |
 | Pattern matching | ts-pattern |
-| Linting / formatting | Biome (via ultracite) |
+| Linting / formatting | Biome (via kemptlint) |
 | Component workshop | Storybook |
 | Testing | Vitest, Playwright |
 | Hosting | Vercel (single deployment) |
@@ -173,8 +173,8 @@ See [`tooling/github/README.md`](./tooling/github/README.md) for the full CI lay
 | `pnpm build` | Build all apps and packages |
 | `pnpm lint` | Run every lint check |
 | `pnpm lint:fix` | Auto-fix lint and formatting issues |
-| `pnpm format` | Check formatting only |
-| `pnpm format:fix` | Auto-fix formatting |
+| `pnpm format` | Check formatting and import order |
+| `pnpm format:fix` | Auto-fix formatting and import order |
 | `pnpm typecheck` | Type-check all packages |
 | `pnpm test` | Run test suite |
 | `pnpm coverage` | Run `rules-engine` and `db` tests with coverage |
@@ -187,7 +187,7 @@ See [`tooling/github/README.md`](./tooling/github/README.md) for the full CI lay
 
 ## Logging
 
-`@repo/logger` is the sanctioned logging primitive; `console.*` is banned by Biome's `noConsole` rule. See [`packages/logger/README.md`](./packages/logger/README.md).
+`@repo/logger` is the sanctioned logging primitive; `console.*` is banned by Biome. See [`packages/logger/README.md`](./packages/logger/README.md).
 
 ---
 

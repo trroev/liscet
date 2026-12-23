@@ -32,6 +32,11 @@
       "semanticCommitType": "build"
     },
     {
+      "description": "kemptlint supports Biome >=2.6.10 <2.7.0. Raise this, and the ~ range in package.json, once a kemptlint release supports 2.7.",
+      "matchPackageNames": ["@biomejs/biome"],
+      "allowedVersions": "<2.7.0"
+    },
+    {
       "description": "Drizzle/pg touch the DB schema and can require a migration. Always human-reviewed.",
       "matchPackageNames": ["drizzle-orm", "drizzle-kit", "pg", "@types/pg"],
       "groupName": "db",

@@ -1,7 +1,9 @@
 import type { LicenseWithPractitioner } from "@repo/db/notifications"
 import type { Practitioner } from "@repo/db/types/Practitioner"
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
+
 import { beforeEach, describe, expect, it, vi } from "vitest"
+
 import { dispatchRenewalNotifications } from "./dispatch"
 
 const {
@@ -88,7 +90,7 @@ const practitioner = (overrides: Partial<Practitioner> = {}): Practitioner => ({
 })
 
 const license = (
-  overrides: Partial<LicenseWithPractitioner> = {}
+  overrides: Partial<LicenseWithPractitioner> = {},
 ): LicenseWithPractitioner => ({
   coTelehealthRegistrationExpiresAt: null,
   coTelehealthRegistrationIsRegistered: false,
@@ -121,7 +123,7 @@ const registeredLicense = (registration: {
   })
 
 const summaryWith = (
-  categoryProgress: ProgressSummary["categoryProgress"]
+  categoryProgress: ProgressSummary["categoryProgress"],
 ): ProgressSummary => ({ categoryProgress }) as ProgressSummary
 
 type Logged = (notificationType: string) => boolean
@@ -131,15 +133,15 @@ const setup = ({
   pages,
 }: {
   isLogged?: Logged
-  pages: ReadonlyArray<ReadonlyArray<LicenseWithPractitioner>>
+  pages: readonly (readonly LicenseWithPractitioner[])[]
 }): void => {
   activeLicensesWithPractitioner.mockImplementation(
     ({ offset }: { offset: number }) =>
-      Promise.resolve(pages[offset / PAGE_SIZE] ?? [])
+      Promise.resolve(pages[offset / PAGE_SIZE] ?? []),
   )
   notificationLogged.mockImplementation(
     ({ notificationType }: { notificationType: string }) =>
-      Promise.resolve(isLogged(notificationType))
+      Promise.resolve(isLogged(notificationType)),
   )
 }
 
@@ -177,7 +179,7 @@ describe("dispatchRenewalNotifications", () => {
         licenseId: "lic-1",
         notificationType: "renewal-90d",
         practitionerId: "user-1",
-      })
+      }),
     )
   })
 
@@ -226,7 +228,7 @@ describe("dispatchRenewalNotifications", () => {
 
   it("processes every page without a full-table scan", async () => {
     const fullPage = Array.from({ length: PAGE_SIZE }, (_, index) =>
-      license({ id: `lic-${index}` })
+      license({ id: `lic-${index}` }),
     )
     setup({
       pages: [fullPage, [license({ id: "lic-last" })]],
@@ -277,7 +279,7 @@ describe("dispatchRenewalNotifications", () => {
       summaryWith([
         { category: "law-and-ethics", credited: 2, required: 6 },
         { category: "general", credited: 20, required: 20 },
-      ])
+      ]),
     )
     setup({
       isLogged: onlyShortfallUnlogged(),
@@ -292,20 +294,20 @@ describe("dispatchRenewalNotifications", () => {
       expect.objectContaining({
         notificationType: "category-shortfall",
         sentForDate: "2026-06-15",
-      })
+      }),
     )
     expect(recordNotification).toHaveBeenCalledWith(
       expect.objectContaining({
         licenseId: "lic-1",
         notificationType: "category-shortfall",
         practitionerId: "user-1",
-      })
+      }),
     )
   })
 
   it("does not send a shortfall when every category is met", async () => {
     summarizeLicenseFromRows.mockReturnValue(
-      summaryWith([{ category: "general", credited: 20, required: 20 }])
+      summaryWith([{ category: "general", credited: 20, required: 20 }]),
     )
     setup({
       isLogged: onlyShortfallUnlogged(),
@@ -321,7 +323,7 @@ describe("dispatchRenewalNotifications", () => {
 
   it("does not repeat a shortfall already logged for the day", async () => {
     summarizeLicenseFromRows.mockReturnValue(
-      summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }])
+      summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }]),
     )
     setup({
       isLogged: onlyShortfallUnlogged(true),
@@ -337,7 +339,7 @@ describe("dispatchRenewalNotifications", () => {
 
   it("does not send a shortfall outside the 60-day window", async () => {
     summarizeLicenseFromRows.mockReturnValue(
-      summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }])
+      summaryWith([{ category: "law-and-ethics", credited: 2, required: 6 }]),
     )
     setup({
       isLogged: onlyShortfallUnlogged(),
@@ -387,7 +389,7 @@ describe("dispatchRenewalNotifications", () => {
         licenseId: "lic-1",
         notificationType: "co-telehealth-90d",
         practitionerId: "user-1",
-      })
+      }),
     )
   })
 
@@ -409,10 +411,10 @@ describe("dispatchRenewalNotifications", () => {
     expect(summary).toEqual({ failed: 0, scanned: 1, sent: 2, skipped: 1 })
     expect(sendEmail).toHaveBeenCalledTimes(2)
     expect(recordNotification).toHaveBeenCalledWith(
-      expect.objectContaining({ notificationType: "renewal-90d" })
+      expect.objectContaining({ notificationType: "renewal-90d" }),
     )
     expect(recordNotification).toHaveBeenCalledWith(
-      expect.objectContaining({ notificationType: "co-telehealth-90d" })
+      expect.objectContaining({ notificationType: "co-telehealth-90d" }),
     )
   })
 
