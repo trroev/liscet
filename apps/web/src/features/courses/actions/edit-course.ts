@@ -2,9 +2,12 @@
 
 import "server-only"
 
-import { db } from "@repo/db/client"
 import type { CertificateChange } from "@repo/db/practitioner"
+import type { EditCourseResult } from "../lib/types"
+
+import { db } from "@repo/db/client"
 import { updateCourse } from "@repo/db/practitioner"
+
 import { authedAction } from "~/lib/authed-action"
 import {
   deleteCertificateBlob,
@@ -12,7 +15,6 @@ import {
 } from "../lib/certificate-blob"
 import { deleteStaleCertificate } from "../lib/delete-stale-certificate"
 import { parseCourseFormData } from "../lib/parse-course-form-data"
-import type { EditCourseResult } from "../lib/types"
 
 const certificateChange = ({
   isRemoving,
@@ -81,5 +83,5 @@ export const editCourse = authedAction<FormData, EditCourseResult>(
       await deleteStaleCertificate(result.staleCertificateBlobPathname)
     }
     return { data: { courseId }, status: "success" }
-  }
+  },
 )

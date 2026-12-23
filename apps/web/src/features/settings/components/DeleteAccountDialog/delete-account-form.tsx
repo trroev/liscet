@@ -1,5 +1,7 @@
 "use client"
 
+import type { DeleteAccountData } from "../../actions/delete-account"
+
 import { Button } from "@repo/ui/components/Button"
 import { Dialog } from "@repo/ui/components/Dialog"
 import { Field } from "@repo/ui/components/Field"
@@ -8,8 +10,8 @@ import { Input } from "@repo/ui/components/Input"
 import { toast } from "@repo/ui/components/Toast"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
+
 import { useActionForm } from "~/lib/use-action-form"
-import type { DeleteAccountData } from "../../actions/delete-account"
 import { deleteAccount } from "../../actions/delete-account"
 
 const passwordSchema = z.object({
@@ -48,8 +50,8 @@ export const DeleteAccountForm = ({
         deleteAccount(
           hasPassword
             ? { password: value.confirmation }
-            : { confirmEmail: value.confirmation }
-        )
+            : { confirmEmail: value.confirmation },
+        ),
       )
     },
   })

@@ -2,12 +2,14 @@
 
 import "server-only"
 
+import type { ActionResult } from "~/lib/action-result"
+
 import { sendEmail } from "@repo/emails/send"
 import { DataExportEmail } from "@repo/emails/templates/DataExportEmail"
 import { env as appEnv } from "@repo/env/app"
 import { env as blobEnv } from "@repo/env/blob"
 import { put } from "@vercel/blob"
-import type { ActionResult } from "~/lib/action-result"
+
 import { authedAction } from "~/lib/authed-action"
 import { buildDataExport } from "../lib/build-data-export"
 import {
@@ -37,7 +39,7 @@ export const requestDataExport = authedAction<void, RequestDataExportResult>(
         addRandomSuffix: true,
         contentType: "application/json",
         token: blobEnv.BLOB_PRIVATE_READ_WRITE_TOKEN,
-      }
+      },
     )
 
     const token = signExportToken({ expiresAt, pathname: blob.pathname })
@@ -54,5 +56,5 @@ export const requestDataExport = authedAction<void, RequestDataExportResult>(
     })
 
     return { status: "success", data: undefined }
-  }
+  },
 )

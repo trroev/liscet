@@ -1,8 +1,10 @@
-import { and, asc, eq } from "drizzle-orm"
-import { licenses, notificationLog } from "../schema"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
 import type { Practitioner } from "../types/Practitioner"
+
+import { and, asc, eq } from "drizzle-orm"
+
+import { licenses, notificationLog } from "../schema"
 
 export type LicenseWithPractitioner = License & {
   readonly practitioner: Practitioner
@@ -16,7 +18,7 @@ export const activeLicensesWithPractitioner = ({
   db: Database
   limit: number
   offset: number
-}>): Promise<Array<LicenseWithPractitioner>> =>
+}>): Promise<LicenseWithPractitioner[]> =>
   db.query.licenses.findMany({
     limit,
     offset,
@@ -51,8 +53,8 @@ export const notificationLogged = async ({
         eq(notificationLog.notificationType, notificationType),
         sentForDate === undefined
           ? undefined
-          : eq(notificationLog.sentForDate, sentForDate)
-      )
+          : eq(notificationLog.sentForDate, sentForDate),
+      ),
     )
     .limit(1)
   return row !== undefined

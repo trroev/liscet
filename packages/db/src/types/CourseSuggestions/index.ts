@@ -4,6 +4,6 @@ export type TitleSuggestion = Readonly<{
 }>
 
 export type CourseSuggestions = Readonly<{
-  providers: ReadonlyArray<string>
-  titles: ReadonlyArray<TitleSuggestion>
+  providers: readonly string[]
+  titles: readonly TitleSuggestion[]
 }>

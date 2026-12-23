@@ -3,6 +3,7 @@ import "server-only"
 import { randomUUID } from "node:crypto"
 import { env } from "@repo/env/blob"
 import { del, issueSignedToken, presignUrl, put } from "@vercel/blob"
+
 import { certificatePathname } from "./certificate-upload"
 
 export const uploadCertificateBlob = async ({
@@ -20,7 +21,7 @@ export const uploadCertificateBlob = async ({
       addRandomSuffix: false,
       contentType,
       token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
-    }
+    },
   )
   return { pathname }
 }

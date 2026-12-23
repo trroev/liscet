@@ -14,7 +14,7 @@ export const Checkbox = ({ className, ...props }: CheckboxProps) => (
       "data-disabled:cursor-not-allowed data-disabled:opacity-50",
       "data-checked:border-accent data-checked:bg-accent",
       "data-invalid:border-destructive",
-      className
+      className,
     )}
     {...props}
   >

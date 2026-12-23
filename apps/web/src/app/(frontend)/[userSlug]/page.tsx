@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { DashboardView } from "~/features/dashboard/components/DashboardView"
 import { getDashboardData } from "~/features/dashboard/lib/get-dashboard-data"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"

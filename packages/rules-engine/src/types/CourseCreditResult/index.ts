@@ -8,7 +8,7 @@ export type CourseCreditResult = {
   readonly courseId: string
   readonly licenseId: string
   readonly creditedHours: number
-  readonly creditedCategories: ReadonlyArray<SubjectCategory>
+  readonly creditedCategories: readonly SubjectCategory[]
   readonly ruleSetVersion: number
   readonly evaluatedAt: Date
   readonly completedAt: Date

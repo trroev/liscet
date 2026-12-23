@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { formatCourseDate, formatCourseFormat, formatHours } from "./format"
 
 describe("formatCourseDate", () => {

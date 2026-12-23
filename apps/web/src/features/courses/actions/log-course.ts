@@ -2,15 +2,17 @@
 
 import "server-only"
 
+import type { LogCourseResult } from "../lib/types"
+
 import { db } from "@repo/db/client"
 import { logCourse as saveCourse } from "@repo/db/practitioner"
+
 import { authedAction } from "~/lib/authed-action"
 import {
   deleteCertificateBlob,
   uploadCertificateBlob,
 } from "../lib/certificate-blob"
 import { parseCourseFormData } from "../lib/parse-course-form-data"
-import type { LogCourseResult } from "../lib/types"
 
 export const logCourse = authedAction<FormData, LogCourseResult>(
   async ({ user, input: formData }) => {
@@ -44,5 +46,5 @@ export const logCourse = authedAction<FormData, LogCourseResult>(
     })
 
     return { status: "success", data: { courseId: course.id } }
-  }
+  },
 )

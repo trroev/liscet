@@ -19,11 +19,11 @@ export function addMonths({ date, months }: AddMonthsArgs): Date {
       date.getUTCHours(),
       date.getUTCMinutes(),
       date.getUTCSeconds(),
-      date.getUTCMilliseconds()
-    )
+      date.getUTCMilliseconds(),
+    ),
   )
   const daysInTargetMonth = new Date(
-    Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)
+    Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0),
   ).getUTCDate()
   result.setUTCDate(Math.min(targetDay, daysInTargetMonth))
   return result

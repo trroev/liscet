@@ -1,8 +1,10 @@
 "use client"
 
+import type { AvatarSize, AvatarVariants } from "./avatar.variants"
+
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar"
 import { cn } from "@repo/ui/utils/cn"
-import type { AvatarSize, AvatarVariants } from "./avatar.variants"
+
 import { AVATAR_PX, avatar } from "./avatar.variants"
 
 export type AvatarProps = React.ComponentProps<typeof BaseAvatar.Root> &

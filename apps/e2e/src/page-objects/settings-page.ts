@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test"
+
 import { expect } from "@playwright/test"
 
 const SIGN_OUT_BUTTON = /sign out/iu
@@ -13,7 +14,7 @@ export class SettingsPage {
   async gotoAccount(slug: string): Promise<void> {
     await this.page.goto(`/${slug}/settings/account`)
     await expect(
-      this.page.getByRole("heading", { name: "Settings", level: 1 })
+      this.page.getByRole("heading", { name: "Settings", level: 1 }),
     ).toBeVisible()
   }
 

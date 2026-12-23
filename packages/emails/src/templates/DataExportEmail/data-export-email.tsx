@@ -1,5 +1,7 @@
-import { Button, Heading, Text } from "@react-email/components"
 import type { CSSProperties, ReactElement } from "react"
+
+import { Button, Heading, Text } from "@react-email/components"
+
 import { BaseLayout } from "../../layouts/BaseLayout"
 
 type DataExportEmailProps = {
@@ -80,5 +82,6 @@ const DataExportEmailPreview = (): ReactElement => (
 )
 
 export type { DataExportEmailProps }
+
 export { DataExportEmail }
 export default DataExportEmailPreview

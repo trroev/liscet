@@ -2,6 +2,7 @@ import "server-only"
 
 import { createLogger } from "@repo/logger"
 import { captureException } from "@repo/logger/observability"
+
 import { deleteCertificateBlob } from "./certificate-blob"
 
 const log = createLogger({ name: "courses.certificate" })
@@ -13,7 +14,7 @@ const log = createLogger({ name: "courses.certificate" })
  * unreachable.
  */
 export const deleteStaleCertificate = async (
-  pathname: string
+  pathname: string,
 ): Promise<void> => {
   try {
     await deleteCertificateBlob({ pathname })

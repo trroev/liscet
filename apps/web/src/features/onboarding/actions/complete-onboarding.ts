@@ -2,10 +2,16 @@
 
 import "server-only"
 
+import type {
+  CompleteOnboardingInput,
+  CompleteOnboardingResult,
+} from "../lib/types"
+
 import { db } from "@repo/db/client"
 import { completeOnboarding as saveOnboarding } from "@repo/db/practitioner"
 import { isReservedSlug } from "@repo/utils/reservedSlug"
 import { z } from "zod"
+
 import { authedAction } from "~/lib/authed-action"
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
@@ -19,10 +25,6 @@ import {
   SLUG_MIN_LENGTH,
   validateSlugFormat,
 } from "../lib/slug"
-import type {
-  CompleteOnboardingInput,
-  CompleteOnboardingResult,
-} from "../lib/types"
 import { suggestAvailableSlug } from "./suggest-available-slug"
 
 export type {
@@ -43,7 +45,7 @@ const inputSchema = z
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
 
 export const completeOnboarding: (
-  input: CompleteOnboardingInput
+  input: CompleteOnboardingInput,
 ) => Promise<CompleteOnboardingResult> = authedAction(
   inputSchema,
   async ({ user, input }): Promise<CompleteOnboardingResult> => {
@@ -103,5 +105,5 @@ export const completeOnboarding: (
       status: "success",
       data: { userSlug: slug },
     }
-  }
+  },
 )

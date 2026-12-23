@@ -2,6 +2,7 @@
 
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react"
 import { Button } from "@repo/ui/components/Button"
+
 import { getPageItems } from "./pagination.helpers"
 
 export type PaginationProps = {
@@ -57,7 +58,7 @@ export const Pagination = ({
                 {page}
               </Button>
             </li>
-          )
+          ),
         )}
 
         <li>

@@ -1,10 +1,11 @@
 import type { Course } from "@repo/db/types/Course"
 import type { SubjectCategory } from "@repo/rules-engine/types/RuleSet"
-import { SUBJECT_CATEGORIES } from "@repo/rules-engine/types/RuleSet"
 import type { CourseFormValues } from "./types"
 
+import { SUBJECT_CATEGORIES } from "@repo/rules-engine/types/RuleSet"
+
 const isSubjectCategory = (value: string): value is SubjectCategory =>
-  (SUBJECT_CATEGORIES as ReadonlyArray<string>).includes(value)
+  (SUBJECT_CATEGORIES as readonly string[]).includes(value)
 
 /**
  * Prefills the course form from a saved Course. Free-form tags logged before

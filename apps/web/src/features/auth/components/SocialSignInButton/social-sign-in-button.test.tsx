@@ -41,17 +41,17 @@ afterEach(() => {
 describe("SocialSignInButton", () => {
   it("starts the Google OAuth flow with the given callback URL and stays pending", async () => {
     server.use(
-      authSignInSocialHandler({ url: GOOGLE_AUTH_URL, redirect: true })
+      authSignInSocialHandler({ url: GOOGLE_AUTH_URL, redirect: true }),
     )
     const bodies = captureAuthRequestBodies({ server, path: "sign-in/social" })
     const user = userEvent.setup()
 
     renderWithProviders(
-      <SocialSignInButton callbackUrl="/dashboard" provider="google" />
+      <SocialSignInButton callbackUrl="/dashboard" provider="google" />,
     )
 
     await user.click(
-      screen.getByRole("button", { name: "Continue with Google" })
+      screen.getByRole("button", { name: "Continue with Google" }),
     )
 
     await waitFor(() => {
@@ -75,23 +75,23 @@ describe("SocialSignInButton", () => {
           code: "PROVIDER_NOT_FOUND",
           message: "Provider not found",
         },
-      })
+      }),
     )
     const user = userEvent.setup()
 
     renderWithProviders(
-      <SocialSignInButton callbackUrl="/onboarding" provider="google" />
+      <SocialSignInButton callbackUrl="/onboarding" provider="google" />,
     )
 
     await user.click(
-      screen.getByRole("button", { name: "Continue with Google" })
+      screen.getByRole("button", { name: "Continue with Google" }),
     )
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Provider not found"
+      "Provider not found",
     )
     expect(
-      screen.getByRole("button", { name: "Continue with Google" })
+      screen.getByRole("button", { name: "Continue with Google" }),
     ).toBeEnabled()
   })
 
@@ -99,14 +99,14 @@ describe("SocialSignInButton", () => {
     nav.searchParams = new URLSearchParams({ error: "access_denied" })
 
     renderWithProviders(
-      <SocialSignInButton callbackUrl="/onboarding" provider="google" />
+      <SocialSignInButton callbackUrl="/onboarding" provider="google" />,
     )
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Sign-in was cancelled before finishing."
+      "Sign-in was cancelled before finishing.",
     )
     expect(
-      screen.getByRole("button", { name: "Continue with Google" })
+      screen.getByRole("button", { name: "Continue with Google" }),
     ).toBeEnabled()
   })
 
@@ -114,11 +114,11 @@ describe("SocialSignInButton", () => {
     nav.searchParams = new URLSearchParams({ error: "something_else" })
 
     renderWithProviders(
-      <SocialSignInButton callbackUrl="/onboarding" provider="google" />
+      <SocialSignInButton callbackUrl="/onboarding" provider="google" />,
     )
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Something went wrong. Please try again."
+      "Something went wrong. Please try again.",
     )
   })
 })

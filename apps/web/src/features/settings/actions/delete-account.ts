@@ -2,12 +2,15 @@
 
 import "server-only"
 
+import type { ActionResult } from "~/lib/action-result"
+
+import { revalidatePath } from "next/cache"
+
 import { db } from "@repo/db/client"
 import { setDeletedAt } from "@repo/db/practitioner"
-import { revalidatePath } from "next/cache"
 import { match } from "ts-pattern"
 import { z } from "zod"
-import type { ActionResult } from "~/lib/action-result"
+
 import { authedAction } from "~/lib/authed-action"
 import { hasUserPassword } from "~/lib/queries/has-user-password"
 import { sessionSignedInAt } from "~/lib/queries/session-signed-in-at"
@@ -42,7 +45,7 @@ const passwordRefusal = async ({
     .with("invalid", () => "Incorrect password.")
     .with(
       "unavailable",
-      () => "Password sign-in is not configured for this account."
+      () => "Password sign-in is not configured for this account.",
     )
     .exhaustive()
 }
@@ -91,5 +94,5 @@ export const deleteAccount = authedAction(
     }
 
     return { status: "success", data: { deletedAt: deletedAt.toISOString() } }
-  }
+  },
 )

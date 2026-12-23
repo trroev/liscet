@@ -1,7 +1,9 @@
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
-import { describe, expect, it } from "vitest"
 import type { SummarizedLicense } from "./index"
+
+import { describe, expect, it } from "vitest"
+
 import { summarizeLicense } from "./index"
 
 const ISSUED_AT = new Date("2025-01-01T00:00:00.000Z")
@@ -32,7 +34,7 @@ const ruleSet: RuleSet = {
 }
 
 const buildCredit = (
-  overrides: Partial<CourseCreditResult> = {}
+  overrides: Partial<CourseCreditResult> = {},
 ): CourseCreditResult => ({
   courseId: "course-1",
   licenseId: "license-1",
@@ -114,7 +116,7 @@ describe("summarizeLicense", () => {
 
     expect(summary.totalCreditedHours).toBe(38)
     expect(summary.totalCreditedHours).toBeGreaterThanOrEqual(
-      summary.requiredHours
+      summary.requiredHours,
     )
     expect(summary.isComplete).toBe(false)
   })
@@ -140,7 +142,7 @@ describe("summarizeLicense", () => {
 
     expect(summary.totalCreditedHours).toBe(26)
     expect(
-      summary.categoryProgress.every((p) => p.credited >= p.required)
+      summary.categoryProgress.every((p) => p.credited >= p.required),
     ).toBe(true)
     expect(summary.isComplete).toBe(false)
   })
@@ -482,7 +484,7 @@ describe("summarizeLicense", () => {
           creditedHours,
           format: "home-study",
           approvingBody: "APA",
-        })
+        }),
       ),
       today: TODAY,
       ruleSet: {

@@ -1,9 +1,10 @@
+import type { TestDatabaseHandle, TestDb } from "@repo/db/testing"
+import type { SeedAuth } from "@repo/db-seed/types"
+
 import { forPractitioner } from "@repo/db/practitioner"
 import { user } from "@repo/db/schema"
-import type { TestDatabaseHandle, TestDb } from "@repo/db/testing"
 import { createTestDatabase } from "@repo/db/testing"
 import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
-import type { SeedAuth } from "@repo/db-seed/types"
 import { eq } from "drizzle-orm"
 import {
   afterAll,
@@ -14,6 +15,7 @@ import {
   it,
   vi,
 } from "vitest"
+
 import { seed } from "./index"
 
 const PRODUCTION_ABORT_PATTERN = /must not run in production/iu
@@ -28,7 +30,7 @@ const localTarget = {
 
 const COURSE_COUNT = SEED_PRACTITIONERS.reduce(
   (sum, practitioner) => sum + practitioner.courses.length,
-  0
+  0,
 )
 
 const buildAuth = (db: TestDb): SeedAuth => ({
@@ -65,7 +67,7 @@ describe("seed", () => {
     const auth = buildAuth(testDatabase.db)
 
     await expect(
-      seed({ auth, db: testDatabase.db, target: localTarget })
+      seed({ auth, db: testDatabase.db, target: localTarget }),
     ).rejects.toThrow(PRODUCTION_ABORT_PATTERN)
     expect(auth.api.signUpEmail).not.toHaveBeenCalled()
   })
@@ -81,7 +83,7 @@ describe("seed", () => {
           databaseUrl: PRODUCTION_DATABASE_URL,
           productionDatabaseUrl: PRODUCTION_DATABASE_URL,
         },
-      })
+      }),
     ).rejects.toThrow(PRODUCTION_DATABASE_PATTERN)
     expect(auth.api.signUpEmail).not.toHaveBeenCalled()
   })
@@ -117,7 +119,7 @@ describe("seed", () => {
     expect(caCredits).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ creditedCategories: ["telehealth"] }),
-      ])
+      ]),
     )
 
     vi.mocked(auth.api.signUpEmail).mockClear()

@@ -1,8 +1,10 @@
+import type { LicenseView } from "../../lib/types"
+
 import { Badge } from "@repo/ui/components/Badge"
+
 import { formatCalendarDate } from "~/lib/format-calendar-date"
 import { formatLicenseLabel } from "~/lib/license-label"
 import { renewalUrgency, statusBadge } from "../../lib/format"
-import type { LicenseView } from "../../lib/types"
 import { EditLicenseDialog } from "../EditLicenseDialog"
 import { RemoveLicenseDialog } from "../RemoveLicenseDialog"
 

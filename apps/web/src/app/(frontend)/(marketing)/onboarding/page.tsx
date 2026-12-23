@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+
 import { redirect } from "next/navigation"
+
 import { OnboardingForm } from "~/features/onboarding/components/OnboardingForm"
 import { requireViewer } from "~/lib/queries/current-viewer"
 

@@ -2,6 +2,7 @@ import { env } from "@repo/env/database"
 import { createLogger } from "@repo/logger"
 import { drizzle } from "drizzle-orm/node-postgres"
 import { Pool } from "pg"
+
 import { schema } from "../schema"
 
 const log = createLogger({ name: "db.pool" })

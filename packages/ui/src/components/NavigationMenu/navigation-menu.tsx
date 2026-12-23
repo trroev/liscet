@@ -1,8 +1,9 @@
 "use client"
 
+import type React from "react"
+
 import { NavigationMenu as BaseNavigationMenu } from "@base-ui/react/navigation-menu"
 import { cn } from "@repo/ui/utils/cn"
-import type React from "react"
 
 export type NavigationMenuRootProps = React.ComponentProps<
   typeof BaseNavigationMenu.Root
@@ -39,7 +40,7 @@ export const NavigationMenuTrigger = ({
       "text-text-secondary flex items-center justify-center rounded-md",
       "hover:text-text-primary transition-colors",
       "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
-      className
+      className,
     )}
     {...props}
   />
@@ -62,7 +63,7 @@ export const NavigationMenuBackdrop = ({
       "fixed inset-0 z-40 bg-black/50",
       "data-ending-style:opacity-0 data-starting-style:opacity-0",
       "transition-opacity duration-200",
-      className
+      className,
     )}
     {...props}
   />
@@ -101,7 +102,7 @@ export const NavigationMenuLink = ({
   <BaseNavigationMenu.Link
     className={cn(
       "text-text-primary hover:text-text-secondary transition-colors",
-      className
+      className,
     )}
     {...props}
   />

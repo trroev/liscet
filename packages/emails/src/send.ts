@@ -1,6 +1,8 @@
-import { env } from "@repo/env/email"
 import type { ReactElement } from "react"
+
 import { isValidElement } from "react"
+
+import { env } from "@repo/env/email"
 import { Resend } from "resend"
 import { z } from "zod"
 
@@ -29,4 +31,5 @@ const sendEmail = async (input: SendEmailInput): Promise<SendEmailResult> => {
 }
 
 export type { SendEmailInput, SendEmailResult }
+
 export { resend, sendEmail }

@@ -12,7 +12,9 @@ describe("Autocomplete", () => {
     await userEvent.type(screen.getByRole("combobox"), "pe")
 
     expect(
-      (await screen.findAllByRole("option")).map((option) => option.textContent)
+      (await screen.findAllByRole("option")).map(
+        (option) => option.textContent,
+      ),
     ).toEqual(["PESI"])
   })
 
@@ -23,7 +25,7 @@ describe("Autocomplete", () => {
         aria-label="Provider"
         onSuggestionSelect={onSuggestionSelect}
         suggestions={SUGGESTIONS}
-      />
+      />,
     )
     const input = screen.getByRole("combobox")
 
@@ -54,7 +56,7 @@ describe("Autocomplete", () => {
         aria-label="Provider"
         onValueChange={onValueChange}
         suggestions={SUGGESTIONS}
-      />
+      />,
     )
     const input = screen.getByRole("combobox")
 
@@ -74,7 +76,7 @@ describe("Autocomplete", () => {
         onSuggestionSelect={onSuggestionSelect}
         onValueChange={onValueChange}
         suggestions={SUGGESTIONS}
-      />
+      />,
     )
     const input = screen.getByRole("combobox")
 

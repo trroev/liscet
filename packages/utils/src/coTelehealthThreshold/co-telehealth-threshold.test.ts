@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { coTelehealthNotificationType } from "./index"
 
 describe("coTelehealthNotificationType", () => {

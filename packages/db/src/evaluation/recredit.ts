@@ -1,10 +1,12 @@
 import type { SQL } from "drizzle-orm"
-import { eq, inArray } from "drizzle-orm"
-import { forPractitioner } from "../practitioner/for-practitioner"
-import { courseCredits, courses, licenses } from "../schema"
 import type { Course } from "../types/Course"
 import type { Database } from "../types/Database"
 import type { CreditToPersist } from "./credit-course-for-license"
+
+import { eq, inArray } from "drizzle-orm"
+
+import { forPractitioner } from "../practitioner/for-practitioner"
+import { courseCredits, courses, licenses } from "../schema"
 import { creditCourseForLicense } from "./credit-course-for-license"
 import { ruleSetKeyFor } from "./rule-set-key"
 
@@ -41,7 +43,7 @@ const reconcile = async ({
 }: Readonly<{
   tx: Database
   scope: SQL
-  credits: ReadonlyArray<CreditToPersist>
+  credits: readonly CreditToPersist[]
 }>): Promise<ReconcileSummary> => {
   const existing = await tx
     .select({
@@ -73,7 +75,7 @@ const reconcile = async ({
   }
 
   const created = credits.filter(
-    (credit) => !existingKeys.has(pairKey(credit))
+    (credit) => !existingKeys.has(pairKey(credit)),
   ).length
   return {
     created,

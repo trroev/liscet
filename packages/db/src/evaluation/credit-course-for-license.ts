@@ -1,9 +1,11 @@
-import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
-import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type { Course } from "../types/Course"
 import type { License } from "../types/License"
+
+import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
+import { RULE_SETS } from "@repo/rules-engine/rule-sets"
+
 import { ruleSetKeyFor } from "./rule-set-key"
 import { toEvaluatedCourse } from "./to-evaluated-course"
 

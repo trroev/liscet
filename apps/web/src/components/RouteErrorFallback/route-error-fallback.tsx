@@ -1,8 +1,9 @@
 "use client"
 
+import { useEffect } from "react"
+
 import { Button } from "@repo/ui/components/Button"
 import { captureException } from "@sentry/nextjs"
-import { useEffect } from "react"
 
 type RouteErrorFallbackProps = {
   readonly error: Error & { digest?: string }

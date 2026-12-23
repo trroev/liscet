@@ -11,5 +11,5 @@ export type LicenseSummaryView = {
 
 export type DashboardData = {
   hasCourses: boolean
-  licenses: Array<LicenseSummaryView>
+  licenses: LicenseSummaryView[]
 }

@@ -1,6 +1,8 @@
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
-import { preview } from "@repo/ui/storybook/preview"
 import type { LicenseSummaryView } from "../../lib/types"
+
+import { preview } from "@repo/ui/storybook/preview"
+
 import { LicenseProgressCard } from "./license-progress-card"
 
 const TODAY = new Date("2026-06-11T00:00:00.000Z")
@@ -43,7 +45,7 @@ export const InProgress = meta.story({
           { category: "clinical", credited: 9, required: 20 },
         ],
         totalCreditedHours: 12,
-      })
+      }),
     ),
   },
 })
@@ -57,7 +59,7 @@ export const Complete = meta.story({
         ],
         isComplete: true,
         totalCreditedHours: 40,
-      })
+      }),
     ),
   },
 })
@@ -71,7 +73,7 @@ export const DueSoon = meta.story({
         ],
         renewsAt: RENEWS_SOON,
         totalCreditedHours: 34,
-      })
+      }),
     ),
   },
 })
@@ -94,7 +96,7 @@ export const OverCap = meta.story({
         ],
         requiredHours: 15,
         totalCreditedHours: 13,
-      })
+      }),
     ),
   },
 })

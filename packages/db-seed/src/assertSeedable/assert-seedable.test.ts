@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
+
 import { assertSeedable } from "./index"
 
 const PRODUCTION_ABORT_PATTERN = /must not run in production/iu
@@ -34,7 +35,7 @@ describe("assertSeedable", () => {
       assertSeedable({
         databaseUrl: PRODUCTION_DATABASE_URL,
         productionDatabaseUrl: PRODUCTION_DATABASE_URL,
-      })
+      }),
     ).toThrow(PRODUCTION_DATABASE_PATTERN)
   })
 
@@ -46,7 +47,7 @@ describe("assertSeedable", () => {
         databaseUrl:
           "postgres://other:creds@EP-CALM-SKY-123456.us-east-2.aws.neon.tech:5432/neondb",
         productionDatabaseUrl: PRODUCTION_DATABASE_URL,
-      })
+      }),
     ).toThrow(PRODUCTION_DATABASE_PATTERN)
   })
 
@@ -59,7 +60,7 @@ describe("assertSeedable", () => {
         databaseUrl: "postgres://postgres:postgres@localhost:5432/liscet_dev",
         productionDatabaseUrl:
           "postgres://postgres:postgres@localhost:5432/liscet",
-      })
+      }),
     ).not.toThrow()
   })
 
@@ -70,7 +71,7 @@ describe("assertSeedable", () => {
       assertSeedable({
         databaseUrl: PREVIEW_DATABASE_URL,
         productionDatabaseUrl: null,
-      })
+      }),
     ).toThrow(PRODUCTION_DATABASE_PATTERN)
   })
 
@@ -79,7 +80,7 @@ describe("assertSeedable", () => {
     vi.stubEnv("NODE_ENV", "production")
 
     expect(() => assertSeedable(previewTarget)).toThrow(
-      PRODUCTION_ABORT_PATTERN
+      PRODUCTION_ABORT_PATTERN,
     )
   })
 
@@ -88,7 +89,7 @@ describe("assertSeedable", () => {
     vi.stubEnv("NODE_ENV", "production")
 
     expect(() => assertSeedable(previewTarget)).toThrow(
-      PRODUCTION_ABORT_PATTERN
+      PRODUCTION_ABORT_PATTERN,
     )
   })
 
@@ -100,7 +101,7 @@ describe("assertSeedable", () => {
       assertSeedable({
         databaseUrl: "postgres://postgres:postgres@localhost:5432/liscet",
         productionDatabaseUrl: PRODUCTION_DATABASE_URL,
-      })
+      }),
     ).not.toThrow()
   })
 })

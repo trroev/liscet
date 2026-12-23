@@ -2,6 +2,7 @@ import "server-only"
 
 import { db } from "@repo/db/client"
 import { slugTaken } from "@repo/db/practitioner"
+
 import { isPossibleSlug } from "../lib/slug"
 
 const MAX_NUMERIC_SUFFIX = 10

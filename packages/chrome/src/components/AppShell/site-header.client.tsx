@@ -1,12 +1,15 @@
 "use client"
 
+import type React from "react"
+
+import Link from "next/link"
+import { useEffect, useState } from "react"
+
 import { NavigationMenu } from "@repo/ui/components/NavigationMenu"
 import { Separator } from "@repo/ui/components/Separator"
 import { cn } from "@repo/ui/utils/cn"
-import Link from "next/link"
-import type React from "react"
-import { useEffect, useState } from "react"
 import { match, P } from "ts-pattern"
+
 import { MobileNav } from "../MobileNav"
 
 export type MarketingNavLink = {
@@ -18,7 +21,7 @@ export type SiteHeaderProps = {
   authSlot: React.ReactNode
   mobileAuthSlot: React.ReactNode
   themeToggleSlot?: React.ReactNode
-  navLinks?: ReadonlyArray<MarketingNavLink>
+  navLinks?: readonly MarketingNavLink[]
   className?: string
 }
 
@@ -63,7 +66,7 @@ export const SiteHeader = ({
         isScrolled || navValue
           ? "border-border/40 bg-background/80 border-b backdrop-blur-md"
           : "border-b border-transparent",
-        className
+        className,
       )}
     >
       <div className="constrainer flex h-16 items-center justify-between">

@@ -1,8 +1,10 @@
+import type { PgliteDatabase } from "drizzle-orm/pglite"
+import type { Schema } from "../schema"
+
 import { PGlite } from "@electric-sql/pglite"
 import { generateDrizzleJson, generateMigration } from "drizzle-kit/api"
-import type { PgliteDatabase } from "drizzle-orm/pglite"
 import { drizzle } from "drizzle-orm/pglite"
-import type { Schema } from "../schema"
+
 import { schema } from "../schema"
 
 export type TestDb = PgliteDatabase<Schema>
@@ -16,7 +18,7 @@ export const createTestDatabase = async (): Promise<TestDatabaseHandle> => {
   const client = new PGlite()
   const statements = await generateMigration(
     generateDrizzleJson({}),
-    generateDrizzleJson(schema)
+    generateDrizzleJson(schema),
   )
   for (const statement of statements) {
     await client.exec(statement)

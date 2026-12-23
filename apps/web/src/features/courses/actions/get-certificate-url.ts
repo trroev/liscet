@@ -2,13 +2,15 @@
 
 import "server-only"
 
+import type { CertificateUrlResult } from "../lib/types"
+
 import { db } from "@repo/db/client"
 import { forPractitioner } from "@repo/db/practitioner"
 import { match } from "ts-pattern"
+
 import { authedAction } from "~/lib/authed-action"
 import { presignCertificateUrl } from "../lib/certificate-blob"
 import { certificateKind } from "../lib/certificate-upload"
-import type { CertificateUrlResult } from "../lib/types"
 
 export const getCertificateUrl = authedAction<string, CertificateUrlResult>(
   async ({ user, input: courseId }) => {
@@ -31,12 +33,12 @@ export const getCertificateUrl = authedAction<string, CertificateUrlResult>(
           ({
             message: "This course has no certificate.",
             status: "error",
-          }) as const
+          }) as const,
       )
       .with(
         { status: "not-found" },
-        () => ({ message: "Certificate not found.", status: "error" }) as const
+        () => ({ message: "Certificate not found.", status: "error" }) as const,
       )
       .exhaustive()
-  }
+  },
 )

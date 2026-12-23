@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import type React from "react"
+
 import { MarketingPage } from "~/features/marketing/components/MarketingPage"
 import Contact from "~/features/marketing/content/contact.mdx"
 

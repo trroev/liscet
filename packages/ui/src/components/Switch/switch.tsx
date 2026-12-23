@@ -12,14 +12,14 @@ export const Switch = ({ className, ...props }: SwitchProps) => (
       "focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
       "data-disabled:cursor-not-allowed data-disabled:opacity-50",
       "data-checked:bg-accent",
-      className
+      className,
     )}
     {...props}
   >
     <BaseSwitch.Thumb
       className={cn(
         "bg-surface pointer-events-none block size-5 translate-x-0 rounded-full shadow-sm transition-transform",
-        "data-checked:translate-x-5"
+        "data-checked:translate-x-5",
       )}
     />
   </BaseSwitch.Root>

@@ -26,7 +26,7 @@ test.describe("password reset", () => {
 
     await expect(page.getByText(INVALID_LINK)).toBeVisible()
     await expect(
-      page.getByRole("link", { name: "Request a new link" })
+      page.getByRole("link", { name: "Request a new link" }),
     ).toHaveAttribute("href", "/forgot-password")
   })
 

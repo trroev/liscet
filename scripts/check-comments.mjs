@@ -26,7 +26,7 @@ const listSourceFiles = () =>
       (file) =>
         file &&
         existsSync(file) &&
-        !IGNORED_PREFIXES.some((prefix) => file.startsWith(prefix))
+        !IGNORED_PREFIXES.some((prefix) => file.startsWith(prefix)),
     )
 
 const scriptKindOf = (file) => {
@@ -45,7 +45,7 @@ const scriptComments = (file, text) => {
     text,
     ts.ScriptTarget.Latest,
     true,
-    scriptKindOf(file)
+    scriptKindOf(file),
   )
   const ranges = new Map()
   const collect = (pos) => {
@@ -89,7 +89,7 @@ const countAll = () =>
     listSourceFiles()
       .map((file) => [file, countComments(file)])
       .filter(([, count]) => count > 0)
-      .sort(([a], [b]) => a.localeCompare(b))
+      .sort(([a], [b]) => a.localeCompare(b)),
   )
 
 const readBaseline = () => {
@@ -108,12 +108,12 @@ const ratchet = (current, baseline) => {
   const next = Object.fromEntries(
     Object.entries(current)
       .map(([file, count]) => [file, Math.min(count, baseline[file] ?? 0)])
-      .filter(([, count]) => count > 0)
+      .filter(([, count]) => count > 0),
   )
   writeBaseline(next)
   const remaining = Object.values(next).reduce((sum, count) => sum + count, 0)
   process.stdout.write(
-    `Comment baseline ratcheted: ${remaining} comments across ${Object.keys(next).length} files.\n`
+    `Comment baseline ratcheted: ${remaining} comments across ${Object.keys(next).length} files.\n`,
   )
 }
 
@@ -128,18 +128,18 @@ const check = (current, baseline) => {
       added.push(`  ${file}: ${count} comments, baseline allows ${allowed}`)
     } else if (count < allowed) {
       removed.push(
-        `  ${file}: ${count} comments, baseline still allows ${allowed}`
+        `  ${file}: ${count} comments, baseline still allows ${allowed}`,
       )
     }
   }
   if (added.length > 0) {
     process.stderr.write(
-      `Comments are banned (see CODING_STANDARDS.md). Say it in code, a test name, an ADR or an issue instead:\n${added.join("\n")}\n`
+      `Comments are banned (see CODING_STANDARDS.md). Say it in code, a test name, an ADR or an issue instead:\n${added.join("\n")}\n`,
     )
   }
   if (removed.length > 0) {
     process.stderr.write(
-      `Comments were removed; lock that in with \`pnpm comments:ratchet\`:\n${removed.join("\n")}\n`
+      `Comments were removed; lock that in with \`pnpm comments:ratchet\`:\n${removed.join("\n")}\n`,
     )
   }
   if (added.length > 0 || removed.length > 0) {

@@ -1,8 +1,9 @@
 "use client"
 
+import type { ToggleVariants } from "@repo/ui/components/Toggle"
+
 import { Toggle as BaseToggle } from "@base-ui/react/toggle"
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group"
-import type { ToggleVariants } from "@repo/ui/components/Toggle"
 import { toggle } from "@repo/ui/components/Toggle"
 import { cn } from "@repo/ui/utils/cn"
 

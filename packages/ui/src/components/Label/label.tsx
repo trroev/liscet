@@ -9,7 +9,7 @@ export const Label = ({ className, ...props }: LabelProps) => (
       "text-body-sm text-text-primary font-sans leading-none",
       "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
       "peer-data-disabled:cursor-not-allowed peer-data-disabled:opacity-50",
-      className
+      className,
     )}
     {...props}
   />

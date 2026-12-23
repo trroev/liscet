@@ -2,10 +2,12 @@
 
 import "server-only"
 
+import type { ActionResult } from "~/lib/action-result"
+
 import { revalidatePath } from "next/cache"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
-import type { ActionResult } from "~/lib/action-result"
+
 import { serverAction } from "~/lib/server-action"
 import { auth } from "../auth.server"
 

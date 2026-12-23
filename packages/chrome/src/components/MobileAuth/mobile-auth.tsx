@@ -1,14 +1,16 @@
 import type { HeaderAuth } from "@repo/chrome/types/HeaderAuth"
+
+import Link from "next/link"
+
 import { NavigationMenu } from "@repo/ui/components/NavigationMenu"
 import { cn } from "@repo/ui/utils/cn"
-import Link from "next/link"
 
 export type MobileAuthProps = {
   auth: HeaderAuth
 }
 
 const linkClass = cn(
-  "text-heading-md text-text-primary hover:text-text-secondary"
+  "text-heading-md text-text-primary hover:text-text-secondary",
 )
 
 export const MobileAuth = ({ auth }: MobileAuthProps) => {

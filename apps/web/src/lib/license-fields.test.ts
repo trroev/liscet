@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { licenseFields } from "./license-fields"
 
 describe("licenseFields.licenseOption", () => {
@@ -11,7 +12,7 @@ describe("licenseFields.licenseOption", () => {
 
     expect(result.success).toBe(false)
     expect(result.error?.issues[0]?.message).toBe(
-      "Select a state and license type."
+      "Select a state and license type.",
     )
   })
 })

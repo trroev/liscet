@@ -1,20 +1,22 @@
 "use client"
 
-import { useRouter } from "next/navigation"
-import { checkSlugAvailability } from "../../actions/check-slug-availability"
-import { completeOnboarding } from "../../actions/complete-onboarding"
 import type {
   CheckSlugAvailabilityResult,
   CompleteOnboardingInput,
   CompleteOnboardingResult,
 } from "../../lib/types"
+
+import { useRouter } from "next/navigation"
+
+import { checkSlugAvailability } from "../../actions/check-slug-availability"
+import { completeOnboarding } from "../../actions/complete-onboarding"
 import { OnboardingFormView } from "./onboarding-form.view"
 
 export type OnboardingFormProps = {
   initialSlug?: string
   onCheckSlug?: (slug: string) => Promise<CheckSlugAvailabilityResult>
   onSubmit?: (
-    input: CompleteOnboardingInput
+    input: CompleteOnboardingInput,
   ) => Promise<CompleteOnboardingResult>
 }
 

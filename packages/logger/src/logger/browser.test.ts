@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
+
 import { createLogger } from "./browser"
 
 describe("browser logger", () => {

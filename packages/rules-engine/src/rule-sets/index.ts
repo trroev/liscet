@@ -1,8 +1,9 @@
+import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
+
 import { caLcswRuleSet } from "@repo/rules-engine/rule-sets/ca-lcsw"
 import { ctLicswRuleSet } from "@repo/rules-engine/rule-sets/ct-licsw"
 import { maLicswRuleSet } from "@repo/rules-engine/rule-sets/ma-licsw"
 import { miLmswCRuleSet } from "@repo/rules-engine/rule-sets/mi-lmsw-c"
-import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
 
 export const RULE_SETS = {
   "CA-LCSW": caLcswRuleSet,

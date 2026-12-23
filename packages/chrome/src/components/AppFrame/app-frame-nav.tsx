@@ -1,9 +1,11 @@
 "use client"
 
-import { cn } from "@repo/ui/utils/cn"
+import type React from "react"
+
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import type React from "react"
+
+import { cn } from "@repo/ui/utils/cn"
 
 export type AppFrameNavItem = Readonly<{
   href: string
@@ -12,7 +14,7 @@ export type AppFrameNavItem = Readonly<{
 }>
 
 export type AppFrameNavProps = {
-  navItems: ReadonlyArray<AppFrameNavItem>
+  navItems: readonly AppFrameNavItem[]
   className?: string
   onNavigate?: () => void
 }
@@ -21,7 +23,7 @@ const findActiveHref = ({
   navItems,
   pathname,
 }: {
-  navItems: ReadonlyArray<AppFrameNavItem>
+  navItems: readonly AppFrameNavItem[]
   pathname: string
 }): string | null =>
   navItems.reduce<string | null>((best, item) => {
@@ -57,7 +59,7 @@ export const AppFrameNav = ({
                   "text-body-sm flex items-center gap-2 rounded-md px-2 py-1.5",
                   isActive
                     ? "bg-surface-raised text-text-primary"
-                    : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary"
+                    : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary",
                 )}
                 href={item.href}
                 onClick={onNavigate}

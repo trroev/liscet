@@ -2,11 +2,13 @@
 
 import "@testing-library/jest-dom/vitest"
 
+import type { ReactNode } from "react"
+import type { ActionResult } from "./action-result"
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { act, cleanup, renderHook } from "@testing-library/react"
-import type { ReactNode } from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import type { ActionResult } from "./action-result"
+
 import { useActionForm } from "./use-action-form"
 
 afterEach(() => {
@@ -34,7 +36,7 @@ describe("useActionForm", () => {
     const onSuccess = vi.fn()
     const { result } = renderHook(
       () => useActionForm<Data>({ onSuccess, queryKeys: [["a"], ["b"]] }),
-      { wrapper }
+      { wrapper },
     )
 
     await act(async () => {
@@ -59,7 +61,7 @@ describe("useActionForm", () => {
         Promise.resolve<ActionResult<Data>>({
           message: "Nope.",
           status: "error",
-        })
+        }),
       )
     })
 
@@ -80,12 +82,12 @@ describe("useActionForm", () => {
           code: "SLUG_TAKEN",
           message: "handled elsewhere",
           status: "error",
-        })
+        }),
       )
     })
 
     expect(onError).toHaveBeenCalledWith(
-      expect.objectContaining({ code: "SLUG_TAKEN" })
+      expect.objectContaining({ code: "SLUG_TAKEN" }),
     )
     expect(result.current.serverError).toBeUndefined()
   })
@@ -99,7 +101,7 @@ describe("useActionForm", () => {
         Promise.resolve<ActionResult<Data>>({
           message: "Boom.",
           status: "error",
-        })
+        }),
       )
     })
     expect(result.current.serverError).toBe("Boom.")

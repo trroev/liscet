@@ -1,12 +1,14 @@
-import { licenseState } from "@repo/db/schema"
 import type { SeedPractitioner } from "@repo/db-seed/types"
+
+import { licenseState } from "@repo/db/schema"
 import { describe, expect, it } from "vitest"
+
 import { SEED_PRACTITIONERS } from "./index"
 
 // `as const satisfies` narrows away optional keys on entries that lack them,
 // so the runtime asserts below need to walk the array under the wider
 // SeedPractitioner shape. The narrowed type is still useful at call sites.
-const practitioners: ReadonlyArray<SeedPractitioner> = SEED_PRACTITIONERS
+const practitioners: readonly SeedPractitioner[] = SEED_PRACTITIONERS
 
 describe("SEED_PRACTITIONERS", () => {
   it("covers every v1 home state exactly once", () => {
@@ -27,7 +29,7 @@ describe("SEED_PRACTITIONERS", () => {
 
   it("flags exactly one practitioner as registered for CO telehealth", () => {
     const registered = practitioners.filter(
-      (p) => p.license.coTelehealth?.isRegistered === true
+      (p) => p.license.coTelehealth?.isRegistered === true,
     )
     expect(registered).toHaveLength(1)
   })

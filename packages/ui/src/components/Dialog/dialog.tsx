@@ -1,8 +1,10 @@
 "use client"
 
+import type { DialogPopupVariants } from "./dialog.variants"
+
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import { cn } from "@repo/ui/utils/cn"
-import type { DialogPopupVariants } from "./dialog.variants"
+
 import { dialogPopup } from "./dialog.variants"
 
 export type DialogRootProps = React.ComponentProps<typeof BaseDialog.Root>
@@ -29,7 +31,7 @@ export const DialogBackdrop = ({
       "fixed inset-0 z-50 bg-black/50",
       "data-ending-style:opacity-0 data-starting-style:opacity-0",
       "transition-opacity duration-200",
-      className
+      className,
     )}
     {...props}
   />

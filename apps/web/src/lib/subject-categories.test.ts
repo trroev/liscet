@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { formatCategoryLabel } from "./subject-categories"
 
 describe("formatCategoryLabel", () => {

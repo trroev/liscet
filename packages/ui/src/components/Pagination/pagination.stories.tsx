@@ -1,5 +1,6 @@
-import { preview } from "@repo/ui/storybook/preview"
 import { useState } from "react"
+
+import { preview } from "@repo/ui/storybook/preview"
 import { action } from "storybook/actions"
 
 import { Pagination as Component } from "./pagination"

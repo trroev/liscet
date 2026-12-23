@@ -1,5 +1,6 @@
-import { cn } from "@repo/ui/utils/cn"
 import type React from "react"
+
+import { cn } from "@repo/ui/utils/cn"
 
 export type SettingsGroupProps = {
   children: React.ReactNode
@@ -16,7 +17,7 @@ export const SettingsGroup = ({
     <h2
       className={cn(
         "font-display text-heading-sm",
-        tone === "destructive" ? "text-destructive" : "text-text-primary"
+        tone === "destructive" ? "text-destructive" : "text-text-primary",
       )}
     >
       {title}
@@ -24,7 +25,7 @@ export const SettingsGroup = ({
     <div
       className={cn(
         "divide-border bg-surface divide-y rounded-lg border px-4",
-        tone === "destructive" ? "border-destructive" : "border-border"
+        tone === "destructive" ? "border-destructive" : "border-border",
       )}
     >
       {children}

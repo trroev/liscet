@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
+
 import { resolveBaseUrl } from "./shared"
 
 const resolveWith = (vars: Record<string, string | undefined>): unknown => {
@@ -20,7 +21,7 @@ describe("resolveBaseUrl", () => {
 
   it("keeps an absolute BASE_URL", () => {
     expect(resolveWith({ BASE_URL: "https://liscet.app" })).toBe(
-      "https://liscet.app"
+      "https://liscet.app",
     )
   })
 
@@ -30,7 +31,7 @@ describe("resolveBaseUrl", () => {
 
   it("falls back to VERCEL_URL when BASE_URL is unset", () => {
     expect(resolveWith({ VERCEL_URL: "liscet-abc.vercel.app" })).toBe(
-      "https://liscet-abc.vercel.app"
+      "https://liscet-abc.vercel.app",
     )
   })
 
@@ -45,7 +46,7 @@ describe("resolveBaseUrl", () => {
         VERCEL_ENV: "preview",
         VERCEL_URL: "liscet-abc.vercel.app",
         VERCEL_BRANCH_URL: "liscet-git-feat-x.vercel.app",
-      })
+      }),
     ).toBe("https://liscet-git-feat-x.vercel.app")
   })
 
@@ -55,7 +56,7 @@ describe("resolveBaseUrl", () => {
         BASE_URL: "https://liscet.app",
         VERCEL_ENV: "preview",
         VERCEL_URL: "liscet-abc.vercel.app",
-      })
+      }),
     ).toBe("https://liscet-abc.vercel.app")
   })
 
@@ -66,7 +67,7 @@ describe("resolveBaseUrl", () => {
         VERCEL_ENV: "production",
         VERCEL_URL: "liscet-abc.vercel.app",
         VERCEL_BRANCH_URL: "liscet-git-main.vercel.app",
-      })
+      }),
     ).toBe("https://liscet.app")
   })
 })

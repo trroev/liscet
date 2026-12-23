@@ -1,4 +1,5 @@
 import { z } from "zod"
+
 import { LICENSE_OPTION_VALUES } from "./license-options"
 
 export const licenseFields = {
@@ -7,7 +8,7 @@ export const licenseFields = {
   licenseNumber: z.string().trim().min(1, "Enter your license number."),
   licenseOption: z.enum(
     LICENSE_OPTION_VALUES,
-    "Select a state and license type."
+    "Select a state and license type.",
   ),
 }
 
@@ -18,7 +19,7 @@ export const isExpiryAfterIssue = (data: {
 
 export const EXPIRY_AFTER_ISSUE_ERROR: {
   message: string
-  path: Array<string>
+  path: string[]
 } = {
   message: "Expiration date must be after the issue date.",
   path: ["expiresAt"],

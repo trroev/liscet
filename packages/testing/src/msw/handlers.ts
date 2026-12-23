@@ -1,7 +1,8 @@
 import type { User } from "@repo/auth"
 import type { JsonBodyType } from "msw"
-import { HttpResponse, http } from "msw"
 import type { SetupServer } from "msw/node"
+
+import { HttpResponse, http } from "msw"
 
 const AUTH_BASE = "/api/auth"
 
@@ -38,8 +39,8 @@ export const captureAuthRequestBodies = ({
 }: {
   server: SetupServer
   path: string
-}): Array<Record<string, unknown>> => {
-  const bodies: Array<Record<string, unknown>> = []
+}): Record<string, unknown>[] => {
+  const bodies: Record<string, unknown>[] = []
   server.events.on("request:start", async ({ request }) => {
     if (request.url.endsWith(`${AUTH_BASE}/${path}`)) {
       bodies.push((await request.clone().json()) as Record<string, unknown>)

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
 import { GET } from "./route"
 
 const {
@@ -111,20 +112,20 @@ describe("GET /api/cron/purge-deleted-practitioners", () => {
       skipped: 0,
     })
     expect(practitionersDueForPurge).toHaveBeenCalledWith(
-      expect.objectContaining({ cutoff: CUTOFF })
+      expect.objectContaining({ cutoff: CUTOFF }),
     )
     expect(del).toHaveBeenCalledWith(
       ["certificates/a.pdf", "certificates/b.pdf"],
-      { token: "blob_private_test" }
+      { token: "blob_private_test" },
     )
     expect(purgePractitioner).toHaveBeenCalledWith(
       expect.objectContaining({
         cutoff: CUTOFF,
         practitionerId: "practitioner-1",
-      })
+      }),
     )
     expect(del.mock.invocationCallOrder[0]).toBeLessThan(
-      purgePractitioner.mock.invocationCallOrder[0] ?? 0
+      purgePractitioner.mock.invocationCallOrder[0] ?? 0,
     )
   })
 
@@ -170,10 +171,10 @@ describe("GET /api/cron/purge-deleted-practitioners", () => {
         "data-exports/practitioner-1/export-x.json",
         "data-exports/practitioner-1/export-y.json",
       ],
-      { token: "blob_private_test" }
+      { token: "blob_private_test" },
     )
     expect(del.mock.invocationCallOrder[0]).toBeLessThan(
-      purgePractitioner.mock.invocationCallOrder[0] ?? 0
+      purgePractitioner.mock.invocationCallOrder[0] ?? 0,
     )
   })
 
@@ -221,11 +222,11 @@ describe("GET /api/cron/purge-deleted-practitioners", () => {
     expect(del).toHaveBeenNthCalledWith(
       1,
       ["certificates/a.pdf", "data-exports/broken/export-x.json"],
-      { token: "blob_private_test" }
+      { token: "blob_private_test" },
     )
     expect(purgePractitioner).toHaveBeenCalledTimes(1)
     expect(purgePractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "fine" })
+      expect.objectContaining({ practitionerId: "fine" }),
     )
     expect(error).toHaveBeenCalledOnce()
     expect(captureException).toHaveBeenCalledOnce()
@@ -248,7 +249,7 @@ describe("GET /api/cron/purge-deleted-practitioners", () => {
     })
     expect(purgePractitioner).toHaveBeenCalledTimes(1)
     expect(purgePractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "fine" })
+      expect.objectContaining({ practitionerId: "fine" }),
     )
     expect(captureException).toHaveBeenCalledOnce()
   })
@@ -264,7 +265,7 @@ describe("GET /api/cron/purge-deleted-practitioners", () => {
 
     expect(practitionersDueForPurge).toHaveBeenCalledTimes(2)
     expect(practitionersDueForPurge).toHaveBeenLastCalledWith(
-      expect.objectContaining({ after: "practitioner-099" })
+      expect.objectContaining({ after: "practitioner-099" }),
     )
   })
 

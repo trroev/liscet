@@ -5,7 +5,7 @@ export const CERTIFICATE_MIME_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 export const CERTIFICATE_MAX_BYTES = 10 * 1024 * 1024
 
@@ -23,7 +23,7 @@ const EXTENSION_BY_MIME_TYPE = {
 } as const satisfies Record<(typeof CERTIFICATE_MIME_TYPES)[number], string>
 
 const isCertificateMimeType = (
-  value: string
+  value: string,
 ): value is keyof typeof EXTENSION_BY_MIME_TYPE =>
   Object.hasOwn(EXTENSION_BY_MIME_TYPE, value)
 

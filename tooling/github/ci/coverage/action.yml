@@ -1,5 +1,5 @@
-name: 'Coverage'
-description: 'Coverage'
+name: "Coverage"
+description: "Coverage"
 
 runs:
   using: composite

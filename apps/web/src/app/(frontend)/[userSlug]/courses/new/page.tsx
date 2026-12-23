@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { LogCourseForm } from "~/features/courses/components/LogCourseForm"
 import { getCourseSuggestionsData } from "~/features/courses/lib/get-course-suggestions-data"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"

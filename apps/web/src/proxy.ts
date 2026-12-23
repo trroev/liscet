@@ -1,12 +1,14 @@
-import { getSessionCookie } from "better-auth/cookies"
 import type { NextRequest } from "next/server"
+
 import { NextResponse } from "next/server"
+
+import { getSessionCookie } from "better-auth/cookies"
 
 const PROTECTED_PATHS = ["/submit", "/profile"] as const
 
 const isProtectedPath = (pathname: string): boolean =>
   PROTECTED_PATHS.some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`)
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
   )
 
 export function proxy(request: NextRequest) {

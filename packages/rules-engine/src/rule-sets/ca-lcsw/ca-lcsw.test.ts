@@ -1,9 +1,11 @@
 import type { EvaluatedLicense } from "@repo/rules-engine/evaluators/evaluateCourse"
-import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
-import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
+
+import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
+import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
 import { describe, expect, it } from "vitest"
+
 import { caLcswRuleSet } from "./index"
 
 const EVALUATED_AT = new Date("2026-01-01T00:00:00.000Z")
@@ -14,7 +16,7 @@ const license: EvaluatedLicense = {
 }
 
 const buildCourse = (
-  overrides: Partial<EvaluatedCourse> = {}
+  overrides: Partial<EvaluatedCourse> = {},
 ): EvaluatedCourse => ({
   approvingBody: null,
   courseId: "course-1",
@@ -127,7 +129,7 @@ describe("caLcswRuleSet", () => {
 
   it("owes both dated requirements when the gating date is on or after both triggers", () => {
     const buildCredit = (
-      overrides: Partial<CourseCreditResult>
+      overrides: Partial<CourseCreditResult>,
     ): CourseCreditResult => ({
       courseId: "course-x",
       licenseId: "license-1",

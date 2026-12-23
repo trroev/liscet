@@ -1,9 +1,11 @@
+import type { BetterAuthOptions } from "better-auth"
+
 import { db } from "@repo/db/client"
 import { account, session, user, verification } from "@repo/db/schema/auth"
 import { env } from "@repo/env/auth"
-import type { BetterAuthOptions } from "better-auth"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
+
 import { parseSignupAllowlist, signupAllowlist } from "./signup-allowlist"
 
 const schema = { account, session, user, verification }
@@ -18,7 +20,7 @@ type CreateAuthInput = {
    * CLI-local instance such as the seed; the app's instance must not widen
    * the allowlist.
    */
-  readonly additionalSignupEmails?: ReadonlyArray<string>
+  readonly additionalSignupEmails?: readonly string[]
 }
 
 export function createAuth({

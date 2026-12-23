@@ -1,8 +1,10 @@
 import "server-only"
 
 import type { Practitioner } from "@repo/db/types/Practitioner"
-import { scopeSentry } from "@repo/logger/observability"
 import type { z } from "zod"
+
+import { scopeSentry } from "@repo/logger/observability"
+
 import { viewer } from "~/lib/queries/current-viewer"
 import { withErrorPolicy } from "~/lib/server-action"
 
@@ -18,7 +20,7 @@ type AuthedContext<TInput> = {
 }
 
 type AuthedHandler<TInput, TResult> = (
-  context: AuthedContext<TInput>
+  context: AuthedContext<TInput>,
 ) => Promise<TResult>
 
 const UNAUTHENTICATED: AuthedActionError = {
@@ -35,14 +37,14 @@ const invalidInput = (message: string | undefined): AuthedActionError => ({
 
 export function authedAction<TSchema extends z.ZodType, TResult>(
   schema: TSchema,
-  handler: AuthedHandler<z.output<TSchema>, TResult>
+  handler: AuthedHandler<z.output<TSchema>, TResult>,
 ): (input: z.input<TSchema>) => Promise<TResult | AuthedActionError>
 export function authedAction<TInput, TResult>(
-  handler: AuthedHandler<TInput, TResult>
+  handler: AuthedHandler<TInput, TResult>,
 ): (input: TInput) => Promise<TResult | AuthedActionError>
 export function authedAction(
   schemaOrHandler: z.ZodType | AuthedHandler<unknown, unknown>,
-  maybeHandler?: AuthedHandler<unknown, unknown>
+  maybeHandler?: AuthedHandler<unknown, unknown>,
 ): (input: unknown) => Promise<unknown> {
   const schema = maybeHandler ? (schemaOrHandler as z.ZodType) : null
   const handler = (maybeHandler ?? schemaOrHandler) as AuthedHandler<

@@ -1,8 +1,10 @@
+import type { TestDatabaseHandle } from "../testing/create-test-database"
+
 import { eq } from "drizzle-orm"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
 import { forPractitioner } from "../practitioner/for-practitioner"
 import { licenses } from "../schema"
-import type { TestDatabaseHandle } from "../testing/create-test-database"
 import { createTestDatabase } from "../testing/create-test-database"
 import {
   insertCourse,
@@ -50,7 +52,7 @@ describe("credit evaluation", () => {
       })
 
       const summary = await db.transaction((tx) =>
-        recreditCourse({ courseId: course.id, tx })
+        recreditCourse({ courseId: course.id, tx }),
       )
 
       const reads = forPractitioner({ db, practitionerId: practitioner.id })
@@ -94,7 +96,7 @@ describe("credit evaluation", () => {
         await forPractitioner({
           db,
           practitionerId: practitioner.id,
-        }).creditsForLicense(revoked.id)
+        }).creditsForLicense(revoked.id),
       ).toEqual([])
     })
 
@@ -145,7 +147,7 @@ describe("credit evaluation", () => {
       })
 
       const summary = await db.transaction((tx) =>
-        recreditCourse({ courseId: course.id, tx })
+        recreditCourse({ courseId: course.id, tx }),
       )
 
       const reads = forPractitioner({ db, practitionerId: practitioner.id })
@@ -192,7 +194,7 @@ describe("credit evaluation", () => {
       })
 
       const summary = await db.transaction((tx) =>
-        recreditLicense({ licenseId: license.id, tx })
+        recreditLicense({ licenseId: license.id, tx }),
       )
 
       expect(summary).toEqual({ created: 2, deleted: 0, updated: 0 })
@@ -211,7 +213,7 @@ describe("credit evaluation", () => {
             courseId: uncategorised.id,
             creditedCategories: [],
           }),
-        ])
+        ]),
       )
     })
 
@@ -236,7 +238,7 @@ describe("credit evaluation", () => {
         .where(eq(licenses.id, license.id))
 
       const summary = await db.transaction((tx) =>
-        recreditLicense({ licenseId: license.id, tx })
+        recreditLicense({ licenseId: license.id, tx }),
       )
 
       expect(summary).toEqual({ created: 0, deleted: 1, updated: 0 })
@@ -244,7 +246,7 @@ describe("credit evaluation", () => {
         await forPractitioner({
           db,
           practitionerId: practitioner.id,
-        }).creditsForLicense(license.id)
+        }).creditsForLicense(license.id),
       ).toEqual([])
     })
   })

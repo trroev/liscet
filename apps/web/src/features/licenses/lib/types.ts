@@ -12,7 +12,7 @@ export type LicenseView = {
 }
 
 export type LicensesData = {
-  licenses: Array<LicenseView>
+  licenses: LicenseView[]
 }
 
 export type UpdateLicenseInput = {

@@ -1,10 +1,12 @@
 import "server-only"
 
+import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
+import type { CourseFormValues } from "./types"
+
 import { db } from "@repo/db/client"
 import { forPractitioner } from "@repo/db/practitioner"
-import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
+
 import { toCourseFormValues } from "./to-course-form-values"
-import type { CourseFormValues } from "./types"
 
 export type EditCourseData = {
   hasCertificate: boolean

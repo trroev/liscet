@@ -19,11 +19,11 @@ const main = () => {
   const result = spawnSync(
     "pnpm",
     ["--filter", "@repo/db", "exec", "drizzle-kit", "migrate"],
-    { stdio: "inherit" }
+    { stdio: "inherit" },
   )
   if (result.status !== 0) {
     process.stderr.write(
-      `Drizzle migrations failed (exit ${result.status ?? 1}).\n`
+      `Drizzle migrations failed (exit ${result.status ?? 1}).\n`,
     )
     process.exit(result.status ?? 1)
   }

@@ -1,7 +1,9 @@
-import { Heading, Text } from "@react-email/components"
 import type { RuleSetState } from "@repo/rules-engine/types/RuleSet"
 import type { RenewalNotificationType } from "@repo/utils/renewalThreshold"
 import type { CSSProperties, ReactElement } from "react"
+
+import { Heading, Text } from "@react-email/components"
+
 import { BaseLayout } from "../../layouts/BaseLayout"
 import { pluralizeDays, RENEWAL_TONE, renewalSubject } from "./content"
 
@@ -94,5 +96,6 @@ const RenewalReminderPreview = (): ReactElement => (
 )
 
 export type { RenewalReminderProps }
+
 export { RenewalReminder }
 export default RenewalReminderPreview

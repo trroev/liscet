@@ -2,9 +2,11 @@
 
 import "server-only"
 
+import type { ActionResult } from "~/lib/action-result"
+
 import { db } from "@repo/db/client"
 import { deleteCourse as deleteCourseRow } from "@repo/db/practitioner"
-import type { ActionResult } from "~/lib/action-result"
+
 import { authedAction } from "~/lib/authed-action"
 import { deleteStaleCertificate } from "../lib/delete-stale-certificate"
 
@@ -28,5 +30,5 @@ export const deleteCourse = authedAction<string, ActionResult>(
       await deleteStaleCertificate(deleted.certificateBlobPathname)
     }
     return { data: undefined, status: "success" }
-  }
+  },
 )

@@ -20,7 +20,7 @@ export type SeedCourse = {
   readonly provider: string
   readonly completedAt: string
   readonly hours: number
-  readonly subjectCategories: ReadonlyArray<string>
+  readonly subjectCategories: readonly string[]
   readonly format: Course["format"]
 }
 
@@ -30,5 +30,5 @@ export type SeedPractitioner = {
   readonly name: string
   readonly timezone: string
   readonly license: SeedLicense
-  readonly courses: ReadonlyArray<SeedCourse>
+  readonly courses: readonly SeedCourse[]
 }

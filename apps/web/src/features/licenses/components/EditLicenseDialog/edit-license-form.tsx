@@ -1,5 +1,7 @@
 "use client"
 
+import type { LicenseView } from "../../lib/types"
+
 import { Button } from "@repo/ui/components/Button"
 import { Dialog } from "@repo/ui/components/Dialog"
 import { Field } from "@repo/ui/components/Field"
@@ -7,11 +9,11 @@ import { FormError } from "@repo/ui/components/FormError"
 import { Input } from "@repo/ui/components/Input"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
+
 import { DASHBOARD_QUERY_KEY, LICENSES_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { updateLicense } from "../../actions/update-license"
 import { toDateInputValue } from "../../lib/format"
-import type { LicenseView } from "../../lib/types"
 
 const editLicenseSchema = z.object({
   expiresAt: z.iso.date("Enter a valid expiration date."),
@@ -43,7 +45,7 @@ export const EditLicenseForm = ({
         updateLicense({
           expiresAt: value.expiresAt,
           licenseId: license.id,
-        })
+        }),
       )
     },
   })

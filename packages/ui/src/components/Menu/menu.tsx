@@ -1,9 +1,10 @@
 "use client"
 
+import type React from "react"
+
 import { Menu as BaseMenu } from "@base-ui/react/menu"
 import { RiArrowRightSLine, RiCheckLine } from "@remixicon/react"
 import { cn } from "@repo/ui/utils/cn"
-import type React from "react"
 
 export type MenuRootProps = React.ComponentProps<typeof BaseMenu.Root>
 export const MenuRoot = (props: MenuRootProps) => (
@@ -21,7 +22,7 @@ export const MenuTrigger = ({ className, ...props }: MenuTriggerProps) => (
     className={cn(
       "inline-flex items-center justify-center",
       "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
-      className
+      className,
     )}
     data-slot="menu-trigger"
     {...props}
@@ -60,7 +61,7 @@ export const MenuContent = ({
           "transition-[scale,opacity] duration-100 ease-out",
           "data-starting-style:scale-95 data-starting-style:opacity-0",
           "data-ending-style:scale-95 data-ending-style:opacity-0",
-          className
+          className,
         )}
         data-slot="menu-content"
         {...props}
@@ -81,7 +82,7 @@ export const MenuLabel = ({ className, inset, ...props }: MenuLabelProps) => (
   <BaseMenu.GroupLabel
     className={cn(
       "text-text-muted px-1.5 py-1 text-xs font-medium data-inset:pl-7",
-      className
+      className,
     )}
     data-inset={inset}
     data-slot="menu-label"
@@ -110,7 +111,7 @@ export const MenuItem = ({
       "data-disabled:pointer-events-none data-disabled:opacity-50",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
       "data-[variant=destructive]:*:[svg]:text-destructive",
-      className
+      className,
     )}
     data-inset={inset}
     data-slot="menu-item"
@@ -137,7 +138,7 @@ export const MenuLinkItem = ({
       "data-[variant=destructive]:data-highlighted:bg-destructive/10 data-[variant=destructive]:data-highlighted:text-destructive data-[variant=destructive]:text-destructive",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
       "data-[variant=destructive]:*:[svg]:text-destructive",
-      className
+      className,
     )}
     data-inset={inset}
     data-slot="menu-link-item"
@@ -161,7 +162,7 @@ export const MenuCheckboxItem = ({
       "data-highlighted:bg-secondary/10 data-highlighted:text-text-primary",
       "data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-7",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-      className
+      className,
     )}
     data-inset={inset}
     data-slot="menu-checkbox-item"
@@ -201,7 +202,7 @@ export const MenuRadioItem = ({
       "data-highlighted:bg-secondary/10 data-highlighted:text-text-primary",
       "data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-7",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-      className
+      className,
     )}
     data-inset={inset}
     data-slot="menu-radio-item"
@@ -258,7 +259,7 @@ export const MenuSubTrigger = ({
       "data-popup-open:bg-secondary/10 data-popup-open:text-text-primary",
       "data-inset:pl-7",
       "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-      className
+      className,
     )}
     data-inset={inset}
     data-slot="menu-sub-trigger"

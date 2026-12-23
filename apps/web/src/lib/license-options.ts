@@ -1,9 +1,11 @@
 import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
-import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 import type {
   RuleSetLicenseType,
   RuleSetState,
 } from "@repo/rules-engine/types/RuleSet"
+
+import { RULE_SETS } from "@repo/rules-engine/rule-sets"
+
 import { formatLicenseLabel } from "~/lib/license-label"
 
 export type LicenseOptionValue = RuleSetKey
@@ -28,14 +30,12 @@ const toLicenseOption = (value: LicenseOptionValue): LicenseOption => {
   }
 }
 
-export const LICENSE_OPTIONS: ReadonlyArray<LicenseOption> = Object.keys(
-  RULE_SETS
-)
+export const LICENSE_OPTIONS: readonly LicenseOption[] = Object.keys(RULE_SETS)
   .filter(isRuleSetKey)
   .map(toLicenseOption)
   .sort((a, b) => a.label.localeCompare(b.label))
 
-export const LICENSE_OPTION_VALUES: ReadonlyArray<LicenseOptionValue> =
+export const LICENSE_OPTION_VALUES: readonly LicenseOptionValue[] =
   LICENSE_OPTIONS.map((option) => option.value)
 
 export const findLicenseOption = (value: string): LicenseOption | undefined =>

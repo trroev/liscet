@@ -67,8 +67,8 @@ const failedWith = (...problems) => ({
   stderr: expect.stringMatching(
     new RegExp(
       `:\\n${problems.map((problem) => RegExp.escape(`  ${problem}`)).join("\\n")}\\n`,
-      "u"
-    )
+      "u",
+    ),
   ),
 })
 
@@ -100,7 +100,7 @@ describe("relative links", () => {
       runCheck({
         "packages/ui/README.md": "[page](./app/(legal)/page.tsx)",
         "packages/ui/app/(legal)/page.tsx": "",
-      })
+      }),
     ).toEqual(PASSED)
   })
 
@@ -109,20 +109,20 @@ describe("relative links", () => {
       runCheck({
         "packages/ui/README.md":
           "# ui\n\nSee [`env`](../env/gone.md#top).\n\n[ref]: ./gone.md\n",
-      })
+      }),
     ).toEqual(
       failedWith(
         "packages/ui/README.md:3: broken link ../env/gone.md#top",
-        "packages/ui/README.md:5: broken link ./gone.md"
-      )
+        "packages/ui/README.md:5: broken link ./gone.md",
+      ),
     )
   })
 
   it("fails a target whose case differs from the file", () => {
     expect(
-      runCheck({ "packages/ui/README.md": "[env](../env/Package.json)" })
+      runCheck({ "packages/ui/README.md": "[env](../env/Package.json)" }),
     ).toEqual(
-      failedWith("packages/ui/README.md:1: broken link ../env/Package.json")
+      failedWith("packages/ui/README.md:1: broken link ../env/Package.json"),
     )
   })
 
@@ -132,13 +132,13 @@ describe("relative links", () => {
         ".claude/skills/some-skill/SKILL.md": "",
         "packages/ui/README.md":
           "[skill](/.claude/skills/some-skill/SKILL.md) [all](/.claude/skills)",
-      })
+      }),
     ).toEqual(PASSED)
   })
 
   it("leaves the vendored agent skills alone", () => {
     expect(
-      runCheck({ ".claude/skills/some-skill/README.md": "[gone](./gone.md)" })
+      runCheck({ ".claude/skills/some-skill/README.md": "[gone](./gone.md)" }),
     ).toEqual(PASSED)
   })
 })
@@ -155,7 +155,7 @@ describe("@repo/* import paths", () => {
     "@repo/{ui,env}",
   ])("passes %s", (specifier) => {
     expect(
-      runCheck({ "packages/ui/README.md": `Import \`${specifier}\`.` })
+      runCheck({ "packages/ui/README.md": `Import \`${specifier}\`.` }),
     ).toEqual(PASSED)
   })
 
@@ -171,9 +171,9 @@ describe("@repo/* import paths", () => {
     expect(
       runCheck({
         "packages/ui/README.md": `# ui\n\nImport \`${specifier}\`.`,
-      })
+      }),
     ).toEqual(
-      failedWith(`packages/ui/README.md:3: unresolvable import ${specifier}`)
+      failedWith(`packages/ui/README.md:3: unresolvable import ${specifier}`),
     )
   })
 
@@ -182,12 +182,12 @@ describe("@repo/* import paths", () => {
       runCheck({
         "packages/ui/README.md":
           "`@repo/env/{app,gone}` and `@repo/{ui,missing}`",
-      })
+      }),
     ).toEqual(
       failedWith(
         "packages/ui/README.md:1: unresolvable import @repo/env/gone",
-        "packages/ui/README.md:1: unresolvable import @repo/missing"
-      )
+        "packages/ui/README.md:1: unresolvable import @repo/missing",
+      ),
     )
   })
 
@@ -204,7 +204,7 @@ describe("@repo/* import paths", () => {
         }),
         "packages/ui/README.md":
           "`@repo/ui/components/Special` `@repo/ui/components/Button`",
-      })
+      }),
     ).toEqual(PASSED)
   })
 
@@ -213,9 +213,9 @@ describe("@repo/* import paths", () => {
       runCheck({
         "packages/ui/README.md":
           '```ts\nimport { env } from "@repo/env/gone"\n```\n',
-      })
+      }),
     ).toEqual(
-      failedWith("packages/ui/README.md:2: unresolvable import @repo/env/gone")
+      failedWith("packages/ui/README.md:2: unresolvable import @repo/env/gone"),
     )
   })
 })
@@ -233,7 +233,7 @@ describe("camelCase and PascalCase names", () => {
         "biome.json": '{ "packageManager": "pnpm" }',
         "packages/ui/src/SignInForm/index.ts": "",
         "packages/ui/README.md": text,
-      })
+      }),
     ).toEqual(PASSED)
   })
 
@@ -243,14 +243,14 @@ describe("camelCase and PascalCase names", () => {
       expect(
         runCheck({
           "packages/ui/README.md": `Call \`${name}()\`.\n\n\`\`\`ts\n${name}()\n\`\`\`\n`,
-        })
+        }),
       ).toEqual(
         failedWith(
           `packages/ui/README.md:1: unknown name ${name}`,
-          `packages/ui/README.md:4: unknown name ${name}`
-        )
+          `packages/ui/README.md:4: unknown name ${name}`,
+        ),
       )
-    }
+    },
   )
 
   it.each([
@@ -262,13 +262,13 @@ describe("camelCase and PascalCase names", () => {
     ],
   ])("fails a name in a code block %s", (_, text) => {
     expect(runCheck({ "packages/ui/README.md": text })).toEqual(
-      failedWith("packages/ui/README.md:2: unknown name madeUpName")
+      failedWith("packages/ui/README.md:2: unknown name madeUpName"),
     )
   })
 
   it("fails a name that is only part of a longer one", () => {
     expect(runCheck({ "packages/ui/README.md": "`buttonStyle`" })).toEqual(
-      failedWith("packages/ui/README.md:1: unknown name buttonStyle")
+      failedWith("packages/ui/README.md:1: unknown name buttonStyle"),
     )
   })
 
@@ -282,7 +282,7 @@ describe("camelCase and PascalCase names", () => {
       runCheck({
         [file]: `${ROOT_README}\nmadeUpName\n`,
         "packages/ui/README.md": "`madeUpName`",
-      })
+      }),
     ).toEqual(failedWith("packages/ui/README.md:1: unknown name madeUpName"))
   })
 
@@ -302,7 +302,7 @@ describe("camelCase and PascalCase names", () => {
       runCheck({
         "packages/env/README.md": declarations,
         "packages/ui/README.md": "`requestLog`",
-      })
+      }),
     ).toEqual(failedWith("packages/ui/README.md:1: unknown name requestLog"))
   })
 
@@ -311,12 +311,12 @@ describe("camelCase and PascalCase names", () => {
       runCheck({
         "packages/ui/README.md":
           '```ts\nimport { madeUpName } from "@repo/ui"\nconst result = otherName\n```\n',
-      })
+      }),
     ).toEqual(
       failedWith(
         "packages/ui/README.md:2: unknown name madeUpName",
-        "packages/ui/README.md:3: unknown name otherName"
-      )
+        "packages/ui/README.md:3: unknown name otherName",
+      ),
     )
   })
 
@@ -325,7 +325,7 @@ describe("camelCase and PascalCase names", () => {
       runCheck({
         "scripts/check-readmes/allowlist.json": '{ "noConsole": "A rule." }',
         "packages/ui/README.md": "`noConsole`",
-      })
+      }),
     ).toEqual(PASSED)
   })
 
@@ -334,7 +334,7 @@ describe("camelCase and PascalCase names", () => {
       runCheck({
         "scripts/check-readmes/index.test.mjs": "madeUpName",
         "packages/ui/README.md": "`madeUpName`",
-      })
+      }),
     ).toEqual(failedWith("packages/ui/README.md:1: unknown name madeUpName"))
   })
 })
@@ -345,12 +345,12 @@ describe("the root README's structure tree", () => {
       runCheck({
         "packages/emails/package.json": '{ "name": "@repo/emails" }',
         "apps/ui/package.json": '{ "name": "ui-app" }',
-      })
+      }),
     ).toEqual(
       failedWith(
         "README.md:3: structure tree has no entry for ui-app (apps/ui)",
-        "README.md:3: structure tree has no entry for @repo/emails (packages/emails)"
-      )
+        "README.md:3: structure tree has no entry for @repo/emails (packages/emails)",
+      ),
     )
   })
   it.each([

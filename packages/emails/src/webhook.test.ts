@@ -42,7 +42,7 @@ describe("verifyResendWebhook", () => {
     })
 
     expect(() =>
-      verifyResendWebhook({ headers, payload: "{}", secret: "whsec_test" })
+      verifyResendWebhook({ headers, payload: "{}", secret: "whsec_test" }),
     ).toThrow()
   })
 
@@ -50,7 +50,7 @@ describe("verifyResendWebhook", () => {
     verify.mockReturnValueOnce({ unexpected: true })
 
     expect(() =>
-      verifyResendWebhook({ headers, payload: "{}", secret: "whsec_test" })
+      verifyResendWebhook({ headers, payload: "{}", secret: "whsec_test" }),
     ).toThrow()
   })
 })
@@ -58,20 +58,24 @@ describe("verifyResendWebhook", () => {
 describe("isSuppressionEvent", () => {
   it("flags hard bounces and complaints", () => {
     expect(
-      isSuppressionEvent({ created_at: "x", data: {}, type: "email.bounced" })
+      isSuppressionEvent({ created_at: "x", data: {}, type: "email.bounced" }),
     ).toBe(true)
     expect(
       isSuppressionEvent({
         created_at: "x",
         data: {},
         type: "email.complained",
-      })
+      }),
     ).toBe(true)
   })
 
   it("ignores delivery and engagement events", () => {
     expect(
-      isSuppressionEvent({ created_at: "x", data: {}, type: "email.delivered" })
+      isSuppressionEvent({
+        created_at: "x",
+        data: {},
+        type: "email.delivered",
+      }),
     ).toBe(false)
   })
 })

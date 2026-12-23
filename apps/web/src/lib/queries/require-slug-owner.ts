@@ -1,9 +1,12 @@
 import "server-only"
 
+import type { OnboardedViewer } from "./current-viewer"
+
+import { notFound, redirect } from "next/navigation"
+
 import { db } from "@repo/db/client"
 import { slugTaken } from "@repo/db/practitioner"
-import { notFound, redirect } from "next/navigation"
-import type { OnboardedViewer } from "./current-viewer"
+
 import { requireViewer } from "./current-viewer"
 
 export const requireSlugOwner = async ({

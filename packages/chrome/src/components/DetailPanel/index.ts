@@ -1,5 +1,6 @@
-export { DetailPanel, type DetailPanelProps } from "./detail-panel"
 export type { DetailPanelContentProps } from "./detail-panel-content"
+
+export { DetailPanel, type DetailPanelProps } from "./detail-panel"
 export {
   DetailPanelProvider,
   type DetailPanelProviderProps,

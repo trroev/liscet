@@ -1,9 +1,11 @@
+import type { Database } from "../types/Database"
+import type { NewCourse } from "./log-course"
+
 import { and, eq } from "drizzle-orm"
+
 import { recreditCourse } from "../evaluation/recredit"
 import { courses } from "../schema"
-import type { Database } from "../types/Database"
 import { isUuid } from "./is-uuid"
-import type { NewCourse } from "./log-course"
 
 export type CertificateChange =
   | Readonly<{ action: "keep" }>
@@ -55,7 +57,7 @@ export const updateCourse = ({
   return db.transaction(async (tx) => {
     const ownCourse = and(
       eq(courses.id, courseId),
-      eq(courses.practitionerId, practitionerId)
+      eq(courses.practitionerId, practitionerId),
     )
     const [existing] = await tx
       .select({ certificateBlobPathname: courses.certificateBlobPathname })

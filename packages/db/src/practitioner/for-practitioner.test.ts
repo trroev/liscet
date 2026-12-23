@@ -1,5 +1,7 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
+
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
 import { createTestDatabase } from "../testing/create-test-database"
 import {
   insertCourse,
@@ -109,7 +111,7 @@ describe("forPractitioner", () => {
       }).courses()
 
       expect(
-        courses.map(({ id, subjectCategories }) => ({ id, subjectCategories }))
+        courses.map(({ id, subjectCategories }) => ({ id, subjectCategories })),
       ).toEqual([
         { id: newer.id, subjectCategories: ["ethics", "pain-management"] },
         { id: older.id, subjectCategories: [] },
@@ -160,7 +162,7 @@ describe("forPractitioner", () => {
       const logged = (
         title: string,
         provider: string | null,
-        completedAt: string
+        completedAt: string,
       ) =>
         insertCourse({
           db,
@@ -434,7 +436,7 @@ describe("forPractitioner", () => {
       }).course(course.id)
 
       expect(result).toEqual(
-        expect.objectContaining({ id: course.id, title: "Ethics 101" })
+        expect.objectContaining({ id: course.id, title: "Ethics 101" }),
       )
     })
 

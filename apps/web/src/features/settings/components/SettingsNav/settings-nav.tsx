@@ -1,8 +1,10 @@
 "use client"
 
-import { cn } from "@repo/ui/utils/cn"
 import Link from "next/link"
 import { useSelectedLayoutSegment } from "next/navigation"
+
+import { cn } from "@repo/ui/utils/cn"
+
 import { SETTINGS_SECTIONS } from "../../lib/sections"
 
 export type SettingsNavProps = {
@@ -25,7 +27,7 @@ export const SettingsNav = ({ userSlug }: SettingsNavProps) => {
                   "text-body-sm flex items-center rounded-md px-2 py-1.5",
                   isActive
                     ? "bg-surface-raised text-text-primary"
-                    : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary"
+                    : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary",
                 )}
                 href={`/${userSlug}/settings/${section.segment}`}
               >

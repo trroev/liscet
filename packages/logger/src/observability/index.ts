@@ -32,7 +32,7 @@ export function scopeSentry({
       "license",
       license === null
         ? null
-        : { licenseType: license.licenseType, state: license.state }
+        : { licenseType: license.licenseType, state: license.state },
     )
   }
 }

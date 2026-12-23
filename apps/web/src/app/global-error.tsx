@@ -1,7 +1,8 @@
 "use client"
 
-import { captureException } from "@sentry/nextjs"
 import { useEffect } from "react"
+
+import { captureException } from "@sentry/nextjs"
 
 export default function GlobalError({
   error,

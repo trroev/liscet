@@ -1,9 +1,4 @@
-import { recreditLicense } from "@repo/db/evaluation"
-import { logCourse } from "@repo/db/practitioner"
-import { courses, licenses, user } from "@repo/db/schema"
 import type { Database } from "@repo/db/types/Database"
-import { assertSeedable } from "@repo/db-seed/assertSeedable"
-import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
 import type {
   SeedAuth,
   SeedCourse,
@@ -12,6 +7,12 @@ import type {
   SeedSummary,
   SeedTarget,
 } from "@repo/db-seed/types"
+
+import { recreditLicense } from "@repo/db/evaluation"
+import { logCourse } from "@repo/db/practitioner"
+import { courses, licenses, user } from "@repo/db/schema"
+import { assertSeedable } from "@repo/db-seed/assertSeedable"
+import { SEED_PRACTITIONERS } from "@repo/db-seed/fixtures"
 import { createLogger } from "@repo/logger"
 import { and, eq } from "drizzle-orm"
 
@@ -71,7 +72,7 @@ const ensurePractitioner = async ({
   })
   if (practitionerId === null) {
     throw new Error(
-      `BetterAuth sign-up for ${practitioner.email} did not create a Practitioner.`
+      `BetterAuth sign-up for ${practitioner.email} did not create a Practitioner.`,
     )
   }
 
@@ -98,8 +99,8 @@ const ensureLicense = async ({
     .where(
       and(
         eq(licenses.practitionerId, practitionerId),
-        eq(licenses.licenseNumber, license.licenseNumber)
-      )
+        eq(licenses.licenseNumber, license.licenseNumber),
+      ),
     )
     .limit(1)
   if (existing !== undefined) {
@@ -151,8 +152,8 @@ const ensureCourse = async ({
       and(
         eq(courses.practitionerId, practitionerId),
         eq(courses.title, course.title),
-        eq(courses.completedAt, completedAt)
-      )
+        eq(courses.completedAt, completedAt),
+      ),
     )
     .limit(1)
   if (existing !== undefined) {

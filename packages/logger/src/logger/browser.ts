@@ -1,6 +1,8 @@
-import { ConsoleTransport } from "loglayer"
-import { buildCreateLogger, buildRootLogger } from "./build"
 import type { LogLevel } from "./log-level"
+
+import { ConsoleTransport } from "loglayer"
+
+import { buildCreateLogger, buildRootLogger } from "./build"
 
 // The browser build can't read `@repo/env/logger` — that t3-env module throws
 // when a server-side variable is accessed on the client. Next inlines

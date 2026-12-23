@@ -1,9 +1,11 @@
-import { preview } from "@repo/ui/storybook/preview"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import type {
   CheckSlugAvailabilityResult,
   CompleteOnboardingResult,
 } from "../../lib/types"
+
+import { preview } from "@repo/ui/storybook/preview"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+
 import { OnboardingFormView } from "./onboarding-form.view"
 
 const queryClient = new QueryClient({

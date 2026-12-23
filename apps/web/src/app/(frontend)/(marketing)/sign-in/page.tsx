@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+
 import Link from "next/link"
+
 import { SignInForm } from "~/features/auth/components/SignInForm"
 
 export const metadata: Metadata = {

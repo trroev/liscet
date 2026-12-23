@@ -1,5 +1,7 @@
 import type { Course } from "@repo/db/types/Course"
+
 import { describe, expect, it } from "vitest"
+
 import { toCourseFormValues } from "./to-course-form-values"
 
 const course = {

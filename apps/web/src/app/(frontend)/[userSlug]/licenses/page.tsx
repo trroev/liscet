@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { LicensesView } from "~/features/licenses/components/LicensesView"
 import { getLicensesData } from "~/features/licenses/lib/get-licenses-data"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"

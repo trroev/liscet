@@ -1,7 +1,9 @@
-import { and, asc, eq } from "drizzle-orm"
-import { licenses } from "../schema"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
+
+import { and, asc, eq } from "drizzle-orm"
+
+import { licenses } from "../schema"
 
 /**
  * One page of the ids of every License, across all Practitioners, that a Rule
@@ -20,12 +22,12 @@ export const licenseIdsForRuleSet = async ({
   licenseType: string
   limit: number
   offset: number
-}>): Promise<Array<string>> => {
+}>): Promise<string[]> => {
   const rows = await db
     .select({ id: licenses.id })
     .from(licenses)
     .where(
-      and(eq(licenses.state, state), eq(licenses.licenseType, licenseType))
+      and(eq(licenses.state, state), eq(licenses.licenseType, licenseType)),
     )
     .orderBy(asc(licenses.id))
     .limit(limit)

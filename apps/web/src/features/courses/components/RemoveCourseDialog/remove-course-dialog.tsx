@@ -1,9 +1,11 @@
 "use client"
 
+import { useState, useTransition } from "react"
+
 import { Button } from "@repo/ui/components/Button"
 import { Dialog } from "@repo/ui/components/Dialog"
 import { FormError } from "@repo/ui/components/FormError"
-import { useState, useTransition } from "react"
+
 import { COURSES_QUERY_KEY, DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { deleteCourse } from "../../actions/delete-course"

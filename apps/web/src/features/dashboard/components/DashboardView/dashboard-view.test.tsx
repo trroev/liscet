@@ -3,12 +3,13 @@
 import "@testing-library/jest-dom/vitest"
 
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
+import type React from "react"
+import type { DashboardData } from "../../lib/types"
+
 import { renderWithProviders } from "@repo/testing/render"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { cleanup, screen } from "@testing-library/react"
-import type React from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import type { DashboardData } from "../../lib/types"
 
 vi.mock("../../actions/get-dashboard-summary", () => ({
   getDashboardSummary: vi.fn(),
@@ -42,8 +43,8 @@ const renderView = (data: DashboardData): void => {
         initialData={data}
         nowIso="2026-06-11T00:00:00.000Z"
         userSlug="trevor"
-      />
-    )
+      />,
+    ),
   )
 }
 

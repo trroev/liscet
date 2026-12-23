@@ -6,6 +6,6 @@ export type Logger = LogLayer
 export type CreateLoggerOptions = {
   readonly name?: string
   readonly context?: Readonly<Record<string, unknown>>
-  readonly redact?: ReadonlyArray<string>
+  readonly redact?: readonly string[]
   readonly level?: LogLevel
 }

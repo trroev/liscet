@@ -1,5 +1,7 @@
-import { cn } from "@repo/ui/utils/cn"
 import type { SkeletonVariants } from "./skeleton.variants"
+
+import { cn } from "@repo/ui/utils/cn"
+
 import { skeleton } from "./skeleton.variants"
 
 export type SkeletonProps = React.ComponentProps<"span"> & SkeletonVariants

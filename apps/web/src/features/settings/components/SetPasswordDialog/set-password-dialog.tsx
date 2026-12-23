@@ -1,9 +1,11 @@
 "use client"
 
-import { Button } from "@repo/ui/components/Button"
-import { Dialog } from "@repo/ui/components/Dialog"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+
+import { Button } from "@repo/ui/components/Button"
+import { Dialog } from "@repo/ui/components/Dialog"
+
 import { SetPasswordForm } from "./set-password-form"
 
 export const SetPasswordDialog = () => {

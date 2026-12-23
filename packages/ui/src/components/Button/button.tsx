@@ -1,6 +1,8 @@
+import type { ButtonVariants } from "./button.variants"
+
 import { Button as BaseButton } from "@base-ui/react/button"
 import { cn } from "@repo/ui/utils/cn"
-import type { ButtonVariants } from "./button.variants"
+
 import { button } from "./button.variants"
 
 export type ButtonProps = React.ComponentProps<typeof BaseButton> &

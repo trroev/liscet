@@ -1,8 +1,9 @@
 "use client"
 
+import type React from "react"
+
 import { Separator as BaseSeparator } from "@base-ui/react/separator"
 import { cn } from "@repo/ui/utils/cn"
-import type React from "react"
 
 export type SeparatorProps = React.ComponentProps<typeof BaseSeparator>
 
@@ -16,7 +17,7 @@ export const Separator = ({
       "bg-border shrink-0",
       "data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
       "data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
-      className
+      className,
     )}
     data-slot="separator"
     orientation={orientation}

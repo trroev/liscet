@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import type React from "react"
+
 import { MarketingPage } from "~/features/marketing/components/MarketingPage"
 import { SignInLink } from "~/features/marketing/components/SignInLink"
 import Landing from "~/features/marketing/content/landing.mdx"

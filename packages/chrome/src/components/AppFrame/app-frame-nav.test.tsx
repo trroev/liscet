@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
+
+import type { AppFrameNavItem } from "./app-frame-nav"
+
 import { expectNoAxeViolations } from "@repo/ui/test/axe"
 import { render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import type { AppFrameNavItem } from "./app-frame-nav"
+
 import { AppFrameNav } from "./app-frame-nav"
 
 const { usePathnameMock } = vi.hoisted(() => ({
@@ -18,7 +21,7 @@ const NAV_ITEMS = [
   { href: "/jane/licenses", label: "Licenses" },
   { href: "/jane/courses", label: "Courses" },
   { href: "/jane/settings", label: "Settings" },
-] as const satisfies ReadonlyArray<AppFrameNavItem>
+] as const satisfies readonly AppFrameNavItem[]
 
 describe("AppFrameNav", () => {
   beforeEach(() => {
@@ -31,7 +34,7 @@ describe("AppFrameNav", () => {
     for (const item of NAV_ITEMS) {
       expect(screen.getByRole("link", { name: item.label })).toHaveAttribute(
         "href",
-        item.href
+        item.href,
       )
     }
   })
@@ -42,10 +45,10 @@ describe("AppFrameNav", () => {
 
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
       "aria-current",
-      "page"
+      "page",
     )
     expect(screen.getByRole("link", { name: "Licenses" })).not.toHaveAttribute(
-      "aria-current"
+      "aria-current",
     )
   })
 
@@ -55,10 +58,10 @@ describe("AppFrameNav", () => {
 
     expect(screen.getByRole("link", { name: "Licenses" })).toHaveAttribute(
       "aria-current",
-      "page"
+      "page",
     )
     expect(screen.getByRole("link", { name: "Dashboard" })).not.toHaveAttribute(
-      "aria-current"
+      "aria-current",
     )
   })
 

@@ -1,6 +1,8 @@
-import { and, eq } from "drizzle-orm"
-import { licenses } from "../schema"
 import type { Database } from "../types/Database"
+
+import { and, eq } from "drizzle-orm"
+
+import { licenses } from "../schema"
 import { isUuid } from "./is-uuid"
 
 /**
@@ -25,8 +27,8 @@ export const removeLicense = async ({
     .where(
       and(
         eq(licenses.id, licenseId),
-        eq(licenses.practitionerId, practitionerId)
-      )
+        eq(licenses.practitionerId, practitionerId),
+      ),
     )
     .returning({ id: licenses.id })
   return deleted.length > 0

@@ -1,9 +1,9 @@
 import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
 
 export const groupCreditsByCourse = (
-  credits: ReadonlyArray<CourseCreditWithLicense>
-): ReadonlyMap<string, ReadonlyArray<CourseCreditWithLicense>> => {
-  const creditsByCourse = new Map<string, Array<CourseCreditWithLicense>>()
+  credits: readonly CourseCreditWithLicense[],
+): ReadonlyMap<string, readonly CourseCreditWithLicense[]> => {
+  const creditsByCourse = new Map<string, CourseCreditWithLicense[]>()
   for (const credit of credits) {
     const existing = creditsByCourse.get(credit.courseId) ?? []
     existing.push(credit)

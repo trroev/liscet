@@ -2,9 +2,10 @@
 
 import "server-only"
 
+import type { CoursesData } from "../lib/types"
+
 import { requireViewer } from "~/lib/queries/current-viewer"
 import { getCoursesData } from "../lib/get-courses-data"
-import type { CoursesData } from "../lib/types"
 
 export const getCourses = async (): Promise<CoursesData> => {
   const { user } = await requireViewer({ onboarded: true })

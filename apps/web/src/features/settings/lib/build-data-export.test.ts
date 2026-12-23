@@ -2,6 +2,7 @@ import type { Course } from "@repo/db/types/Course"
 import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
 import type { License } from "@repo/db/types/License"
 import type { Practitioner } from "@repo/db/types/Practitioner"
+
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const licenses = vi.fn()
@@ -93,7 +94,7 @@ describe("buildDataExport", () => {
     const result = await buildDataExport({ practitioner })
 
     expect(forPractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "user-1" })
+      expect.objectContaining({ practitionerId: "user-1" }),
     )
     expect(result).toEqual({
       courses: [
@@ -159,7 +160,7 @@ describe("buildDataExport", () => {
 
     expect(creditsForCourses).toHaveBeenCalledWith(["course-1", "course-2"])
     expect(
-      result.courses.map((exported) => exported.courseCredits.length)
+      result.courses.map((exported) => exported.courseCredits.length),
     ).toEqual([1, 1])
   })
 

@@ -1,4 +1,5 @@
 import type { MDXComponents } from "mdx/types"
+
 import Link from "next/link"
 
 const LINK_CLASS = "text-text-primary underline hover:text-accent"

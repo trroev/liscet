@@ -24,26 +24,26 @@ export type ConstraintProgress = {
 }
 
 export type FormatConstraintProgress = ConstraintProgress & {
-  readonly formats: ReadonlyArray<CourseFormat>
+  readonly formats: readonly CourseFormat[]
 }
 
 export type ApprovingBodyCapProgress = ConstraintProgress & {
-  readonly approvingBodies: ReadonlyArray<ApprovingBody>
+  readonly approvingBodies: readonly ApprovingBody[]
 }
 
 export type ProgressSummary = {
   readonly totalCreditedHours: number
   readonly requiredHours: number
-  readonly categoryProgress: ReadonlyArray<CategoryProgress>
+  readonly categoryProgress: readonly CategoryProgress[]
   /**
    * Per-category progress for the rule set's special requirements that are in
    * force for this license (gated on its renewal/reactivation date). Kept
    * distinct from `categoryProgress` because special requirements are
    * conditional and may recur; an unmet entry here keeps `isComplete` false.
    */
-  readonly specialRequirementProgress: ReadonlyArray<CategoryProgress>
-  readonly formatConstraintProgress: ReadonlyArray<FormatConstraintProgress>
-  readonly approvingBodyCapProgress: ReadonlyArray<ApprovingBodyCapProgress>
+  readonly specialRequirementProgress: readonly CategoryProgress[]
+  readonly formatConstraintProgress: readonly FormatConstraintProgress[]
+  readonly approvingBodyCapProgress: readonly ApprovingBodyCapProgress[]
   readonly isComplete: boolean
   readonly renewsAt: Date
 }

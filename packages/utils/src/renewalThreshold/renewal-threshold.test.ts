@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { activeRenewalThreshold, renewalNotificationType } from "./index"
 
 describe("activeRenewalThreshold", () => {

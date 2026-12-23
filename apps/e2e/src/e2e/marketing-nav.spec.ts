@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+
 import { SiteHeader } from "../page-objects/site-header"
 
 type PublicPage = {
@@ -10,7 +11,7 @@ type PublicPage = {
 const HEADER_PAGES = [
   { label: "About", pattern: /\/about$/u, heading: "About Liscet" },
   { label: "Contact", pattern: /\/contact$/u, heading: "Contact" },
-] as const satisfies ReadonlyArray<PublicPage>
+] as const satisfies readonly PublicPage[]
 
 const FOOTER_PAGES = [
   {
@@ -19,7 +20,7 @@ const FOOTER_PAGES = [
     heading: "Disclaimer",
   },
   { label: "Privacy", pattern: /\/legal\/privacy$/u, heading: "Privacy" },
-] as const satisfies ReadonlyArray<PublicPage>
+] as const satisfies readonly PublicPage[]
 
 const ABOUT_URL = /\/about$/u
 
@@ -47,7 +48,7 @@ test.describe("marketing navigation", () => {
       await header.clickNavLink(label)
       await expect(page).toHaveURL(pattern)
       await expect(
-        page.getByRole("heading", { level: 1, name: heading })
+        page.getByRole("heading", { level: 1, name: heading }),
       ).toBeVisible()
     }
   })
@@ -60,7 +61,7 @@ test.describe("marketing navigation", () => {
       await footer.getByRole("link", { name: label }).click()
       await expect(page).toHaveURL(pattern)
       await expect(
-        page.getByRole("heading", { level: 1, name: heading })
+        page.getByRole("heading", { level: 1, name: heading }),
       ).toBeVisible()
     }
   })
@@ -90,7 +91,7 @@ test.describe("marketing navigation", () => {
     await page.goto("/contact")
 
     await expect(
-      page.getByRole("link", { name: SUPPORT_EMAIL })
+      page.getByRole("link", { name: SUPPORT_EMAIL }),
     ).toHaveAttribute("href", `mailto:${SUPPORT_EMAIL}`)
     await expect(page.getByRole("main").locator("form")).toHaveCount(0)
   })

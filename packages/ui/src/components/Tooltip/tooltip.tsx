@@ -1,8 +1,9 @@
 "use client"
 
+import type { ReactElement, ReactNode } from "react"
+
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip"
 import { cn } from "@repo/ui/utils/cn"
-import type { ReactElement, ReactNode } from "react"
 
 type Side = "top" | "right" | "bottom" | "left"
 
@@ -43,7 +44,7 @@ export const Tooltip = ({
             "border-border bg-surface text-body-sm text-text-primary z-50 rounded-md border px-2 py-1 font-sans shadow-md",
             "data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
             "transition-opacity duration-150",
-            className
+            className,
           )}
         >
           {content}

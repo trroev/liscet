@@ -1,5 +1,7 @@
-import { Heading, Text } from "@react-email/components"
 import type { CSSProperties, ReactElement } from "react"
+
+import { Heading, Text } from "@react-email/components"
+
 import { BaseLayout } from "../../layouts/BaseLayout"
 import {
   categoryShortfallSubject,
@@ -18,7 +20,7 @@ type CategoryShortfallEmailProps = {
   readonly licenseType: string
   readonly state: string
   readonly renewalDate: string
-  readonly shortfalls: Array<CategoryShortfall>
+  readonly shortfalls: CategoryShortfall[]
 }
 
 const headingStyle = {
@@ -104,5 +106,6 @@ const CategoryShortfallEmailPreview = (): ReactElement => (
 )
 
 export type { CategoryShortfall, CategoryShortfallEmailProps }
+
 export { CategoryShortfallEmail }
 export default CategoryShortfallEmailPreview

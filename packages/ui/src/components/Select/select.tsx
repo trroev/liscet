@@ -1,9 +1,10 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { Select as BaseSelect } from "@base-ui/react/select"
 import { RiArrowDownSLine } from "@remixicon/react"
 import { cn } from "@repo/ui/utils/cn"
-import type { ReactNode } from "react"
 
 export type SelectOption = {
   value: string
@@ -13,7 +14,7 @@ export type SelectOption = {
 export type SelectProps = React.ComponentProps<typeof BaseSelect.Root> & {
   placeholder?: string
   error?: string
-  options: ReadonlyArray<SelectOption>
+  options: readonly SelectOption[]
   className?: string
   id?: string
   triggerClassName?: string
@@ -46,7 +47,7 @@ export const Select = ({
             error
               ? "border-destructive focus-visible:ring-destructive"
               : "border-border",
-            triggerClassName
+            triggerClassName,
           )}
           id={id}
         >
@@ -102,7 +103,7 @@ const SelectItem = ({
     className={cn(
       "text-body text-text-primary flex cursor-default items-center justify-between px-3 py-2 font-sans outline-none select-none",
       "data-highlighted:bg-background data-highlighted:text-text-primary",
-      "data-selected:bg-accent data-selected:text-accent-foreground"
+      "data-selected:bg-accent data-selected:text-accent-foreground",
     )}
     value={value}
   >

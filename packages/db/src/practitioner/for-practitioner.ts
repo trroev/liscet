@@ -1,5 +1,3 @@
-import { and, asc, desc, eq, inArray } from "drizzle-orm"
-import { courseCredits, courses, licenses } from "../schema"
 import type { CertificateResult } from "../types/CertificateResult"
 import type { Course } from "../types/Course"
 import type {
@@ -9,6 +7,10 @@ import type {
 import type { CourseSuggestions } from "../types/CourseSuggestions"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
+
+import { and, asc, desc, eq, inArray } from "drizzle-orm"
+
+import { courseCredits, courses, licenses } from "../schema"
 import { isUuid } from "./is-uuid"
 import { toCourseSuggestions } from "./to-course-suggestions"
 
@@ -18,15 +20,15 @@ type ForPractitionerArgs = Readonly<{
 }>
 
 export type PractitionerData = Readonly<{
-  activeLicenses: () => Promise<Array<License>>
-  licenses: () => Promise<Array<License>>
-  courses: () => Promise<Array<Course>>
+  activeLicenses: () => Promise<License[]>
+  licenses: () => Promise<License[]>
+  courses: () => Promise<Course[]>
   course: (courseId: string) => Promise<Course | null>
   courseSuggestions: () => Promise<CourseSuggestions>
-  creditsForLicense: (licenseId: string) => Promise<Array<CourseCredit>>
+  creditsForLicense: (licenseId: string) => Promise<CourseCredit[]>
   creditsForCourses: (
-    courseIds: ReadonlyArray<string>
-  ) => Promise<Array<CourseCreditWithLicense>>
+    courseIds: readonly string[],
+  ) => Promise<CourseCreditWithLicense[]>
   certificateFor: (courseId: string) => Promise<CertificateResult>
 }>
 
@@ -39,26 +41,26 @@ export const forPractitioner = ({
   db,
   practitionerId,
 }: ForPractitionerArgs): PractitionerData => {
-  const ownCourseIds = (courseIds: ReadonlyArray<string>) =>
+  const ownCourseIds = (courseIds: readonly string[]) =>
     db
       .select({ id: courses.id })
       .from(courses)
       .where(
         and(
           inArray(courses.id, [...courseIds]),
-          eq(courses.practitionerId, practitionerId)
-        )
+          eq(courses.practitionerId, practitionerId),
+        ),
       )
 
-  const ownLicenseIds = (licenseIds: ReadonlyArray<string>) =>
+  const ownLicenseIds = (licenseIds: readonly string[]) =>
     db
       .select({ id: licenses.id })
       .from(licenses)
       .where(
         and(
           inArray(licenses.id, [...licenseIds]),
-          eq(licenses.practitionerId, practitionerId)
-        )
+          eq(licenses.practitionerId, practitionerId),
+        ),
       )
 
   return {
@@ -69,8 +71,8 @@ export const forPractitioner = ({
         .where(
           and(
             eq(licenses.practitionerId, practitionerId),
-            eq(licenses.status, "active")
-          )
+            eq(licenses.status, "active"),
+          ),
         )
         .orderBy(asc(licenses.expiresAt)),
 
@@ -98,8 +100,8 @@ export const forPractitioner = ({
         .where(
           and(
             eq(courses.id, courseId),
-            eq(courses.practitionerId, practitionerId)
-          )
+            eq(courses.practitionerId, practitionerId),
+          ),
         )
         .limit(1)
       return course ?? null
@@ -111,7 +113,7 @@ export const forPractitioner = ({
           .select({ provider: courses.provider, title: courses.title })
           .from(courses)
           .where(eq(courses.practitionerId, practitionerId))
-          .orderBy(desc(courses.completedAt), desc(courses.createdAt))
+          .orderBy(desc(courses.completedAt), desc(courses.createdAt)),
       ),
 
     creditsForLicense: (licenseId) =>
@@ -149,8 +151,8 @@ export const forPractitioner = ({
         .where(
           and(
             eq(courses.id, courseId),
-            eq(courses.practitionerId, practitionerId)
-          )
+            eq(courses.practitionerId, practitionerId),
+          ),
         )
         .limit(1)
       if (course === undefined) {

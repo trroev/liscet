@@ -1,7 +1,9 @@
 "use client"
 
-import { Button } from "@repo/ui/components/Button"
 import { useTransition } from "react"
+
+import { Button } from "@repo/ui/components/Button"
+
 import { signOutAction } from "../../actions/sign-out"
 
 export const SignOutButton = () => {

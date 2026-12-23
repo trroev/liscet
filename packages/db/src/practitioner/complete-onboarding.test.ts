@@ -1,6 +1,8 @@
+import type { TestDatabaseHandle } from "../testing/create-test-database"
+
 import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
-import type { TestDatabaseHandle } from "../testing/create-test-database"
+
 import { createTestDatabase } from "../testing/create-test-database"
 import { insertCourse, insertPractitioner } from "../testing/fixtures"
 import { completeOnboarding } from "./complete-onboarding"
@@ -15,7 +17,7 @@ vi.mock(
         typeof import("@repo/rules-engine/evaluators/evaluateCourse")
       >()
     return { evaluateCourse: vi.fn(actual.evaluateCourse) }
-  }
+  },
 )
 
 const firstLicense = {
@@ -98,7 +100,7 @@ describe("completeOnboarding", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).licenses()
+      }).licenses(),
     ).toEqual([])
   })
 
@@ -125,7 +127,7 @@ describe("completeOnboarding", () => {
         license: firstLicense,
         practitionerId: practitioner.id,
         slug: "grace-hopper",
-      })
+      }),
     ).rejects.toThrow("engine bug")
 
     expect(await slugOf(practitioner.id)).toBeNull()
@@ -133,7 +135,7 @@ describe("completeOnboarding", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).licenses()
+      }).licenses(),
     ).toEqual([])
   })
 })

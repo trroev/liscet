@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { SignOutButton } from "~/features/auth/components/SignOutButton"
 import { AccountPane } from "~/features/settings/components/AccountPane"
 import { buildInitials } from "~/lib/build-initials"

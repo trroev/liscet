@@ -5,7 +5,7 @@ type AxeOptions = Parameters<typeof axe>[1]
 
 export const expectNoAxeViolations = async (
   container: Element,
-  options?: AxeOptions
+  options?: AxeOptions,
 ) => {
   const results = await axe(container, options)
   expect(results.violations).toEqual([])

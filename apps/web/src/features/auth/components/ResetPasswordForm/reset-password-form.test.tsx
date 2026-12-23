@@ -42,14 +42,14 @@ describe("ResetPasswordForm", () => {
 
     expect(screen.getByText(INVALID_LINK)).toBeInTheDocument()
     expect(
-      screen.getByRole("link", { name: "Request a new link" })
+      screen.getByRole("link", { name: "Request a new link" }),
     ).toHaveAttribute("href", "/forgot-password")
     expect(screen.queryByLabelText("New password")).not.toBeInTheDocument()
   })
 
   it("offers a new link when better-auth rejected the token on the way in", () => {
     renderWithProviders(
-      <ResetPasswordForm error="INVALID_TOKEN" token={null} />
+      <ResetPasswordForm error="INVALID_TOKEN" token={null} />,
     )
 
     expect(screen.getByText(INVALID_LINK)).toBeInTheDocument()
@@ -59,8 +59,8 @@ describe("ResetPasswordForm", () => {
   it("sets the password with the token, then points to sign-in", async () => {
     server.use(
       http.post("/api/auth/reset-password", () =>
-        HttpResponse.json({ status: true })
-      )
+        HttpResponse.json({ status: true }),
+      ),
     )
     const bodies = captureAuthRequestBodies({ server, path: "reset-password" })
     const user = userEvent.setup()
@@ -73,7 +73,7 @@ describe("ResetPasswordForm", () => {
     })
 
     expect(
-      await screen.findByRole("link", { name: "Sign in" })
+      await screen.findByRole("link", { name: "Sign in" }),
     ).toHaveAttribute("href", "/sign-in")
     await waitFor(() => {
       expect(bodies).toEqual([{ newPassword: "hunter2222", token: "tok-123" }])
@@ -92,7 +92,7 @@ describe("ResetPasswordForm", () => {
     })
 
     expect(
-      await screen.findByText("Passwords do not match.")
+      await screen.findByText("Passwords do not match."),
     ).toBeInTheDocument()
     expect(bodies).toEqual([])
   })
@@ -103,7 +103,7 @@ describe("ResetPasswordForm", () => {
         path: "reset-password",
         status: 400,
         body: { code: "INVALID_TOKEN", message: "Invalid token" },
-      })
+      }),
     )
     const user = userEvent.setup()
 
@@ -116,7 +116,7 @@ describe("ResetPasswordForm", () => {
 
     expect(await screen.findByText(INVALID_LINK)).toBeInTheDocument()
     expect(
-      screen.getByRole("link", { name: "Request a new link" })
+      screen.getByRole("link", { name: "Request a new link" }),
     ).toHaveAttribute("href", "/forgot-password")
     expect(screen.queryByLabelText("New password")).not.toBeInTheDocument()
   })
@@ -127,7 +127,7 @@ describe("ResetPasswordForm", () => {
         path: "reset-password",
         status: 400,
         body: { code: "PASSWORD_TOO_LONG", message: "Password too long" },
-      })
+      }),
     )
     const user = userEvent.setup()
 

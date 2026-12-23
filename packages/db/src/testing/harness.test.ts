@@ -1,7 +1,9 @@
+import type { TestDatabaseHandle } from "./create-test-database"
+
 import { eq } from "drizzle-orm"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
 import { licenses } from "../schema"
-import type { TestDatabaseHandle } from "./create-test-database"
 import { createTestDatabase } from "./create-test-database"
 import { insertLicense, insertPractitioner } from "./fixtures"
 

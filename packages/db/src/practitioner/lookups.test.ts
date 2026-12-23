@@ -1,5 +1,7 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
+
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
 import { createTestDatabase } from "../testing/create-test-database"
 import { insertPractitioner } from "../testing/fixtures"
 import { practitionerById, slugTaken } from "./lookups"
@@ -49,7 +51,7 @@ describe("Practitioner lookups", () => {
 
     it("reports an unheld slug as free", async () => {
       expect(await slugTaken({ db: testDatabase.db, slug: "grace" })).toBe(
-        false
+        false,
       )
     })
   })

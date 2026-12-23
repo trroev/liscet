@@ -3,7 +3,7 @@ export const RULE_SET_STATES = [
   "MA",
   "MI",
   "CT",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 export type RuleSetState = (typeof RULE_SET_STATES)[number]
 
@@ -13,7 +13,7 @@ export const COURSE_FORMATS = [
   "live",
   "home-study",
   "in-person",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 export type CourseFormat = (typeof COURSE_FORMATS)[number]
 
@@ -31,7 +31,7 @@ export const SUBJECT_CATEGORIES = [
   "anti-discrimination",
   "domestic-sexual-violence",
   "veterans-mental-health",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 export type SubjectCategory = (typeof SUBJECT_CATEGORIES)[number]
 
@@ -43,17 +43,17 @@ export type CategoryMinimum = {
 export type FormatConstraint =
   | {
       readonly kind: "min-hours"
-      readonly formats: ReadonlyArray<CourseFormat>
+      readonly formats: readonly CourseFormat[]
       readonly hours: number
     }
   | {
       readonly kind: "max-hours"
-      readonly formats: ReadonlyArray<CourseFormat>
+      readonly formats: readonly CourseFormat[]
       readonly hours: number
     }
   | {
       readonly kind: "max-fraction"
-      readonly formats: ReadonlyArray<CourseFormat>
+      readonly formats: readonly CourseFormat[]
       readonly fraction: number
     }
 
@@ -63,7 +63,7 @@ export const APPROVING_BODIES = [
   "NHA",
   "ANCC",
   "ACCME",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 export type ApprovingBody = (typeof APPROVING_BODIES)[number]
 
@@ -76,12 +76,12 @@ export type ApprovingBody = (typeof APPROVING_BODIES)[number]
 export type ApprovingBodyCap =
   | {
       readonly kind: "max-hours"
-      readonly approvingBodies: ReadonlyArray<ApprovingBody>
+      readonly approvingBodies: readonly ApprovingBody[]
       readonly hours: number
     }
   | {
       readonly kind: "max-fraction"
-      readonly approvingBodies: ReadonlyArray<ApprovingBody>
+      readonly approvingBodies: readonly ApprovingBody[]
       readonly fraction: number
     }
 
@@ -105,11 +105,11 @@ export type RuleSet = {
   readonly version: number
   readonly renewalCycleMonths: number
   readonly totalHours: number
-  readonly acceptedFormats: ReadonlyArray<CourseFormat>
-  readonly categoryMinimums: ReadonlyArray<CategoryMinimum>
-  readonly formatConstraints: ReadonlyArray<FormatConstraint>
-  readonly approvingBodyCaps: ReadonlyArray<ApprovingBodyCap>
-  readonly specialRequirements: ReadonlyArray<SpecialRequirement>
+  readonly acceptedFormats: readonly CourseFormat[]
+  readonly categoryMinimums: readonly CategoryMinimum[]
+  readonly formatConstraints: readonly FormatConstraint[]
+  readonly approvingBodyCaps: readonly ApprovingBodyCap[]
+  readonly specialRequirements: readonly SpecialRequirement[]
   /** `null` = no carry-over allowed. */
   readonly carryOverMaxHours: number | null
 }

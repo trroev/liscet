@@ -2,11 +2,14 @@
 
 import "server-only"
 
-import { friendlyAuthMessage } from "@repo/auth/errors"
+import type { ActionResult } from "~/lib/action-result"
+
 import { revalidatePath } from "next/cache"
+
+import { friendlyAuthMessage } from "@repo/auth/errors"
 import { match } from "ts-pattern"
 import { z } from "zod"
-import type { ActionResult } from "~/lib/action-result"
+
 import { authedAction } from "~/lib/authed-action"
 import { setUserPassword } from "~/lib/set-user-password"
 
@@ -36,8 +39,8 @@ export const setPassword = authedAction(
         (): SetPasswordResult => ({
           status: "error",
           message: friendlyAuthMessage({ code: "PASSWORD_ALREADY_SET" }),
-        })
+        }),
       )
       .exhaustive()
-  }
+  },
 )

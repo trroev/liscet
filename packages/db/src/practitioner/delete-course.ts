@@ -1,7 +1,9 @@
-import { and, eq } from "drizzle-orm"
-import { courses } from "../schema"
 import type { Course } from "../types/Course"
 import type { Database } from "../types/Database"
+
+import { and, eq } from "drizzle-orm"
+
+import { courses } from "../schema"
 import { isUuid } from "./is-uuid"
 
 export type DeletedCourse = Readonly<Pick<Course, "certificateBlobPathname">>
@@ -26,7 +28,7 @@ export const deleteCourse = async ({
   const [deleted] = await db
     .delete(courses)
     .where(
-      and(eq(courses.id, courseId), eq(courses.practitionerId, practitionerId))
+      and(eq(courses.id, courseId), eq(courses.practitionerId, practitionerId)),
     )
     .returning({ certificateBlobPathname: courses.certificateBlobPathname })
   return deleted ?? null

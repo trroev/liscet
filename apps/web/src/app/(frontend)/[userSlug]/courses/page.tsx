@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { CoursesView } from "~/features/courses/components/CoursesView"
 import { getCoursesData } from "~/features/courses/lib/get-courses-data"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"

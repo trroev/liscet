@@ -47,7 +47,7 @@ describe("@repo/logger/observability", () => {
       observability.scopeSentry({
         practitionerId: "user-1",
         license: { licenseType: "LCSW", state: "CA" },
-      })
+      }),
     ).not.toThrow()
   })
 

@@ -1,6 +1,8 @@
-import { cn } from "@repo/ui/utils/cn"
-import Link from "next/link"
 import type React from "react"
+
+import Link from "next/link"
+
+import { cn } from "@repo/ui/utils/cn"
 
 export type CardProps = {
   href: string
@@ -25,7 +27,7 @@ export const Card = ({
   <Link
     className={cn(
       "group focus-visible:ring-accent focus-visible:ring-offset-background flex flex-col space-y-3 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
-      className
+      className,
     )}
     href={href}
   >

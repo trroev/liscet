@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import type React from "react"
+
 import { SettingsNav } from "~/features/settings/components/SettingsNav"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"
 

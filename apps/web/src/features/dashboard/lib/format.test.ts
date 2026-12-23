@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { renewalUrgency } from "./format"
 
 const TODAY = new Date("2026-06-11T00:00:00.000Z")

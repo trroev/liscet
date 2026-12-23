@@ -1,5 +1,7 @@
-import { cn } from "@repo/ui/utils/cn"
 import type { BadgeVariants } from "./badge.variants"
+
+import { cn } from "@repo/ui/utils/cn"
+
 import { badge } from "./badge.variants"
 
 export type BadgeProps = React.ComponentProps<"span"> & BadgeVariants

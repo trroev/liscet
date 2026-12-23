@@ -1,9 +1,11 @@
 "use client"
 
 import type { SignedInAuth } from "@repo/chrome/types/HeaderAuth"
+
+import Link from "next/link"
+
 import { Avatar } from "@repo/ui/components/Avatar"
 import { Menu } from "@repo/ui/components/Menu"
-import Link from "next/link"
 
 export type AppFrameUserMenuProps = {
   auth: SignedInAuth

@@ -1,8 +1,10 @@
-import { and, eq } from "drizzle-orm"
-import { recreditLicense } from "../evaluation/recredit"
-import { licenses } from "../schema"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
+
+import { and, eq } from "drizzle-orm"
+
+import { recreditLicense } from "../evaluation/recredit"
+import { licenses } from "../schema"
 import { isUuid } from "./is-uuid"
 
 export type LicenseChanges = Readonly<Pick<License, "expiresAt">>
@@ -30,8 +32,8 @@ export const updateLicense = async ({
       .where(
         and(
           eq(licenses.id, licenseId),
-          eq(licenses.practitionerId, practitionerId)
-        )
+          eq(licenses.practitionerId, practitionerId),
+        ),
       )
       .returning()
     if (updated === undefined) {

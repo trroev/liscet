@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"
 
 export default async function SettingsPage({

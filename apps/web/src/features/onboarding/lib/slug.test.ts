@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import {
   formatSlug,
   isPossibleSlug,
@@ -77,6 +78,6 @@ describe("isPossibleSlug", () => {
     "rejects %s, which no slug can match",
     (value) => {
       expect(isPossibleSlug(value)).toBe(false)
-    }
+    },
   )
 })
