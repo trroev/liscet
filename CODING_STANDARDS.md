@@ -4,7 +4,7 @@ Judgement calls a reviewer checks in a diff. Anything mechanical is already enfo
 
 ## TypeScript
 
-The `typescript-conventions` skill is the full guide (and `bulletproof-react` for React). Biome already rejects `interface`, `enum`, `Array<T>` where `T` is a simple type, generic parameters without a `T` prefix (`Item` instead of `TItem`), value imports used only as types, default exports outside App Router files, and `@ts-ignore`. Check the rest by eye:
+Biome already rejects `interface`, `enum`, `Array<T>` where `T` is a simple type, generic parameters without a `T` prefix (`Item` instead of `TItem`), value imports used only as types, default exports outside App Router files, and `@ts-ignore`. Check the rest by eye:
 
 - `readonly` on props, parameters and data that is not mutated.
 - Booleans named with `is` / `has` / `should` / `can`.
