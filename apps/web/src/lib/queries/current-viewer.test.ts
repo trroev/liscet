@@ -39,7 +39,7 @@ describe("viewer", () => {
       user: { id: "u-1" },
     })
     expect(practitionerById).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "ba-1" })
+      expect.objectContaining({ practitionerId: "ba-1" }),
     )
   })
 
@@ -65,7 +65,7 @@ describe("requireViewer", () => {
     getSession.mockResolvedValueOnce(null)
 
     await expect(requireViewer({ callbackUrl: "/profile" })).rejects.toThrow(
-      "REDIRECT:/sign-in?callbackUrl=/profile"
+      "REDIRECT:/sign-in?callbackUrl=/profile",
     )
   })
 
@@ -97,7 +97,7 @@ describe("requireViewer", () => {
     })
 
     await expect(requireViewer({ onboarded: true })).rejects.toThrow(
-      "REDIRECT:/onboarding"
+      "REDIRECT:/onboarding",
     )
   })
 

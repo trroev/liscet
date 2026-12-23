@@ -1,4 +1,7 @@
 import "@testing-library/jest-dom/vitest"
+import type { ReactNode } from "react"
+import type { LicenseView } from "../../lib/types"
+
 import { userEvent } from "@repo/testing/render"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import {
@@ -8,14 +11,13 @@ import {
   waitFor,
   within,
 } from "@testing-library/react"
-import type { ReactNode } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
 import {
   COURSES_QUERY_KEY,
   DASHBOARD_QUERY_KEY,
   LICENSES_QUERY_KEY,
 } from "~/lib/query-keys"
-import type { LicenseView } from "../../lib/types"
 import { RemoveLicenseDialog } from "./remove-license-dialog"
 
 // @vitest-environment jsdom
@@ -114,7 +116,7 @@ describe("RemoveLicenseDialog", () => {
     await user.click(dialog.getByRole("button", { name: "Remove license" }))
 
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "License not found."
+      "License not found.",
     )
   })
 })

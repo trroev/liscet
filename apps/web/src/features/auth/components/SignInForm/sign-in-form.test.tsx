@@ -2,8 +2,9 @@
 
 import "@testing-library/jest-dom/vitest"
 
-import { buildUser } from "@repo/testing/factories"
 import type { SessionPayload } from "@repo/testing/msw"
+
+import { buildUser } from "@repo/testing/factories"
 import {
   authErrorHandler,
   authSignInHandler,
@@ -111,7 +112,7 @@ describe("SignInForm", () => {
           code: "INVALID_EMAIL_OR_PASSWORD",
           message: "Invalid email or password",
         },
-      })
+      }),
     )
     const user = userEvent.setup()
 
@@ -122,7 +123,9 @@ describe("SignInForm", () => {
     await user.click(screen.getByRole("button", { name: "Sign in" }))
 
     expect(
-      await screen.findByText("The email or password you entered is incorrect.")
+      await screen.findByText(
+        "The email or password you entered is incorrect.",
+      ),
     ).toBeInTheDocument()
     expect(nav.push).not.toHaveBeenCalled()
   })
@@ -136,7 +139,7 @@ describe("SignInForm", () => {
     await user.tab()
 
     expect(
-      await screen.findByText("Enter a valid email address.")
+      await screen.findByText("Enter a valid email address."),
     ).toBeInTheDocument()
     expect(nav.push).not.toHaveBeenCalled()
   })
@@ -147,7 +150,7 @@ describe("SignInForm", () => {
       authSignInSocialHandler({
         url: "https://accounts.google.com/o/oauth2/v2/auth",
         redirect: true,
-      })
+      }),
     )
     const bodies = captureAuthRequestBodies({ server, path: "sign-in/social" })
     const user = userEvent.setup()
@@ -155,7 +158,7 @@ describe("SignInForm", () => {
     renderWithProviders(<SignInForm />)
 
     await user.click(
-      screen.getByRole("button", { name: "Continue with Google" })
+      screen.getByRole("button", { name: "Continue with Google" }),
     )
 
     await waitFor(() => {
@@ -177,7 +180,7 @@ describe("SignInForm", () => {
       authSignInSocialHandler({
         url: "https://accounts.google.com/o/oauth2/v2/auth",
         redirect: true,
-      })
+      }),
     )
     const bodies = captureAuthRequestBodies({ server, path: "sign-in/social" })
     const user = userEvent.setup()
@@ -185,7 +188,7 @@ describe("SignInForm", () => {
     renderWithProviders(<SignInForm />)
 
     await user.click(
-      screen.getByRole("button", { name: "Continue with Google" })
+      screen.getByRole("button", { name: "Continue with Google" }),
     )
 
     await waitFor(() => {

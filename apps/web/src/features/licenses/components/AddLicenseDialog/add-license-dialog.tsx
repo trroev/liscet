@@ -1,13 +1,16 @@
 "use client"
 
+import type { LicenseView } from "../../lib/types"
+
+import { useState } from "react"
+
 import { Button } from "@repo/ui/components/Button"
 import { Dialog } from "@repo/ui/components/Dialog"
-import { useState } from "react"
-import type { LicenseView } from "../../lib/types"
+
 import { AddLicenseForm } from "./add-license-form"
 
 export type AddLicenseDialogProps = {
-  heldLicenses: ReadonlyArray<Pick<LicenseView, "licenseType" | "state">>
+  heldLicenses: readonly Pick<LicenseView, "licenseType" | "state">[]
 }
 
 export const AddLicenseDialog = ({

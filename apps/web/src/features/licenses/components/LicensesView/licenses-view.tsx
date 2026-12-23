@@ -1,9 +1,11 @@
 "use client"
 
+import type { LicensesData } from "../../lib/types"
+
 import { useQuery } from "@tanstack/react-query"
+
 import { LICENSES_QUERY_KEY } from "~/lib/query-keys"
 import { getLicenses } from "../../actions/get-licenses"
-import type { LicensesData } from "../../lib/types"
 import { AddLicenseDialog } from "../AddLicenseDialog"
 import { LicenseCard } from "../LicenseCard"
 

@@ -3,6 +3,7 @@
 import "@testing-library/jest-dom/vitest"
 
 import type { User } from "@repo/auth"
+
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
@@ -45,7 +46,7 @@ describe("useSession", () => {
     render(
       <SessionProvider initialUser={initialUser}>
         <TestUser label="pending" />
-      </SessionProvider>
+      </SessionProvider>,
     )
 
     expect(screen.getByTestId("pending-name")).toHaveTextContent("Alice")
@@ -59,7 +60,7 @@ describe("useSession", () => {
     render(
       <SessionProvider initialUser={initialUser}>
         <TestUser label="refetch" />
-      </SessionProvider>
+      </SessionProvider>,
     )
 
     expect(screen.getByTestId("refetch-name")).toHaveTextContent("Alice")
@@ -76,11 +77,11 @@ describe("useSession", () => {
     render(
       <SessionProvider initialUser={initialUser}>
         <TestUser label="resolved" />
-      </SessionProvider>
+      </SessionProvider>,
     )
 
     expect(screen.getByTestId("resolved-name")).toHaveTextContent(
-      "Alice (fresh)"
+      "Alice (fresh)",
     )
     expect(screen.getByTestId("resolved-auth")).toHaveTextContent("true")
   })
@@ -91,7 +92,7 @@ describe("useSession", () => {
     render(
       <SessionProvider initialUser={initialUser}>
         <TestUser label="signed-out" />
-      </SessionProvider>
+      </SessionProvider>,
     )
 
     expect(screen.getByTestId("signed-out-name")).toHaveTextContent("no-user")
@@ -104,7 +105,7 @@ describe("useSession", () => {
     render(
       <SessionProvider initialUser={null}>
         <TestUser label="cold" />
-      </SessionProvider>
+      </SessionProvider>,
     )
 
     expect(screen.getByTestId("cold-loading")).toHaveTextContent("true")

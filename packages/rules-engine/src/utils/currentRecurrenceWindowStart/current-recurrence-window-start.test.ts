@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { currentRecurrenceWindowStart } from "./index"
 
 const ANCHOR = new Date("2020-01-01T00:00:00.000Z")
@@ -10,7 +11,7 @@ describe("currentRecurrenceWindowStart", () => {
         recurrence: "one-time",
         anchor: ANCHOR,
         asOf: new Date("2025-01-01T00:00:00.000Z"),
-      })
+      }),
     ).toBeNull()
   })
 
@@ -20,7 +21,7 @@ describe("currentRecurrenceWindowStart", () => {
         recurrence: { everyMonths: 72 },
         anchor: ANCHOR,
         asOf: new Date("2019-06-01T00:00:00.000Z"),
-      })
+      }),
     ).toEqual(ANCHOR)
   })
 
@@ -30,7 +31,7 @@ describe("currentRecurrenceWindowStart", () => {
         recurrence: { everyMonths: 72 },
         anchor: ANCHOR,
         asOf: new Date("2024-12-31T00:00:00.000Z"),
-      })
+      }),
     ).toEqual(ANCHOR)
   })
 
@@ -40,7 +41,7 @@ describe("currentRecurrenceWindowStart", () => {
         recurrence: { everyMonths: 72 },
         anchor: ANCHOR,
         asOf: new Date("2026-01-01T00:00:00.000Z"),
-      })
+      }),
     ).toEqual(new Date("2026-01-01T00:00:00.000Z"))
   })
 
@@ -50,7 +51,7 @@ describe("currentRecurrenceWindowStart", () => {
         recurrence: { everyMonths: 72 },
         anchor: ANCHOR,
         asOf: new Date("2030-06-01T00:00:00.000Z"),
-      })
+      }),
     ).toEqual(new Date("2026-01-01T00:00:00.000Z"))
   })
 
@@ -60,7 +61,7 @@ describe("currentRecurrenceWindowStart", () => {
         recurrence: { everyMonths: 72 },
         anchor: ANCHOR,
         asOf: new Date("2033-01-01T00:00:00.000Z"),
-      })
+      }),
     ).toEqual(new Date("2032-01-01T00:00:00.000Z"))
   })
 })

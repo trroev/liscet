@@ -1,6 +1,7 @@
+import type { Decorator } from "@storybook/nextjs-vite"
+
 import { Button } from "@repo/ui/components/Button"
 import { preview } from "@repo/ui/storybook/preview"
-import type { Decorator } from "@storybook/nextjs-vite"
 
 import { Tooltip as Component, TooltipProvider } from "./tooltip"
 

@@ -29,7 +29,7 @@ export async function POST(request: Request): Promise<Response> {
           type: event.type,
         })
         .warn(
-          "Resend reported a hard bounce or complaint; recipient is suppressed by Resend"
+          "Resend reported a hard bounce or complaint; recipient is suppressed by Resend",
         )
     }
 

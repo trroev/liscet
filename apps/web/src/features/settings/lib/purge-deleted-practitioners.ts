@@ -1,7 +1,8 @@
 import "server-only"
 
-import { db } from "@repo/db/client"
 import type { PractitionerDueForPurge } from "@repo/db/practitioner-purge"
+
+import { db } from "@repo/db/client"
 import {
   practitionersDueForPurge,
   purgePractitioner,
@@ -10,6 +11,7 @@ import { env } from "@repo/env/blob"
 import { createLogger } from "@repo/logger"
 import { captureException } from "@repo/logger/observability"
 import { del, list } from "@vercel/blob"
+
 import { practitionerDataExportPrefix } from "./data-export-storage"
 import { getHardDeleteCutoff } from "./deletion-schedule"
 
@@ -28,9 +30,9 @@ const listDataExportPathnames = async ({
   practitionerId,
 }: {
   readonly practitionerId: string
-}): Promise<ReadonlyArray<string>> => {
+}): Promise<readonly string[]> => {
   const prefix = practitionerDataExportPrefix({ practitionerId })
-  const pathnames: Array<string> = []
+  const pathnames: string[] = []
   let cursor: string | undefined
   let hasMore = true
 

@@ -168,4 +168,4 @@ export const SEED_PRACTITIONERS = [
       },
     ],
   },
-] as const satisfies ReadonlyArray<SeedPractitioner>
+] as const satisfies readonly SeedPractitioner[]

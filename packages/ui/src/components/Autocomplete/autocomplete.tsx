@@ -1,15 +1,16 @@
 "use client"
 
+import { useState } from "react"
+
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete"
 import { Input } from "@repo/ui/components/Input"
 import { cn } from "@repo/ui/utils/cn"
-import { useState } from "react"
 
 export type AutocompleteProps = Omit<
   React.ComponentProps<"input">,
   "defaultValue" | "onChange" | "value"
 > & {
-  suggestions: ReadonlyArray<string>
+  suggestions: readonly string[]
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
@@ -30,7 +31,7 @@ export const Autocomplete = ({
   const { contains } = BaseAutocomplete.useFilter({ sensitivity: "base" })
   const query = value ?? uncontrolledValue
   const matches = suggestions.filter((suggestion) =>
-    contains(suggestion, query)
+    contains(suggestion, query),
   )
 
   if (suggestions.length === 0) {
@@ -79,7 +80,7 @@ export const Autocomplete = ({
                 <BaseAutocomplete.Item
                   className={cn(
                     "text-body text-text-primary flex cursor-default items-center px-3 py-2 font-sans outline-none select-none",
-                    "data-highlighted:bg-background data-highlighted:text-text-primary"
+                    "data-highlighted:bg-background data-highlighted:text-text-primary",
                   )}
                   key={suggestion}
                   value={suggestion}

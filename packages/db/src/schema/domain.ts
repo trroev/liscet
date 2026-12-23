@@ -4,6 +4,7 @@ import type {
   CourseFormat,
   SubjectCategory,
 } from "@repo/rules-engine/types/RuleSet"
+
 import {
   APPROVING_BODIES,
   COURSE_FORMATS,
@@ -24,6 +25,7 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core"
+
 import { user } from "./auth"
 
 const timestamptz = (name: string) =>
@@ -42,7 +44,7 @@ const auditTimestamps = {
 
 export const approvingBody = pgEnum(
   "enum_courses_approving_body",
-  APPROVING_BODIES
+  APPROVING_BODIES,
 )
 
 export const courseFormat = pgEnum("enum_courses_format", COURSE_FORMATS)
@@ -70,7 +72,7 @@ export const notificationType = pgEnum(
     "co-telehealth-30d",
     "co-telehealth-7d",
     "co-telehealth-1d",
-  ]
+  ],
 )
 
 export const licenses = pgTable(
@@ -86,13 +88,13 @@ export const licenses = pgTable(
     expiresAt: calendarDate("expires_at").notNull(),
     reactivationDate: calendarDate("reactivation_date"),
     coTelehealthRegistrationIsRegistered: boolean(
-      "co_telehealth_registration_is_registered"
+      "co_telehealth_registration_is_registered",
     ).default(false),
     coTelehealthRegistrationRegistrationNumber: varchar(
-      "co_telehealth_registration_registration_number"
+      "co_telehealth_registration_registration_number",
     ),
     coTelehealthRegistrationExpiresAt: timestamptz(
-      "co_telehealth_registration_expires_at"
+      "co_telehealth_registration_expires_at",
     ),
     ...auditTimestamps,
   },
@@ -101,7 +103,7 @@ export const licenses = pgTable(
     index("practitioner_state_licenseType_idx").on(
       table.practitionerId,
       table.state,
-      table.licenseType
+      table.licenseType,
     ),
     index("licenses_updated_at_idx").on(table.updatedAt),
     index("licenses_created_at_idx").on(table.createdAt),
@@ -110,7 +112,7 @@ export const licenses = pgTable(
       columns: [table.practitionerId],
       foreignColumns: [user.id],
     }).onDelete("cascade"),
-  ]
+  ],
 )
 
 export const courses = pgTable(
@@ -135,7 +137,7 @@ export const courses = pgTable(
     index("courses_practitioner_idx").on(table.practitionerId),
     index("practitioner_completedAt_idx").on(
       table.practitionerId,
-      table.completedAt
+      table.completedAt,
     ),
     index("courses_updated_at_idx").on(table.updatedAt),
     index("courses_created_at_idx").on(table.createdAt),
@@ -144,7 +146,7 @@ export const courses = pgTable(
       columns: [table.practitionerId],
       foreignColumns: [user.id],
     }).onDelete("cascade"),
-  ]
+  ],
 )
 
 export const courseCredits = pgTable(
@@ -158,7 +160,7 @@ export const courseCredits = pgTable(
     format: varchar("format").$type<CourseFormat>().notNull(),
     creditedCategories: text("credited_categories")
       .array()
-      .$type<Array<SubjectCategory>>()
+      .$type<SubjectCategory[]>()
       .default(sql`'{}'::text[]`)
       .notNull(),
     approvingBody: varchar("approving_body").$type<ApprovingBody>(),
@@ -183,7 +185,7 @@ export const courseCredits = pgTable(
       columns: [table.licenseId],
       foreignColumns: [licenses.id],
     }).onDelete("cascade"),
-  ]
+  ],
 )
 
 export const notificationLog = pgTable(
@@ -202,7 +204,7 @@ export const notificationLog = pgTable(
       table.practitionerId,
       table.licenseId,
       table.notificationType,
-      table.sentForDate
+      table.sentForDate,
     ),
     index("notification_log_practitioner_idx").on(table.practitionerId),
     index("notification_log_license_idx").on(table.licenseId),
@@ -218,7 +220,7 @@ export const notificationLog = pgTable(
       columns: [table.licenseId],
       foreignColumns: [licenses.id],
     }).onDelete("cascade"),
-  ]
+  ],
 )
 
 export const licensesRelations = relations(licenses, ({ one, many }) => ({
@@ -260,5 +262,5 @@ export const notificationLogRelations = relations(
       fields: [notificationLog.licenseId],
       references: [licenses.id],
     }),
-  })
+  }),
 )

@@ -1,4 +1,5 @@
 import type { BetterAuthPlugin } from "better-auth"
+
 import { APIError } from "better-auth/api"
 
 /**
@@ -17,8 +18,8 @@ const SIGNUP_NOT_ALLOWED_ERROR = {
  * can be skipped (`SKIP_ENV_VALIDATION`), so this must fail closed on its own.
  */
 export const parseSignupAllowlist = (
-  raw: string | undefined
-): ReadonlyArray<string> =>
+  raw: string | undefined,
+): readonly string[] =>
   (raw ?? "")
     .split(",")
     .map((entry) => entry.trim())
@@ -32,7 +33,7 @@ export const parseSignupAllowlist = (
 export const signupAllowlist = ({
   allowlist,
 }: {
-  allowlist: ReadonlyArray<string>
+  allowlist: readonly string[]
 }): BetterAuthPlugin => {
   const allowed = new Set(allowlist.map((email) => email.toLowerCase()))
   return {

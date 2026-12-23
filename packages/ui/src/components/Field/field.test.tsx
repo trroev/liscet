@@ -9,7 +9,7 @@ describe("Field", () => {
     render(
       <Field label="Email">
         <Input id="email" />
-      </Field>
+      </Field>,
     )
     expect(screen.getByLabelText("Email")).toBeInTheDocument()
   })
@@ -18,7 +18,7 @@ describe("Field", () => {
     render(
       <Field error="Required" label="Email">
         <Input id="email" />
-      </Field>
+      </Field>,
     )
     expect(screen.getByText("Required")).toBeInTheDocument()
   })
@@ -27,7 +27,7 @@ describe("Field", () => {
     const { container } = render(
       <Field label="Email">
         <Input id="email" />
-      </Field>
+      </Field>,
     )
     await expectNoAxeViolations(container)
   })

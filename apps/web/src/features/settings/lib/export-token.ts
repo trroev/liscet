@@ -23,7 +23,7 @@ export const signExportToken = ({
   pathname,
 }: ExportTokenPayload): string => {
   const body = Buffer.from(JSON.stringify({ expiresAt, pathname })).toString(
-    "base64url"
+    "base64url",
   )
   return `${body}.${signBody(body)}`
 }

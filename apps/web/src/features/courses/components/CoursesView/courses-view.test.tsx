@@ -1,4 +1,6 @@
 import "@testing-library/jest-dom/vitest"
+import type { CourseView } from "../../lib/types"
+
 import { userEvent } from "@repo/testing/render"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import {
@@ -9,7 +11,7 @@ import {
   within,
 } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import type { CourseView } from "../../lib/types"
+
 import { CoursesView } from "./courses-view"
 
 // @vitest-environment jsdom
@@ -43,14 +45,14 @@ const course = (overrides: Partial<CourseView>): CourseView => ({
 const ethics = course({ id: "course-1", title: "Ethics 101" })
 const trauma = course({ id: "course-2", title: "Trauma-Informed Care" })
 
-const renderView = (courses: Array<CourseView>): void => {
+const renderView = (courses: CourseView[]): void => {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: 60_000 } },
   })
   render(
     <QueryClientProvider client={queryClient}>
       <CoursesView initialData={{ courses }} userSlug="jane" />
-    </QueryClientProvider>
+    </QueryClientProvider>,
   )
 }
 
@@ -113,10 +115,10 @@ describe("CoursesView", () => {
 
     const dialog = within(screen.getByRole("dialog"))
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "Course not found."
+      "Course not found.",
     )
     expect(
-      screen.getByRole("region", { hidden: true, name: "Ethics 101" })
+      screen.getByRole("region", { hidden: true, name: "Ethics 101" }),
     ).toBeInTheDocument()
   })
 })

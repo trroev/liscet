@@ -8,6 +8,6 @@ export type EvaluatedCourse = {
   readonly completedAt: Date
   readonly hours: number
   readonly format: CourseFormat
-  readonly subjectCategories: ReadonlyArray<string>
+  readonly subjectCategories: readonly string[]
   readonly approvingBody: ApprovingBody | null
 }

@@ -1,26 +1,29 @@
 "use client"
 
-import { RiCloseLine, RiMenuLine } from "@remixicon/react"
 import type { SignedInAuth } from "@repo/chrome/types/HeaderAuth"
-import { Dialog } from "@repo/ui/components/Dialog"
-import { cn } from "@repo/ui/utils/cn"
+import type { AppFrameNavItem } from "./app-frame-nav"
+
 import Link from "next/link"
 import { useState } from "react"
-import type { AppFrameNavItem } from "./app-frame-nav"
+
+import { RiCloseLine, RiMenuLine } from "@remixicon/react"
+import { Dialog } from "@repo/ui/components/Dialog"
+import { cn } from "@repo/ui/utils/cn"
+
 import { AppFrameNav } from "./app-frame-nav"
 import { AppFrameUserMenu } from "./app-frame-user-menu"
 
 export type AppFrameMobileNavProps = {
   auth: SignedInAuth
   homeHref: string
-  navItems: ReadonlyArray<AppFrameNavItem>
+  navItems: readonly AppFrameNavItem[]
   profileHref: string
 }
 
 const iconButtonClass = cn(
   "text-text-secondary inline-flex size-9 items-center justify-center rounded-md",
   "hover:bg-surface hover:text-text-primary",
-  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
 )
 
 export const AppFrameMobileNav = ({
@@ -48,7 +51,7 @@ export const AppFrameMobileNav = ({
             "data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full",
             "data-[ending-style]:opacity-100 data-[starting-style]:opacity-100",
             "data-[ending-style]:scale-100 data-[starting-style]:scale-100",
-            "transition-transform duration-200"
+            "transition-transform duration-200",
           )}
         >
           <Dialog.Title className="sr-only">Navigation</Dialog.Title>

@@ -1,5 +1,6 @@
 import { createEnv } from "@t3-oss/env-nextjs"
 import { z } from "zod"
+
 import { baseEnvOptions, resolveBaseUrl } from "./shared"
 
 resolveBaseUrl()
@@ -18,7 +19,7 @@ const signupAllowlistSchema = z.string().refine(
       .filter((entry) => entry.length > 0)
     return entries.length > 0 && entries.every(isEmail)
   },
-  { message: "SIGNUP_ALLOWLIST must be a comma-separated list of emails" }
+  { message: "SIGNUP_ALLOWLIST must be a comma-separated list of emails" },
 )
 
 const env = createEnv({

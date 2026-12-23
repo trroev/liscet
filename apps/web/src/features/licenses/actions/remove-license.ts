@@ -2,10 +2,12 @@
 
 import "server-only"
 
+import type { ActionResult } from "~/lib/action-result"
+
 import { db } from "@repo/db/client"
 import { removeLicense as deleteLicense } from "@repo/db/practitioner"
 import { z } from "zod"
-import type { ActionResult } from "~/lib/action-result"
+
 import { authedAction } from "~/lib/authed-action"
 
 const inputSchema = z.object({
@@ -32,5 +34,5 @@ export const removeLicense = authedAction(
     }
 
     return { data: undefined, status: "success" }
-  }
+  },
 )

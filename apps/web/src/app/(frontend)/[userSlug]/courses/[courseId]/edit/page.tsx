@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+
 import { notFound } from "next/navigation"
+
 import { EditCourseForm } from "~/features/courses/components/EditCourseForm"
 import { getEditCourseData } from "~/features/courses/lib/get-edit-course-data"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"

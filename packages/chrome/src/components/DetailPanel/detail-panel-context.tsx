@@ -1,6 +1,7 @@
 "use client"
 
 import type React from "react"
+
 import {
   createContext,
   useCallback,
@@ -24,7 +25,7 @@ type DetailPanelContentValue = Readonly<{
 
 const DetailPanelStateContext = createContext<DetailPanelState | null>(null)
 const DetailPanelContentContext = createContext<DetailPanelContentValue | null>(
-  null
+  null,
 )
 
 export const useDetailPanel = (): DetailPanelState => {
@@ -39,7 +40,7 @@ export const useDetailPanelContent = (): DetailPanelContentValue => {
   const value = useContext(DetailPanelContentContext)
   if (!value) {
     throw new Error(
-      "DetailPanel components must be used within a DetailPanelProvider"
+      "DetailPanel components must be used within a DetailPanelProvider",
     )
   }
   return value
@@ -82,11 +83,11 @@ export const DetailPanelProvider = ({ children }: DetailPanelProviderProps) => {
 
   const state = useMemo<DetailPanelState>(
     () => ({ close, isOpen, open, toggle }),
-    [close, isOpen, open, toggle]
+    [close, isOpen, open, toggle],
   )
   const contentValue = useMemo<DetailPanelContentValue>(
     () => ({ content, setContent }),
-    [content]
+    [content],
   )
 
   return (

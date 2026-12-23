@@ -1,11 +1,12 @@
 import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 import { describe, expect, it } from "vitest"
+
 import { LICENSE_OPTIONS } from "./license-options"
 
 describe("LICENSE_OPTIONS", () => {
   it("offers one option per shipped Rule Set, valued by its key", () => {
     expect(LICENSE_OPTIONS.map((option) => option.value).sort()).toEqual(
-      Object.keys(RULE_SETS).sort()
+      Object.keys(RULE_SETS).sort(),
     )
   })
 
@@ -16,7 +17,7 @@ describe("LICENSE_OPTIONS", () => {
     { label: "Michigan — LMSW-C", value: "MI-LMSW-C" },
   ])("labels $value as $label", ({ label, value }) => {
     expect(LICENSE_OPTIONS).toContainEqual(
-      expect.objectContaining({ label, value })
+      expect.objectContaining({ label, value }),
     )
   })
 

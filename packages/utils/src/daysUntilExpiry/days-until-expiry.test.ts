@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+
 import { daysUntilExpiry } from "./index"
 
 describe("daysUntilExpiry", () => {
@@ -8,7 +9,7 @@ describe("daysUntilExpiry", () => {
         expiresAt: "2026-09-13T12:00:00Z",
         now: new Date("2026-06-15T13:00:00Z"),
         timezone: "America/Los_Angeles",
-      })
+      }),
     ).toBe(90)
   })
 
@@ -18,7 +19,7 @@ describe("daysUntilExpiry", () => {
         expiresAt: "2026-06-15T23:00:00Z",
         now: new Date("2026-06-15T13:00:00Z"),
         timezone: "America/New_York",
-      })
+      }),
     ).toBe(0)
   })
 
@@ -28,7 +29,7 @@ describe("daysUntilExpiry", () => {
         expiresAt: "2026-06-10T12:00:00Z",
         now: new Date("2026-06-15T13:00:00Z"),
         timezone: "America/New_York",
-      })
+      }),
     ).toBe(-5)
   })
 
@@ -38,7 +39,7 @@ describe("daysUntilExpiry", () => {
         expiresAt: "2026-06-16T06:00:00Z",
         now: new Date("2026-06-16T02:00:00Z"),
         timezone: "America/Los_Angeles",
-      })
+      }),
     ).toBe(0)
   })
 })

@@ -101,10 +101,10 @@ const findBrokenLinks = ({ readme, paths }) =>
         !(
           EXTERNAL_LINK.test(target) ||
           paths.has(resolveLink({ readme, target }))
-        )
+        ),
     )
     .map(({ index, target }) =>
-      problemAt({ readme, index, message: `broken link ${target}` })
+      problemAt({ readme, index, message: `broken link ${target}` }),
     )
 
 const readPackages = (files) =>
@@ -140,7 +140,7 @@ const listTargets = (entry) => {
 
 const findTargetGroups = ({ exports, subpath }) => {
   const exact = Object.keys(exports).filter((key) =>
-    toPattern(subpath).test(key)
+    toPattern(subpath).test(key),
   )
   if (exact.length > 0) {
     return exact.map((key) => listTargets(exports[key]))
@@ -150,14 +150,14 @@ const findTargetGroups = ({ exports, subpath }) => {
     .filter(({ match }) => match !== null)
     .sort(
       (a, b) =>
-        b.key.indexOf("*") - a.key.indexOf("*") || b.key.length - a.key.length
+        b.key.indexOf("*") - a.key.indexOf("*") || b.key.length - a.key.length,
     )
   if (longest === undefined) {
     return []
   }
   return [
     listTargets(exports[longest.key]).map((target) =>
-      target.replaceAll("*", () => longest.match)
+      target.replaceAll("*", () => longest.match),
     ),
   ]
 }
@@ -170,7 +170,7 @@ const expandBraces = (specifier) => {
   return list.groups.members
     .split(",")
     .flatMap((member) =>
-      expandBraces(specifier.replace(BRACE_LIST, () => member))
+      expandBraces(specifier.replace(BRACE_LIST, () => member)),
     )
 }
 
@@ -198,7 +198,7 @@ const findUnresolvableImports = ({ readme, packages, files }) =>
       expandBraces(text.replace(TRAILING_DOTS, "")).map((specifier) => ({
         index,
         specifier,
-      }))
+      })),
     )
     .filter(({ specifier }) => !isResolvable({ specifier, packages, files }))
     .map(({ index, specifier }) =>
@@ -206,7 +206,7 @@ const findUnresolvableImports = ({ readme, packages, files }) =>
         readme,
         index,
         message: `unresolvable import ${specifier}`,
-      })
+      }),
     )
 
 const isDeclaration = (node) =>
@@ -237,8 +237,8 @@ const listDeclaredNames = ({ groups: { info, body } }) => {
       body,
       ts.ScriptTarget.Latest,
       false,
-      JSX_LANGUAGE.test(info) ? ts.ScriptKind.TSX : ts.ScriptKind.TS
-    )
+      JSX_LANGUAGE.test(info) ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+    ),
   )
   return names
 }
@@ -253,8 +253,8 @@ const findUnknownNames = ({ readme, knownNames }) => {
           readme,
           index: code.index + index,
           message: `unknown name ${name}`,
-        })
-      )
+        }),
+      ),
   )
 }
 
@@ -266,7 +266,7 @@ const readKnownNames = (files) => {
   for (const file of files) {
     if (!(NOT_SOURCE.test(file) || file.startsWith(OWN_DIRECTORY))) {
       for (const [word] of `${file}\n${readFileSync(file, "utf8")}`.matchAll(
-        WORD
+        WORD,
       )) {
         names.add(word)
       }
@@ -293,7 +293,7 @@ const listTreePaths = (tree) => {
 
 const findMissingTreeEntries = ({ readme, packages }) => {
   const tree = readme.fences.find(
-    ({ groups }) => listTreePaths(groups.body).length > 0
+    ({ groups }) => listTreePaths(groups.body).length > 0,
   )
   const entries = new Set(listTreePaths(tree?.groups.body ?? ""))
   return packages
@@ -303,7 +303,7 @@ const findMissingTreeEntries = ({ readme, packages }) => {
         readme,
         index: tree?.index ?? 0,
         message: `structure tree has no entry for ${name} (${directory})`,
-      })
+      }),
     )
 }
 
@@ -324,14 +324,14 @@ const main = () => {
         ...(readme.file === ROOT_README
           ? findMissingTreeEntries({ readme, packages })
           : []),
-      ].sort((a, b) => a.line - b.line)
+      ].sort((a, b) => a.line - b.line),
     )
   if (problems.length > 0) {
     const lines = problems.map(
-      ({ file, line, message }) => `  ${file}:${line}: ${message}`
+      ({ file, line, message }) => `  ${file}:${line}: ${message}`,
     )
     process.stderr.write(
-      `READMEs must only name things that exist, and the root README must list every package. An example or third-party name goes in ${ALLOWLIST_PATH} with its reason:\n${lines.join("\n")}\n`
+      `READMEs must only name things that exist, and the root README must list every package. An example or third-party name goes in ${ALLOWLIST_PATH} with its reason:\n${lines.join("\n")}\n`,
     )
     process.exit(1)
   }

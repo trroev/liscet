@@ -1,8 +1,10 @@
-import { eq } from "drizzle-orm"
-import { recreditLicense } from "../evaluation/recredit"
-import { licenses, user } from "../schema"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
+
+import { eq } from "drizzle-orm"
+
+import { recreditLicense } from "../evaluation/recredit"
+import { licenses, user } from "../schema"
 
 const SLUG_UNIQUE_INDEX = "user_slug_unique"
 const UNIQUE_VIOLATION = "23505"

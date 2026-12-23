@@ -1,12 +1,15 @@
 import "server-only"
 
 import type { User as SessionUser } from "@repo/auth"
-import { db } from "@repo/db/client"
-import { practitionerById } from "@repo/db/practitioner"
 import type { Practitioner } from "@repo/db/types/Practitioner"
+
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { cache } from "react"
+
+import { db } from "@repo/db/client"
+import { practitionerById } from "@repo/db/practitioner"
+
 import { auth } from "~/features/auth/auth.server"
 
 /**

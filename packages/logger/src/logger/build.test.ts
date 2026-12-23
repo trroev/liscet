@@ -1,17 +1,19 @@
 import type { LogLayerTransportParams } from "@loglayer/transport"
-import { BaseTransport } from "@loglayer/transport"
 import type { LogLevelType } from "loglayer"
+
+import { BaseTransport } from "@loglayer/transport"
 import { describe, expect, it } from "vitest"
+
 import { buildCreateLogger, buildRootLogger } from "./build"
 
 type CapturedLog = {
   readonly level: LogLevelType
-  readonly messages: ReadonlyArray<unknown>
+  readonly messages: readonly unknown[]
   readonly data?: Record<string, unknown>
 }
 
 class TestCaptureTransport extends BaseTransport<Console> {
-  readonly entries: Array<CapturedLog> = []
+  readonly entries: CapturedLog[] = []
 
   constructor() {
     super({ id: "test-capture", logger: console })
@@ -22,7 +24,7 @@ class TestCaptureTransport extends BaseTransport<Console> {
     messages,
     data,
     hasData,
-  }: LogLayerTransportParams): Array<unknown> {
+  }: LogLayerTransportParams): unknown[] {
     this.entries.push({
       level: logLevel,
       messages: [...messages],
@@ -101,7 +103,7 @@ describe("buildRootLogger", () => {
         level: entry?.level,
         messages: entry?.messages,
         data: entry?.data,
-      })
+      }),
     )
     expect(serialized.level).toBe("info")
     expect(serialized.messages).toEqual(["order placed"])

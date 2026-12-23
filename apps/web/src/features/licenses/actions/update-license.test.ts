@@ -1,6 +1,7 @@
 import type { License } from "@repo/db/types/License"
-import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { UpdateLicenseInput } from "./update-license"
+
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const viewer = vi.fn()
 const saveLicense = vi.fn()
@@ -83,7 +84,7 @@ describe("updateLicense", () => {
         licenseId: "license-1",
         practitionerId: "user-1",
         values: { expiresAt: new Date("2028-01-01T00:00:00.000Z") },
-      })
+      }),
     )
     expect(result).toEqual({
       data: {

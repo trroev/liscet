@@ -1,9 +1,11 @@
 "use client"
 
-import { Button } from "@repo/ui/components/Button"
-import { Dialog } from "@repo/ui/components/Dialog"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+
+import { Button } from "@repo/ui/components/Button"
+import { Dialog } from "@repo/ui/components/Dialog"
+
 import { HARD_DELETE_AFTER_DAYS } from "../../lib/deletion-schedule"
 import { DeleteAccountForm } from "./delete-account-form"
 

@@ -1,6 +1,9 @@
 import "server-only"
-import { createAuth } from "@repo/auth"
+
 import { after } from "next/server"
+
+import { createAuth } from "@repo/auth"
+
 import { sendPasswordResetEmail } from "./lib/send-password-reset-email"
 
 export const auth = createAuth({

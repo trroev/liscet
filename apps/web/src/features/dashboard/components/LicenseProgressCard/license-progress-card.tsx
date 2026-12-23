@@ -1,15 +1,18 @@
+import type { LicenseSummaryView } from "../../lib/types"
+
+import Link from "next/link"
+
 import { RiCheckLine } from "@remixicon/react"
 import { Badge } from "@repo/ui/components/Badge"
 import { Button } from "@repo/ui/components/Button"
 import { ProgressCircle } from "@repo/ui/components/ProgressCircle"
 import { Separator } from "@repo/ui/components/Separator"
-import Link from "next/link"
+
 import { COURSE_FORMAT_LABELS } from "~/lib/course-format"
 import { formatCalendarDate } from "~/lib/format-calendar-date"
 import { formatLicenseLabel } from "~/lib/license-label"
 import { formatCategoryLabel } from "~/lib/subject-categories"
 import { renewalUrgency } from "../../lib/format"
-import type { LicenseSummaryView } from "../../lib/types"
 import { CategoryProgressRow } from "../CategoryProgressRow"
 
 const orList = new Intl.ListFormat("en-US", { type: "disjunction" })
@@ -66,7 +69,7 @@ export const LicenseProgressCard = ({
       : 1
   const hasCredits = summary.totalCreditedHours > 0
   const minHoursConstraints = summary.formatConstraintProgress.filter(
-    (constraint) => constraint.kind === "min-hours"
+    (constraint) => constraint.kind === "min-hours",
   )
   const exceededCapNotices = [
     ...summary.formatConstraintProgress
@@ -79,7 +82,7 @@ export const LicenseProgressCard = ({
       .filter(({ satisfied }) => !satisfied)
       .map(
         ({ approvingBodies, creditedHours, limitHours }) =>
-          `At most ${limitHours} of your ${creditedHours} hours approved by ${orList.format(approvingBodies)} count toward this total.`
+          `At most ${limitHours} of your ${creditedHours} hours approved by ${orList.format(approvingBodies)} count toward this total.`,
       ),
   ]
 

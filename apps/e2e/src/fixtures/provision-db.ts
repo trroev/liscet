@@ -1,8 +1,9 @@
+import type { TestEnv } from "./test-env"
+
 import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { Client } from "pg"
-import type { TestEnv } from "./test-env"
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(dirname, "../../../..")
@@ -51,7 +52,7 @@ const runPostgresMigrations = ({ dbUri }: { readonly dbUri: string }): void => {
   })
   if (result.status !== 0) {
     throw new Error(
-      `Postgres migrations failed (exit ${result.status ?? 1}). See output above.`
+      `Postgres migrations failed (exit ${result.status ?? 1}). See output above.`,
     )
   }
 }

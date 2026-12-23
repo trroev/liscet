@@ -1,5 +1,7 @@
-import { Button, Heading, Text } from "@react-email/components"
 import type { CSSProperties, ReactElement } from "react"
+
+import { Button, Heading, Text } from "@react-email/components"
+
 import { BaseLayout } from "../../layouts/BaseLayout"
 
 type PasswordResetEmailProps = {
@@ -66,5 +68,6 @@ const PasswordResetEmailPreview = (): ReactElement => (
 )
 
 export type { PasswordResetEmailProps }
+
 export { PasswordResetEmail }
 export default PasswordResetEmailPreview

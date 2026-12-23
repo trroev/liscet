@@ -1,10 +1,13 @@
-import { Button } from "@repo/ui/components/Button"
-import Link from "next/link"
 import type { CourseView } from "../../lib/types"
+
+import Link from "next/link"
+
+import { Button } from "@repo/ui/components/Button"
+
 import { CourseRow } from "../CourseRow"
 
 export type CoursesListProps = {
-  courses: Array<CourseView>
+  courses: CourseView[]
   userSlug: string
 }
 

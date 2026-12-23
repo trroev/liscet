@@ -20,7 +20,7 @@ export const toCourseView = ({
   credits,
 }: Readonly<{
   course: Course
-  credits: ReadonlyArray<CourseCreditWithLicense>
+  credits: readonly CourseCreditWithLicense[]
 }>): CourseView => ({
   completedAt: course.completedAt.toISOString(),
   credits: credits.map(toCourseCreditView),

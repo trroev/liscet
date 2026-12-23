@@ -1,9 +1,11 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { createContext, useContext } from "react"
-import { authClient } from "./client"
 import type { User } from "./index"
+
+import { createContext, useContext } from "react"
+
+import { authClient } from "./client"
 
 type SessionContextValue = {
   initialUser: User | null

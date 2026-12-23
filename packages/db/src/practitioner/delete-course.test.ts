@@ -1,5 +1,7 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
+
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
 import { createTestDatabase } from "../testing/create-test-database"
 import {
   insertCourse,
@@ -67,7 +69,7 @@ describe("deleteCourse", () => {
         courseId: course.id,
         db,
         practitionerId: practitioner.id,
-      })
+      }),
     ).toEqual({ certificateBlobPathname: null })
   })
 
@@ -85,10 +87,10 @@ describe("deleteCourse", () => {
         courseId: othersCourse.id,
         db,
         practitionerId: practitioner.id,
-      })
+      }),
     ).toBeNull()
     expect(
-      await forPractitioner({ db, practitionerId: other.id }).courses()
+      await forPractitioner({ db, practitionerId: other.id }).courses(),
     ).toHaveLength(1)
   })
 
@@ -101,7 +103,7 @@ describe("deleteCourse", () => {
         courseId: "not-a-uuid",
         db,
         practitionerId: practitioner.id,
-      })
+      }),
     ).toBeNull()
   })
 })

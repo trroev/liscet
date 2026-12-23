@@ -1,4 +1,5 @@
 import type { Locator, Page } from "@playwright/test"
+
 import { expect } from "@playwright/test"
 
 const SIGN_IN_LINK = /sign in/iu
@@ -13,7 +14,7 @@ export class SiteHeader {
 
   async expectSignedOut(): Promise<void> {
     await expect(
-      this.page.getByRole("link", { name: SIGN_IN_LINK }).first()
+      this.page.getByRole("link", { name: SIGN_IN_LINK }).first(),
     ).toBeVisible()
   }
 

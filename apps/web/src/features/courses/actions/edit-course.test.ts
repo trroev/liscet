@@ -89,7 +89,7 @@ describe("editCourse", () => {
         },
         courseId: COURSE_ID,
         practitionerId: "practitioner-9",
-      })
+      }),
     )
     expect(uploadCertificateBlob).not.toHaveBeenCalled()
     expect(deleteCertificateBlob).not.toHaveBeenCalled()
@@ -113,7 +113,7 @@ describe("editCourse", () => {
           action: "replace",
           blobPathname: "certificates/new.pdf",
         },
-      })
+      }),
     )
     expect(deleteCertificateBlob).toHaveBeenCalledExactlyOnceWith({
       pathname: "certificates/old.pdf",
@@ -132,7 +132,7 @@ describe("editCourse", () => {
     await editCourse(formData)
 
     expect(updateCourse).toHaveBeenCalledWith(
-      expect.objectContaining({ certificate: { action: "remove" } })
+      expect.objectContaining({ certificate: { action: "remove" } }),
     )
     expect(deleteCertificateBlob).toHaveBeenCalledExactlyOnceWith({
       pathname: "certificates/old.pdf",

@@ -1,6 +1,8 @@
-import { Button } from "@repo/ui/components/Button"
-import Link from "next/link"
 import type React from "react"
+
+import Link from "next/link"
+
+import { Button } from "@repo/ui/components/Button"
 
 export const NotFoundView = (): React.JSX.Element => (
   <section className="constrainer flex flex-col items-center justify-center py-24 text-center lg:py-32">

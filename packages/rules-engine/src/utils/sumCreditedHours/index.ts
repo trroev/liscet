@@ -6,6 +6,6 @@ export const roundHours = (hours: number): number =>
   Number(hours.toFixed(DECIMAL_PLACES))
 
 export const sumCreditedHours = (
-  credits: ReadonlyArray<CourseCreditResult>
+  credits: readonly CourseCreditResult[],
 ): number =>
   roundHours(credits.reduce((sum, credit) => sum + credit.creditedHours, 0))

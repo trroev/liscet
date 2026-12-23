@@ -2,7 +2,7 @@
 
 Sanctioned logging primitive for the monorepo. Built on [LogLayer](https://loglayer.dev). The same `createLogger` API resolves to a runtime-appropriate transport: on the server, [pino](https://getpino.io) — structured JSON in production, [pino-pretty](https://github.com/pinojs/pino-pretty) in development, with a `LOG_LEVEL` pulled from [`@repo/env/logger`](../env/README.md); in the browser, a `ConsoleTransport`. Default secret redaction applies in both.
 
-`console.*` is banned across the repo by Biome's `noConsole` rule; this package is the replacement.
+`console.*` is banned across the repo by Biome; this package is the replacement.
 
 **Layer position:** foundation. May depend only on other foundation packages; see [Import boundaries](../../README.md#import-boundaries). Isomorphic: the package's `.` export carries a `browser` condition (`src/logger/browser.ts`) and a server `default` (`src/logger/node.ts`), so the same import is safe in client and server code. The browser build never imports pino or `@repo/env`, which would otherwise throw when a server-side env var is read on the client.
 

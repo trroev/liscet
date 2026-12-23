@@ -1,10 +1,12 @@
 "use client"
 
 import type { QueryKey } from "@tanstack/react-query"
-import { useQueryClient } from "@tanstack/react-query"
-import { useCallback, useState } from "react"
-import { match } from "ts-pattern"
 import type { ActionResult } from "./action-result"
+
+import { useCallback, useState } from "react"
+
+import { useQueryClient } from "@tanstack/react-query"
+import { match } from "ts-pattern"
 
 type ActionError<TResult> = Extract<TResult, { status: "error" }>
 
@@ -19,7 +21,7 @@ export type UseActionFormOptions<
    */
   onError?: (error: ActionError<TResult>) => boolean | undefined
   onSuccess?: (data: TData) => void | Promise<void>
-  queryKeys?: ReadonlyArray<QueryKey>
+  queryKeys?: readonly QueryKey[]
 }
 
 export type UseActionForm<
@@ -64,15 +66,15 @@ export const useActionForm = <
           if (queryKeys?.length) {
             await Promise.all(
               queryKeys.map((queryKey) =>
-                queryClient.invalidateQueries({ queryKey })
-              )
+                queryClient.invalidateQueries({ queryKey }),
+              ),
             )
           }
           await onSuccess?.(data)
         })
         .exhaustive()
     },
-    [onError, onSuccess, queryClient, queryKeys]
+    [onError, onSuccess, queryClient, queryKeys],
   )
 
   return { clearServerError, serverError, submit }

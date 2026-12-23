@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+
 import Link from "next/link"
+
 import { ForgotPasswordForm } from "~/features/auth/components/ForgotPasswordForm"
 
 export const metadata: Metadata = {

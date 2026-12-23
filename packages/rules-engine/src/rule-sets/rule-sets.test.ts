@@ -1,20 +1,22 @@
 import type { RuleSet } from "@repo/rules-engine/types/RuleSet"
+
 import { describe, expect, it } from "vitest"
+
 import { RULE_SETS } from "./index"
 
 const partlyOverlap = ([a, b]: readonly [
-  ReadonlyArray<string>,
-  ReadonlyArray<string>,
+  readonly string[],
+  readonly string[],
 ]): boolean => {
   const shared = a.filter((value) => b.includes(value)).length
   return shared > 0 && shared < a.length && shared < b.length
 }
 
 const pairsOf = (
-  groups: ReadonlyArray<ReadonlyArray<string>>
-): Array<readonly [ReadonlyArray<string>, ReadonlyArray<string>]> =>
+  groups: readonly (readonly string[])[],
+): (readonly [readonly string[], readonly string[]])[] =>
   groups.flatMap((group, index) =>
-    groups.slice(index + 1).map((other) => [group, other] as const)
+    groups.slice(index + 1).map((other) => [group, other] as const),
   )
 
 describe("RULE_SETS", () => {
@@ -22,7 +24,7 @@ describe("RULE_SETS", () => {
     "keys %s by its rule set's state and license type",
     (key, ruleSet) => {
       expect(key).toBe(`${ruleSet.state}-${ruleSet.licenseType}`)
-    }
+    },
   )
 
   it.each<[string, RuleSet]>(Object.entries(RULE_SETS))(
@@ -32,11 +34,11 @@ describe("RULE_SETS", () => {
         .filter((constraint) => constraint.kind !== "min-hours")
         .map((constraint) => constraint.formats)
       const cappedBodies = ruleSet.approvingBodyCaps.map(
-        (cap) => cap.approvingBodies
+        (cap) => cap.approvingBodies,
       )
 
       expect(pairsOf(cappedFormats).filter(partlyOverlap)).toEqual([])
       expect(pairsOf(cappedBodies).filter(partlyOverlap)).toEqual([])
-    }
+    },
   )
 })

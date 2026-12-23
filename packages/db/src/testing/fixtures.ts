@@ -1,6 +1,8 @@
-import { randomUUID } from "node:crypto"
-import { courseCredits, courses, licenses, user } from "../schema"
 import type { TestDb } from "./create-test-database"
+
+import { randomUUID } from "node:crypto"
+
+import { courseCredits, courses, licenses, user } from "../schema"
 
 type Practitioner = typeof user.$inferSelect
 type License = typeof licenses.$inferSelect
@@ -9,7 +11,7 @@ type CourseCredit = typeof courseCredits.$inferSelect
 
 type FixtureArgs<TValues> = Readonly<{ db: TestDb; values: Readonly<TValues> }>
 
-const insertOne = async <TRow>(rows: Promise<Array<TRow>>): Promise<TRow> => {
+const insertOne = async <TRow>(rows: Promise<TRow[]>): Promise<TRow> => {
   const [row] = await rows
   if (row === undefined) {
     throw new Error("fixture insert returned no row")
@@ -36,7 +38,7 @@ export const insertPractitioner = ({
         timezone: "America/Detroit",
         ...values,
       })
-      .returning()
+      .returning(),
   )
 }
 
@@ -58,7 +60,7 @@ export const insertLicense = ({
         expiresAt: new Date("2027-03-31T00:00:00.000Z"),
         ...values,
       })
-      .returning()
+      .returning(),
   )
 
 export const insertCourse = ({
@@ -78,7 +80,7 @@ export const insertCourse = ({
         format: "live",
         ...values,
       })
-      .returning()
+      .returning(),
   )
 
 export const insertCourseCredit = ({
@@ -100,5 +102,5 @@ export const insertCourseCredit = ({
         ruleSetVersion: 1,
         ...values,
       })
-      .returning()
+      .returning(),
   )

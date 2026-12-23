@@ -1,6 +1,7 @@
 import type { License } from "@repo/db/types/License"
-import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { AddLicenseInput } from "./add-license"
+
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const viewer = vi.fn()
 const saveLicense = vi.fn()

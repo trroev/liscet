@@ -1,5 +1,7 @@
-import { Avatar } from "@repo/ui/components/Avatar"
 import type React from "react"
+
+import { Avatar } from "@repo/ui/components/Avatar"
+
 import { formatLongDate } from "../../lib/format-long-date"
 import { DataExportRow } from "../DataExportRow"
 import { DeleteAccountDialog } from "../DeleteAccountDialog"

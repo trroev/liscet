@@ -1,5 +1,8 @@
 "use client"
 
+import type { LicenseOptionValue } from "~/lib/license-options"
+import type { LicenseView } from "../../lib/types"
+
 import { Button } from "@repo/ui/components/Button"
 import { Dialog } from "@repo/ui/components/Dialog"
 import { Field } from "@repo/ui/components/Field"
@@ -8,12 +11,12 @@ import { Input } from "@repo/ui/components/Input"
 import { Select } from "@repo/ui/components/Select"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
+
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
   isExpiryAfterIssue,
   licenseFields,
 } from "~/lib/license-fields"
-import type { LicenseOptionValue } from "~/lib/license-options"
 import { LICENSE_OPTIONS } from "~/lib/license-options"
 import {
   COURSES_QUERY_KEY,
@@ -22,14 +25,13 @@ import {
 } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { addLicense } from "../../actions/add-license"
-import type { LicenseView } from "../../lib/types"
 
 const addLicenseSchema = z
   .object(licenseFields)
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
 
 export type AddLicenseFormProps = {
-  heldLicenses: ReadonlyArray<Pick<LicenseView, "licenseType" | "state">>
+  heldLicenses: readonly Pick<LicenseView, "licenseType" | "state">[]
   onAdded: () => void
 }
 
@@ -41,8 +43,9 @@ export const AddLicenseForm = ({
     (option) =>
       !heldLicenses.some(
         (held) =>
-          held.state === option.state && held.licenseType === option.licenseType
-      )
+          held.state === option.state &&
+          held.licenseType === option.licenseType,
+      ),
   )
 
   const { serverError, submit } = useActionForm<LicenseView>({
@@ -67,7 +70,7 @@ export const AddLicenseForm = ({
           issuedAt: value.issuedAt,
           licenseNumber: value.licenseNumber,
           licenseOption: value.licenseOption as LicenseOptionValue,
-        })
+        }),
       )
     },
   })

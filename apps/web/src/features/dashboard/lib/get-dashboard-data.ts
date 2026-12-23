@@ -1,13 +1,14 @@
 import "server-only"
 
+import type { DashboardData, LicenseSummaryView } from "./types"
+
 import { db } from "@repo/db/client"
 import { summarizeLicenseFromRows } from "@repo/db/evaluation"
 import { forPractitioner } from "@repo/db/practitioner"
-import type { DashboardData, LicenseSummaryView } from "./types"
 
 export const getDashboardData = async (
   practitionerId: string,
-  today: Date
+  today: Date,
 ): Promise<DashboardData> => {
   const data = forPractitioner({ db, practitionerId })
   const [activeLicenses, courses] = await Promise.all([
@@ -25,7 +26,7 @@ export const getDashboardData = async (
         state: license.state,
         summary: summarizeLicenseFromRows({ creditRows, license, today }),
       }
-    })
+    }),
   )
 
   return { hasCourses: courses.length > 0, licenses }

@@ -1,17 +1,18 @@
 import type { Metadata } from "next"
+
 import { ResetPasswordForm } from "~/features/auth/components/ResetPasswordForm"
 
 export const metadata: Metadata = {
   title: "Set password",
 }
 
-const firstValue = (value: string | Array<string> | undefined): string | null =>
+const firstValue = (value: string | string[] | undefined): string | null =>
   (Array.isArray(value) ? value[0] : value) ?? null
 
 export default async function ResetPasswordPage({
   searchParams,
 }: {
-  searchParams: Promise<Record<string, string | Array<string> | undefined>>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const { error, token } = await searchParams
 

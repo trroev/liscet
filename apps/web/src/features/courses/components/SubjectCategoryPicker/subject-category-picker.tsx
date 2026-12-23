@@ -1,13 +1,16 @@
 "use client"
 
 import type { SubjectCategory } from "@repo/rules-engine/types/RuleSet"
-import { Checkbox } from "@repo/ui/components/Checkbox"
+
 import { useId } from "react"
+
+import { Checkbox } from "@repo/ui/components/Checkbox"
+
 import { SUBJECT_CATEGORY_OPTIONS } from "~/lib/subject-categories"
 
 export type SubjectCategoryPickerProps = {
-  readonly onChange: (value: Array<SubjectCategory>) => void
-  readonly value: ReadonlyArray<SubjectCategory>
+  readonly onChange: (value: SubjectCategory[]) => void
+  readonly value: readonly SubjectCategory[]
 }
 
 export const SubjectCategoryPicker = ({
@@ -18,8 +21,8 @@ export const SubjectCategoryPicker = ({
   const toggle = (category: SubjectCategory, isChecked: boolean): void => {
     onChange(
       SUBJECT_CATEGORY_OPTIONS.map((option) => option.value).filter((option) =>
-        option === category ? isChecked : value.includes(option)
-      )
+        option === category ? isChecked : value.includes(option),
+      ),
     )
   }
 

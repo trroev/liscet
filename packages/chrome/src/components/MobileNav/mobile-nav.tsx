@@ -1,15 +1,17 @@
+import type React from "react"
+import type { MarketingNavLink } from "../AppShell/site-header.client"
+
+import Link from "next/link"
+
 import { RiCloseLine, RiMenuLine } from "@remixicon/react"
 import { NavigationMenu } from "@repo/ui/components/NavigationMenu"
 import { Separator } from "@repo/ui/components/Separator"
 import { cn } from "@repo/ui/utils/cn"
-import Link from "next/link"
-import type React from "react"
-import type { MarketingNavLink } from "../AppShell/site-header.client"
 
 export type MobileNavProps = {
   isOpen: boolean
   authSlot: React.ReactNode
-  navLinks?: ReadonlyArray<MarketingNavLink>
+  navLinks?: readonly MarketingNavLink[]
 }
 
 export const MobileNav = ({
@@ -34,7 +36,7 @@ export const MobileNav = ({
           className={cn(
             "z-30 size-full",
             "transition-[top,left,right,bottom] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "data-instant:transition-none"
+            "data-instant:transition-none",
           )}
           collisionPadding={0}
         >
@@ -44,7 +46,7 @@ export const MobileNav = ({
               "transition-[opacity,translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
               "data-starting-style:-translate-y-16 data-starting-style:opacity-0",
               "data-ending-style:-translate-y-16 data-ending-style:opacity-0",
-              "data-ending-style:duration-150 data-ending-style:ease-in"
+              "data-ending-style:duration-150 data-ending-style:ease-in",
             )}
           >
             <ul className="flex flex-col space-y-4">

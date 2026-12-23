@@ -2,10 +2,12 @@
 
 import "@testing-library/jest-dom/vitest"
 
+import type { CheckSlugAvailabilityResult } from "../../lib/types"
+
 import { renderWithProviders, userEvent } from "@repo/testing/render"
 import { cleanup, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import type { CheckSlugAvailabilityResult } from "../../lib/types"
+
 import { OnboardingFormView } from "./onboarding-form.view"
 
 afterEach(() => {
@@ -23,7 +25,7 @@ describe("OnboardingFormView", () => {
         onCheckSlug={availableSlug}
         onNavigate={vi.fn()}
         onSubmit={vi.fn()}
-      />
+      />,
     )
     const input = screen.getByLabelText("Account URL")
     await user.type(input, "Trevor Mathiak")
@@ -38,11 +40,11 @@ describe("OnboardingFormView", () => {
         onCheckSlug={availableSlug}
         onNavigate={vi.fn()}
         onSubmit={vi.fn()}
-      />
+      />,
     )
     expect(screen.getByLabelText("Account URL")).toHaveValue("trevor-mathiak")
     await waitFor(() =>
-      expect(screen.getByText("Available.")).toBeInTheDocument()
+      expect(screen.getByText("Available.")).toBeInTheDocument(),
     )
   })
 
@@ -53,14 +55,14 @@ describe("OnboardingFormView", () => {
         onCheckSlug={availableSlug}
         onNavigate={vi.fn()}
         onSubmit={vi.fn()}
-      />
+      />,
     )
     await user.type(screen.getByLabelText("Account URL"), "trevor-mathiak")
     const continueButton = screen.getByRole("button", { name: "Continue" })
     expect(continueButton).toBeDisabled()
 
     await waitFor(() =>
-      expect(screen.getByText("Available.")).toBeInTheDocument()
+      expect(screen.getByText("Available.")).toBeInTheDocument(),
     )
     expect(continueButton).toBeEnabled()
 
@@ -76,10 +78,10 @@ describe("OnboardingFormView", () => {
         onCheckSlug={availableSlug}
         onNavigate={vi.fn()}
         onSubmit={vi.fn()}
-      />
+      />,
     )
     await waitFor(() =>
-      expect(screen.getByText("Available.")).toBeInTheDocument()
+      expect(screen.getByText("Available.")).toBeInTheDocument(),
     )
     await user.click(screen.getByRole("button", { name: "Continue" }))
     expect(screen.getByLabelText("State and license type")).toBeInTheDocument()

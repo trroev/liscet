@@ -1,8 +1,9 @@
-import { db } from "@repo/db/client"
 import type { ReconcileSummary } from "@repo/db/evaluation"
+import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
+
+import { db } from "@repo/db/client"
 import { licenseIdsForRuleSet, recreditLicense } from "@repo/db/evaluation"
 import { createLogger } from "@repo/logger"
-import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
 import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 
 const log = createLogger({ name: "scripts.reevaluate" })
@@ -20,7 +21,7 @@ type CliArgs = {
  * Parse `--key=value` / `--flag` tokens. `pnpm rules:reevaluate -- …` may
  * forward a bare `--` token, which is ignored here.
  */
-function parseArgs(argv: ReadonlyArray<string>): CliArgs {
+function parseArgs(argv: readonly string[]): CliArgs {
   const flags = new Map<string, string | boolean>()
   for (const token of argv) {
     if (token === "--" || !token.startsWith("--")) {
@@ -41,7 +42,7 @@ function parseArgs(argv: ReadonlyArray<string>): CliArgs {
 
   if (typeof state !== "string" || typeof licenseType !== "string") {
     throw new Error(
-      "Usage: rules:reevaluate -- --state=CA --license-type=LCSW --to-version=1 [--dry-run]"
+      "Usage: rules:reevaluate -- --state=CA --license-type=LCSW --to-version=1 [--dry-run]",
     )
   }
   const toVersion = Number(toVersionRaw)
@@ -99,13 +100,13 @@ async function reevaluate(args: CliArgs): Promise<void> {
   const key = `${args.state}-${args.licenseType}`
   if (!(key in RULE_SETS)) {
     throw new Error(
-      `No rule set found for "${key}". Known: ${Object.keys(RULE_SETS).join(", ")}`
+      `No rule set found for "${key}". Known: ${Object.keys(RULE_SETS).join(", ")}`,
     )
   }
   const ruleSet = RULE_SETS[key as RuleSetKey]
   if (ruleSet.version !== args.toVersion) {
     throw new Error(
-      `--to-version=${args.toVersion} does not match the deployed ${key} rule set (version ${ruleSet.version}). Deploy the intended rule set first.`
+      `--to-version=${args.toVersion} does not match the deployed ${key} rule set (version ${ruleSet.version}). Deploy the intended rule set first.`,
     )
   }
 
@@ -144,7 +145,7 @@ async function reevaluate(args: CliArgs): Promise<void> {
     .info(
       args.dryRun
         ? "Dry run complete — no changes written"
-        : "Re-evaluation complete"
+        : "Re-evaluation complete",
     )
 }
 

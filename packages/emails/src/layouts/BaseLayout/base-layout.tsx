@@ -1,3 +1,5 @@
+import type { CSSProperties, ReactElement, ReactNode } from "react"
+
 import {
   Body,
   Container,
@@ -9,7 +11,6 @@ import {
   Section,
   Text,
 } from "@react-email/components"
-import type { CSSProperties, ReactElement, ReactNode } from "react"
 
 const DEFAULT_UNSUBSCRIBE_URL =
   "https://liscet.com/settings/notifications" as const
@@ -124,5 +125,6 @@ const BaseLayoutPreview = (): ReactElement => (
 )
 
 export type { BaseLayoutProps }
+
 export { BaseLayout }
 export default BaseLayoutPreview

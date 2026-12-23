@@ -1,7 +1,9 @@
 import type { EvaluatedLicense } from "@repo/rules-engine/evaluators/evaluateCourse"
-import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
+
+import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { describe, expect, it } from "vitest"
+
 import { miLmswCRuleSet } from "./index"
 
 const EVALUATED_AT = new Date("2026-01-01T00:00:00.000Z")
@@ -12,7 +14,7 @@ const license: EvaluatedLicense = {
 }
 
 const buildCourse = (
-  overrides: Partial<EvaluatedCourse> = {}
+  overrides: Partial<EvaluatedCourse> = {},
 ): EvaluatedCourse => ({
   approvingBody: null,
   courseId: "course-1",

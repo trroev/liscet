@@ -1,5 +1,6 @@
-import { withThemeByDataAttribute } from "@storybook/addon-themes"
 import type { Decorator } from "@storybook/nextjs-vite"
+
+import { withThemeByDataAttribute } from "@storybook/addon-themes"
 import { definePreview } from "@storybook/nextjs-vite"
 
 const withFontSans: Decorator = (Story) => (

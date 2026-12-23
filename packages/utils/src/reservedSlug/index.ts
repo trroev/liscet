@@ -13,7 +13,7 @@ export const RESERVED_SLUGS = [
   "settings",
   "sign-in",
   "sign-up",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 export const isReservedSlug = (value: string): boolean =>
-  (RESERVED_SLUGS as ReadonlyArray<string>).includes(value)
+  (RESERVED_SLUGS as readonly string[]).includes(value)

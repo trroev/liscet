@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
 import { SettingsNav } from "./settings-nav"
 
 // @vitest-environment jsdom
@@ -28,11 +29,11 @@ describe("SettingsNav", () => {
 
     expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute(
       "href",
-      "/test-user/settings/account"
+      "/test-user/settings/account",
     )
     expect(screen.getByRole("link", { name: "Preferences" })).toHaveAttribute(
       "href",
-      "/test-user/settings/preferences"
+      "/test-user/settings/preferences",
     )
   })
 
@@ -41,10 +42,10 @@ describe("SettingsNav", () => {
 
     expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute(
       "aria-current",
-      "page"
+      "page",
     )
     expect(
-      screen.getByRole("link", { name: "Preferences" })
+      screen.getByRole("link", { name: "Preferences" }),
     ).not.toHaveAttribute("aria-current")
   })
 
@@ -54,10 +55,10 @@ describe("SettingsNav", () => {
 
     expect(screen.getByRole("link", { name: "Preferences" })).toHaveAttribute(
       "aria-current",
-      "page"
+      "page",
     )
     expect(screen.getByRole("link", { name: "Account" })).not.toHaveAttribute(
-      "aria-current"
+      "aria-current",
     )
   })
 
@@ -65,7 +66,7 @@ describe("SettingsNav", () => {
     render(<SettingsNav userSlug="test-user" />)
 
     expect(
-      screen.getByRole("navigation", { name: "Settings" })
+      screen.getByRole("navigation", { name: "Settings" }),
     ).toBeInTheDocument()
   })
 })

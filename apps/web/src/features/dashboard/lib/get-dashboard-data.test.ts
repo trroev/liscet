@@ -1,4 +1,5 @@
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
+
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const activeLicenses = vi.fn()
@@ -47,7 +48,7 @@ describe("getDashboardData", () => {
     const data = await getDashboardData("practitioner-1", TODAY)
 
     expect(forPractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "practitioner-1" })
+      expect.objectContaining({ practitionerId: "practitioner-1" }),
     )
     expect(creditsForLicense).toHaveBeenCalledWith("license-1")
     expect(summarizeLicenseFromRows).toHaveBeenCalledWith({

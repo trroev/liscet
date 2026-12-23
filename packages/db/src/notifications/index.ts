@@ -2,6 +2,7 @@ export type {
   LicenseWithPractitioner,
   NotificationType,
 } from "./notification-reads"
+
 export {
   activeLicensesWithPractitioner,
   notificationLogged,

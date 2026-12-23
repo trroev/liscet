@@ -1,5 +1,16 @@
 "use client"
 
+import type { LicenseOptionValue } from "~/lib/license-options"
+import type {
+  CheckSlugAvailabilityResult,
+  CompleteOnboardingData,
+  CompleteOnboardingInput,
+  CompleteOnboardingResult,
+} from "../../lib/types"
+
+import Link from "next/link"
+import { useEffect, useRef, useState } from "react"
+
 import { Badge } from "@repo/ui/components/Badge"
 import { Button } from "@repo/ui/components/Button"
 import { Field } from "@repo/ui/components/Field"
@@ -7,25 +18,17 @@ import { FormError } from "@repo/ui/components/FormError"
 import { Input } from "@repo/ui/components/Input"
 import { Select } from "@repo/ui/components/Select"
 import { useForm, useStore } from "@tanstack/react-form"
-import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
 import { match } from "ts-pattern"
 import { z } from "zod"
+
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
   isExpiryAfterIssue,
   licenseFields,
 } from "~/lib/license-fields"
-import type { LicenseOptionValue } from "~/lib/license-options"
 import { LICENSE_OPTION_VALUES, LICENSE_OPTIONS } from "~/lib/license-options"
 import { useActionForm } from "~/lib/use-action-form"
 import { formatSlug, validateSlugFormat } from "../../lib/slug"
-import type {
-  CheckSlugAvailabilityResult,
-  CompleteOnboardingData,
-  CompleteOnboardingInput,
-  CompleteOnboardingResult,
-} from "../../lib/types"
 
 const TOTAL_STEPS = 3
 type Step = 1 | 2 | 3
@@ -37,7 +40,7 @@ const onboardingSchema = z
       .string()
       .refine(
         (value) => validateSlugFormat(value) === null,
-        "Enter a valid URL."
+        "Enter a valid URL.",
       ),
   })
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
@@ -59,7 +62,7 @@ export type OnboardingFormViewProps = {
   onCheckSlug: (slug: string) => Promise<CheckSlugAvailabilityResult>
   onNavigate: (path: string) => void
   onSubmit: (
-    input: CompleteOnboardingInput
+    input: CompleteOnboardingInput,
   ) => Promise<CompleteOnboardingResult>
 }
 
@@ -114,7 +117,7 @@ export const OnboardingFormView = ({
           licenseNumber: value.licenseNumber,
           licenseOption: value.licenseOption as LicenseOptionValue,
           slug: value.slug,
-        })
+        }),
       )
     },
   })
@@ -122,7 +125,7 @@ export const OnboardingFormView = ({
   const slug = useStore(form.store, (state) => state.values.slug)
   const licenseOption = useStore(
     form.store,
-    (state) => state.values.licenseOption
+    (state) => state.values.licenseOption,
   )
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -187,7 +190,7 @@ export const OnboardingFormView = ({
         .with(1, () => 2)
         .with(2, () => 3)
         .with(3, () => 3)
-        .exhaustive()
+        .exhaustive(),
     )
   }
 
@@ -198,7 +201,7 @@ export const OnboardingFormView = ({
         .with(1, () => 1)
         .with(2, () => 1)
         .with(3, () => 2)
-        .exhaustive()
+        .exhaustive(),
     )
   }
 
@@ -468,7 +471,7 @@ const StepProgress = ({
             }
             key={stepIndex}
           />
-        )
+        ),
       )}
     </div>
   </div>

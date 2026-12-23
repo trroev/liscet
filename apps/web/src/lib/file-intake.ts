@@ -2,7 +2,7 @@ import { z } from "zod"
 
 export type FileIntakeConfig = {
   readonly maxBytes: number
-  readonly mimeTypes: ReadonlyArray<string>
+  readonly mimeTypes: readonly string[]
   readonly label: string
 }
 
@@ -21,7 +21,7 @@ const describeMimeType = (mimeType: string): string => {
   return (subtype ?? mimeType).toUpperCase()
 }
 
-const formatList = (items: ReadonlyArray<string>): string => {
+const formatList = (items: readonly string[]): string => {
   if (items.length <= 1) {
     return items[0] ?? ""
   }
@@ -39,7 +39,7 @@ export const fileIntake = ({
   mimeTypes,
   label,
 }: FileIntakeConfig): z.ZodType<File> => {
-  const allowed: ReadonlyArray<string> = mimeTypes
+  const allowed: readonly string[] = mimeTypes
   const isAllowedMimeType = (value: string): boolean => allowed.includes(value)
 
   const subject = capitalize(label)

@@ -1,9 +1,11 @@
 "use client"
 
+import { useState, useTransition } from "react"
+
 import { Button } from "@repo/ui/components/Button"
 import { toast } from "@repo/ui/components/Toast"
-import { useState, useTransition } from "react"
 import { match } from "ts-pattern"
+
 import { requestDataExport } from "../../actions/request-data-export"
 import { SettingsRow } from "../SettingsRow"
 
@@ -31,7 +33,7 @@ export const DataExportRow = () => {
             })
             return { kind: "idle" }
           })
-          .exhaustive()
+          .exhaustive(),
       )
     })
   }

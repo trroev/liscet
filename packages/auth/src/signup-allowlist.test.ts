@@ -2,12 +2,13 @@ import { betterAuth } from "better-auth"
 import { memoryAdapter } from "better-auth/adapters/memory"
 import { APIError } from "better-auth/api"
 import { describe, expect, it } from "vitest"
+
 import { friendlyOAuthErrorMessage, GENERIC_AUTH_ERROR_MESSAGE } from "./errors"
 import { parseSignupAllowlist, signupAllowlist } from "./signup-allowlist"
 
 const PASSWORD = "Passw0rd!Passw0rd"
 
-const createTestAuth = ({ allowlist }: { allowlist: ReadonlyArray<string> }) =>
+const createTestAuth = ({ allowlist }: { allowlist: readonly string[] }) =>
   betterAuth({
     database: memoryAdapter({ user: [], session: [], account: [] }),
     secret: "test-secret-at-least-32-characters-long",
@@ -32,7 +33,7 @@ describe("signupAllowlist", () => {
     const auth = createTestAuth({ allowlist: ["known@example.test"] })
 
     await expect(
-      signUp({ auth, email: "stranger@example.test" })
+      signUp({ auth, email: "stranger@example.test" }),
     ).rejects.toMatchObject({ body: { code: "SIGNUP_NOT_ALLOWED" } })
   })
 
@@ -40,14 +41,14 @@ describe("signupAllowlist", () => {
     const auth = createTestAuth({ allowlist: [] })
 
     const error = await signUp({ auth, email: "stranger@example.test" }).catch(
-      (cause: unknown) => cause
+      (cause: unknown) => cause,
     )
 
     expect(error).toBeInstanceOf(APIError)
     const { message } = error as APIError
     const oauthErrorCode = message.split(" ").join("_")
     expect(friendlyOAuthErrorMessage({ code: oauthErrorCode })).not.toBe(
-      GENERIC_AUTH_ERROR_MESSAGE
+      GENERIC_AUTH_ERROR_MESSAGE,
     )
   })
 
@@ -71,7 +72,7 @@ describe("signupAllowlist", () => {
 describe("parseSignupAllowlist", () => {
   it("splits a comma-separated list and trims each entry", () => {
     expect(
-      parseSignupAllowlist(" one@example.test , two@example.test,")
+      parseSignupAllowlist(" one@example.test , two@example.test,"),
     ).toEqual(["one@example.test", "two@example.test"])
   })
 

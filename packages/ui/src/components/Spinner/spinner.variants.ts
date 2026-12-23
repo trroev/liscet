@@ -1,4 +1,5 @@
 import type { VariantProps } from "@repo/ui/utils/tv"
+
 import { tv } from "@repo/ui/utils/tv"
 
 export const spinner = tv({

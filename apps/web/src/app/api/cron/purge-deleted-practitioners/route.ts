@@ -1,6 +1,7 @@
 import { env } from "@repo/env/app"
 import { createLogger } from "@repo/logger"
 import { captureException } from "@repo/logger/observability"
+
 import { purgeDeletedPractitioners } from "~/features/settings/lib/purge-deleted-practitioners"
 
 const log = createLogger({ name: "cron.purge-deleted-practitioners" })

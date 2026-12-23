@@ -1,6 +1,8 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
-import { forPractitioner } from "../practitioner/for-practitioner"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
+
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
+
+import { forPractitioner } from "../practitioner/for-practitioner"
 import { createTestDatabase } from "../testing/create-test-database"
 import {
   insertCourse,
@@ -61,7 +63,7 @@ describe("credit evaluation renewal cycle", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).creditsForLicense(license.id)
+      }).creditsForLicense(license.id),
     ).toEqual([expect.objectContaining({ creditedHours: 6 })])
   })
 })

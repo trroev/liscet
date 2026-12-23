@@ -1,8 +1,10 @@
 import type { EvaluatedLicense } from "@repo/rules-engine/evaluators/evaluateCourse"
+import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
+
 import { evaluateCourse } from "@repo/rules-engine/evaluators/evaluateCourse"
 import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
-import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
 import { describe, expect, it } from "vitest"
+
 import { maLicswRuleSet } from "./index"
 
 const EVALUATED_AT = new Date("2026-01-01T00:00:00.000Z")
@@ -13,7 +15,7 @@ const license: EvaluatedLicense = {
 }
 
 const buildCourse = (
-  overrides: Partial<EvaluatedCourse> = {}
+  overrides: Partial<EvaluatedCourse> = {},
 ): EvaluatedCourse => ({
   approvingBody: null,
   courseId: "course-1",
@@ -141,7 +143,7 @@ describe("maLicswRuleSet", () => {
           license,
           ruleSet: maLicswRuleSet,
           evaluatedAt: EVALUATED_AT,
-        })
+        }),
       )
       .filter((credit) => credit !== null)
 
@@ -154,8 +156,8 @@ describe("maLicswRuleSet", () => {
 
     expect(
       summary.categoryProgress.every(
-        (progress) => progress.credited >= progress.required
-      )
+        (progress) => progress.credited >= progress.required,
+      ),
     ).toBe(true)
     expect(summary.totalCreditedHours).toBe(27.5)
     expect(summary.isComplete).toBe(false)

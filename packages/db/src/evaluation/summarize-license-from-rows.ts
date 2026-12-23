@@ -1,14 +1,16 @@
-import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
-import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
 import type { CourseCredit } from "../types/CourseCredit"
 import type { License } from "../types/License"
+
+import { summarizeLicense } from "@repo/rules-engine/evaluators/summarizeLicense"
+import { RULE_SETS } from "@repo/rules-engine/rule-sets"
+
 import { ruleSetKeyFor } from "./rule-set-key"
 import { toCreditResult } from "./to-credit-result"
 
 type SummarizeLicenseFromRowsArgs = Readonly<{
   license: License
-  creditRows: ReadonlyArray<CourseCredit>
+  creditRows: readonly CourseCredit[]
   today: Date
 }>
 

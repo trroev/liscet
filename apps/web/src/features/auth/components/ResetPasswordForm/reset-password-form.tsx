@@ -1,5 +1,8 @@
 "use client"
 
+import Link from "next/link"
+import { useState } from "react"
+
 import { authClient } from "@repo/auth/client"
 import { friendlyAuthMessage } from "@repo/auth/errors"
 import { Button } from "@repo/ui/components/Button"
@@ -7,9 +10,8 @@ import { Field } from "@repo/ui/components/Field"
 import { FormError } from "@repo/ui/components/FormError"
 import { Input } from "@repo/ui/components/Input"
 import { useForm } from "@tanstack/react-form"
-import Link from "next/link"
-import { useState } from "react"
 import { match } from "ts-pattern"
+
 import { newPasswordSchema } from "~/lib/new-password-schema"
 
 const INVALID_LINK_MESSAGE = friendlyAuthMessage({ code: "INVALID_TOKEN" })

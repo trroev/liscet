@@ -62,13 +62,13 @@ export const assertSeedable = (target: SeedTarget): void => {
 
   if (isVercelProduction || (isProductionNodeEnv && !isVercelPreview)) {
     throw new Error(
-      "db-seed must not run in production — refusing to execute against a production database."
+      "db-seed must not run in production — refusing to execute against a production database.",
     )
   }
 
   if (isProductionTarget(target)) {
     throw new Error(
-      "db-seed refuses to run: DATABASE_URL is the production database, or the production database could not be resolved to rule it out."
+      "db-seed refuses to run: DATABASE_URL is the production database, or the production database could not be resolved to rule it out.",
     )
   }
 }

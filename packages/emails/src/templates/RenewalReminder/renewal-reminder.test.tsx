@@ -1,5 +1,6 @@
 import { render } from "@react-email/components"
 import { describe, expect, it } from "vitest"
+
 import { RenewalReminder } from "./renewal-reminder"
 
 describe("RenewalReminder", () => {
@@ -14,7 +15,7 @@ describe("RenewalReminder", () => {
         practitionerName="Trevor"
         state="CT"
       />,
-      { plainText: true }
+      { plainText: true },
     )
 
     expect(html).toContain("Expires January 3, 2027")

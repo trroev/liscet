@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { PreferencesPane } from "~/features/settings/components/PreferencesPane"
 import { requireSlugOwner } from "~/lib/queries/require-slug-owner"
 

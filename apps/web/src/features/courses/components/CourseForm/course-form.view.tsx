@@ -5,6 +5,15 @@ import type {
   ApprovingBody,
   CourseFormat,
 } from "@repo/rules-engine/types/RuleSet"
+import type {
+  CourseFormValues,
+  EditCourseInput,
+  LogCourseData,
+  LogCourseResult,
+} from "../../lib/types"
+
+import { useId, useState } from "react"
+
 import { APPROVING_BODIES } from "@repo/rules-engine/types/RuleSet"
 import { Autocomplete } from "@repo/ui/components/Autocomplete"
 import { Button } from "@repo/ui/components/Button"
@@ -14,30 +23,25 @@ import { FormError } from "@repo/ui/components/FormError"
 import { Input } from "@repo/ui/components/Input"
 import { Select } from "@repo/ui/components/Select"
 import { useForm } from "@tanstack/react-form"
-import { useId, useState } from "react"
+
 import { COURSE_FORMAT_OPTIONS } from "~/lib/course-format"
 import { COURSES_QUERY_KEY, DASHBOARD_QUERY_KEY } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { CERTIFICATE_MIME_TYPES } from "../../lib/certificate-upload"
 import { logCourseSchema } from "../../lib/schema"
-import type {
-  CourseFormValues,
-  EditCourseInput,
-  LogCourseData,
-  LogCourseResult,
-} from "../../lib/types"
 import { SubjectCategoryPicker } from "../SubjectCategoryPicker"
 
 const fieldError = (meta: {
   isTouched: boolean
-  errors: ReadonlyArray<{ message?: string } | undefined>
+  errors: readonly ({ message?: string } | undefined)[]
 }): string | undefined => (meta.isTouched ? meta.errors[0]?.message : undefined)
 
 const NO_APPROVING_BODY_LABEL = "None or not sure"
 
-const APPROVING_BODY_OPTIONS: ReadonlyArray<
-  Readonly<{ label: string; value: ApprovingBody | "" }>
-> = [
+const APPROVING_BODY_OPTIONS: readonly Readonly<{
+  label: string
+  value: ApprovingBody | ""
+}>[] = [
   { label: NO_APPROVING_BODY_LABEL, value: "" },
   ...APPROVING_BODIES.map((value) => ({ label: value, value })),
 ]
@@ -86,7 +90,7 @@ export const CourseFormView = ({
         return
       }
       await submit(() =>
-        onSubmit({ ...parsed.data, certificate, removeCertificate })
+        onSubmit({ ...parsed.data, certificate, removeCertificate }),
       )
     },
   })
@@ -95,7 +99,7 @@ export const CourseFormView = ({
 
   const fillProviderFromTitle = (title: string): void => {
     const pastProvider = suggestions.titles.find(
-      (suggestion) => suggestion.title === title
+      (suggestion) => suggestion.title === title,
     )?.provider
     if (pastProvider && form.getFieldValue("provider").trim() === "") {
       form.setFieldValue("provider", pastProvider)

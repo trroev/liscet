@@ -2,11 +2,14 @@
 
 import "server-only"
 
+import type { ActionResult } from "~/lib/action-result"
+import type { LicenseView } from "../lib/types"
+
 import { db } from "@repo/db/client"
 import { addLicense as saveLicense } from "@repo/db/practitioner"
 import { scopeSentry } from "@repo/logger/observability"
 import { z } from "zod"
-import type { ActionResult } from "~/lib/action-result"
+
 import { authedAction } from "~/lib/authed-action"
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
@@ -16,7 +19,6 @@ import {
 import { formatLicenseLabel } from "~/lib/license-label"
 import { findLicenseOption } from "~/lib/license-options"
 import { toLicenseView } from "../lib/to-license-view"
-import type { LicenseView } from "../lib/types"
 
 export type { AddLicenseInput } from "../lib/types"
 
@@ -64,5 +66,5 @@ export const addLicense = authedAction(
     })
 
     return { data: toLicenseView(outcome.license), status: "success" }
-  }
+  },
 )

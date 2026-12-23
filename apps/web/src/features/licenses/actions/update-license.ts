@@ -2,14 +2,16 @@
 
 import "server-only"
 
+import type { ActionResult } from "~/lib/action-result"
+import type { LicenseView } from "../lib/types"
+
 import { db } from "@repo/db/client"
 import { updateLicense as saveLicense } from "@repo/db/practitioner"
 import { scopeSentry } from "@repo/logger/observability"
 import { z } from "zod"
-import type { ActionResult } from "~/lib/action-result"
+
 import { authedAction } from "~/lib/authed-action"
 import { toLicenseView } from "../lib/to-license-view"
-import type { LicenseView } from "../lib/types"
 
 export type { LicenseView, UpdateLicenseInput } from "../lib/types"
 
@@ -41,5 +43,5 @@ export const updateLicense = authedAction(
     })
 
     return { data: toLicenseView(updated), status: "success" }
-  }
+  },
 )

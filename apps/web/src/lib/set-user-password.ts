@@ -1,7 +1,9 @@
 import "server-only"
 
-import { APIError } from "better-auth/api"
 import { headers } from "next/headers"
+
+import { APIError } from "better-auth/api"
+
 import { auth } from "~/features/auth/auth.server"
 
 type SetUserPasswordInput = {

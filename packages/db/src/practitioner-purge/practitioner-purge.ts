@@ -1,10 +1,12 @@
-import { and, asc, eq, gt, inArray, isNotNull, lte } from "drizzle-orm"
-import { courses, user } from "../schema"
 import type { Database } from "../types/Database"
+
+import { and, asc, eq, gt, inArray, isNotNull, lte } from "drizzle-orm"
+
+import { courses, user } from "../schema"
 
 export type PractitionerDueForPurge = {
   readonly practitionerId: string
-  readonly certificatePathnames: ReadonlyArray<string>
+  readonly certificatePathnames: readonly string[]
 }
 
 /**
@@ -24,15 +26,15 @@ export const practitionersDueForPurge = async ({
   cutoff: Date
   limit: number
   after?: string
-}>): Promise<Array<PractitionerDueForPurge>> => {
+}>): Promise<PractitionerDueForPurge[]> => {
   const practitioners = await db
     .select({ id: user.id })
     .from(user)
     .where(
       and(
         lte(user.deletedAt, cutoff),
-        after === undefined ? undefined : gt(user.id, after)
-      )
+        after === undefined ? undefined : gt(user.id, after),
+      ),
     )
     .orderBy(asc(user.id))
     .limit(limit)
@@ -51,16 +53,16 @@ export const practitionersDueForPurge = async ({
       and(
         inArray(
           courses.practitionerId,
-          practitioners.map(({ id }) => id)
+          practitioners.map(({ id }) => id),
         ),
-        isNotNull(courses.certificateBlobPathname)
-      )
+        isNotNull(courses.certificateBlobPathname),
+      ),
     )
 
   return practitioners.map(({ id }) => ({
     certificatePathnames: certificates.flatMap(
       ({ pathname, practitionerId }) =>
-        practitionerId === id && pathname !== null ? [pathname] : []
+        practitionerId === id && pathname !== null ? [pathname] : [],
     ),
     practitionerId: id,
   }))

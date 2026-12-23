@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest"
 import { userEvent } from "@repo/testing/render"
 import { cleanup, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
 import { DataExportRow } from "./data-export-row"
 
 // @vitest-environment jsdom
@@ -56,7 +57,7 @@ describe("DataExportRow", () => {
     await user.click(screen.getByRole("button", { name: "Export data" }))
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Something went wrong. Please try again."
+      "Something went wrong. Please try again.",
     )
   })
 })

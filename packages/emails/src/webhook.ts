@@ -9,12 +9,12 @@ const RESEND_WEBHOOK_EVENT_TYPES = [
   "email.delivery_delayed",
   "email.opened",
   "email.sent",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 const SUPPRESSION_EVENT_TYPES = [
   "email.bounced",
   "email.complained",
-] as const satisfies ReadonlyArray<(typeof RESEND_WEBHOOK_EVENT_TYPES)[number]>
+] as const satisfies readonly (typeof RESEND_WEBHOOK_EVENT_TYPES)[number][]
 
 const resendWebhookEventSchema = z.object({
   created_at: z.string(),
@@ -30,9 +30,9 @@ type ResendWebhookEvent = z.infer<typeof resendWebhookEventSchema>
 type SuppressionEventType = (typeof SUPPRESSION_EVENT_TYPES)[number]
 
 const isSuppressionEvent = (
-  event: ResendWebhookEvent
+  event: ResendWebhookEvent,
 ): event is ResendWebhookEvent & { type: SuppressionEventType } =>
-  (SUPPRESSION_EVENT_TYPES as ReadonlyArray<string>).includes(event.type)
+  (SUPPRESSION_EVENT_TYPES as readonly string[]).includes(event.type)
 
 const verifyResendWebhook = ({
   headers,
@@ -50,6 +50,7 @@ const verifyResendWebhook = ({
 }
 
 export type { ResendWebhookEvent, SuppressionEventType }
+
 export {
   isSuppressionEvent,
   RESEND_WEBHOOK_EVENT_TYPES,

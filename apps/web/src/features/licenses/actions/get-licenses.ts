@@ -2,9 +2,10 @@
 
 import "server-only"
 
+import type { LicensesData } from "../lib/types"
+
 import { requireViewer } from "~/lib/queries/current-viewer"
 import { getLicensesData } from "../lib/get-licenses-data"
-import type { LicensesData } from "../lib/types"
 
 export type { LicensesData, LicenseView } from "../lib/types"
 

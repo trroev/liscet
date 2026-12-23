@@ -1,6 +1,8 @@
-import { eq } from "drizzle-orm"
-import { user } from "../schema"
 import type { Database } from "../types/Database"
+
+import { eq } from "drizzle-orm"
+
+import { user } from "../schema"
 
 /**
  * Set, or with `null` clear, the soft-delete mark on a Practitioner. The id

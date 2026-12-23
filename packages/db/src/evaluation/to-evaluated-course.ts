@@ -10,7 +10,7 @@ export const toEvaluatedCourse = (
     | "format"
     | "subjectCategories"
     | "approvingBody"
-  >
+  >,
 ): EvaluatedCourse => ({
   approvingBody: course.approvingBody,
   completedAt: course.completedAt,

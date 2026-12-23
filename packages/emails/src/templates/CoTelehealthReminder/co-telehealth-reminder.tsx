@@ -1,7 +1,9 @@
-import { Heading, Text } from "@react-email/components"
 import type { RuleSetState } from "@repo/rules-engine/types/RuleSet"
 import type { CoTelehealthNotificationType } from "@repo/utils/coTelehealthThreshold"
 import type { CSSProperties, ReactElement } from "react"
+
+import { Heading, Text } from "@react-email/components"
+
 import { BaseLayout } from "../../layouts/BaseLayout"
 import {
   CO_TELEHEALTH_TONE,
@@ -106,5 +108,6 @@ const CoTelehealthReminderPreview = (): ReactElement => (
 )
 
 export type { CoTelehealthReminderProps }
+
 export { CoTelehealthReminder }
 export default CoTelehealthReminderPreview

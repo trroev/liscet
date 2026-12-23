@@ -1,8 +1,10 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { TestDatabaseHandle } from "../testing/create-test-database"
+import type { Practitioner } from "../types/Practitioner"
+
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+
 import { createTestDatabase } from "../testing/create-test-database"
 import { insertPractitioner } from "../testing/fixtures"
-import type { Practitioner } from "../types/Practitioner"
 import { practitionerById } from "./lookups"
 import { setDeletedAt } from "./set-deleted-at"
 

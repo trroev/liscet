@@ -2,9 +2,10 @@
 
 import "server-only"
 
+import type { DashboardData } from "../lib/types"
+
 import { requireViewer } from "~/lib/queries/current-viewer"
 import { getDashboardData } from "../lib/get-dashboard-data"
-import type { DashboardData } from "../lib/types"
 
 export type { DashboardData, LicenseSummaryView } from "../lib/types"
 

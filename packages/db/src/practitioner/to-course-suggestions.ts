@@ -9,9 +9,9 @@ const distinctBy = <TItem>({
   items,
   keyOf,
 }: {
-  items: ReadonlyArray<TItem>
+  items: readonly TItem[]
   keyOf: (item: TItem) => string
-}): Array<TItem> => {
+}): TItem[] => {
   const seen = new Set<string>()
   return items.filter((item) => {
     const key = keyOf(item)
@@ -24,11 +24,11 @@ const distinctBy = <TItem>({
 }
 
 export const toCourseSuggestions = (
-  courses: ReadonlyArray<TitleSuggestion>
+  courses: readonly TitleSuggestion[],
 ): CourseSuggestions => ({
   providers: distinctBy({
     items: courses.flatMap(({ provider }) =>
-      provider === null ? [] : [provider]
+      provider === null ? [] : [provider],
     ),
     keyOf: suggestionKey,
   }).map((provider) => provider.trim()),

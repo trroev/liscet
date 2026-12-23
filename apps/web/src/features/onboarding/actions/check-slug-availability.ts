@@ -2,12 +2,14 @@
 
 import "server-only"
 
+import type { CheckSlugAvailabilityResult } from "../lib/types"
+
 import { db } from "@repo/db/client"
 import { slugTaken } from "@repo/db/practitioner"
 import { isReservedSlug } from "@repo/utils/reservedSlug"
+
 import { authedAction } from "~/lib/authed-action"
 import { formatSlug, validateSlugFormat } from "../lib/slug"
-import type { CheckSlugAvailabilityResult } from "../lib/types"
 import { suggestAvailableSlug } from "./suggest-available-slug"
 
 export type {

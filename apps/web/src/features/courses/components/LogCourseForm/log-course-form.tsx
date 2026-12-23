@@ -1,9 +1,11 @@
 "use client"
 
 import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
-import { useRouter } from "next/navigation"
-import { logCourse } from "../../actions/log-course"
 import type { LogCourseInput, LogCourseResult } from "../../lib/types"
+
+import { useRouter } from "next/navigation"
+
+import { logCourse } from "../../actions/log-course"
 import { CourseFormView } from "../CourseForm"
 
 export type LogCourseFormProps = {

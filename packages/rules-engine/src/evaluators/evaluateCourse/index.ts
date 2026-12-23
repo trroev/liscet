@@ -1,6 +1,7 @@
 import type { CourseCreditResult } from "@repo/rules-engine/types/CourseCreditResult"
 import type { EvaluatedCourse } from "@repo/rules-engine/types/EvaluatedCourse"
 import type { RuleSet, SubjectCategory } from "@repo/rules-engine/types/RuleSet"
+
 import { SUBJECT_CATEGORIES } from "@repo/rules-engine/types/RuleSet"
 import { addMonths } from "@repo/rules-engine/utils/addMonths"
 
@@ -17,7 +18,7 @@ type EvaluateCourseArgs = {
 }
 
 const KNOWN_CATEGORIES: ReadonlySet<SubjectCategory> = new Set(
-  SUBJECT_CATEGORIES
+  SUBJECT_CATEGORIES,
 )
 
 const isKnownCategory = (tag: string): tag is SubjectCategory =>
@@ -60,7 +61,7 @@ export function evaluateCourse({
     ...ruleSet.specialRequirements.map((requirement) => requirement.category),
   ])
   const creditedCategories = [...new Set(mappedCategories)].filter((category) =>
-    requiredCategories.has(category)
+    requiredCategories.has(category),
   )
 
   const renewalCycleStart = addMonths({

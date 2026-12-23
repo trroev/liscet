@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+
 import { requireViewer } from "~/lib/queries/current-viewer"
 
 export default async function ProfilePage(): Promise<never> {

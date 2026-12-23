@@ -1,4 +1,5 @@
 import type { Recurrence } from "@repo/rules-engine/types/RuleSet"
+
 import { addMonths } from "@repo/rules-engine/utils/addMonths"
 
 type CurrentRecurrenceWindowStartArgs = {
@@ -29,7 +30,7 @@ export function currentRecurrenceWindowStart({
 
   const windowsElapsed = Math.max(
     0,
-    Math.floor(monthsElapsed / recurrence.everyMonths)
+    Math.floor(monthsElapsed / recurrence.everyMonths),
   )
 
   return addMonths({

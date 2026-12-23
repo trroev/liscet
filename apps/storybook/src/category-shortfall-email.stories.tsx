@@ -1,9 +1,11 @@
-import { render } from "@react-email/render"
 import type { CategoryShortfall } from "@repo/emails/templates/CategoryShortfall"
+import type { ReactElement } from "react"
+
+import { useEffect, useState } from "react"
+
+import { render } from "@react-email/render"
 import { CategoryShortfallEmail } from "@repo/emails/templates/CategoryShortfall"
 import { preview } from "@repo/ui/storybook/preview"
-import type { ReactElement } from "react"
-import { useEffect, useState } from "react"
 
 const frameStyle = {
   backgroundColor: "#ffffff",
@@ -49,7 +51,7 @@ type CategoryShortfallPreviewProps = {
   readonly licenseType: string
   readonly state: string
   readonly renewalDate: string
-  readonly shortfalls: Array<CategoryShortfall>
+  readonly shortfalls: CategoryShortfall[]
 }
 
 const CategoryShortfallPreview = ({

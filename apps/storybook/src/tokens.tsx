@@ -80,7 +80,7 @@ const Section = ({ title, children }: SectionProps) => (
 
 type SwatchesProps = {
   prefix: string
-  steps: ReadonlyArray<string>
+  steps: readonly string[]
 }
 
 const Swatches = ({ prefix, steps }: SwatchesProps) => (

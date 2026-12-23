@@ -1,19 +1,15 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": [
-    "ultracite/biome/core",
-    "ultracite/biome/react",
-    "ultracite/biome/next"
-  ],
+  "extends": ["kemptlint/biome", "kemptlint/biome/next"],
+  "vcs": {
+    "clientKind": "git",
+    "enabled": true,
+    "useIgnoreFile": true
+  },
   "files": {
-    "includes": ["!packages/db/drizzle"]
+    "includes": ["**", "!packages/db/drizzle"]
   },
   "plugins": ["./tooling/biome/feature-relative-imports.grit"],
-  "javascript": {
-    "formatter": {
-      "semicolons": "asNeeded"
-    }
-  },
   "markdown": {
     "formatter": {
       "enabled": false
@@ -23,28 +19,38 @@
     }
   },
   "linter": {
+    "domains": {
+      "playwright": "recommended",
+      "turborepo": "recommended"
+    },
     "rules": {
-      "style": {
-        "useConsistentTypeDefinitions": {
-          "level": "error",
-          "options": {
-            "style": "type"
-          }
-        },
-        "useConsistentArrayType": {
-          "level": "error",
-          "options": {
-            "syntax": "generic"
-          }
-        },
-        "noDefaultExport": "error"
+      "complexity": {
+        "useMaxParams": "off"
+      },
+      "nursery": {
+        "noFloatingPromises": "off",
+        "noUnsafeTypeAssertion": "off",
+        "useReactCompiler": "off"
       },
       "performance": {
-        "noJsxPropsBind": "off",
-        "noAwaitInLoops": "off"
+        "noReExportAll": "off"
       },
       "suspicious": {
-        "noConsole": "error"
+        "noUndeclaredEnvVars": "off"
+      },
+      "a11y": {
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": {
+            "inputComponents": [
+              "Checkbox",
+              "Input",
+              "Radio",
+              "Select",
+              "Textarea"
+            ]
+          }
+        }
       }
     }
   },
@@ -53,15 +59,6 @@
       "includes": [
         "apps/**/app/**/*.ts",
         "apps/**/app/**/*.tsx",
-        "apps/**/middleware.ts",
-        "apps/storybook/.storybook/**/*.ts",
-        "apps/storybook/.storybook/**/*.tsx",
-        "**/*.stories.ts",
-        "**/*.stories.tsx",
-        "**/*.config.ts",
-        "**/*.config.js",
-        "**/*.config.mjs",
-        "**/*.config.cjs",
         "apps/e2e/global-setup.ts",
         "apps/e2e/global-teardown.ts",
         "packages/emails/src/**/*.tsx"
@@ -70,33 +67,6 @@
         "rules": {
           "style": {
             "noDefaultExport": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
-        "packages/ui/**",
-        "packages/chrome/**",
-        "packages/utils/**",
-        "packages/logger/**",
-        "packages/rules-engine/**",
-        "packages/db/**",
-        "packages/db-seed/**",
-        "packages/emails/**",
-        "apps/web/src/components/**",
-        "apps/web/src/features/*/components/**"
-      ],
-      "linter": {
-        "rules": {
-          "style": {
-            "useFilenamingConvention": {
-              "level": "error",
-              "options": {
-                "requireAscii": true,
-                "filenameCases": ["kebab-case"]
-              }
-            }
           }
         }
       }

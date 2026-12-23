@@ -1,9 +1,11 @@
+import type { Metadata, Viewport } from "next"
+import type React from "react"
+
 import { SessionProvider } from "@repo/auth/session"
 import { env } from "@repo/env/app"
 import { Toaster } from "@repo/ui/components/Toast"
-import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
-import type React from "react"
+
 import { QueryProvider } from "~/components/QueryProvider"
 import { SentryUser } from "~/components/SentryUser"
 import { geist, geistMono } from "~/fonts"

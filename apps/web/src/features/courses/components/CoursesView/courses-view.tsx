@@ -1,11 +1,14 @@
 "use client"
 
+import type { CoursesData } from "../../lib/types"
+
+import Link from "next/link"
+
 import { Button } from "@repo/ui/components/Button"
 import { useQuery } from "@tanstack/react-query"
-import Link from "next/link"
+
 import { COURSES_QUERY_KEY } from "~/lib/query-keys"
 import { getCourses } from "../../actions/get-courses"
-import type { CoursesData } from "../../lib/types"
 import { CoursesList } from "../CoursesList"
 
 export type CoursesViewProps = {

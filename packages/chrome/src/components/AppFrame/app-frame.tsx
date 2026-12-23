@@ -1,13 +1,16 @@
+import type { SignedInAuth } from "@repo/chrome/types/HeaderAuth"
+import type React from "react"
+import type { AppFrameNavItem } from "./app-frame-nav"
+
+import Link from "next/link"
+
 import {
   DetailPanel,
   DetailPanelProvider,
   DetailPanelTrigger,
 } from "@repo/chrome/components/DetailPanel"
-import type { SignedInAuth } from "@repo/chrome/types/HeaderAuth"
-import Link from "next/link"
-import type React from "react"
+
 import { AppFrameMobileNav } from "./app-frame-mobile-nav"
-import type { AppFrameNavItem } from "./app-frame-nav"
 import { AppFrameNav } from "./app-frame-nav"
 import { AppFrameUserMenu } from "./app-frame-user-menu"
 
@@ -15,7 +18,7 @@ export type AppFrameProps = {
   auth: SignedInAuth
   children: React.ReactNode
   homeHref: string
-  navItems: ReadonlyArray<AppFrameNavItem>
+  navItems: readonly AppFrameNavItem[]
   profileHref: string
   themeToggleSlot?: React.ReactNode
 }

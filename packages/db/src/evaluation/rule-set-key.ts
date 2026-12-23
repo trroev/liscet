@@ -1,6 +1,7 @@
 import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
-import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 import type { License } from "../types/License"
+
+import { RULE_SETS } from "@repo/rules-engine/rule-sets"
 
 export const ruleSetKeyFor = ({
   state,

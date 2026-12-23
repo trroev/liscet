@@ -1,12 +1,15 @@
 "use client"
 
-import { Button, button } from "@repo/ui/components/Button"
-import { Dialog } from "@repo/ui/components/Dialog"
+import type { CertificateUrlData } from "../../lib/types"
+
 import Image from "next/image"
 import { useState, useTransition } from "react"
+
+import { Button, button } from "@repo/ui/components/Button"
+import { Dialog } from "@repo/ui/components/Dialog"
 import { match } from "ts-pattern"
+
 import { getCertificateUrl } from "../../actions/get-certificate-url"
-import type { CertificateUrlData } from "../../lib/types"
 
 export type CertificateViewerProps = {
   courseId: string
@@ -55,7 +58,7 @@ export const CertificateViewer = ({
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
   const [certificate, setCertificate] = useState<CertificateUrlData | null>(
-    null
+    null,
   )
 
   const handleOpen = (): void => {

@@ -1,8 +1,10 @@
+import type { DestinationStream } from "pino"
+
 import { PinoTransport } from "@loglayer/transport-pino"
 import { env } from "@repo/env/logger"
-import type { DestinationStream } from "pino"
 import pino from "pino"
 import pinoPretty from "pino-pretty"
+
 import { buildCreateLogger, buildRootLogger } from "./build"
 
 const isDev = env.NODE_ENV !== "production"

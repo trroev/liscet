@@ -24,7 +24,7 @@ export const CategoryProgressRow = ({
         <span
           className={cn(
             "text-body-sm flex items-center gap-1 font-sans tabular-nums",
-            isMet ? "text-text-muted" : "text-warning"
+            isMet ? "text-text-muted" : "text-warning",
           )}
         >
           {!isMet && <RiAlertLine aria-hidden="true" size={14} />}
@@ -36,7 +36,7 @@ export const CategoryProgressRow = ({
         <div
           className={cn(
             "h-full rounded-full",
-            isMet ? "bg-success" : "bg-accent"
+            isMet ? "bg-success" : "bg-accent",
           )}
           style={{ width: `${ratio * 100}%` }}
         />

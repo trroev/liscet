@@ -1,17 +1,19 @@
 import "server-only"
 
-import { db } from "@repo/db/client"
-import { forPractitioner } from "@repo/db/practitioner"
 import type { Course } from "@repo/db/types/Course"
 import type { CourseCreditWithLicense } from "@repo/db/types/CourseCredit"
 import type { License } from "@repo/db/types/License"
 import type { Practitioner } from "@repo/db/types/Practitioner"
+
+import { db } from "@repo/db/client"
+import { forPractitioner } from "@repo/db/practitioner"
+
 import { groupCreditsByCourse } from "~/lib/group-credits-by-course"
 
 type ExportedCourseCredit = Readonly<{
   licenseId: string
   creditedCeHours: number
-  creditedSubjectCategories: ReadonlyArray<string>
+  creditedSubjectCategories: readonly string[]
   approvingBody: string | null
   ruleSetKey: string
   ruleSetVersion: number
@@ -26,9 +28,9 @@ type ExportedCourse = Readonly<{
   completedOn: string
   ceHours: number
   format: Course["format"]
-  subjectCategories: ReadonlyArray<string>
+  subjectCategories: readonly string[]
   hasCertificate: boolean
-  courseCredits: ReadonlyArray<ExportedCourseCredit>
+  courseCredits: readonly ExportedCourseCredit[]
 }>
 
 type ExportedLicense = Readonly<{
@@ -54,8 +56,8 @@ export type DataExport = Readonly<{
     slug: string | null
     timezone: string | null
   }>
-  licenses: ReadonlyArray<ExportedLicense>
-  courses: ReadonlyArray<ExportedCourse>
+  licenses: readonly ExportedLicense[]
+  courses: readonly ExportedCourse[]
 }>
 
 type ExportedPractitioner = Pick<
@@ -87,7 +89,7 @@ const toExportedLicense = (license: License): ExportedLicense => ({
 })
 
 const toExportedCourseCredit = (
-  credit: CourseCreditWithLicense
+  credit: CourseCreditWithLicense,
 ): ExportedCourseCredit => ({
   approvingBody: credit.approvingBody,
   creditedCeHours: credit.creditedHours,
@@ -103,7 +105,7 @@ const toExportedCourse = ({
   credits,
 }: Readonly<{
   course: Course
-  credits: ReadonlyArray<CourseCreditWithLicense>
+  credits: readonly CourseCreditWithLicense[]
 }>): ExportedCourse => ({
   approvingBody: course.approvingBody,
   ceHours: course.hours,
@@ -127,7 +129,7 @@ export const buildDataExport = async ({
     data.courses(),
   ])
   const credits = await data.creditsForCourses(
-    courses.map((course) => course.id)
+    courses.map((course) => course.id),
   )
 
   const creditsByCourse = groupCreditsByCourse(credits)
@@ -137,7 +139,7 @@ export const buildDataExport = async ({
       toExportedCourse({
         course,
         credits: creditsByCourse.get(course.id) ?? [],
-      })
+      }),
     ),
     exportedAt: new Date().toISOString(),
     licenses: licenses.map(toExportedLicense),

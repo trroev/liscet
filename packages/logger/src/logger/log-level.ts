@@ -7,6 +7,6 @@ export const LOG_LEVELS = [
   "warn",
   "error",
   "fatal",
-] as const satisfies ReadonlyArray<LogLevelType>
+] as const satisfies readonly LogLevelType[]
 
 export type LogLevel = (typeof LOG_LEVELS)[number]

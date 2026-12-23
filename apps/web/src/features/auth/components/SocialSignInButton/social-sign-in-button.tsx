@@ -1,14 +1,16 @@
 "use client"
 
 import type { RemixiconComponentType } from "@remixicon/react"
+import type { SocialProvider } from "@repo/auth/social-providers"
+
+import { usePathname, useSearchParams } from "next/navigation"
+import { useState } from "react"
+
 import { RiGoogleFill } from "@remixicon/react"
 import { authClient } from "@repo/auth/client"
 import { friendlyOAuthErrorMessage } from "@repo/auth/errors"
-import type { SocialProvider } from "@repo/auth/social-providers"
 import { Button } from "@repo/ui/components/Button"
 import { FormError } from "@repo/ui/components/FormError"
-import { usePathname, useSearchParams } from "next/navigation"
-import { useState } from "react"
 import { match } from "ts-pattern"
 
 const PROVIDER_LABELS = {
@@ -35,7 +37,7 @@ export const SocialSignInButton = ({
   const [serverError, setServerError] = useState<string | undefined>(() =>
     oauthErrorCode === null
       ? undefined
-      : friendlyOAuthErrorMessage({ code: oauthErrorCode })
+      : friendlyOAuthErrorMessage({ code: oauthErrorCode }),
   )
 
   /**

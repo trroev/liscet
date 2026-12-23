@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest"
 import { userEvent } from "@repo/testing/render"
 import { cleanup, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
 import { DeletionBanner } from "./deletion-banner"
 
 // @vitest-environment jsdom
@@ -66,7 +67,7 @@ describe("DeletionBanner", () => {
     await user.click(screen.getByRole("button", { name: "Cancel deletion" }))
 
     expect(
-      await screen.findByText("You must be signed in.")
+      await screen.findByText("You must be signed in."),
     ).toBeInTheDocument()
     expect(nav.refresh).not.toHaveBeenCalled()
   })

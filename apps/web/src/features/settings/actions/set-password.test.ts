@@ -84,7 +84,7 @@ describe("setPassword", () => {
       APIError.from("BAD_REQUEST", {
         code: "PASSWORD_ALREADY_SET",
         message: "User already has a password set",
-      })
+      }),
     )
     const { setPassword } = await import("./set-password")
 

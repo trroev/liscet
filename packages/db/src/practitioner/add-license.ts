@@ -1,8 +1,10 @@
-import { and, eq } from "drizzle-orm"
-import { recreditLicense } from "../evaluation/recredit"
-import { licenses } from "../schema"
 import type { Database } from "../types/Database"
 import type { License } from "../types/License"
+
+import { and, eq } from "drizzle-orm"
+
+import { recreditLicense } from "../evaluation/recredit"
+import { licenses } from "../schema"
 
 export type NewLicense = Readonly<
   Pick<
@@ -34,8 +36,8 @@ export const addLicense = async ({
         and(
           eq(licenses.practitionerId, practitionerId),
           eq(licenses.state, license.state),
-          eq(licenses.licenseType, license.licenseType)
-        )
+          eq(licenses.licenseType, license.licenseType),
+        ),
       )
       .limit(1)
     if (existing !== undefined) {

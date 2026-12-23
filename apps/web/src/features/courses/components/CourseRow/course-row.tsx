@@ -1,12 +1,15 @@
+import type { CourseCreditView, CourseView } from "../../lib/types"
+
+import Link from "next/link"
+
 import { Badge } from "@repo/ui/components/Badge"
 import { Button } from "@repo/ui/components/Button"
-import Link from "next/link"
+
 import {
   formatCourseDate,
   formatCourseFormat,
   formatHours,
 } from "../../lib/format"
-import type { CourseCreditView, CourseView } from "../../lib/types"
 import { CertificateViewer } from "../CertificateViewer"
 import { RemoveCourseDialog } from "../RemoveCourseDialog"
 

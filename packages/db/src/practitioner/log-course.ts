@@ -1,7 +1,8 @@
-import { recreditCourse } from "../evaluation/recredit"
-import { courses } from "../schema"
 import type { Course } from "../types/Course"
 import type { Database } from "../types/Database"
+
+import { recreditCourse } from "../evaluation/recredit"
+import { courses } from "../schema"
 
 export type NewCourse = Readonly<{
   title: string
@@ -10,7 +11,7 @@ export type NewCourse = Readonly<{
   completedAt: Date
   hours: number
   format: Course["format"]
-  subjectCategories: ReadonlyArray<string>
+  subjectCategories: readonly string[]
 }>
 
 type LogCourseArgs = Readonly<{

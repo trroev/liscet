@@ -1,9 +1,11 @@
-import { redactionPlugin } from "@loglayer/plugin-redaction"
 import type { LogLayer, LogLayerTransport } from "loglayer"
-import { LogLayer as LogLayerImpl } from "loglayer"
 import type { LogLevel } from "./log-level"
-import { mergeRedactPaths } from "./redact"
 import type { CreateLoggerOptions } from "./types"
+
+import { redactionPlugin } from "@loglayer/plugin-redaction"
+import { LogLayer as LogLayerImpl } from "loglayer"
+
+import { mergeRedactPaths } from "./redact"
 
 type BuildLoggerOptions = {
   readonly transport: LogLayerTransport

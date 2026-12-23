@@ -1,9 +1,10 @@
 import type { User } from "@repo/auth"
+import type { RenderOptions, RenderResult } from "@testing-library/react"
+import type { ComponentType, ReactElement, ReactNode } from "react"
+
 import { SessionProvider } from "@repo/auth/session"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import type { RenderOptions, RenderResult } from "@testing-library/react"
 import { render } from "@testing-library/react"
-import type { ComponentType, ReactElement, ReactNode } from "react"
 
 export { default as userEvent } from "@testing-library/user-event"
 
@@ -14,7 +15,7 @@ type RenderWithProvidersOptions = {
 
 const buildWrapper = (
   initialUser: User | null,
-  Outer?: ComponentType<{ children: ReactNode }>
+  Outer?: ComponentType<{ children: ReactNode }>,
 ): ComponentType<{ children: ReactNode }> => {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -32,7 +33,7 @@ const buildWrapper = (
 
 export const renderWithProviders = (
   ui: ReactElement,
-  options: RenderWithProvidersOptions = {}
+  options: RenderWithProvidersOptions = {},
 ): RenderResult => {
   const { initialUser = null, wrapper, ...rest } = options
   return render(ui, { wrapper: buildWrapper(initialUser, wrapper), ...rest })

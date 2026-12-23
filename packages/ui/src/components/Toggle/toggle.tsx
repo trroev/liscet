@@ -1,8 +1,10 @@
 "use client"
 
+import type { ToggleVariants } from "./toggle.variants"
+
 import { Toggle as BaseToggle } from "@base-ui/react/toggle"
 import { cn } from "@repo/ui/utils/cn"
-import type { ToggleVariants } from "./toggle.variants"
+
 import { toggle } from "./toggle.variants"
 
 export type ToggleProps = React.ComponentProps<typeof BaseToggle> &

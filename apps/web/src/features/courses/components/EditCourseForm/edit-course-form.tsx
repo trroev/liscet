@@ -1,13 +1,15 @@
 "use client"
 
 import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
-import { useRouter } from "next/navigation"
-import { editCourse } from "../../actions/edit-course"
 import type {
   CourseFormValues,
   EditCourseInput,
   EditCourseResult,
 } from "../../lib/types"
+
+import { useRouter } from "next/navigation"
+
+import { editCourse } from "../../actions/edit-course"
 import { CourseFormView } from "../CourseForm"
 
 export type EditCourseFormProps = {
@@ -20,7 +22,7 @@ export type EditCourseFormProps = {
 
 const submitViaFormData = (
   courseId: string,
-  input: EditCourseInput
+  input: EditCourseInput,
 ): Promise<EditCourseResult> => {
   const formData = new FormData()
   formData.set("courseId", courseId)

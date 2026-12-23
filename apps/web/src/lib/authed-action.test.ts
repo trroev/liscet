@@ -82,13 +82,13 @@ describe("authedAction", () => {
       status: "success" as const,
     }))
     const action = authedAction<string, { status: "success"; data: undefined }>(
-      handler
+      handler,
     )
 
     await action("raw-value")
 
     expect(handler).toHaveBeenCalledWith(
-      expect.objectContaining({ input: "raw-value" })
+      expect.objectContaining({ input: "raw-value" }),
     )
   })
 

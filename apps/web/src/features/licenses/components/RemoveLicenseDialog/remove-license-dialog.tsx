@@ -1,9 +1,13 @@
 "use client"
 
+import type { LicenseView } from "../../lib/types"
+
+import { useState, useTransition } from "react"
+
 import { Button } from "@repo/ui/components/Button"
 import { Dialog } from "@repo/ui/components/Dialog"
 import { FormError } from "@repo/ui/components/FormError"
-import { useState, useTransition } from "react"
+
 import { formatLicenseLabel } from "~/lib/license-label"
 import {
   COURSES_QUERY_KEY,
@@ -12,7 +16,6 @@ import {
 } from "~/lib/query-keys"
 import { useActionForm } from "~/lib/use-action-form"
 import { removeLicense } from "../../actions/remove-license"
-import type { LicenseView } from "../../lib/types"
 
 export type RemoveLicenseDialogProps = {
   license: LicenseView

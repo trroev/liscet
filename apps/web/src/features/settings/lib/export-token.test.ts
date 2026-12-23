@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
+
 import { signExportToken, verifyExportToken } from "./export-token"
 
 vi.mock("server-only", () => ({}))
@@ -35,11 +36,11 @@ describe("export-token", () => {
       JSON.stringify({
         expiresAt: futureExpiry(),
         pathname: "data-exports/user-2.json",
-      })
+      }),
     ).toString("base64url")
 
     expect(
-      verifyExportToken({ token: `${forgedBody}.${signature}` })
+      verifyExportToken({ token: `${forgedBody}.${signature}` }),
     ).toBeNull()
   })
 

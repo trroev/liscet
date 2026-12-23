@@ -1,6 +1,8 @@
-import { button } from "@repo/ui/components/Button"
-import Link from "next/link"
 import type React from "react"
+
+import Link from "next/link"
+
+import { button } from "@repo/ui/components/Button"
 
 export type SignInLinkProps = {
   children: React.ReactNode

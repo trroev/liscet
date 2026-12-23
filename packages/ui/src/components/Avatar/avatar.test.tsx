@@ -15,7 +15,7 @@ describe("Avatar", () => {
         alt="Trevor"
         initials="TM"
         src="https://example.public.blob.vercel-storage.com/sample.jpg"
-      />
+      />,
     )
     expect(screen.getByText("TM")).toBeInTheDocument()
   })

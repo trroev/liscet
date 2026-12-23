@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import type React from "react"
+
 import Privacy from "~/features/legal/content/privacy.mdx"
 import { MarketingPage } from "~/features/marketing/components/MarketingPage"
 

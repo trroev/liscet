@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest"
 import { renderWithProviders, userEvent } from "@repo/testing/render"
 import { cleanup, screen, waitFor, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+
 import { SetPasswordDialog } from "./set-password-dialog"
 
 // @vitest-environment jsdom
@@ -61,7 +62,7 @@ describe("SetPasswordDialog", () => {
     })
 
     expect(
-      await dialog.findByText("Passwords do not match.")
+      await dialog.findByText("Passwords do not match."),
     ).toBeInTheDocument()
     expect(setPassword).not.toHaveBeenCalled()
   })
@@ -83,7 +84,7 @@ describe("SetPasswordDialog", () => {
     })
 
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "This account already has a password."
+      "This account already has a password.",
     )
     expect(nav.refresh).not.toHaveBeenCalled()
   })

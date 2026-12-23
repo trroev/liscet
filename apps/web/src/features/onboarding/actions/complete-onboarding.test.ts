@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { CompleteOnboardingInput } from "./complete-onboarding"
+
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const getSession = vi.fn()
 const practitionerById = vi.fn()
@@ -125,7 +126,7 @@ describe("completeOnboarding", () => {
         },
         practitionerId: "practitioner-1",
         slug: "trevor-mathiak",
-      })
+      }),
     )
   })
 })

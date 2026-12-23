@@ -1,4 +1,5 @@
 import type { SubjectCategory } from "@repo/rules-engine/types/RuleSet"
+
 import { SUBJECT_CATEGORIES } from "@repo/rules-engine/types/RuleSet"
 
 export const formatCategoryLabel = (category: string): string =>
@@ -12,7 +13,7 @@ export type SubjectCategoryOption = {
   readonly value: SubjectCategory
 }
 
-export const SUBJECT_CATEGORY_OPTIONS: ReadonlyArray<SubjectCategoryOption> =
+export const SUBJECT_CATEGORY_OPTIONS: readonly SubjectCategoryOption[] =
   SUBJECT_CATEGORIES.map((value) => ({
     label: formatCategoryLabel(value),
     value,

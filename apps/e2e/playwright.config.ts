@@ -1,6 +1,7 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defineConfig, devices } from "@playwright/test"
+
 import { provisionTestDatabase } from "./src/fixtures/provision-db"
 import {
   E2E_MAX_ATTEMPTS,

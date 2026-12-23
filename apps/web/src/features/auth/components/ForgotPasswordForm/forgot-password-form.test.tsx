@@ -26,8 +26,8 @@ describe("ForgotPasswordForm", () => {
   it("requests a reset link that returns to the reset page, then confirms without revealing whether the account exists", async () => {
     server.use(
       http.post("/api/auth/request-password-reset", () =>
-        HttpResponse.json({ status: true })
-      )
+        HttpResponse.json({ status: true }),
+      ),
     )
     const bodies = captureAuthRequestBodies({
       server,
@@ -55,7 +55,7 @@ describe("ForgotPasswordForm", () => {
         path: "request-password-reset",
         status: 500,
         body: { code: "INTERNAL_SERVER_ERROR", message: "boom" },
-      })
+      }),
     )
     const user = userEvent.setup()
 

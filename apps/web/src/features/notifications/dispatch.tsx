@@ -1,15 +1,16 @@
 import "server-only"
 
+import type { LicenseWithPractitioner } from "@repo/db/notifications"
+import type { Practitioner } from "@repo/db/types/Practitioner"
+
 import { db } from "@repo/db/client"
 import { summarizeLicenseFromRows } from "@repo/db/evaluation"
-import type { LicenseWithPractitioner } from "@repo/db/notifications"
 import {
   activeLicensesWithPractitioner,
   notificationLogged,
   recordNotification,
 } from "@repo/db/notifications"
 import { forPractitioner } from "@repo/db/practitioner"
-import type { Practitioner } from "@repo/db/types/Practitioner"
 import { sendEmail } from "@repo/emails/send"
 import {
   CategoryShortfallEmail,
@@ -31,6 +32,7 @@ import {
   renewalNotificationType,
 } from "@repo/utils/renewalThreshold"
 import { captureException } from "@sentry/nextjs"
+
 import { stateToTimezone } from "./lib/state-to-timezone"
 
 const SHORTFALL_WINDOW_DAYS = 60 as const
@@ -64,7 +66,7 @@ const calendarDateInTimezone = (now: Date, timezone: string): string =>
   }).format(now)
 
 const resolvePractitioner = (
-  license: LicenseWithPractitioner
+  license: LicenseWithPractitioner,
 ): Practitioner | null =>
   license.practitioner.deletedAt ? null : license.practitioner
 
@@ -177,7 +179,7 @@ const processShortfall = async ({
   }
 
   const shortfalls = summary.categoryProgress.filter(
-    (category) => category.credited < category.required
+    (category) => category.credited < category.required,
   )
   if (shortfalls.length === 0) {
     return "skipped"
@@ -219,7 +221,7 @@ const processShortfall = async ({
 
   if (error) {
     throw new Error(
-      `Resend rejected the category shortfall email: ${error.message}`
+      `Resend rejected the category shortfall email: ${error.message}`,
     )
   }
 
@@ -306,7 +308,7 @@ const processCoTelehealth = async ({
 
   if (error) {
     throw new Error(
-      `Resend rejected the CO telehealth reminder email: ${error.message}`
+      `Resend rejected the CO telehealth reminder email: ${error.message}`,
     )
   }
 
@@ -370,4 +372,5 @@ const dispatchRenewalNotifications = async ({
 }
 
 export type { DispatchSummary }
+
 export { dispatchRenewalNotifications }

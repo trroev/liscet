@@ -14,7 +14,7 @@ export type CourseFormValues = {
   format: CourseFormat | ""
   hours: string
   provider: string
-  subjectCategories: Array<SubjectCategory>
+  subjectCategories: SubjectCategory[]
   title: string
 }
 
@@ -40,7 +40,7 @@ export type CourseCreditView = {
   licenseLabel: string
   licenseNumber: string
   creditedHours: number
-  creditedCategories: Array<string>
+  creditedCategories: string[]
 }
 
 export type CourseView = {
@@ -50,13 +50,13 @@ export type CourseView = {
   completedAt: string
   hours: number
   format: Course["format"]
-  subjectCategories: Array<string>
+  subjectCategories: string[]
   hasCertificate: boolean
-  credits: Array<CourseCreditView>
+  credits: CourseCreditView[]
 }
 
 export type CoursesData = {
-  courses: Array<CourseView>
+  courses: CourseView[]
 }
 
 export type CertificateUrlData = {

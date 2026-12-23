@@ -1,6 +1,7 @@
 import { env } from "@repo/env/app"
 import { createLogger } from "@repo/logger"
 import { captureException } from "@sentry/nextjs"
+
 import { dispatchRenewalNotifications } from "~/features/notifications/dispatch"
 
 const log = createLogger({ name: "cron.notifications" })

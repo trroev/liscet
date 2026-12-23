@@ -2,8 +2,10 @@ import "server-only"
 
 import type { HeaderAuth, SignedInAuth } from "@repo/chrome/types/HeaderAuth"
 import type { Practitioner } from "@repo/db/types/Practitioner"
+
 import { createLogger } from "@repo/logger"
 import { match, P } from "ts-pattern"
+
 import { signOutAction } from "~/features/auth/actions/sign-out"
 import { buildInitials } from "~/lib/build-initials"
 import { viewer } from "~/lib/queries/current-viewer"
@@ -54,11 +56,11 @@ export const resolveHeaderAuth = async (): Promise<HeaderAuth> => {
       log
         .withMetadata({ practitionerId: current.session.id })
         .warn(
-          "better-auth session has no matching Practitioner; rendering signed-in with a degraded avatar"
+          "better-auth session has no matching Practitioner; rendering signed-in with a degraded avatar",
         )
       return buildSignedInAuth({ displayName, imageUrl: null })
     })
     .otherwise((user) =>
-      buildSignedInAuth({ displayName, imageUrl: user.image })
+      buildSignedInAuth({ displayName, imageUrl: user.image }),
     )
 }

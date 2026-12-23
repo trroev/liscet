@@ -7,7 +7,7 @@ const NODE_ENVS = [
   "development",
   "production",
   "test",
-] as const satisfies ReadonlyArray<string>
+] as const satisfies readonly string[]
 
 const nodeEnvSchema = z.enum(NODE_ENVS)
 
@@ -37,20 +37,20 @@ const resolveBaseUrl = (): void => {
   })
     .with(
       { vercelEnv: "preview", branch: P.string },
-      ({ branch }) => `https://${branch}`
+      ({ branch }) => `https://${branch}`,
     )
     .with(
       { vercelEnv: "preview", vercel: P.string },
-      ({ vercel }) => `https://${vercel}`
+      ({ vercel }) => `https://${vercel}`,
     )
     .with({ base: P.string.startsWith("http") }, ({ base }) => base)
     .with(
       { base: P.string },
-      ({ base }) => `https://${base.replace(TRAILING_SLASH, "")}`
+      ({ base }) => `https://${base.replace(TRAILING_SLASH, "")}`,
     )
     .with(
       { base: P.nullish, vercel: P.string },
-      ({ vercel }) => `https://${vercel}`
+      ({ vercel }) => `https://${vercel}`,
     )
     .with({ base: P.nullish, vercel: P.nullish }, () => undefined)
     .exhaustive()
