@@ -45,7 +45,7 @@ const inputSchema = z
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
 
 export const completeOnboarding: (
-  input: CompleteOnboardingInput,
+  input: CompleteOnboardingInput
 ) => Promise<CompleteOnboardingResult> = authedAction(
   inputSchema,
   async ({ user, input }): Promise<CompleteOnboardingResult> => {
@@ -105,5 +105,5 @@ export const completeOnboarding: (
       status: "success",
       data: { userSlug: slug },
     }
-  },
+  }
 )

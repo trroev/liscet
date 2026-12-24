@@ -8,7 +8,7 @@ export const licenseFields = {
   licenseNumber: z.string().trim().min(1, "Enter your license number."),
   licenseOption: z.enum(
     LICENSE_OPTION_VALUES,
-    "Select a state and license type.",
+    "Select a state and license type."
   ),
 }
 

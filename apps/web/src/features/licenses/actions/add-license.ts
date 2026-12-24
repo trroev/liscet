@@ -66,5 +66,5 @@ export const addLicense = authedAction(
     })
 
     return { data: toLicenseView(outcome.license), status: "success" }
-  },
+  }
 )

@@ -28,7 +28,7 @@ export const deleteCourse = async ({
   const [deleted] = await db
     .delete(courses)
     .where(
-      and(eq(courses.id, courseId), eq(courses.practitionerId, practitionerId)),
+      and(eq(courses.id, courseId), eq(courses.practitionerId, practitionerId))
     )
     .returning({ certificateBlobPathname: courses.certificateBlobPathname })
   return deleted ?? null

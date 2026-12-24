@@ -22,7 +22,7 @@ export const Input = ({ className, error, id, ...props }: InputProps) => {
           error
             ? "border-destructive focus-visible:ring-destructive"
             : "border-border",
-          className,
+          className
         )}
         id={id}
         {...props}

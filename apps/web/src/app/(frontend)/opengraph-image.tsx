@@ -104,6 +104,6 @@ export default function OpengraphImage(): ImageResponse {
         <div style={{ display: "flex" }}>License &amp; CEU renewal tracker</div>
       </div>
     </div>,
-    { ...size },
+    { ...size }
   )
 }

@@ -72,7 +72,7 @@ const ensurePractitioner = async ({
   })
   if (practitionerId === null) {
     throw new Error(
-      `BetterAuth sign-up for ${practitioner.email} did not create a Practitioner.`,
+      `BetterAuth sign-up for ${practitioner.email} did not create a Practitioner.`
     )
   }
 
@@ -99,8 +99,8 @@ const ensureLicense = async ({
     .where(
       and(
         eq(licenses.practitionerId, practitionerId),
-        eq(licenses.licenseNumber, license.licenseNumber),
-      ),
+        eq(licenses.licenseNumber, license.licenseNumber)
+      )
     )
     .limit(1)
   if (existing !== undefined) {
@@ -152,8 +152,8 @@ const ensureCourse = async ({
       and(
         eq(courses.practitionerId, practitionerId),
         eq(courses.title, course.title),
-        eq(courses.completedAt, completedAt),
-      ),
+        eq(courses.completedAt, completedAt)
+      )
     )
     .limit(1)
   if (existing !== undefined) {

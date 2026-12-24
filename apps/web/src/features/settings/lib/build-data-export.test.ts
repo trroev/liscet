@@ -94,7 +94,7 @@ describe("buildDataExport", () => {
     const result = await buildDataExport({ practitioner })
 
     expect(forPractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "user-1" }),
+      expect.objectContaining({ practitionerId: "user-1" })
     )
     expect(result).toEqual({
       courses: [
@@ -160,7 +160,7 @@ describe("buildDataExport", () => {
 
     expect(creditsForCourses).toHaveBeenCalledWith(["course-1", "course-2"])
     expect(
-      result.courses.map((exported) => exported.courseCredits.length),
+      result.courses.map((exported) => exported.courseCredits.length)
     ).toEqual([1, 1])
   })
 

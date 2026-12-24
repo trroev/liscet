@@ -20,7 +20,7 @@ vi.mock(
         typeof import("@repo/rules-engine/evaluators/evaluateCourse")
       >()
     return { evaluateCourse: vi.fn(actual.evaluateCourse) }
-  },
+  }
 )
 
 const michigan = {
@@ -101,7 +101,7 @@ describe("addLicense", () => {
 
     expect(result).toEqual({ status: "duplicate" })
     expect(
-      await forPractitioner({ db, practitionerId: practitioner.id }).licenses(),
+      await forPractitioner({ db, practitionerId: practitioner.id }).licenses()
     ).toHaveLength(1)
   })
 
@@ -138,11 +138,11 @@ describe("addLicense", () => {
     })
 
     await expect(
-      addLicense({ db, license: michigan, practitionerId: practitioner.id }),
+      addLicense({ db, license: michigan, practitionerId: practitioner.id })
     ).rejects.toThrow("engine bug")
 
     expect(
-      await forPractitioner({ db, practitionerId: practitioner.id }).licenses(),
+      await forPractitioner({ db, practitionerId: practitioner.id }).licenses()
     ).toEqual([])
   })
 })

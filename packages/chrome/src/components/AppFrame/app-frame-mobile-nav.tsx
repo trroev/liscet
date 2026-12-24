@@ -23,7 +23,7 @@ export type AppFrameMobileNavProps = {
 const iconButtonClass = cn(
   "text-text-secondary inline-flex size-9 items-center justify-center rounded-md",
   "hover:bg-surface hover:text-text-primary",
-  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
+  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
 )
 
 export const AppFrameMobileNav = ({
@@ -51,7 +51,7 @@ export const AppFrameMobileNav = ({
             "data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full",
             "data-[ending-style]:opacity-100 data-[starting-style]:opacity-100",
             "data-[ending-style]:scale-100 data-[starting-style]:scale-100",
-            "transition-transform duration-200",
+            "transition-transform duration-200"
           )}
         >
           <Dialog.Title className="sr-only">Navigation</Dialog.Title>

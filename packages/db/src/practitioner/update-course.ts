@@ -57,7 +57,7 @@ export const updateCourse = ({
   return db.transaction(async (tx) => {
     const ownCourse = and(
       eq(courses.id, courseId),
-      eq(courses.practitionerId, practitionerId),
+      eq(courses.practitionerId, practitionerId)
     )
     const [existing] = await tx
       .select({ certificateBlobPathname: courses.certificateBlobPathname })

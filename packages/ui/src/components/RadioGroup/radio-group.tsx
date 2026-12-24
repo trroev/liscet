@@ -44,7 +44,7 @@ export const RadioGroup = ({
         className={cn(
           "text-body text-text-primary flex cursor-pointer items-center gap-2 font-sans",
           "has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
-          itemClassName,
+          itemClassName
         )}
         key={option.value}
       >
@@ -53,7 +53,7 @@ export const RadioGroup = ({
             "border-border bg-surface inline-flex size-5 shrink-0 items-center justify-center rounded-full border",
             "focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
             "data-checked:border-accent",
-            "data-disabled:cursor-not-allowed",
+            "data-disabled:cursor-not-allowed"
           )}
           disabled={option.disabled}
           value={option.value}

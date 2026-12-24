@@ -39,7 +39,7 @@ export const requestDataExport = authedAction<void, RequestDataExportResult>(
         addRandomSuffix: true,
         contentType: "application/json",
         token: blobEnv.BLOB_PRIVATE_READ_WRITE_TOKEN,
-      },
+      }
     )
 
     const token = signExportToken({ expiresAt, pathname: blob.pathname })
@@ -56,5 +56,5 @@ export const requestDataExport = authedAction<void, RequestDataExportResult>(
     })
 
     return { status: "success", data: undefined }
-  },
+  }
 )

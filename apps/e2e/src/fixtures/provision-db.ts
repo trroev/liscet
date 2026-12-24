@@ -52,7 +52,7 @@ const runPostgresMigrations = ({ dbUri }: { readonly dbUri: string }): void => {
   })
   if (result.status !== 0) {
     throw new Error(
-      `Postgres migrations failed (exit ${result.status ?? 1}). See output above.`,
+      `Postgres migrations failed (exit ${result.status ?? 1}). See output above.`
     )
   }
 }

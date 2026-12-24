@@ -56,11 +56,11 @@ export const resolveHeaderAuth = async (): Promise<HeaderAuth> => {
       log
         .withMetadata({ practitionerId: current.session.id })
         .warn(
-          "better-auth session has no matching Practitioner; rendering signed-in with a degraded avatar",
+          "better-auth session has no matching Practitioner; rendering signed-in with a degraded avatar"
         )
       return buildSignedInAuth({ displayName, imageUrl: null })
     })
     .otherwise((user) =>
-      buildSignedInAuth({ displayName, imageUrl: user.image }),
+      buildSignedInAuth({ displayName, imageUrl: user.image })
     )
 }

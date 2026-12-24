@@ -21,7 +21,7 @@ export const DetailPanelTrigger = ({ className }: DetailPanelTriggerProps) => {
         "text-text-secondary inline-flex size-9 items-center justify-center rounded-md",
         "hover:bg-surface hover:text-text-primary",
         "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
-        className,
+        className
       )}
       onClick={toggle}
       type="button"

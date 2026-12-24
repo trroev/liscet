@@ -15,7 +15,7 @@ const renderPanel = (children?: React.ReactNode) =>
       <DetailPanelTrigger />
       {children}
       <DetailPanel />
-    </DetailPanelProvider>,
+    </DetailPanelProvider>
   )
 
 describe("DetailPanel", () => {
@@ -54,14 +54,14 @@ describe("DetailPanel", () => {
     renderPanel(
       <DetailPanelContent>
         <p>License detail</p>
-      </DetailPanelContent>,
+      </DetailPanelContent>
     )
 
     await user.click(screen.getByRole("button", { name: "Open detail panel" }))
 
     expect(screen.getByText("License detail")).toBeInTheDocument()
     expect(
-      screen.queryByText("Nothing to show here yet."),
+      screen.queryByText("Nothing to show here yet.")
     ).not.toBeInTheDocument()
   })
 
@@ -74,7 +74,7 @@ describe("DetailPanel", () => {
           <p>License detail</p>
         </DetailPanelContent>
         <DetailPanel />
-      </DetailPanelProvider>,
+      </DetailPanelProvider>
     )
 
     await user.click(screen.getByRole("button", { name: "Open detail panel" }))
@@ -84,7 +84,7 @@ describe("DetailPanel", () => {
       <DetailPanelProvider>
         <DetailPanelTrigger />
         <DetailPanel />
-      </DetailPanelProvider>,
+      </DetailPanelProvider>
     )
 
     expect(screen.queryByText("License detail")).not.toBeInTheDocument()
@@ -96,7 +96,7 @@ describe("DetailPanel", () => {
     const { container } = renderPanel(
       <DetailPanelContent>
         <p>License detail</p>
-      </DetailPanelContent>,
+      </DetailPanelContent>
     )
 
     await user.click(screen.getByRole("button", { name: "Open detail panel" }))

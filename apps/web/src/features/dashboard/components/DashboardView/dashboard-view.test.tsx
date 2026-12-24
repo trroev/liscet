@@ -43,8 +43,8 @@ const renderView = (data: DashboardData): void => {
         initialData={data}
         nowIso="2026-06-11T00:00:00.000Z"
         userSlug="trevor"
-      />,
-    ),
+      />
+    )
   )
 }
 

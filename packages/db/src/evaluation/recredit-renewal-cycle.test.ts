@@ -63,7 +63,7 @@ describe("credit evaluation renewal cycle", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).creditsForLicense(license.id),
+      }).creditsForLicense(license.id)
     ).toEqual([expect.objectContaining({ creditedHours: 6 })])
   })
 })

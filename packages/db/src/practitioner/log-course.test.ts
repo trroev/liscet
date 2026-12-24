@@ -17,7 +17,7 @@ vi.mock(
         typeof import("@repo/rules-engine/evaluators/evaluateCourse")
       >()
     return { evaluateCourse: vi.fn(actual.evaluateCourse) }
-  },
+  }
 )
 
 const ethicsCourse = {
@@ -93,7 +93,7 @@ describe("logCourse", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).certificateFor(course.id),
+      }).certificateFor(course.id)
     ).toEqual({ blobPathname: "certificates/ethics.pdf", status: "ok" })
   })
 
@@ -129,7 +129,7 @@ describe("logCourse", () => {
         creditRows,
         license,
         today: new Date("2025-07-01T00:00:00.000Z"),
-      }),
+      })
     ).toMatchObject({
       approvingBodyCapProgress: [
         { creditedHours: 10, limitHours: 7.5, satisfied: false },
@@ -156,7 +156,7 @@ describe("logCourse", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).creditsForLicense(license.id),
+      }).creditsForLicense(license.id)
     ).toEqual([expect.objectContaining({ approvingBody: null })])
   })
 
@@ -174,14 +174,14 @@ describe("logCourse", () => {
         course: { ...ethicsCourse, subjectCategories: ["ethics"] },
         db,
         practitionerId: practitioner.id,
-      }),
+      })
     ).rejects.toThrow("engine bug")
 
     expect(
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).courses(),
+      }).courses()
     ).toEqual([])
   })
 })

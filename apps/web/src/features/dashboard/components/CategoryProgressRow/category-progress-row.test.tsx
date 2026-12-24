@@ -17,7 +17,7 @@ afterEach(() => {
 describe("CategoryProgressRow", () => {
   it("shows credited and required hours", () => {
     renderWithProviders(
-      <CategoryProgressRow credited={6} label="Law And Ethics" required={6} />,
+      <CategoryProgressRow credited={6} label="Law And Ethics" required={6} />
     )
     expect(screen.getByText("Law And Ethics")).toBeInTheDocument()
     expect(screen.getByText("6 / 6 hrs")).toBeInTheDocument()
@@ -25,14 +25,14 @@ describe("CategoryProgressRow", () => {
 
   it("announces the shortfall when the requirement is not met", () => {
     renderWithProviders(
-      <CategoryProgressRow credited={2} label="Clinical" required={6} />,
+      <CategoryProgressRow credited={2} label="Clinical" required={6} />
     )
     expect(screen.getByText("4 hours short")).toBeInTheDocument()
   })
 
   it("does not announce a shortfall when the requirement is met", () => {
     renderWithProviders(
-      <CategoryProgressRow credited={8} label="Clinical" required={6} />,
+      <CategoryProgressRow credited={8} label="Clinical" required={6} />
     )
     expect(screen.queryByText(HOURS_SHORT_RE)).not.toBeInTheDocument()
   })

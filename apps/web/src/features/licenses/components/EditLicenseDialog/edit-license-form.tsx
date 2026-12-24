@@ -45,7 +45,7 @@ export const EditLicenseForm = ({
         updateLicense({
           expiresAt: value.expiresAt,
           licenseId: license.id,
-        }),
+        })
       )
     },
   })

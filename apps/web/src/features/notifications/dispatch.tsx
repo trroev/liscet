@@ -66,7 +66,7 @@ const calendarDateInTimezone = (now: Date, timezone: string): string =>
   }).format(now)
 
 const resolvePractitioner = (
-  license: LicenseWithPractitioner,
+  license: LicenseWithPractitioner
 ): Practitioner | null =>
   license.practitioner.deletedAt ? null : license.practitioner
 
@@ -179,7 +179,7 @@ const processShortfall = async ({
   }
 
   const shortfalls = summary.categoryProgress.filter(
-    (category) => category.credited < category.required,
+    (category) => category.credited < category.required
   )
   if (shortfalls.length === 0) {
     return "skipped"
@@ -221,7 +221,7 @@ const processShortfall = async ({
 
   if (error) {
     throw new Error(
-      `Resend rejected the category shortfall email: ${error.message}`,
+      `Resend rejected the category shortfall email: ${error.message}`
     )
   }
 
@@ -308,7 +308,7 @@ const processCoTelehealth = async ({
 
   if (error) {
     throw new Error(
-      `Resend rejected the CO telehealth reminder email: ${error.message}`,
+      `Resend rejected the CO telehealth reminder email: ${error.message}`
     )
   }
 

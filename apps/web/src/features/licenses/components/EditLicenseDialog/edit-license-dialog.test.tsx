@@ -106,7 +106,7 @@ describe("EditLicenseDialog", () => {
     await user.click(dialog.getByRole("button", { name: "Save changes" }))
 
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "License not found.",
+      "License not found."
     )
   })
 })

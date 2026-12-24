@@ -75,7 +75,7 @@ const reconcile = async ({
   }
 
   const created = credits.filter(
-    (credit) => !existingKeys.has(pairKey(credit)),
+    (credit) => !existingKeys.has(pairKey(credit))
   ).length
   return {
     created,

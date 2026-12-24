@@ -17,7 +17,7 @@ export const getPageItems = ({
 
       const window: PageItem[] = Array.from(
         { length: rangeEnd - rangeStart + 1 },
-        (_, i) => rangeStart + i,
+        (_, i) => rangeStart + i
       )
 
       const leading = match(rangeStart > 2)

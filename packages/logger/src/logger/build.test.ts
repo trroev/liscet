@@ -103,7 +103,7 @@ describe("buildRootLogger", () => {
         level: entry?.level,
         messages: entry?.messages,
         data: entry?.data,
-      }),
+      })
     )
     expect(serialized.level).toBe("info")
     expect(serialized.messages).toEqual(["order placed"])

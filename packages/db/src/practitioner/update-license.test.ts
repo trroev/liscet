@@ -20,7 +20,7 @@ vi.mock(
         typeof import("@repo/rules-engine/evaluators/evaluateCourse")
       >()
     return { evaluateCourse: vi.fn(actual.evaluateCourse) }
-  },
+  }
 )
 
 const values = {
@@ -65,7 +65,7 @@ describe("updateLicense", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).creditsForLicense(license.id),
+      }).creditsForLicense(license.id)
     ).toEqual([expect.objectContaining({ courseId: course.id })])
   })
 
@@ -87,7 +87,7 @@ describe("updateLicense", () => {
 
     expect(updated).toBeNull()
     expect(
-      await forPractitioner({ db, practitionerId: owner.id }).licenses(),
+      await forPractitioner({ db, practitionerId: owner.id }).licenses()
     ).toEqual([expect.objectContaining({ expiresAt: license.expiresAt })])
   })
 
@@ -101,7 +101,7 @@ describe("updateLicense", () => {
         licenseId: "not-a-uuid",
         practitionerId: practitioner.id,
         values,
-      }),
+      })
     ).toBeNull()
   })
 
@@ -129,14 +129,14 @@ describe("updateLicense", () => {
         licenseId: license.id,
         practitionerId: practitioner.id,
         values,
-      }),
+      })
     ).rejects.toThrow("engine bug")
 
     expect(
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).licenses(),
+      }).licenses()
     ).toEqual([expect.objectContaining({ expiresAt: license.expiresAt })])
   })
 })

@@ -9,13 +9,13 @@ import { groupCreditsByCourse } from "~/lib/group-credits-by-course"
 import { toCourseView } from "./to-course-view"
 
 export const getCoursesData = async (
-  practitionerId: string,
+  practitionerId: string
 ): Promise<CoursesData> => {
   const data = forPractitioner({ db, practitionerId })
 
   const courses = await data.courses()
   const credits = await data.creditsForCourses(
-    courses.map((course) => course.id),
+    courses.map((course) => course.id)
   )
 
   const creditsByCourse = groupCreditsByCourse(credits)
@@ -25,7 +25,7 @@ export const getCoursesData = async (
       toCourseView({
         course,
         credits: creditsByCourse.get(course.id) ?? [],
-      }),
+      })
     ),
   }
 }

@@ -69,7 +69,7 @@ export const LicenseProgressCard = ({
       : 1
   const hasCredits = summary.totalCreditedHours > 0
   const minHoursConstraints = summary.formatConstraintProgress.filter(
-    (constraint) => constraint.kind === "min-hours",
+    (constraint) => constraint.kind === "min-hours"
   )
   const exceededCapNotices = [
     ...summary.formatConstraintProgress
@@ -82,7 +82,7 @@ export const LicenseProgressCard = ({
       .filter(({ satisfied }) => !satisfied)
       .map(
         ({ approvingBodies, creditedHours, limitHours }) =>
-          `At most ${limitHours} of your ${creditedHours} hours approved by ${orList.format(approvingBodies)} count toward this total.`,
+          `At most ${limitHours} of your ${creditedHours} hours approved by ${orList.format(approvingBodies)} count toward this total.`
       ),
   ]
 

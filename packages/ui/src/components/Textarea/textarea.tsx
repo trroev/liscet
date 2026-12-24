@@ -21,7 +21,7 @@ export const Textarea = ({ className, error, id, ...props }: TextareaProps) => {
           error
             ? "border-destructive focus-visible:ring-destructive"
             : "border-border",
-          className,
+          className
         )}
         id={id}
         {...props}

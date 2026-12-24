@@ -33,8 +33,8 @@ export const practitionersDueForPurge = async ({
     .where(
       and(
         lte(user.deletedAt, cutoff),
-        after === undefined ? undefined : gt(user.id, after),
-      ),
+        after === undefined ? undefined : gt(user.id, after)
+      )
     )
     .orderBy(asc(user.id))
     .limit(limit)
@@ -53,16 +53,16 @@ export const practitionersDueForPurge = async ({
       and(
         inArray(
           courses.practitionerId,
-          practitioners.map(({ id }) => id),
+          practitioners.map(({ id }) => id)
         ),
-        isNotNull(courses.certificateBlobPathname),
-      ),
+        isNotNull(courses.certificateBlobPathname)
+      )
     )
 
   return practitioners.map(({ id }) => ({
     certificatePathnames: certificates.flatMap(
       ({ pathname, practitionerId }) =>
-        practitionerId === id && pathname !== null ? [pathname] : [],
+        practitionerId === id && pathname !== null ? [pathname] : []
     ),
     practitionerId: id,
   }))

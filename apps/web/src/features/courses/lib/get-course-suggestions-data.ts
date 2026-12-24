@@ -6,6 +6,6 @@ import { db } from "@repo/db/client"
 import { forPractitioner } from "@repo/db/practitioner"
 
 export const getCourseSuggestionsData = (
-  practitionerId: string,
+  practitionerId: string
 ): Promise<CourseSuggestions> =>
   forPractitioner({ db, practitionerId }).courseSuggestions()

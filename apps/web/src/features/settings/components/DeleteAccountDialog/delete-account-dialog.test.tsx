@@ -59,7 +59,7 @@ describe("DeleteAccountDialog", () => {
     await user.click(dialog.getByRole("button", { name: "Delete account" }))
 
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "Incorrect password.",
+      "Incorrect password."
     )
     expect(nav.refresh).not.toHaveBeenCalled()
   })
@@ -94,7 +94,7 @@ describe("DeleteAccountDialog", () => {
     })
     const user = userEvent.setup()
     renderWithProviders(
-      <DeleteAccountDialog email="u@e.co" hasPassword={false} />,
+      <DeleteAccountDialog email="u@e.co" hasPassword={false} />
     )
 
     const dialog = await openDialog(user)

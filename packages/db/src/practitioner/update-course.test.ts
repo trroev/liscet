@@ -21,7 +21,7 @@ vi.mock(
         typeof import("@repo/rules-engine/evaluators/evaluateCourse")
       >()
     return { evaluateCourse: vi.fn(actual.evaluateCourse) }
-  },
+  }
 )
 
 const ethicsCourse = {
@@ -79,7 +79,7 @@ describe("updateCourse", () => {
     const reads = forPractitioner({ db, practitionerId: practitioner.id })
     expect(result).toEqual({ status: "ok", staleCertificateBlobPathname: null })
     expect(await reads.course(course.id)).toEqual(
-      expect.objectContaining({ ...editedCourse, subjectCategories: [] }),
+      expect.objectContaining({ ...editedCourse, subjectCategories: [] })
     )
     expect(await reads.creditsForLicense(license.id)).toEqual([
       expect.objectContaining({
@@ -116,7 +116,7 @@ describe("updateCourse", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).certificateFor(course.id),
+      }).certificateFor(course.id)
     ).toEqual({ blobPathname: "certificates/kept.pdf", status: "ok" })
   })
 
@@ -147,7 +147,7 @@ describe("updateCourse", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).certificateFor(course.id),
+      }).certificateFor(course.id)
     ).toEqual({ blobPathname: "certificates/new.pdf", status: "ok" })
   })
 
@@ -178,7 +178,7 @@ describe("updateCourse", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).certificateFor(course.id),
+      }).certificateFor(course.id)
     ).toEqual({ status: "no-certificate" })
   })
 
@@ -199,13 +199,13 @@ describe("updateCourse", () => {
           courseId,
           db,
           practitionerId: practitioner.id,
-        }),
+        })
       ).toEqual({ status: "not-found" })
     }
     expect(
       await forPractitioner({ db, practitionerId: other.id }).course(
-        othersCourse.id,
-      ),
+        othersCourse.id
+      )
     ).toEqual(expect.objectContaining({ title: "Theirs" }))
   })
 
@@ -229,14 +229,14 @@ describe("updateCourse", () => {
         courseId: course.id,
         db,
         practitionerId: practitioner.id,
-      }),
+      })
     ).rejects.toThrow("engine bug")
 
     expect(
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).course(course.id),
+      }).course(course.id)
     ).toEqual(expect.objectContaining({ title: "Ethics 101" }))
   })
 })

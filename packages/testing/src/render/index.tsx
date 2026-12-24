@@ -15,7 +15,7 @@ type RenderWithProvidersOptions = {
 
 const buildWrapper = (
   initialUser: User | null,
-  Outer?: ComponentType<{ children: ReactNode }>,
+  Outer?: ComponentType<{ children: ReactNode }>
 ): ComponentType<{ children: ReactNode }> => {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -33,7 +33,7 @@ const buildWrapper = (
 
 export const renderWithProviders = (
   ui: ReactElement,
-  options: RenderWithProvidersOptions = {},
+  options: RenderWithProvidersOptions = {}
 ): RenderResult => {
   const { initialUser = null, wrapper, ...rest } = options
   return render(ui, { wrapper: buildWrapper(initialUser, wrapper), ...rest })

@@ -29,7 +29,7 @@ const ok = (): Promise<LogCourseResult> =>
   Promise.resolve({ status: "success", data: { courseId: "course-1" } })
 
 const fillValidForm = async (
-  user: ReturnType<typeof userEvent.setup>,
+  user: ReturnType<typeof userEvent.setup>
 ): Promise<void> => {
   await user.type(screen.getByLabelText("Course title"), "Ethics 101")
   fireEvent.change(screen.getByLabelText("Completion date"), {
@@ -56,13 +56,13 @@ describe("CourseFormView", () => {
         onSuccess={vi.fn()}
         submitLabel="Log course"
         suggestions={NO_SUGGESTIONS}
-      />,
+      />
     )
 
     await user.click(screen.getByRole("button", { name: "Log course" }))
 
     expect(
-      await screen.findByText("Enter the course title."),
+      await screen.findByText("Enter the course title.")
     ).toBeInTheDocument()
     expect(onSubmit).not.toHaveBeenCalled()
   })
@@ -77,7 +77,7 @@ describe("CourseFormView", () => {
         onSuccess={onSuccess}
         submitLabel="Log course"
         suggestions={NO_SUGGESTIONS}
-      />,
+      />
     )
 
     await fillValidForm(user)
@@ -91,7 +91,7 @@ describe("CourseFormView", () => {
         hours: 2,
         subjectCategories: ["general", "ethics"],
         title: "Ethics 101",
-      }),
+      })
     )
     await waitFor(() => expect(onSuccess).toHaveBeenCalledTimes(1))
   })
@@ -100,7 +100,7 @@ describe("CourseFormView", () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn(
       (): Promise<LogCourseResult> =>
-        Promise.resolve({ status: "error", message: "Something went wrong." }),
+        Promise.resolve({ status: "error", message: "Something went wrong." })
     )
     renderWithProviders(
       <CourseFormView
@@ -108,7 +108,7 @@ describe("CourseFormView", () => {
         onSuccess={vi.fn()}
         submitLabel="Log course"
         suggestions={NO_SUGGESTIONS}
-      />,
+      />
     )
 
     await fillValidForm(user)
@@ -125,16 +125,16 @@ describe("CourseFormView", () => {
         onSuccess={vi.fn()}
         submitLabel="Log course"
         suggestions={PAST_COURSES}
-      />,
+      />
     )
 
     await user.type(screen.getByLabelText("Course title"), "ethics")
     await user.click(
-      await screen.findByRole("option", { name: "Ethics for Clinicians" }),
+      await screen.findByRole("option", { name: "Ethics for Clinicians" })
     )
 
     expect(screen.getByLabelText("Course title")).toHaveValue(
-      "Ethics for Clinicians",
+      "Ethics for Clinicians"
     )
     expect(screen.getByLabelText("Provider (optional)")).toHaveValue("PESI")
     expect(screen.getByLabelText("Completion date")).toHaveValue("")
@@ -149,14 +149,14 @@ describe("CourseFormView", () => {
         onSuccess={vi.fn()}
         submitLabel="Log course"
         suggestions={PAST_COURSES}
-      />,
+      />
     )
 
     await user.type(screen.getByLabelText("Provider (optional)"), "Relias")
     await user.keyboard("{Escape}")
     await user.type(screen.getByLabelText("Course title"), "ethics")
     await user.click(
-      await screen.findByRole("option", { name: "Ethics for Clinicians" }),
+      await screen.findByRole("option", { name: "Ethics for Clinicians" })
     )
 
     expect(screen.getByLabelText("Provider (optional)")).toHaveValue("Relias")
@@ -174,7 +174,7 @@ describe("CourseFormView", () => {
     } as const
 
     const renderEdit = (
-      onSubmit: (input: EditCourseInput) => Promise<LogCourseResult>,
+      onSubmit: (input: EditCourseInput) => Promise<LogCourseResult>
     ): void => {
       renderWithProviders(
         <CourseFormView
@@ -187,7 +187,7 @@ describe("CourseFormView", () => {
           onSuccess={vi.fn()}
           submitLabel="Save changes"
           suggestions={NO_SUGGESTIONS}
-        />,
+        />
       )
     }
 
@@ -209,7 +209,7 @@ describe("CourseFormView", () => {
           removeCertificate: false,
           subjectCategories: ["ethics"],
           title: "Ethics 101",
-        }),
+        })
       )
     })
 
@@ -225,8 +225,8 @@ describe("CourseFormView", () => {
 
       await waitFor(() =>
         expect(onSubmit).toHaveBeenCalledWith(
-          expect.objectContaining({ approvingBody: null }),
-        ),
+          expect.objectContaining({ approvingBody: null })
+        )
       )
     })
 
@@ -236,14 +236,14 @@ describe("CourseFormView", () => {
       renderEdit(onSubmit)
 
       await user.click(
-        screen.getByRole("checkbox", { name: "Remove certificate" }),
+        screen.getByRole("checkbox", { name: "Remove certificate" })
       )
       await user.click(screen.getByRole("button", { name: "Save changes" }))
 
       await waitFor(() =>
         expect(onSubmit).toHaveBeenCalledWith(
-          expect.objectContaining({ removeCertificate: true }),
-        ),
+          expect.objectContaining({ removeCertificate: true })
+        )
       )
     })
   })

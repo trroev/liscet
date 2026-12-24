@@ -20,13 +20,13 @@ describe("SiteHeader", () => {
         authSlot={<span>auth</span>}
         mobileAuthSlot={<span>mobile-auth</span>}
         navLinks={NAV_LINKS}
-      />,
+      />
     )
 
     for (const link of NAV_LINKS) {
       expect(screen.getByRole("link", { name: link.label })).toHaveAttribute(
         "href",
-        link.href,
+        link.href
       )
     }
   })
@@ -36,7 +36,7 @@ describe("SiteHeader", () => {
       <SiteHeader
         authSlot={<span>auth</span>}
         mobileAuthSlot={<span>mobile-auth</span>}
-      />,
+      />
     )
 
     expect(screen.queryByRole("link", { name: "About" })).toBeNull()

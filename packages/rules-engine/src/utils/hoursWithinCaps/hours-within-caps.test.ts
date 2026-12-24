@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest"
 import { hoursWithinCaps } from "./index"
 
 const buildCredit = (
-  overrides: Partial<CourseCreditResult>,
+  overrides: Partial<CourseCreditResult>
 ): CourseCreditResult => ({
   courseId: "course-1",
   licenseId: "license-1",

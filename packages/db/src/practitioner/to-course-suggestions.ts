@@ -24,11 +24,11 @@ const distinctBy = <TItem>({
 }
 
 export const toCourseSuggestions = (
-  courses: readonly TitleSuggestion[],
+  courses: readonly TitleSuggestion[]
 ): CourseSuggestions => ({
   providers: distinctBy({
     items: courses.flatMap(({ provider }) =>
-      provider === null ? [] : [provider],
+      provider === null ? [] : [provider]
     ),
     keyOf: suggestionKey,
   }).map((provider) => provider.trim()),

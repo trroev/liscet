@@ -14,7 +14,7 @@ export const e2eSignupEmail = (retry: number): string =>
 
 export const E2E_SIGNUP_ALLOWLIST = Array.from(
   { length: E2E_MAX_ATTEMPTS },
-  (_, retry) => e2eSignupEmail(retry),
+  (_, retry) => e2eSignupEmail(retry)
 ).join(",")
 
 const TEST_ENV_KEYS = {
@@ -90,7 +90,7 @@ export const getOrInitTestEnv = (): InitTestEnv => {
   const rawUri = process.env.DATABASE_URL
   if (!rawUri) {
     throw new Error(
-      "E2E suite requires DATABASE_URL pointing at a Postgres instance.",
+      "E2E suite requires DATABASE_URL pointing at a Postgres instance."
     )
   }
   const dbName = buildTestDbName()

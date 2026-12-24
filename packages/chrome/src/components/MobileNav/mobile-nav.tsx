@@ -36,7 +36,7 @@ export const MobileNav = ({
           className={cn(
             "z-30 size-full",
             "transition-[top,left,right,bottom] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "data-instant:transition-none",
+            "data-instant:transition-none"
           )}
           collisionPadding={0}
         >
@@ -46,7 +46,7 @@ export const MobileNav = ({
               "transition-[opacity,translate] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
               "data-starting-style:-translate-y-16 data-starting-style:opacity-0",
               "data-ending-style:-translate-y-16 data-ending-style:opacity-0",
-              "data-ending-style:duration-150 data-ending-style:ease-in",
+              "data-ending-style:duration-150 data-ending-style:ease-in"
             )}
           >
             <ul className="flex flex-col space-y-4">

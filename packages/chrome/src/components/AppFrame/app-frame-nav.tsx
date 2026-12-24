@@ -59,7 +59,7 @@ export const AppFrameNav = ({
                   "text-body-sm flex items-center gap-2 rounded-md px-2 py-1.5",
                   isActive
                     ? "bg-surface-raised text-text-primary"
-                    : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary",
+                    : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary"
                 )}
                 href={item.href}
                 onClick={onNavigate}

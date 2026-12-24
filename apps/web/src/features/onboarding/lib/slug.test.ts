@@ -78,6 +78,6 @@ describe("isPossibleSlug", () => {
     "rejects %s, which no slug can match",
     (value) => {
       expect(isPossibleSlug(value)).toBe(false)
-    },
+    }
   )
 })

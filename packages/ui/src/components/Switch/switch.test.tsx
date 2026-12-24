@@ -8,7 +8,7 @@ describe("Switch", () => {
   it("renders with role switch", () => {
     render(<Switch aria-label="Metric units" />)
     expect(
-      screen.getByRole("switch", { name: "Metric units" }),
+      screen.getByRole("switch", { name: "Metric units" })
     ).toBeInTheDocument()
   })
 

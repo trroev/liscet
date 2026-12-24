@@ -62,7 +62,7 @@ const fillLicense = async ({
 }): Promise<void> => {
   await user.click(dialog.getByRole("combobox", { name: LICENSE_PICKER }))
   await user.click(
-    await screen.findByRole("option", { name: "Connecticut — LICSW" }),
+    await screen.findByRole("option", { name: "Connecticut — LICSW" })
   )
   await user.type(dialog.getByLabelText("License number"), "LICSW-42")
   await user.type(dialog.getByLabelText("Issue date"), "2026-02-01")
@@ -96,10 +96,10 @@ describe("AddLicenseDialog", () => {
     await user.click(dialog.getByRole("combobox", { name: LICENSE_PICKER }))
 
     expect(
-      await screen.findByRole("option", { name: "Connecticut — LICSW" }),
+      await screen.findByRole("option", { name: "Connecticut — LICSW" })
     ).toBeInTheDocument()
     expect(
-      screen.queryByRole("option", { name: "Michigan — LMSW-C" }),
+      screen.queryByRole("option", { name: "Michigan — LMSW-C" })
     ).not.toBeInTheDocument()
   })
 
@@ -140,7 +140,7 @@ describe("AddLicenseDialog", () => {
     const dialog = await openDialog(user)
     await user.click(dialog.getByRole("combobox", { name: LICENSE_PICKER }))
     await user.click(
-      await screen.findByRole("option", { name: "Connecticut — LICSW" }),
+      await screen.findByRole("option", { name: "Connecticut — LICSW" })
     )
     await user.type(dialog.getByLabelText("License number"), "LICSW-42")
     await user.type(dialog.getByLabelText("Issue date"), "2026-02-01")
@@ -148,7 +148,7 @@ describe("AddLicenseDialog", () => {
     await user.click(dialog.getByRole("button", { name: "Add license" }))
 
     expect(
-      await dialog.findByText("Expiration date must be after the issue date."),
+      await dialog.findByText("Expiration date must be after the issue date.")
     ).toBeInTheDocument()
     expect(addLicense).not.toHaveBeenCalled()
   })
@@ -167,7 +167,7 @@ describe("AddLicenseDialog", () => {
     await user.click(dialog.getByRole("button", { name: "Add license" }))
 
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "You already have a Connecticut — LICSW license.",
+      "You already have a Connecticut — LICSW license."
     )
   })
 })

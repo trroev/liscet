@@ -53,13 +53,11 @@ describe("sendPasswordResetEmail", () => {
     })
 
     await expect(
-      sendPasswordResetEmail({ email: "u@e.co", url: "https://liscet.test/x" }),
+      sendPasswordResetEmail({ email: "u@e.co", url: "https://liscet.test/x" })
     ).resolves.toBeUndefined()
 
     expect(captureException).toHaveBeenCalledWith(
-      new Error(
-        "Resend rejected the password reset email: domain not verified",
-      ),
+      new Error("Resend rejected the password reset email: domain not verified")
     )
   })
 
@@ -68,7 +66,7 @@ describe("sendPasswordResetEmail", () => {
     sendEmail.mockRejectedValueOnce(failure)
 
     await expect(
-      sendPasswordResetEmail({ email: "u@e.co", url: "https://liscet.test/x" }),
+      sendPasswordResetEmail({ email: "u@e.co", url: "https://liscet.test/x" })
     ).resolves.toBeUndefined()
 
     expect(captureException).toHaveBeenCalledWith(failure)

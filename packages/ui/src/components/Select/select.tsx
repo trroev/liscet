@@ -47,7 +47,7 @@ export const Select = ({
             error
               ? "border-destructive focus-visible:ring-destructive"
               : "border-border",
-            triggerClassName,
+            triggerClassName
           )}
           id={id}
         >
@@ -103,7 +103,7 @@ const SelectItem = ({
     className={cn(
       "text-body text-text-primary flex cursor-default items-center justify-between px-3 py-2 font-sans outline-none select-none",
       "data-highlighted:bg-background data-highlighted:text-text-primary",
-      "data-selected:bg-accent data-selected:text-accent-foreground",
+      "data-selected:bg-accent data-selected:text-accent-foreground"
     )}
     value={value}
   >

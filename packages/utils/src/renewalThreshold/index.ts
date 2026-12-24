@@ -14,14 +14,14 @@ type RenewalNotificationType =
   (typeof NOTIFICATION_TYPE_BY_THRESHOLD)[RenewalThreshold]
 
 const activeRenewalThreshold = (
-  daysRemaining: number,
+  daysRemaining: number
 ): RenewalThreshold | null => {
   if (daysRemaining < 1) {
     return null
   }
 
   const candidates = RENEWAL_THRESHOLDS.filter(
-    (threshold) => threshold >= daysRemaining,
+    (threshold) => threshold >= daysRemaining
   )
 
   if (candidates.length === 0) {
@@ -32,7 +32,7 @@ const activeRenewalThreshold = (
 }
 
 const renewalNotificationType = (
-  threshold: RenewalThreshold,
+  threshold: RenewalThreshold
 ): RenewalNotificationType => NOTIFICATION_TYPE_BY_THRESHOLD[threshold]
 
 export type { RenewalNotificationType, RenewalThreshold }

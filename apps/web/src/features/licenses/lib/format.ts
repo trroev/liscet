@@ -24,11 +24,11 @@ export const statusBadge = (status: License["status"]): StatusBadge =>
     .with("lapsed", () => ({ label: "Lapsed", variant: "warning" }) as const)
     .with(
       "suspended",
-      () => ({ label: "Suspended", variant: "warning" }) as const,
+      () => ({ label: "Suspended", variant: "warning" }) as const
     )
     .with(
       "revoked",
-      () => ({ label: "Revoked", variant: "destructive" }) as const,
+      () => ({ label: "Revoked", variant: "destructive" }) as const
     )
     .exhaustive()
 

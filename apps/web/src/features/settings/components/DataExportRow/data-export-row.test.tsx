@@ -57,7 +57,7 @@ describe("DataExportRow", () => {
     await user.click(screen.getByRole("button", { name: "Export data" }))
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Something went wrong. Please try again.",
+      "Something went wrong. Please try again."
     )
   })
 })

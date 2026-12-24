@@ -6,7 +6,7 @@ const makeFile = (
   name: string,
   type: string,
   bytes: number,
-  contents: BlobPart = "x",
+  contents: BlobPart = "x"
 ): File => {
   const file = new File([contents], name, { type })
   Object.defineProperty(file, "size", { value: bytes })
@@ -32,7 +32,7 @@ const firstError = (result: {
 describe("fileIntake", () => {
   it("accepts a file within the size limit and allowlist", () => {
     const result = certificateSchema.safeParse(
-      makeFile("cert.pdf", "application/pdf", 2048),
+      makeFile("cert.pdf", "application/pdf", 2048)
     )
     expect(result.success).toBe(true)
   })
@@ -51,7 +51,7 @@ describe("fileIntake", () => {
 
   it("rejects oversized files with the configured ceiling", () => {
     const result = avatarSchema.safeParse(
-      makeFile("big.jpg", "image/jpeg", 6 * 1024 * 1024),
+      makeFile("big.jpg", "image/jpeg", 6 * 1024 * 1024)
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe("Avatar must be under 5 MB.")
@@ -59,27 +59,27 @@ describe("fileIntake", () => {
 
   it("rejects disallowed mime types", () => {
     const result = avatarSchema.safeParse(
-      makeFile("evil.gif", "image/gif", 1024),
+      makeFile("evil.gif", "image/gif", 1024)
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe(
-      "Avatar must be a JPEG, PNG, or WebP image.",
+      "Avatar must be a JPEG, PNG, or WebP image."
     )
   })
 
   it("derives a 'file' noun and pdf-inclusive list when not image-only", () => {
     const result = certificateSchema.safeParse(
-      makeFile("evil.gif", "image/gif", 1024),
+      makeFile("evil.gif", "image/gif", 1024)
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe(
-      "Certificate must be a PDF, JPEG, PNG, or WebP file.",
+      "Certificate must be a PDF, JPEG, PNG, or WebP file."
     )
   })
 
   it("interpolates the configured ceiling for the certificate label", () => {
     const result = certificateSchema.safeParse(
-      makeFile("big.pdf", "application/pdf", 11 * 1024 * 1024),
+      makeFile("big.pdf", "application/pdf", 11 * 1024 * 1024)
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe("Certificate must be under 10 MB.")

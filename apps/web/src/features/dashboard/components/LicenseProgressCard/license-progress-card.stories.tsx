@@ -45,7 +45,7 @@ export const InProgress = meta.story({
           { category: "clinical", credited: 9, required: 20 },
         ],
         totalCreditedHours: 12,
-      }),
+      })
     ),
   },
 })
@@ -59,7 +59,7 @@ export const Complete = meta.story({
         ],
         isComplete: true,
         totalCreditedHours: 40,
-      }),
+      })
     ),
   },
 })
@@ -73,7 +73,7 @@ export const DueSoon = meta.story({
         ],
         renewsAt: RENEWS_SOON,
         totalCreditedHours: 34,
-      }),
+      })
     ),
   },
 })
@@ -96,7 +96,7 @@ export const OverCap = meta.story({
         ],
         requiredHours: 15,
         totalCreditedHours: 13,
-      }),
+      })
     ),
   },
 })

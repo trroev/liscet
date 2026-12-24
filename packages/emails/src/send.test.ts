@@ -36,7 +36,7 @@ describe("sendEmail", () => {
         from: "Liscet <noreply@liscet.test>",
         subject: "Hi",
         to: "user@example.com",
-      }),
+      })
     )
   })
 
@@ -49,7 +49,7 @@ describe("sendEmail", () => {
     })
 
     expect(send).toHaveBeenCalledWith(
-      expect.objectContaining({ from: "alerts@example.com" }),
+      expect.objectContaining({ from: "alerts@example.com" })
     )
   })
 
@@ -59,7 +59,7 @@ describe("sendEmail", () => {
         react: createElement("div"),
         subject: "Hi",
         to: "not-an-email",
-      }),
+      })
     ).rejects.toThrow()
     expect(send).not.toHaveBeenCalled()
   })
@@ -70,7 +70,7 @@ describe("sendEmail", () => {
         react: "nope" as never,
         subject: "Hi",
         to: "user@example.com",
-      }),
+      })
     ).rejects.toThrow()
     expect(send).not.toHaveBeenCalled()
   })

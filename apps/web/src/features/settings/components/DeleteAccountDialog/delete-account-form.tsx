@@ -50,8 +50,8 @@ export const DeleteAccountForm = ({
         deleteAccount(
           hasPassword
             ? { password: value.confirmation }
-            : { confirmEmail: value.confirmation },
-        ),
+            : { confirmEmail: value.confirmation }
+        )
       )
     },
   })

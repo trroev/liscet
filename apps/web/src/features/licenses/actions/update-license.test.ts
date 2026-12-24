@@ -84,7 +84,7 @@ describe("updateLicense", () => {
         licenseId: "license-1",
         practitionerId: "user-1",
         values: { expiresAt: new Date("2028-01-01T00:00:00.000Z") },
-      }),
+      })
     )
     expect(result).toEqual({
       data: {

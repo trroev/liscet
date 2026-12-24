@@ -39,8 +39,8 @@ export const setPassword = authedAction(
         (): SetPasswordResult => ({
           status: "error",
           message: friendlyAuthMessage({ code: "PASSWORD_ALREADY_SET" }),
-        }),
+        })
       )
       .exhaustive()
-  },
+  }
 )

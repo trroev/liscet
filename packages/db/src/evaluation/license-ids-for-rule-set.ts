@@ -27,7 +27,7 @@ export const licenseIdsForRuleSet = async ({
     .select({ id: licenses.id })
     .from(licenses)
     .where(
-      and(eq(licenses.state, state), eq(licenses.licenseType, licenseType)),
+      and(eq(licenses.state, state), eq(licenses.licenseType, licenseType))
     )
     .orderBy(asc(licenses.id))
     .limit(limit)

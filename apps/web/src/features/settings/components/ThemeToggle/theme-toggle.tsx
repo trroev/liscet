@@ -22,7 +22,7 @@ const isTheme = (value: string): value is Theme =>
 const triggerClass = cn(
   "text-text-secondary inline-flex size-10 items-center justify-center rounded-md",
   "hover:bg-surface hover:text-text-primary",
-  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
+  "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
 )
 
 export const ThemeToggle = (): React.JSX.Element => {

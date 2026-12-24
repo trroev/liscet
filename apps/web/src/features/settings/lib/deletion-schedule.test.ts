@@ -17,7 +17,7 @@ describe("getScheduledHardDeleteDate", () => {
     const deletedAt = new Date("2026-10-10T23:30:00.000Z")
 
     expect(getScheduledHardDeleteDate({ deletedAt }).toISOString()).toBe(
-      "2026-11-09T23:30:00.000Z",
+      "2026-11-09T23:30:00.000Z"
     )
   })
 })

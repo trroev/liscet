@@ -68,10 +68,10 @@ describe("removeLicense", () => {
         db,
         licenseId: license.id,
         practitionerId: intruder.id,
-      }),
+      })
     ).toBe(false)
     expect(
-      await forPractitioner({ db, practitionerId: owner.id }).licenses(),
+      await forPractitioner({ db, practitionerId: owner.id }).licenses()
     ).toHaveLength(1)
   })
 
@@ -84,7 +84,7 @@ describe("removeLicense", () => {
         db,
         licenseId: "not-a-uuid",
         practitionerId: practitioner.id,
-      }),
+      })
     ).toBe(false)
   })
 })

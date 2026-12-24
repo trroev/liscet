@@ -16,7 +16,7 @@ export type OnboardingFormProps = {
   initialSlug?: string
   onCheckSlug?: (slug: string) => Promise<CheckSlugAvailabilityResult>
   onSubmit?: (
-    input: CompleteOnboardingInput,
+    input: CompleteOnboardingInput
   ) => Promise<CompleteOnboardingResult>
 }
 

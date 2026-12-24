@@ -48,7 +48,7 @@ describe("getCertificateUrl", () => {
     await getCertificateUrl("course-1")
 
     expect(forPractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "user-1" }),
+      expect.objectContaining({ practitionerId: "user-1" })
     )
     expect(certificateFor).toHaveBeenCalledWith("course-1")
   })
@@ -88,7 +88,7 @@ describe("getCertificateUrl", () => {
       status: "ok",
     })
     presignCertificateUrl.mockResolvedValueOnce(
-      "https://store.blob.vercel-storage.com/media/cert-abc.pdf?signed=1",
+      "https://store.blob.vercel-storage.com/media/cert-abc.pdf?signed=1"
     )
     const { getCertificateUrl } = await import("./get-certificate-url")
 

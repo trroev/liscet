@@ -13,7 +13,7 @@ export const INTERNAL_ERROR_RESULT = {
 } as const
 
 export const withErrorPolicy = async <TResult>(
-  run: () => Promise<TResult>,
+  run: () => Promise<TResult>
 ): Promise<TResult | typeof INTERNAL_ERROR_RESULT> => {
   try {
     return await run()
@@ -26,7 +26,7 @@ export const withErrorPolicy = async <TResult>(
 
 export const serverAction =
   <TArgs extends readonly unknown[], TData>(
-    action: (...args: TArgs) => Promise<ActionResult<TData>>,
+    action: (...args: TArgs) => Promise<ActionResult<TData>>
   ): ((...args: TArgs) => Promise<ActionResult<TData>>) =>
   (...args: TArgs): Promise<ActionResult<TData>> =>
     withErrorPolicy(() => action(...args))

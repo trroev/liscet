@@ -14,7 +14,7 @@ const dropPostgresDatabase = async ({
   try {
     const existing = await client.query(
       "SELECT 1 FROM pg_database WHERE datname = $1",
-      [dbName],
+      [dbName]
     )
     if (existing.rowCount === 0) {
       return
@@ -26,11 +26,11 @@ const dropPostgresDatabase = async ({
     // parameter; it is harness-generated (no user input), so interpolation is
     // safe. Then terminate the existing sessions and force-drop.
     await client.query(
-      `ALTER DATABASE "${dbName}" WITH ALLOW_CONNECTIONS false`,
+      `ALTER DATABASE "${dbName}" WITH ALLOW_CONNECTIONS false`
     )
     await client.query(
       "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()",
-      [dbName],
+      [dbName]
     )
     await client.query(`DROP DATABASE IF EXISTS "${dbName}" WITH (FORCE)`)
   } finally {

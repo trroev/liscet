@@ -8,7 +8,7 @@ import { forPractitioner } from "@repo/db/practitioner"
 import { toLicenseView } from "./to-license-view"
 
 export const getLicensesData = async (
-  practitionerId: string,
+  practitionerId: string
 ): Promise<LicensesData> => {
   const licenses = await forPractitioner({ db, practitionerId }).licenses()
 

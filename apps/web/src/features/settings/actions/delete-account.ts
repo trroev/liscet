@@ -45,7 +45,7 @@ const passwordRefusal = async ({
     .with("invalid", () => "Incorrect password.")
     .with(
       "unavailable",
-      () => "Password sign-in is not configured for this account.",
+      () => "Password sign-in is not configured for this account."
     )
     .exhaustive()
 }
@@ -94,5 +94,5 @@ export const deleteAccount = authedAction(
     }
 
     return { status: "success", data: { deletedAt: deletedAt.toISOString() } }
-  },
+  }
 )

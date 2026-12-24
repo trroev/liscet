@@ -21,8 +21,8 @@ export const SubjectCategoryPicker = ({
   const toggle = (category: SubjectCategory, isChecked: boolean): void => {
     onChange(
       SUBJECT_CATEGORY_OPTIONS.map((option) => option.value).filter((option) =>
-        option === category ? isChecked : value.includes(option),
-      ),
+        option === category ? isChecked : value.includes(option)
+      )
     )
   }
 

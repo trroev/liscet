@@ -9,7 +9,7 @@ describe("evaluateConstraint", () => {
         kind: "min-hours",
         creditedHours: 22.5,
         limitHours: 22.5,
-      }),
+      })
     ).toEqual({
       kind: "min-hours",
       creditedHours: 22.5,
@@ -24,7 +24,7 @@ describe("evaluateConstraint", () => {
         kind: "min-hours",
         creditedHours: 20,
         limitHours: 22.5,
-      }).satisfied,
+      }).satisfied
     ).toBe(false)
   })
 
@@ -34,7 +34,7 @@ describe("evaluateConstraint", () => {
         kind: "max-hours",
         creditedHours: 10,
         limitHours: 10,
-      }).satisfied,
+      }).satisfied
     ).toBe(true)
   })
 
@@ -44,7 +44,7 @@ describe("evaluateConstraint", () => {
         kind: "max-hours",
         creditedHours: 12,
         limitHours: 10,
-      }).satisfied,
+      }).satisfied
     ).toBe(false)
   })
 
@@ -54,7 +54,7 @@ describe("evaluateConstraint", () => {
         kind: "max-fraction",
         creditedHours: 9,
         limitHours: 7.5,
-      }).satisfied,
+      }).satisfied
     ).toBe(false)
   })
 })

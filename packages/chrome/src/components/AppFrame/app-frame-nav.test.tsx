@@ -34,7 +34,7 @@ describe("AppFrameNav", () => {
     for (const item of NAV_ITEMS) {
       expect(screen.getByRole("link", { name: item.label })).toHaveAttribute(
         "href",
-        item.href,
+        item.href
       )
     }
   })
@@ -45,10 +45,10 @@ describe("AppFrameNav", () => {
 
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
       "aria-current",
-      "page",
+      "page"
     )
     expect(screen.getByRole("link", { name: "Licenses" })).not.toHaveAttribute(
-      "aria-current",
+      "aria-current"
     )
   })
 
@@ -58,10 +58,10 @@ describe("AppFrameNav", () => {
 
     expect(screen.getByRole("link", { name: "Licenses" })).toHaveAttribute(
       "aria-current",
-      "page",
+      "page"
     )
     expect(screen.getByRole("link", { name: "Dashboard" })).not.toHaveAttribute(
-      "aria-current",
+      "aria-current"
     )
   })
 

@@ -104,7 +104,7 @@ describe("GET /api/cron/expire-data-exports", () => {
       expect.objectContaining({
         prefix: "data-exports/",
         token: "blob_private_test",
-      }),
+      })
     )
     expect(del).toHaveBeenCalledOnce()
     expect(del).toHaveBeenCalledWith("data-exports/expired.json", {
@@ -144,11 +144,11 @@ describe("GET /api/cron/expire-data-exports", () => {
     expect(list).toHaveBeenCalledTimes(2)
     expect(list).toHaveBeenNthCalledWith(
       1,
-      expect.objectContaining({ cursor: undefined }),
+      expect.objectContaining({ cursor: undefined })
     )
     expect(list).toHaveBeenNthCalledWith(
       2,
-      expect.objectContaining({ cursor: "cursor-2", prefix: "data-exports/" }),
+      expect.objectContaining({ cursor: "cursor-2", prefix: "data-exports/" })
     )
   })
 

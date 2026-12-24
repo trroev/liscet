@@ -86,21 +86,21 @@ describe("deletes cascade through the foreign keys", () => {
     await db.delete(user).where(eq(user.id, practitioner.id))
 
     expect(
-      await practitionerById({ db, practitionerId: practitioner.id }),
+      await practitionerById({ db, practitionerId: practitioner.id })
     ).toBeNull()
     expect(
       await holdings({
         db,
         licenseId: license.id,
         practitionerId: practitioner.id,
-      }),
+      })
     ).toEqual({ courses: 0, credits: 0, licenses: 0, notified: false })
     expect(
       await holdings({
         db,
         licenseId: bystander.license.id,
         practitionerId: bystander.practitioner.id,
-      }),
+      })
     ).toEqual({ courses: 1, credits: 1, licenses: 1, notified: true })
   })
 
@@ -115,7 +115,7 @@ describe("deletes cascade through the foreign keys", () => {
         db,
         licenseId: license.id,
         practitionerId: practitioner.id,
-      }),
+      })
     ).toEqual({ courses: 1, credits: 0, licenses: 0, notified: false })
   })
 
@@ -130,7 +130,7 @@ describe("deletes cascade through the foreign keys", () => {
         db,
         licenseId: license.id,
         practitionerId: practitioner.id,
-      }),
+      })
     ).toEqual({ courses: 0, credits: 0, licenses: 1, notified: true })
   })
 })
