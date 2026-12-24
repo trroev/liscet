@@ -38,7 +38,7 @@ export const insertPractitioner = ({
         timezone: "America/Detroit",
         ...values,
       })
-      .returning(),
+      .returning()
   )
 }
 
@@ -60,7 +60,7 @@ export const insertLicense = ({
         expiresAt: new Date("2027-03-31T00:00:00.000Z"),
         ...values,
       })
-      .returning(),
+      .returning()
   )
 
 export const insertCourse = ({
@@ -80,7 +80,7 @@ export const insertCourse = ({
         format: "live",
         ...values,
       })
-      .returning(),
+      .returning()
   )
 
 export const insertCourseCredit = ({
@@ -102,5 +102,5 @@ export const insertCourseCredit = ({
         ruleSetVersion: 1,
         ...values,
       })
-      .returning(),
+      .returning()
   )

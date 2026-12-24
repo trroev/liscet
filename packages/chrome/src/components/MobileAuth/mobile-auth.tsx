@@ -10,7 +10,7 @@ export type MobileAuthProps = {
 }
 
 const linkClass = cn(
-  "text-heading-md text-text-primary hover:text-text-secondary",
+  "text-heading-md text-text-primary hover:text-text-secondary"
 )
 
 export const MobileAuth = ({ auth }: MobileAuthProps) => {

@@ -78,11 +78,11 @@ describe("practitionersDueForPurge", () => {
           practitionerId: due.id,
         },
         { certificatePathnames: [], practitionerId: dueAtCutoff.id },
-      ]),
+      ])
     )
     expect(
       page.find(({ practitionerId }) => practitionerId === due.id)
-        ?.certificatePathnames,
+        ?.certificatePathnames
     ).toHaveLength(2)
   })
 
@@ -113,7 +113,7 @@ describe("practitionersDueForPurge", () => {
     })
 
     expect(
-      [...firstPage, ...secondPage].map(({ practitionerId }) => practitionerId),
+      [...firstPage, ...secondPage].map(({ practitionerId }) => practitionerId)
     ).toEqual(expectedIds)
     expect(lastPage).toEqual([])
   })
@@ -146,10 +146,10 @@ describe("purgePractitioner", () => {
 
     expect(isPurged).toBe(true)
     expect(
-      await practitionerById({ db, practitionerId: practitioner.id }),
+      await practitionerById({ db, practitionerId: practitioner.id })
     ).toBeNull()
     expect(
-      await forPractitioner({ db, practitionerId: practitioner.id }).courses(),
+      await forPractitioner({ db, practitionerId: practitioner.id }).courses()
     ).toEqual([])
   })
 
@@ -163,7 +163,7 @@ describe("purgePractitioner", () => {
 
     for (const { id } of [cancelled, inGrace]) {
       expect(
-        await purgePractitioner({ cutoff: CUTOFF, db, practitionerId: id }),
+        await purgePractitioner({ cutoff: CUTOFF, db, practitionerId: id })
       ).toBe(false)
       expect(await practitionerById({ db, practitionerId: id })).not.toBeNull()
     }

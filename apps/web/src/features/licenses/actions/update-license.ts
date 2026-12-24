@@ -43,5 +43,5 @@ export const updateLicense = authedAction(
     })
 
     return { data: toLicenseView(updated), status: "success" }
-  },
+  }
 )

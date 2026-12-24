@@ -66,7 +66,7 @@ describe("cancelAccountDeletion", () => {
       expect.objectContaining({
         deletedAt: null,
         practitionerId: "practitioner-1",
-      }),
+      })
     )
     expect(revalidatePath).toHaveBeenCalledWith("/test-user/settings/account")
   })

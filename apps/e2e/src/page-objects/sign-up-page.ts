@@ -20,7 +20,7 @@ export class SignUpPage {
   async goto(): Promise<void> {
     await this.page.goto("/sign-up")
     await expect(
-      this.page.getByRole("button", { name: CREATE_ACCOUNT_BUTTON }),
+      this.page.getByRole("button", { name: CREATE_ACCOUNT_BUTTON })
     ).toBeVisible()
   }
 

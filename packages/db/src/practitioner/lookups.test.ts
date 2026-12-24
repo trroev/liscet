@@ -51,7 +51,7 @@ describe("Practitioner lookups", () => {
 
     it("reports an unheld slug as free", async () => {
       expect(await slugTaken({ db: testDatabase.db, slug: "grace" })).toBe(
-        false,
+        false
       )
     })
   })

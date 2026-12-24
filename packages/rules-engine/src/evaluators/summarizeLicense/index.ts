@@ -79,14 +79,14 @@ export function summarizeLicense({
 }: SummarizeLicenseArgs): ProgressSummary {
   const creditedHoursIn = (
     category: SubjectCategory,
-    since: Date | null = null,
+    since: Date | null = null
   ): number =>
     sumCreditedHours(
       credits.filter(
         (credit) =>
           credit.creditedCategories.includes(category) &&
-          (since === null || credit.completedAt >= since),
-      ),
+          (since === null || credit.completedAt >= since)
+      )
     )
 
   const categoryProgress: readonly CategoryProgress[] =
@@ -100,7 +100,7 @@ export function summarizeLicense({
   const specialRequirementProgress: readonly CategoryProgress[] =
     ruleSet.specialRequirements
       .filter((requirement) =>
-        isRequirementEffective({ requirement, asOf: gatedAt }),
+        isRequirementEffective({ requirement, asOf: gatedAt })
       )
       .map((requirement) => ({
         category: requirement.category,
@@ -110,7 +110,7 @@ export function summarizeLicense({
             recurrence: requirement.recurrence,
             anchor: gatedAt,
             asOf: today,
-          }),
+          })
         ),
         required: requirement.minHours,
       }))
@@ -121,7 +121,7 @@ export function summarizeLicense({
       ...evaluateConstraint({
         kind: constraint.kind,
         creditedHours: sumCreditedHours(
-          credits.filter(isInFormats(constraint.formats)),
+          credits.filter(isInFormats(constraint.formats))
         ),
         limitHours:
           constraint.kind === "max-fraction"
@@ -136,7 +136,7 @@ export function summarizeLicense({
       ...evaluateConstraint({
         kind: cap.kind,
         creditedHours: sumCreditedHours(
-          credits.filter(isApprovedBy(cap.approvingBodies)),
+          credits.filter(isApprovedBy(cap.approvingBodies))
         ),
         limitHours:
           cap.kind === "max-fraction"
@@ -165,7 +165,7 @@ export function summarizeLicense({
     progress.credited >= progress.required
 
   const formatMinimumsMet = formatConstraintProgress.every(
-    (progress) => progress.kind !== "min-hours" || progress.satisfied,
+    (progress) => progress.kind !== "min-hours" || progress.satisfied
   )
 
   const isComplete =

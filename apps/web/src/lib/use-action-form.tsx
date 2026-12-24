@@ -66,15 +66,15 @@ export const useActionForm = <
           if (queryKeys?.length) {
             await Promise.all(
               queryKeys.map((queryKey) =>
-                queryClient.invalidateQueries({ queryKey }),
-              ),
+                queryClient.invalidateQueries({ queryKey })
+              )
             )
           }
           await onSuccess?.(data)
         })
         .exhaustive()
     },
-    [onError, onSuccess, queryClient, queryKeys],
+    [onError, onSuccess, queryClient, queryKeys]
   )
 
   return { clearServerError, serverError, submit }

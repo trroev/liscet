@@ -10,7 +10,7 @@ import { createLogger } from "@repo/logger"
 const log = createLogger({ name: "scripts.seed" })
 
 const PRODUCTION_ENV_FILE = fileURLToPath(
-  new URL("../../.env.production", import.meta.url),
+  new URL("../../.env.production", import.meta.url)
 )
 const ENV_KEYS_FILE = fileURLToPath(new URL("../../.env.keys", import.meta.url))
 

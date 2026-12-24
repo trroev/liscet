@@ -18,7 +18,7 @@ const SIGNUP_NOT_ALLOWED_ERROR = {
  * can be skipped (`SKIP_ENV_VALIDATION`), so this must fail closed on its own.
  */
 export const parseSignupAllowlist = (
-  raw: string | undefined,
+  raw: string | undefined
 ): readonly string[] =>
   (raw ?? "")
     .split(",")

@@ -18,7 +18,7 @@ export const createTestDatabase = async (): Promise<TestDatabaseHandle> => {
   const client = new PGlite()
   const statements = await generateMigration(
     generateDrizzleJson({}),
-    generateDrizzleJson(schema),
+    generateDrizzleJson(schema)
   )
   for (const statement of statements) {
     await client.exec(statement)

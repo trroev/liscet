@@ -22,7 +22,7 @@ export const QueryProvider = ({
             refetchOnWindowFocus: false,
           },
         },
-      }),
+      })
   )
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>

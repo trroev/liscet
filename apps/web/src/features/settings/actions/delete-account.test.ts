@@ -114,7 +114,7 @@ describe("deleteAccount", () => {
 
     expect(result.status).toBe("success")
     expect(setDeletedAt).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "ba-user-1" }),
+      expect.objectContaining({ practitionerId: "ba-user-1" })
     )
   })
 
@@ -181,7 +181,7 @@ describe("deleteAccount", () => {
       expect.objectContaining({
         deletedAt: expect.any(Date),
         practitionerId: "ba-user-1",
-      }),
+      })
     )
     if (result.status === "success") {
       expect(Date.parse(result.data.deletedAt)).not.toBeNaN()

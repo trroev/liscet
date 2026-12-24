@@ -36,8 +36,8 @@ export const addLicense = async ({
         and(
           eq(licenses.practitionerId, practitionerId),
           eq(licenses.state, license.state),
-          eq(licenses.licenseType, license.licenseType),
-        ),
+          eq(licenses.licenseType, license.licenseType)
+        )
       )
       .limit(1)
     if (existing !== undefined) {

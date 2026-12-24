@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest"
 import { isRequirementEffective } from "./index"
 
 const buildRequirement = (
-  overrides: Partial<SpecialRequirement> = {},
+  overrides: Partial<SpecialRequirement> = {}
 ): SpecialRequirement => ({
   category: "suicide-risk",
   minHours: 6,
@@ -21,7 +21,7 @@ describe("isRequirementEffective", () => {
       isRequirementEffective({
         requirement,
         asOf: new Date("1970-01-01T00:00:00.000Z"),
-      }),
+      })
     ).toBe(true)
   })
 
@@ -32,7 +32,7 @@ describe("isRequirementEffective", () => {
       isRequirementEffective({
         requirement,
         asOf: new Date("2020-12-31T00:00:00.000Z"),
-      }),
+      })
     ).toBe(false)
   })
 
@@ -43,7 +43,7 @@ describe("isRequirementEffective", () => {
       isRequirementEffective({
         requirement,
         asOf: new Date("2021-01-01T00:00:00.000Z"),
-      }),
+      })
     ).toBe(true)
   })
 
@@ -54,7 +54,7 @@ describe("isRequirementEffective", () => {
       isRequirementEffective({
         requirement,
         asOf: new Date("2025-06-01T00:00:00.000Z"),
-      }),
+      })
     ).toBe(true)
   })
 })

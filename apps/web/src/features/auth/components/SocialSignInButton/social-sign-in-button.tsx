@@ -37,7 +37,7 @@ export const SocialSignInButton = ({
   const [serverError, setServerError] = useState<string | undefined>(() =>
     oauthErrorCode === null
       ? undefined
-      : friendlyOAuthErrorMessage({ code: oauthErrorCode }),
+      : friendlyOAuthErrorMessage({ code: oauthErrorCode })
   )
 
   /**

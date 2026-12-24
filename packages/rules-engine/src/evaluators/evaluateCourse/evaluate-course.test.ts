@@ -31,7 +31,7 @@ const ruleSet: RuleSet = {
 }
 
 const buildCourse = (
-  overrides: Partial<EvaluatedCourse> = {},
+  overrides: Partial<EvaluatedCourse> = {}
 ): EvaluatedCourse => ({
   approvingBody: null,
   courseId: "course-1",

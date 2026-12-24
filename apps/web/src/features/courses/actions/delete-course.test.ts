@@ -48,7 +48,7 @@ describe("deleteCourse", () => {
       expect.objectContaining({
         courseId: "course-1",
         practitionerId: "user-1",
-      }),
+      })
     )
     expect(deleteCertificateBlob).toHaveBeenCalledWith({
       pathname: "certificates/ethics.pdf",

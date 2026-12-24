@@ -34,28 +34,28 @@ describe("renewalUrgency", () => {
 
   it("flags past dates as overdue", () => {
     expect(renewalUrgency(new Date("2026-06-14T00:00:00.000Z"), today)).toEqual(
-      { label: "Overdue", variant: "destructive" },
+      { label: "Overdue", variant: "destructive" }
     )
   })
 
   it("flags the current day as due today", () => {
     expect(renewalUrgency(new Date("2026-06-15T00:00:00.000Z"), today)).toEqual(
-      { label: "Due today", variant: "warning" },
+      { label: "Due today", variant: "warning" }
     )
   })
 
   it("warns when renewal is within the due-soon window", () => {
     expect(renewalUrgency(new Date("2026-06-16T00:00:00.000Z"), today)).toEqual(
-      { label: "Due in 1 day", variant: "warning" },
+      { label: "Due in 1 day", variant: "warning" }
     )
     expect(renewalUrgency(new Date("2026-07-15T00:00:00.000Z"), today)).toEqual(
-      { label: "Due in 30 days", variant: "warning" },
+      { label: "Due in 30 days", variant: "warning" }
     )
   })
 
   it("reports on track when renewal is comfortably out", () => {
     expect(renewalUrgency(new Date("2026-12-15T00:00:00.000Z"), today)).toEqual(
-      { label: "On track", variant: "info" },
+      { label: "On track", variant: "info" }
     )
   })
 })

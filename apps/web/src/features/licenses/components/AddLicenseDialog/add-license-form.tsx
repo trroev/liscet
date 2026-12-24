@@ -43,9 +43,8 @@ export const AddLicenseForm = ({
     (option) =>
       !heldLicenses.some(
         (held) =>
-          held.state === option.state &&
-          held.licenseType === option.licenseType,
-      ),
+          held.state === option.state && held.licenseType === option.licenseType
+      )
   )
 
   const { serverError, submit } = useActionForm<LicenseView>({
@@ -70,7 +69,7 @@ export const AddLicenseForm = ({
           issuedAt: value.issuedAt,
           licenseNumber: value.licenseNumber,
           licenseOption: value.licenseOption as LicenseOptionValue,
-        }),
+        })
       )
     },
   })

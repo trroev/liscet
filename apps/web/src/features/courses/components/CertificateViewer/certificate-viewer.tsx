@@ -58,7 +58,7 @@ export const CertificateViewer = ({
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
   const [certificate, setCertificate] = useState<CertificateUrlData | null>(
-    null,
+    null
   )
 
   const handleOpen = (): void => {

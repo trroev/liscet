@@ -34,5 +34,5 @@ export const removeLicense = authedAction(
     }
 
     return { data: undefined, status: "success" }
-  },
+  }
 )

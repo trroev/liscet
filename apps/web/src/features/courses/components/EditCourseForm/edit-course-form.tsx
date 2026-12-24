@@ -22,7 +22,7 @@ export type EditCourseFormProps = {
 
 const submitViaFormData = (
   courseId: string,
-  input: EditCourseInput,
+  input: EditCourseInput
 ): Promise<EditCourseResult> => {
   const formData = new FormData()
   formData.set("courseId", courseId)

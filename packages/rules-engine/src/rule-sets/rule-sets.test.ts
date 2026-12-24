@@ -13,10 +13,10 @@ const partlyOverlap = ([a, b]: readonly [
 }
 
 const pairsOf = (
-  groups: readonly (readonly string[])[],
+  groups: readonly (readonly string[])[]
 ): (readonly [readonly string[], readonly string[]])[] =>
   groups.flatMap((group, index) =>
-    groups.slice(index + 1).map((other) => [group, other] as const),
+    groups.slice(index + 1).map((other) => [group, other] as const)
   )
 
 describe("RULE_SETS", () => {
@@ -24,7 +24,7 @@ describe("RULE_SETS", () => {
     "keys %s by its rule set's state and license type",
     (key, ruleSet) => {
       expect(key).toBe(`${ruleSet.state}-${ruleSet.licenseType}`)
-    },
+    }
   )
 
   it.each<[string, RuleSet]>(Object.entries(RULE_SETS))(
@@ -34,11 +34,11 @@ describe("RULE_SETS", () => {
         .filter((constraint) => constraint.kind !== "min-hours")
         .map((constraint) => constraint.formats)
       const cappedBodies = ruleSet.approvingBodyCaps.map(
-        (cap) => cap.approvingBodies,
+        (cap) => cap.approvingBodies
       )
 
       expect(pairsOf(cappedFormats).filter(partlyOverlap)).toEqual([])
       expect(pairsOf(cappedBodies).filter(partlyOverlap)).toEqual([])
-    },
+    }
   )
 })

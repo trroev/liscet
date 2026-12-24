@@ -21,7 +21,7 @@ export const uploadCertificateBlob = async ({
       addRandomSuffix: false,
       contentType,
       token: env.BLOB_PRIVATE_READ_WRITE_TOKEN,
-    },
+    }
   )
   return { pathname }
 }

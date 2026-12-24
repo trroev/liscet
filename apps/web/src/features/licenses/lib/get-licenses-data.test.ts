@@ -41,7 +41,7 @@ describe("getLicensesData", () => {
     await getLicensesData("user-1")
 
     expect(forPractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "user-1" }),
+      expect.objectContaining({ practitionerId: "user-1" })
     )
   })
 

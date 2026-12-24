@@ -19,7 +19,7 @@ describe("Select", () => {
     render(<Select options={OPTIONS} />)
     await userEvent.click(screen.getByRole("combobox"))
     expect(
-      await screen.findByRole("option", { name: "Apple" }),
+      await screen.findByRole("option", { name: "Apple" })
     ).toBeInTheDocument()
   })
 
@@ -34,7 +34,7 @@ describe("Select", () => {
       <>
         <label htmlFor="s-axe">Fruit</label>
         <Select id="s-axe" options={OPTIONS} />
-      </>,
+      </>
     )
     await expectNoAxeViolations(container)
   })

@@ -15,7 +15,7 @@ const license: EvaluatedLicense = {
 }
 
 const buildCourse = (
-  overrides: Partial<EvaluatedCourse> = {},
+  overrides: Partial<EvaluatedCourse> = {}
 ): EvaluatedCourse => ({
   approvingBody: null,
   courseId: "course-1",
@@ -127,7 +127,7 @@ describe("ctLicswRuleSet", () => {
           license,
           ruleSet: ctLicswRuleSet,
           evaluatedAt: EVALUATED_AT,
-        }),
+        })
       )
       .filter((credit) => credit !== null)
 
@@ -140,8 +140,8 @@ describe("ctLicswRuleSet", () => {
 
     expect(
       summary.categoryProgress.every(
-        (progress) => progress.credited >= progress.required,
-      ),
+        (progress) => progress.credited >= progress.required
+      )
     ).toBe(true)
     expect(summary.totalCreditedHours).toBe(13)
     expect(summary.isComplete).toBe(false)

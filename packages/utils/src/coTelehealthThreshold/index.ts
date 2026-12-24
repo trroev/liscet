@@ -12,7 +12,7 @@ type CoTelehealthNotificationType =
   (typeof CO_TELEHEALTH_NOTIFICATION_TYPE_BY_THRESHOLD)[RenewalThreshold]
 
 const coTelehealthNotificationType = (
-  threshold: RenewalThreshold,
+  threshold: RenewalThreshold
 ): CoTelehealthNotificationType =>
   CO_TELEHEALTH_NOTIFICATION_TYPE_BY_THRESHOLD[threshold]
 

@@ -30,7 +30,7 @@ const withSubpath = (name) => [name, `${name}/sample`]
 
 const samplesFor = ({ files, message, specifiers }) =>
   files.flatMap((file) =>
-    specifiers.map((specifier) => ({ file, message, specifier })),
+    specifiers.map((specifier) => ({ file, message, specifier }))
   )
 
 const rejected = ({ files, message, specifiers }) =>
@@ -85,7 +85,7 @@ const featureSamples = FEATURE_FOLDERS.flatMap((folder) => {
     ...allowed({
       files,
       specifiers: foldersUpToFeature(folder).map((parent) =>
-        importPath({ folder, target: `${parent}/types` }),
+        importPath({ folder, target: `${parent}/types` })
       ),
     }),
   ]
@@ -175,14 +175,14 @@ const lint = (linted) => {
     const { stderr, stdout } = spawnSync(
       join(ROOT, "node_modules/.bin/biome"),
       ["lint", "--reporter=json", "--max-diagnostics=none"],
-      { cwd, encoding: "utf8" },
+      { cwd, encoding: "utf8" }
     )
     if (!stdout) {
       throw new Error(`Biome printed no report:\n${stderr}`)
     }
     const errors = JSON.parse(stdout).diagnostics.filter(
       ({ category, severity }) =>
-        CATEGORIES.includes(category) && severity === "error",
+        CATEGORIES.includes(category) && severity === "error"
     )
     return ({ file, specifier }) => {
       const line =
@@ -190,7 +190,7 @@ const lint = (linted) => {
       return errors
         .filter(
           ({ location }) =>
-            location.path === file && location.start.line === line,
+            location.path === file && location.start.line === line
         )
         .map(({ message }) => message)
     }
@@ -217,13 +217,13 @@ describe("import rules", () => {
       expect(messagesFor(sample)).toEqual([
         expect.stringContaining(sample.message),
       ])
-    },
+    }
   )
 
   it.each(titled(samples.filter(({ message }) => !message)))(
     "allows %s in %s",
     (_specifier, _file, sample) => {
       expect(messagesFor(sample)).toEqual([])
-    },
+    }
   )
 })

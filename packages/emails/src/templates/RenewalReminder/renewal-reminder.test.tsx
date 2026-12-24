@@ -15,7 +15,7 @@ describe("RenewalReminder", () => {
         practitionerName="Trevor"
         state="CT"
       />,
-      { plainText: true },
+      { plainText: true }
     )
 
     expect(html).toContain("Expires January 3, 2027")

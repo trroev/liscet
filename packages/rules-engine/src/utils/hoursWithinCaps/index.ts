@@ -31,6 +31,6 @@ export function hoursWithinCaps({
   })
   return Math.min(
     hoursIgnoringCap,
-    roundHours(cap.limitHours + hoursOutsideCap),
+    roundHours(cap.limitHours + hoursOutsideCap)
   )
 }

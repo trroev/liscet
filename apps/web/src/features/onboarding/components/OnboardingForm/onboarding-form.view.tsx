@@ -40,7 +40,7 @@ const onboardingSchema = z
       .string()
       .refine(
         (value) => validateSlugFormat(value) === null,
-        "Enter a valid URL.",
+        "Enter a valid URL."
       ),
   })
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
@@ -62,7 +62,7 @@ export type OnboardingFormViewProps = {
   onCheckSlug: (slug: string) => Promise<CheckSlugAvailabilityResult>
   onNavigate: (path: string) => void
   onSubmit: (
-    input: CompleteOnboardingInput,
+    input: CompleteOnboardingInput
   ) => Promise<CompleteOnboardingResult>
 }
 
@@ -117,7 +117,7 @@ export const OnboardingFormView = ({
           licenseNumber: value.licenseNumber,
           licenseOption: value.licenseOption as LicenseOptionValue,
           slug: value.slug,
-        }),
+        })
       )
     },
   })
@@ -125,7 +125,7 @@ export const OnboardingFormView = ({
   const slug = useStore(form.store, (state) => state.values.slug)
   const licenseOption = useStore(
     form.store,
-    (state) => state.values.licenseOption,
+    (state) => state.values.licenseOption
   )
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -190,7 +190,7 @@ export const OnboardingFormView = ({
         .with(1, () => 2)
         .with(2, () => 3)
         .with(3, () => 3)
-        .exhaustive(),
+        .exhaustive()
     )
   }
 
@@ -201,7 +201,7 @@ export const OnboardingFormView = ({
         .with(1, () => 1)
         .with(2, () => 1)
         .with(3, () => 2)
-        .exhaustive(),
+        .exhaustive()
     )
   }
 
@@ -471,7 +471,7 @@ const StepProgress = ({
             }
             key={stepIndex}
           />
-        ),
+        )
       )}
     </div>
   </div>

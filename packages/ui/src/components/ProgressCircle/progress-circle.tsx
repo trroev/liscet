@@ -42,7 +42,7 @@ export const ProgressCircle = ({
       aria-valuenow={Math.round(ratio * 100)}
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center",
-        className,
+        className
       )}
       role="progressbar"
       style={{ height: size, width: size }}

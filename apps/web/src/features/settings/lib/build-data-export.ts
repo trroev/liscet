@@ -89,7 +89,7 @@ const toExportedLicense = (license: License): ExportedLicense => ({
 })
 
 const toExportedCourseCredit = (
-  credit: CourseCreditWithLicense,
+  credit: CourseCreditWithLicense
 ): ExportedCourseCredit => ({
   approvingBody: credit.approvingBody,
   creditedCeHours: credit.creditedHours,
@@ -129,7 +129,7 @@ export const buildDataExport = async ({
     data.courses(),
   ])
   const credits = await data.creditsForCourses(
-    courses.map((course) => course.id),
+    courses.map((course) => course.id)
   )
 
   const creditsByCourse = groupCreditsByCourse(credits)
@@ -139,7 +139,7 @@ export const buildDataExport = async ({
       toExportedCourse({
         course,
         credits: creditsByCourse.get(course.id) ?? [],
-      }),
+      })
     ),
     exportedAt: new Date().toISOString(),
     licenses: licenses.map(toExportedLicense),

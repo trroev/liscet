@@ -26,7 +26,7 @@ const makeFile = (
   name: string,
   type: string,
   bytes: number,
-  contents: BlobPart = "x",
+  contents: BlobPart = "x"
 ): File => {
   const file = new File([contents], name, { type })
   Object.defineProperty(file, "size", { value: bytes })
@@ -116,7 +116,7 @@ describe("logCourse", () => {
           title: "Ethics 101",
         },
         practitionerId: "practitioner-9",
-      }),
+      })
     )
     expect(uploadCertificateBlob).not.toHaveBeenCalled()
     expect(result).toEqual({
@@ -139,7 +139,7 @@ describe("logCourse", () => {
     expect(saveCourse).toHaveBeenCalledWith(
       expect.objectContaining({
         certificate: { blobPathname: "media/cert-abc.pdf" },
-      }),
+      })
     )
   })
 
@@ -174,7 +174,7 @@ describe("logCourse", () => {
     const formData = validFormData()
     formData.set(
       "certificate",
-      makeFile("cert.pdf", "application/pdf", 11 * 1024 * 1024),
+      makeFile("cert.pdf", "application/pdf", 11 * 1024 * 1024)
     )
 
     const result = await logCourse(formData)

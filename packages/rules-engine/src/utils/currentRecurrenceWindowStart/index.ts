@@ -30,7 +30,7 @@ export function currentRecurrenceWindowStart({
 
   const windowsElapsed = Math.max(
     0,
-    Math.floor(monthsElapsed / recurrence.everyMonths),
+    Math.floor(monthsElapsed / recurrence.everyMonths)
   )
 
   return addMonths({

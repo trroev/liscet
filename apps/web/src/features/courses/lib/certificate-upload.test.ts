@@ -14,14 +14,14 @@ describe("certificatePathname", () => {
     "names a %s certificate by id with a .%s extension",
     (contentType, ext) => {
       expect(certificatePathname({ contentType, id: ID })).toBe(
-        `certificates/${ID}.${ext}`,
+        `certificates/${ID}.${ext}`
       )
-    },
+    }
   )
 
   it("falls back to a neutral extension for an unexpected type", () => {
     expect(
-      certificatePathname({ contentType: "application/octet-stream", id: ID }),
+      certificatePathname({ contentType: "application/octet-stream", id: ID })
     ).toBe(`certificates/${ID}.bin`)
   })
 })

@@ -69,7 +69,7 @@ describe("deleteCourse", () => {
         courseId: course.id,
         db,
         practitionerId: practitioner.id,
-      }),
+      })
     ).toEqual({ certificateBlobPathname: null })
   })
 
@@ -87,10 +87,10 @@ describe("deleteCourse", () => {
         courseId: othersCourse.id,
         db,
         practitionerId: practitioner.id,
-      }),
+      })
     ).toBeNull()
     expect(
-      await forPractitioner({ db, practitionerId: other.id }).courses(),
+      await forPractitioner({ db, practitionerId: other.id }).courses()
     ).toHaveLength(1)
   })
 
@@ -103,7 +103,7 @@ describe("deleteCourse", () => {
         courseId: "not-a-uuid",
         db,
         practitionerId: practitioner.id,
-      }),
+      })
     ).toBeNull()
   })
 })

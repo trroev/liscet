@@ -25,7 +25,7 @@ const main = () => {
   const problems = Object.entries(RULE_SETS).map(findProblem).filter(Boolean)
   if (problems.length > 0) {
     process.stderr.write(
-      `State docs must match their encoded Rule Sets:\n${problems.join("\n")}\n`,
+      `State docs must match their encoded Rule Sets:\n${problems.join("\n")}\n`
     )
     process.exit(1)
   }

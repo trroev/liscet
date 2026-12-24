@@ -46,5 +46,5 @@ export const logCourse = authedAction<FormData, LogCourseResult>(
     })
 
     return { status: "success", data: { courseId: course.id } }
-  },
+  }
 )

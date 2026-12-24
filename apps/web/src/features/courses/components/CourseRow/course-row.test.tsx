@@ -56,7 +56,7 @@ describe("CourseRow", () => {
           ],
         }}
         userSlug="jane"
-      />,
+      />
     )
 
     expect(screen.getByText("CA LCSW · #ABC-123")).toBeInTheDocument()
@@ -65,7 +65,7 @@ describe("CourseRow", () => {
 
   it("renders the certificate download only when a certificate exists", () => {
     const { rerender } = render(
-      <CourseRow course={baseCourse} userSlug="jane" />,
+      <CourseRow course={baseCourse} userSlug="jane" />
     )
     expect(screen.queryByTestId("certificate-download")).not.toBeInTheDocument()
 
@@ -73,10 +73,10 @@ describe("CourseRow", () => {
       <CourseRow
         course={{ ...baseCourse, hasCertificate: true }}
         userSlug="jane"
-      />,
+      />
     )
     expect(screen.getByTestId("certificate-download")).toHaveTextContent(
-      "course-1",
+      "course-1"
     )
   })
 })

@@ -90,7 +90,7 @@ export const CourseFormView = ({
         return
       }
       await submit(() =>
-        onSubmit({ ...parsed.data, certificate, removeCertificate }),
+        onSubmit({ ...parsed.data, certificate, removeCertificate })
       )
     },
   })
@@ -99,7 +99,7 @@ export const CourseFormView = ({
 
   const fillProviderFromTitle = (title: string): void => {
     const pastProvider = suggestions.titles.find(
-      (suggestion) => suggestion.title === title,
+      (suggestion) => suggestion.title === title
     )?.provider
     if (pastProvider && form.getFieldValue("provider").trim() === "") {
       form.setFieldValue("provider", pastProvider)

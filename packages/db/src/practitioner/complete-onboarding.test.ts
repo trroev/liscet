@@ -17,7 +17,7 @@ vi.mock(
         typeof import("@repo/rules-engine/evaluators/evaluateCourse")
       >()
     return { evaluateCourse: vi.fn(actual.evaluateCourse) }
-  },
+  }
 )
 
 const firstLicense = {
@@ -100,7 +100,7 @@ describe("completeOnboarding", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).licenses(),
+      }).licenses()
     ).toEqual([])
   })
 
@@ -127,7 +127,7 @@ describe("completeOnboarding", () => {
         license: firstLicense,
         practitionerId: practitioner.id,
         slug: "grace-hopper",
-      }),
+      })
     ).rejects.toThrow("engine bug")
 
     expect(await slugOf(practitioner.id)).toBeNull()
@@ -135,7 +135,7 @@ describe("completeOnboarding", () => {
       await forPractitioner({
         db,
         practitionerId: practitioner.id,
-      }).licenses(),
+      }).licenses()
     ).toEqual([])
   })
 })

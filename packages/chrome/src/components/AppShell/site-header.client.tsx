@@ -66,7 +66,7 @@ export const SiteHeader = ({
         isScrolled || navValue
           ? "border-border/40 bg-background/80 border-b backdrop-blur-md"
           : "border-b border-transparent",
-        className,
+        className
       )}
     >
       <div className="constrainer flex h-16 items-center justify-between">

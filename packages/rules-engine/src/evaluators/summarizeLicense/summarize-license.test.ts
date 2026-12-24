@@ -34,7 +34,7 @@ const ruleSet: RuleSet = {
 }
 
 const buildCredit = (
-  overrides: Partial<CourseCreditResult> = {},
+  overrides: Partial<CourseCreditResult> = {}
 ): CourseCreditResult => ({
   courseId: "course-1",
   licenseId: "license-1",
@@ -116,7 +116,7 @@ describe("summarizeLicense", () => {
 
     expect(summary.totalCreditedHours).toBe(38)
     expect(summary.totalCreditedHours).toBeGreaterThanOrEqual(
-      summary.requiredHours,
+      summary.requiredHours
     )
     expect(summary.isComplete).toBe(false)
   })
@@ -142,7 +142,7 @@ describe("summarizeLicense", () => {
 
     expect(summary.totalCreditedHours).toBe(26)
     expect(
-      summary.categoryProgress.every((p) => p.credited >= p.required),
+      summary.categoryProgress.every((p) => p.credited >= p.required)
     ).toBe(true)
     expect(summary.isComplete).toBe(false)
   })
@@ -484,7 +484,7 @@ describe("summarizeLicense", () => {
           creditedHours,
           format: "home-study",
           approvingBody: "APA",
-        }),
+        })
       ),
       today: TODAY,
       ruleSet: {

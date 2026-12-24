@@ -48,7 +48,7 @@ test.describe("marketing navigation", () => {
       await header.clickNavLink(label)
       await expect(page).toHaveURL(pattern)
       await expect(
-        page.getByRole("heading", { level: 1, name: heading }),
+        page.getByRole("heading", { level: 1, name: heading })
       ).toBeVisible()
     }
   })
@@ -61,7 +61,7 @@ test.describe("marketing navigation", () => {
       await footer.getByRole("link", { name: label }).click()
       await expect(page).toHaveURL(pattern)
       await expect(
-        page.getByRole("heading", { level: 1, name: heading }),
+        page.getByRole("heading", { level: 1, name: heading })
       ).toBeVisible()
     }
   })
@@ -91,7 +91,7 @@ test.describe("marketing navigation", () => {
     await page.goto("/contact")
 
     await expect(
-      page.getByRole("link", { name: SUPPORT_EMAIL }),
+      page.getByRole("link", { name: SUPPORT_EMAIL })
     ).toHaveAttribute("href", `mailto:${SUPPORT_EMAIL}`)
     await expect(page.getByRole("main").locator("form")).toHaveCount(0)
   })

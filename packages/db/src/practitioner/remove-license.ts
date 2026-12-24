@@ -27,8 +27,8 @@ export const removeLicense = async ({
     .where(
       and(
         eq(licenses.id, licenseId),
-        eq(licenses.practitionerId, practitionerId),
-      ),
+        eq(licenses.practitionerId, practitionerId)
+      )
     )
     .returning({ id: licenses.id })
   return deleted.length > 0

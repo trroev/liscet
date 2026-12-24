@@ -13,6 +13,6 @@ export const hasUserPassword = async ({
   const accounts = await ctx.internalAdapter.findAccounts(betterAuthId)
   return accounts.some(
     (account) =>
-      account.providerId === "credential" && Boolean(account.password),
+      account.providerId === "credential" && Boolean(account.password)
   )
 }

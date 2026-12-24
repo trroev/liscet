@@ -24,12 +24,12 @@ describe("migrations", () => {
   it("cover every table in the schema, so drizzle-kit generate has nothing to add", async () => {
     const pending = await generateMigration(
       latestSnapshot(),
-      generateDrizzleJson(schema),
+      generateDrizzleJson(schema)
     )
 
     expect(
       pending,
-      "The schema has changes no migration covers. Run `pnpm --filter @repo/db db:generate` and commit the result.",
+      "The schema has changes no migration covers. Run `pnpm --filter @repo/db db:generate` and commit the result."
     ).toEqual([])
   })
 })

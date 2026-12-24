@@ -39,8 +39,8 @@ const renderView = (data: LicensesData): void => {
   )
   renderWithProviders(
     wrapper(
-      <LicensesView initialData={data} nowIso="2026-06-15T00:00:00.000Z" />,
-    ),
+      <LicensesView initialData={data} nowIso="2026-06-15T00:00:00.000Z" />
+    )
   )
 }
 
@@ -79,7 +79,7 @@ describe("LicensesView", () => {
   it("shows an empty state when the practitioner has no licenses", () => {
     renderView({ licenses: [] })
     expect(
-      screen.getByText("You don't have any licenses yet."),
+      screen.getByText("You don't have any licenses yet.")
     ).toBeInTheDocument()
   })
 })

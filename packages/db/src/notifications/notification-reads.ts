@@ -53,8 +53,8 @@ export const notificationLogged = async ({
         eq(notificationLog.notificationType, notificationType),
         sentForDate === undefined
           ? undefined
-          : eq(notificationLog.sentForDate, sentForDate),
-      ),
+          : eq(notificationLog.sentForDate, sentForDate)
+      )
     )
     .limit(1)
   return row !== undefined

@@ -32,7 +32,7 @@ describe("createFriendlyMessageLookup", () => {
   it("prefers a per-call fallback over the builder fallback", () => {
     const unknownCode = asRuntimeCode("nope")
     expect(lookup({ code: unknownCode, fallback: "Call copy." })).toBe(
-      "Call copy.",
+      "Call copy."
     )
   })
 
@@ -50,17 +50,17 @@ describe("createFriendlyMessageLookup", () => {
 describe("friendlyAuthMessage", () => {
   it("maps better-auth API codes to friendly copy", () => {
     expect(friendlyAuthMessage({ code: "USER_NOT_FOUND" })).toBe(
-      "No account found for that email.",
+      "No account found for that email."
     )
   })
 
   it("falls back to the server message, then the generic copy", () => {
     const unknownCode = asRuntimeCode("SOMETHING_ELSE")
     expect(
-      friendlyAuthMessage({ code: unknownCode, fallback: "Server said no." }),
+      friendlyAuthMessage({ code: unknownCode, fallback: "Server said no." })
     ).toBe("Server said no.")
     expect(friendlyAuthMessage({ code: undefined })).toBe(
-      GENERIC_AUTH_ERROR_MESSAGE,
+      GENERIC_AUTH_ERROR_MESSAGE
     )
   })
 })
@@ -68,14 +68,14 @@ describe("friendlyAuthMessage", () => {
 describe("friendlyOAuthErrorMessage", () => {
   it("maps OAuth callback codes to friendly copy", () => {
     expect(friendlyOAuthErrorMessage({ code: "access_denied" })).toBe(
-      "Sign-in was cancelled before finishing.",
+      "Sign-in was cancelled before finishing."
     )
   })
 
   it("falls back to the generic copy for unknown codes", () => {
     const unknownCode = asRuntimeCode("mystery")
     expect(friendlyOAuthErrorMessage({ code: unknownCode })).toBe(
-      GENERIC_AUTH_ERROR_MESSAGE,
+      GENERIC_AUTH_ERROR_MESSAGE
     )
   })
 })

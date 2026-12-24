@@ -38,10 +38,10 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   const onboarding = new OnboardingPage(page)
   await onboarding.completeOnboarding({
     expiresAt: isoDate(
-      new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()),
+      new Date(now.getFullYear() + 1, now.getMonth(), now.getDate())
     ),
     issuedAt: isoDate(
-      new Date(now.getFullYear() - 1, now.getMonth(), now.getDate()),
+      new Date(now.getFullYear() - 1, now.getMonth(), now.getDate())
     ),
     licenseNumber: "LCSW-12345",
     licenseOptionLabel: LICENSE_OPTION_LABEL,
@@ -50,7 +50,7 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
 
   await page.waitForURL(`/${slug}`)
   await expect(
-    page.getByRole("heading", { name: LICENSE_OPTION_LABEL }),
+    page.getByRole("heading", { name: LICENSE_OPTION_LABEL })
   ).toBeVisible()
 
   await page.goto(`/${slug}/licenses`)
@@ -62,22 +62,22 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   await addDialog
     .getByLabel("Issue date")
     .fill(
-      isoDate(new Date(now.getFullYear() - 1, now.getMonth(), now.getDate())),
+      isoDate(new Date(now.getFullYear() - 1, now.getMonth(), now.getDate()))
     )
   await addDialog
     .getByLabel("Expiration date")
     .fill(
-      isoDate(new Date(now.getFullYear() + 1, now.getMonth(), now.getDate())),
+      isoDate(new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()))
     )
   await addDialog.getByRole("button", { name: "Add license" }).click()
   await expect(addDialog).toBeHidden()
   await expect(
-    page.getByRole("heading", { name: ADDED_LICENSE_LABEL }),
+    page.getByRole("heading", { name: ADDED_LICENSE_LABEL })
   ).toBeVisible()
 
   await page.goto(`/${slug}`)
   await expect(
-    page.getByRole("heading", { name: ADDED_LICENSE_LABEL }),
+    page.getByRole("heading", { name: ADDED_LICENSE_LABEL })
   ).toBeVisible()
 
   await page.goto(`/${slug}/licenses`)
@@ -90,10 +90,10 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
     .getByRole("button", { name: "Remove license" })
     .click()
   await expect(
-    page.getByRole("heading", { name: ADDED_LICENSE_LABEL }),
+    page.getByRole("heading", { name: ADDED_LICENSE_LABEL })
   ).toHaveCount(0)
   await expect(
-    page.getByRole("heading", { name: LICENSE_OPTION_LABEL }),
+    page.getByRole("heading", { name: LICENSE_OPTION_LABEL })
   ).toBeVisible()
 
   await page.goto(`/${slug}/courses/new`)
@@ -101,7 +101,7 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   await page
     .getByLabel("Completion date")
     .fill(
-      isoDate(new Date(now.getFullYear(), now.getMonth() - 1, now.getDate())),
+      isoDate(new Date(now.getFullYear(), now.getMonth() - 1, now.getDate()))
     )
   await page.getByLabel("Credit hours").fill("2")
   await page.getByRole("combobox", { name: "Format" }).click()
@@ -119,10 +119,10 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
     .click()
   await page.waitForURL(EDIT_COURSE_URL)
   await expect(
-    page.getByRole("checkbox", { name: "Law And Ethics" }),
+    page.getByRole("checkbox", { name: "Law And Ethics" })
   ).toBeChecked()
   await expect(
-    page.getByRole("combobox", { name: APPROVING_BODY_LABEL }),
+    page.getByRole("combobox", { name: APPROVING_BODY_LABEL })
   ).toHaveText("APA")
   await page.getByLabel("Course title").fill(EDITED_COURSE_TITLE)
   await page.getByLabel("Credit hours").fill("5")
@@ -135,7 +135,7 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   await editedCourse.getByRole("button", { name: "Edit" }).click()
   await page.waitForURL(EDIT_COURSE_URL)
   await expect(
-    page.getByRole("combobox", { name: APPROVING_BODY_LABEL }),
+    page.getByRole("combobox", { name: APPROVING_BODY_LABEL })
   ).toHaveText("APA")
 
   await page.goto("/profile")
@@ -152,6 +152,6 @@ test("auth lifecycle: sign-up, onboarding, licenses, courses, account settings, 
   const header = new SiteHeader(page)
   await header.expectSignedOut()
   await expect(page.getByRole("button", { name: SIGN_OUT_BUTTON })).toHaveCount(
-    0,
+    0
   )
 })

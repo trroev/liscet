@@ -116,7 +116,7 @@ describe("RemoveLicenseDialog", () => {
     await user.click(dialog.getByRole("button", { name: "Remove license" }))
 
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "License not found.",
+      "License not found."
     )
   })
 })

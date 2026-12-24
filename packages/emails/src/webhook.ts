@@ -30,7 +30,7 @@ type ResendWebhookEvent = z.infer<typeof resendWebhookEventSchema>
 type SuppressionEventType = (typeof SUPPRESSION_EVENT_TYPES)[number]
 
 const isSuppressionEvent = (
-  event: ResendWebhookEvent,
+  event: ResendWebhookEvent
 ): event is ResendWebhookEvent & { type: SuppressionEventType } =>
   (SUPPRESSION_EVENT_TYPES as readonly string[]).includes(event.type)
 

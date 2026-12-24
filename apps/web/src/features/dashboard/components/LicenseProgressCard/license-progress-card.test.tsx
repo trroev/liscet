@@ -21,7 +21,7 @@ const RULES_UNAVAILABLE_RE =
 const OVER_CAP_RE = /count toward this total/iu
 
 const summary = (
-  overrides: Partial<ProgressSummary> = {},
+  overrides: Partial<ProgressSummary> = {}
 ): ProgressSummary => ({
   categoryProgress: [],
   formatConstraintProgress: [],
@@ -59,9 +59,9 @@ describe("LicenseProgressCard", () => {
               { category: "law-and-ethics", credited: 3, required: 6 },
             ],
             totalCreditedHours: 12,
-          }),
+          })
         )}
-      />,
+      />
     )
     expect(screen.getByText("California — LCSW")).toBeInTheDocument()
     expect(screen.getByText("In progress")).toBeInTheDocument()
@@ -77,7 +77,7 @@ describe("LicenseProgressCard", () => {
         today={TODAY}
         userSlug="trevor"
         view={view(summary())}
-      />,
+      />
     )
     const cta = screen.getByRole("button", { name: "Log your first course" })
     expect(cta).toHaveAttribute("href", "/trevor/courses/new")
@@ -90,14 +90,14 @@ describe("LicenseProgressCard", () => {
         today={TODAY}
         userSlug="trevor"
         view={view(summary())}
-      />,
+      />
     )
     expect(screen.getByText(NOTHING_CREDITED_RE)).toBeInTheDocument()
     expect(
-      screen.getByRole("button", { name: "Review your courses" }),
+      screen.getByRole("button", { name: "Review your courses" })
     ).toHaveAttribute("href", "/trevor/courses")
     expect(
-      screen.queryByRole("button", { name: "Log your first course" }),
+      screen.queryByRole("button", { name: "Log your first course" })
     ).not.toBeInTheDocument()
   })
 
@@ -108,7 +108,7 @@ describe("LicenseProgressCard", () => {
         today={TODAY}
         userSlug="trevor"
         view={view(summary({ isComplete: true, totalCreditedHours: 40 }))}
-      />,
+      />
     )
     expect(screen.getByText("Complete")).toBeInTheDocument()
   })
@@ -140,19 +140,19 @@ describe("LicenseProgressCard", () => {
               },
             ],
             totalCreditedHours: 17.5,
-          }),
+          })
         )}
-      />,
+      />
     )
     expect(
       screen.getByText(
-        "At most 10 of your 12 Home Study hours count toward this total.",
-      ),
+        "At most 10 of your 12 Home Study hours count toward this total."
+      )
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        "At most 7.5 of your 9 hours approved by APA or NBCC count toward this total.",
-      ),
+        "At most 7.5 of your 9 hours approved by APA or NBCC count toward this total."
+      )
     ).toBeInTheDocument()
   })
 
@@ -181,9 +181,9 @@ describe("LicenseProgressCard", () => {
               },
             ],
             totalCreditedHours: 14,
-          }),
+          })
         )}
-      />,
+      />
     )
     expect(screen.queryByText(OVER_CAP_RE)).not.toBeInTheDocument()
   })
@@ -195,7 +195,7 @@ describe("LicenseProgressCard", () => {
         today={TODAY}
         userSlug="trevor"
         view={view(null)}
-      />,
+      />
     )
     expect(screen.getByText(RULES_UNAVAILABLE_RE)).toBeInTheDocument()
   })

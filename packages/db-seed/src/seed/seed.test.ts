@@ -30,7 +30,7 @@ const localTarget = {
 
 const COURSE_COUNT = SEED_PRACTITIONERS.reduce(
   (sum, practitioner) => sum + practitioner.courses.length,
-  0,
+  0
 )
 
 const buildAuth = (db: TestDb): SeedAuth => ({
@@ -67,7 +67,7 @@ describe("seed", () => {
     const auth = buildAuth(testDatabase.db)
 
     await expect(
-      seed({ auth, db: testDatabase.db, target: localTarget }),
+      seed({ auth, db: testDatabase.db, target: localTarget })
     ).rejects.toThrow(PRODUCTION_ABORT_PATTERN)
     expect(auth.api.signUpEmail).not.toHaveBeenCalled()
   })
@@ -83,7 +83,7 @@ describe("seed", () => {
           databaseUrl: PRODUCTION_DATABASE_URL,
           productionDatabaseUrl: PRODUCTION_DATABASE_URL,
         },
-      }),
+      })
     ).rejects.toThrow(PRODUCTION_DATABASE_PATTERN)
     expect(auth.api.signUpEmail).not.toHaveBeenCalled()
   })
@@ -119,7 +119,7 @@ describe("seed", () => {
     expect(caCredits).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ creditedCategories: ["telehealth"] }),
-      ]),
+      ])
     )
 
     vi.mocked(auth.api.signUpEmail).mockClear()

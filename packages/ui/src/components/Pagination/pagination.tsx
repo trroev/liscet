@@ -58,7 +58,7 @@ export const Pagination = ({
                 {page}
               </Button>
             </li>
-          ),
+          )
         )}
 
         <li>

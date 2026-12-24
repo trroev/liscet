@@ -83,5 +83,5 @@ export const editCourse = authedAction<FormData, EditCourseResult>(
       await deleteStaleCertificate(result.staleCertificateBlobPathname)
     }
     return { data: { courseId }, status: "success" }
-  },
+  }
 )

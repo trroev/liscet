@@ -12,7 +12,7 @@ describe("licenseFields.licenseOption", () => {
 
     expect(result.success).toBe(false)
     expect(result.error?.issues[0]?.message).toBe(
-      "Select a state and license type.",
+      "Select a state and license type."
     )
   })
 })

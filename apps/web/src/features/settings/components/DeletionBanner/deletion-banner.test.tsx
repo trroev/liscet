@@ -67,7 +67,7 @@ describe("DeletionBanner", () => {
     await user.click(screen.getByRole("button", { name: "Cancel deletion" }))
 
     expect(
-      await screen.findByText("You must be signed in."),
+      await screen.findByText("You must be signed in.")
     ).toBeInTheDocument()
     expect(nav.refresh).not.toHaveBeenCalled()
   })

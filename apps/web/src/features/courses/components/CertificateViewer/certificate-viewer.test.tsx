@@ -39,10 +39,10 @@ describe("CertificateViewer", () => {
     const dialog = await screen.findByRole("dialog", { name: "Certificate" })
     expect(getCertificateUrl).toHaveBeenCalledWith("course-1")
     expect(
-      within(dialog).getByRole("img", { name: "Certificate" }),
+      within(dialog).getByRole("img", { name: "Certificate" })
     ).toHaveAttribute("src", "https://blob.test/certificates/a.png?sig=1")
     expect(
-      within(dialog).getByRole("link", { name: "Open in new tab" }),
+      within(dialog).getByRole("link", { name: "Open in new tab" })
     ).toHaveAttribute("href", "https://blob.test/certificates/a.png?sig=1")
   })
 
@@ -59,7 +59,7 @@ describe("CertificateViewer", () => {
     const dialog = await screen.findByRole("dialog", { name: "Certificate" })
     expect(within(dialog).getByTitle("Certificate")).toHaveAttribute(
       "data",
-      "https://blob.test/certificates/a.pdf?sig=1",
+      "https://blob.test/certificates/a.pdf?sig=1"
     )
   })
 
@@ -74,7 +74,7 @@ describe("CertificateViewer", () => {
     await user.click(screen.getByRole("button", { name: "View certificate" }))
 
     expect(
-      await screen.findByText("Certificate not found."),
+      await screen.findByText("Certificate not found.")
     ).toBeInTheDocument()
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })

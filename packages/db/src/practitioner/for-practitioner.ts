@@ -27,7 +27,7 @@ export type PractitionerData = Readonly<{
   courseSuggestions: () => Promise<CourseSuggestions>
   creditsForLicense: (licenseId: string) => Promise<CourseCredit[]>
   creditsForCourses: (
-    courseIds: readonly string[],
+    courseIds: readonly string[]
   ) => Promise<CourseCreditWithLicense[]>
   certificateFor: (courseId: string) => Promise<CertificateResult>
 }>
@@ -48,8 +48,8 @@ export const forPractitioner = ({
       .where(
         and(
           inArray(courses.id, [...courseIds]),
-          eq(courses.practitionerId, practitionerId),
-        ),
+          eq(courses.practitionerId, practitionerId)
+        )
       )
 
   const ownLicenseIds = (licenseIds: readonly string[]) =>
@@ -59,8 +59,8 @@ export const forPractitioner = ({
       .where(
         and(
           inArray(licenses.id, [...licenseIds]),
-          eq(licenses.practitionerId, practitionerId),
-        ),
+          eq(licenses.practitionerId, practitionerId)
+        )
       )
 
   return {
@@ -71,8 +71,8 @@ export const forPractitioner = ({
         .where(
           and(
             eq(licenses.practitionerId, practitionerId),
-            eq(licenses.status, "active"),
-          ),
+            eq(licenses.status, "active")
+          )
         )
         .orderBy(asc(licenses.expiresAt)),
 
@@ -100,8 +100,8 @@ export const forPractitioner = ({
         .where(
           and(
             eq(courses.id, courseId),
-            eq(courses.practitionerId, practitionerId),
-          ),
+            eq(courses.practitionerId, practitionerId)
+          )
         )
         .limit(1)
       return course ?? null
@@ -113,7 +113,7 @@ export const forPractitioner = ({
           .select({ provider: courses.provider, title: courses.title })
           .from(courses)
           .where(eq(courses.practitionerId, practitionerId))
-          .orderBy(desc(courses.completedAt), desc(courses.createdAt)),
+          .orderBy(desc(courses.completedAt), desc(courses.createdAt))
       ),
 
     creditsForLicense: (licenseId) =>
@@ -151,8 +151,8 @@ export const forPractitioner = ({
         .where(
           and(
             eq(courses.id, courseId),
-            eq(courses.practitionerId, practitionerId),
-          ),
+            eq(courses.practitionerId, practitionerId)
+          )
         )
         .limit(1)
       if (course === undefined) {

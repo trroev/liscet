@@ -14,7 +14,7 @@ const log = createLogger({ name: "courses.certificate" })
  * unreachable.
  */
 export const deleteStaleCertificate = async (
-  pathname: string,
+  pathname: string
 ): Promise<void> => {
   try {
     await deleteCertificateBlob({ pathname })

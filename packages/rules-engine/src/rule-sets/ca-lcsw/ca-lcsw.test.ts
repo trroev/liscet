@@ -16,7 +16,7 @@ const license: EvaluatedLicense = {
 }
 
 const buildCourse = (
-  overrides: Partial<EvaluatedCourse> = {},
+  overrides: Partial<EvaluatedCourse> = {}
 ): EvaluatedCourse => ({
   approvingBody: null,
   courseId: "course-1",
@@ -129,7 +129,7 @@ describe("caLcswRuleSet", () => {
 
   it("owes both dated requirements when the gating date is on or after both triggers", () => {
     const buildCredit = (
-      overrides: Partial<CourseCreditResult>,
+      overrides: Partial<CourseCreditResult>
     ): CourseCreditResult => ({
       courseId: "course-x",
       licenseId: "license-1",

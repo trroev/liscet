@@ -32,8 +32,8 @@ export const updateLicense = async ({
       .where(
         and(
           eq(licenses.id, licenseId),
-          eq(licenses.practitionerId, practitionerId),
-        ),
+          eq(licenses.practitionerId, practitionerId)
+        )
       )
       .returning()
     if (updated === undefined) {

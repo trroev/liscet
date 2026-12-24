@@ -33,12 +33,12 @@ export const getCertificateUrl = authedAction<string, CertificateUrlResult>(
           ({
             message: "This course has no certificate.",
             status: "error",
-          }) as const,
+          }) as const
       )
       .with(
         { status: "not-found" },
-        () => ({ message: "Certificate not found.", status: "error" }) as const,
+        () => ({ message: "Certificate not found.", status: "error" }) as const
       )
       .exhaustive()
-  },
+  }
 )

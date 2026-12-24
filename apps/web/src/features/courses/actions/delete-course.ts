@@ -30,5 +30,5 @@ export const deleteCourse = authedAction<string, ActionResult>(
       await deleteStaleCertificate(deleted.certificateBlobPathname)
     }
     return { data: undefined, status: "success" }
-  },
+  }
 )

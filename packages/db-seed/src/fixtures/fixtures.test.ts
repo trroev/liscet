@@ -29,7 +29,7 @@ describe("SEED_PRACTITIONERS", () => {
 
   it("flags exactly one practitioner as registered for CO telehealth", () => {
     const registered = practitioners.filter(
-      (p) => p.license.coTelehealth?.isRegistered === true,
+      (p) => p.license.coTelehealth?.isRegistered === true
     )
     expect(registered).toHaveLength(1)
   })

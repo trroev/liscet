@@ -126,7 +126,7 @@ describe("completeOnboarding", () => {
         },
         practitionerId: "practitioner-1",
         slug: "trevor-mathiak",
-      }),
+      })
     )
   })
 })

@@ -16,7 +16,7 @@ export const verifyUserPassword = async ({
   const ctx = await auth.$context
   const accounts = await ctx.internalAdapter.findAccounts(betterAuthId)
   const credentialAccount = accounts.find(
-    (account) => account.providerId === "credential",
+    (account) => account.providerId === "credential"
   )
   if (!credentialAccount?.password) {
     return "unavailable"

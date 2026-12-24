@@ -29,7 +29,7 @@ export class OnboardingPage {
     expiresAt,
   }: OnboardingDetails): Promise<void> {
     await expect(
-      this.page.getByRole("heading", { name: "Choose your URL" }),
+      this.page.getByRole("heading", { name: "Choose your URL" })
     ).toBeVisible()
     await this.page.getByLabel("Account URL").fill(slug)
     await expect(this.page.getByText("Available.")).toBeVisible()

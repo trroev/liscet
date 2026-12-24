@@ -66,7 +66,7 @@ describe("notification reads", () => {
         expect.arrayContaining([
           { id: adaLicense.id, practitionerEmail: ada.email },
           { id: graceLicense.id, practitionerEmail: grace.email },
-        ]),
+        ])
       )
       expect(thirdPage).toEqual([])
     })
@@ -94,10 +94,10 @@ describe("notification reads", () => {
         practitionerId: practitioner.id,
       }
       expect(
-        await notificationLogged({ ...base, notificationType: "renewal-30d" }),
+        await notificationLogged({ ...base, notificationType: "renewal-30d" })
       ).toBe(true)
       expect(
-        await notificationLogged({ ...base, notificationType: "renewal-7d" }),
+        await notificationLogged({ ...base, notificationType: "renewal-7d" })
       ).toBe(false)
     })
 
@@ -123,10 +123,10 @@ describe("notification reads", () => {
         practitionerId: practitioner.id,
       } as const
       expect(
-        await notificationLogged({ ...base, sentForDate: "2026-12-01" }),
+        await notificationLogged({ ...base, sentForDate: "2026-12-01" })
       ).toBe(true)
       expect(
-        await notificationLogged({ ...base, sentForDate: "2026-12-02" }),
+        await notificationLogged({ ...base, sentForDate: "2026-12-02" })
       ).toBe(false)
     })
 
@@ -151,10 +151,10 @@ describe("notification reads", () => {
       })
 
       expect(
-        await notificationLogged({ ...base, sentForDate: "2026-12-01" }),
+        await notificationLogged({ ...base, sentForDate: "2026-12-01" })
       ).toBe(true)
       expect(
-        await notificationLogged({ ...base, sentForDate: "2026-12-02" }),
+        await notificationLogged({ ...base, sentForDate: "2026-12-02" })
       ).toBe(false)
     })
 
@@ -182,7 +182,7 @@ describe("notification reads", () => {
             notificationType: "category-shortfall",
             practitionerId: practitioner.id,
             sentForDate: "2026-12-01",
-          }),
+          })
         ).toBe(true)
       } finally {
         await db.execute(sql`SET TIME ZONE 'UTC'`)

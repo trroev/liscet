@@ -33,7 +33,7 @@ export const DataExportRow = () => {
             })
             return { kind: "idle" }
           })
-          .exhaustive(),
+          .exhaustive()
       )
     })
   }

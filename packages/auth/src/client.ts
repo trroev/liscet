@@ -17,7 +17,7 @@ type BetterAuthResponse<TData> = {
 }
 
 const toAuthResult = async <TData>(
-  request: Promise<BetterAuthResponse<TData>>,
+  request: Promise<BetterAuthResponse<TData>>
 ): Promise<AuthResult<TData>> => {
   try {
     const { data, error } = await request
@@ -95,7 +95,7 @@ export const authClient = {
     email: (params: SignInEmailParams): Promise<AuthResult<SignInEmailData>> =>
       toAuthResult(rawAuthClient.signIn.email(params)),
     social: (
-      params: SignInSocialParams,
+      params: SignInSocialParams
     ): Promise<AuthResult<SignInSocialData>> =>
       toAuthResult(rawAuthClient.signIn.social(params)),
   },
@@ -104,11 +104,11 @@ export const authClient = {
       toAuthResult(rawAuthClient.signUp.email(params)),
   },
   requestPasswordReset: (
-    params: RequestPasswordResetParams,
+    params: RequestPasswordResetParams
   ): Promise<AuthResult<RequestPasswordResetData>> =>
     toAuthResult(rawAuthClient.requestPasswordReset(params)),
   resetPassword: (
-    params: ResetPasswordParams,
+    params: ResetPasswordParams
   ): Promise<AuthResult<ResetPasswordData>> =>
     toAuthResult(rawAuthClient.resetPassword(params)),
 }

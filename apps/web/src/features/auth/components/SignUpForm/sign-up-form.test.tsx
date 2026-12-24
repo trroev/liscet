@@ -101,7 +101,7 @@ describe("SignUpForm", () => {
           code: "USER_ALREADY_EXISTS",
           message: "User already exists",
         },
-      }),
+      })
     )
     const user = userEvent.setup()
 
@@ -111,7 +111,7 @@ describe("SignUpForm", () => {
     await user.click(screen.getByRole("button", { name: "Create account" }))
 
     expect(
-      await screen.findByText("An account with that email already exists."),
+      await screen.findByText("An account with that email already exists.")
     ).toBeInTheDocument()
     expect(nav.push).not.toHaveBeenCalled()
   })
@@ -121,7 +121,7 @@ describe("SignUpForm", () => {
       authSignInSocialHandler({
         url: "https://accounts.google.com/o/oauth2/v2/auth",
         redirect: true,
-      }),
+      })
     )
     const bodies = captureAuthRequestBodies({ server, path: "sign-in/social" })
     const user = userEvent.setup()
@@ -129,7 +129,7 @@ describe("SignUpForm", () => {
     renderWithProviders(<SignUpForm />)
 
     await user.click(
-      screen.getByRole("button", { name: "Continue with Google" }),
+      screen.getByRole("button", { name: "Continue with Google" })
     )
 
     await waitFor(() => {

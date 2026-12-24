@@ -29,7 +29,7 @@ export const sendPasswordResetEmail = async ({
     })
     if (error) {
       throw new Error(
-        `Resend rejected the password reset email: ${error.message}`,
+        `Resend rejected the password reset email: ${error.message}`
       )
     }
   } catch (error) {

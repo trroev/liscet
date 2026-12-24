@@ -52,7 +52,7 @@ const renderView = (courses: CourseView[]): void => {
   render(
     <QueryClientProvider client={queryClient}>
       <CoursesView initialData={{ courses }} userSlug="jane" />
-    </QueryClientProvider>,
+    </QueryClientProvider>
   )
 }
 
@@ -115,10 +115,10 @@ describe("CoursesView", () => {
 
     const dialog = within(screen.getByRole("dialog"))
     expect(await dialog.findByRole("alert")).toHaveTextContent(
-      "Course not found.",
+      "Course not found."
     )
     expect(
-      screen.getByRole("region", { hidden: true, name: "Ethics 101" }),
+      screen.getByRole("region", { hidden: true, name: "Ethics 101" })
     ).toBeInTheDocument()
   })
 })

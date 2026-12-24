@@ -65,7 +65,7 @@ describe("getCoursesData", () => {
     await getCoursesData("user-1")
 
     expect(forPractitioner).toHaveBeenCalledWith(
-      expect.objectContaining({ practitionerId: "user-1" }),
+      expect.objectContaining({ practitionerId: "user-1" })
     )
     expect(creditsForCourses).toHaveBeenCalledWith(["course-1"])
   })
@@ -85,7 +85,7 @@ describe("getCoursesData", () => {
       views.map((view) => ({
         credits: view.credits.map(({ id }) => id),
         id: view.id,
-      })),
+      }))
     ).toEqual([
       { credits: ["credit-2"], id: "course-1" },
       { credits: ["credit-1", "credit-3"], id: "course-2" },

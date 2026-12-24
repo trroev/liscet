@@ -8,7 +8,7 @@ export type ParsedCourseFormData =
   | Readonly<{ status: "error"; message: string }>
 
 export const parseCourseFormData = (
-  formData: FormData,
+  formData: FormData
 ): ParsedCourseFormData => {
   const providerEntry = formData.get("provider")
   const parsed = logCourseSchema.safeParse({
