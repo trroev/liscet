@@ -146,8 +146,8 @@ importers:
         specifier: ^9.1.7
         version: 9.1.7
       kemptlint:
-        specifier: ^0.1.1
-        version: 0.1.1(@biomejs/biome@2.6.11)
+        specifier: ^0.2.0
+        version: 0.2.0(@biomejs/biome@2.6.11)
       knip:
         specifier: ^6.56.2
         version: 6.56.2(@clack/prompts@1.9.0)
@@ -5104,8 +5104,8 @@ packages:
   jsonc-parser@3.3.1:
     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
 
-  kemptlint@0.1.1:
-    resolution: {integrity: sha512-OWSeqczK9nbVfnhShxt7jh1dOmPFjIxfVpV8ad5FBPDTuAJSqRxQl22ewCp0Fh8THu4PHjKqVZafVUlX8K3F/A==}
+  kemptlint@0.2.0:
+    resolution: {integrity: sha512-1Gq3BgCg/A3l5++u/VB6VIpUjL9Ex5YSW4VKilKR6KsRYSccezUYvP16w7QkTF7uyZS0NL1SEsJef2yEr997uw==}
     engines: {node: '>=22.18'}
     hasBin: true
     peerDependencies:
@@ -10931,7 +10931,7 @@ snapshots:
 
   jsonc-parser@3.3.1: {}
 
-  kemptlint@0.1.1(@biomejs/biome@2.6.11):
+  kemptlint@0.2.0(@biomejs/biome@2.6.11):
     dependencies:
       '@clack/prompts': 1.9.0
       jsonc-parser: 3.3.1

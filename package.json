@@ -40,7 +40,7 @@
   "devDependencies": {
     "@biomejs/biome": "~2.6.10",
     "husky": "^9.1.7",
-    "kemptlint": "^0.1.1",
+    "kemptlint": "^0.2.0",
     "knip": "^6.56.2",
     "lint-staged": "^17.0.5",
     "only-allow": "^1.2.1",
