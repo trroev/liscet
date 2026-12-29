@@ -9,8 +9,9 @@ import type {
 } from "../../lib/types"
 
 import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
+import { captureException } from "@repo/logger/observability"
 import { Badge } from "@repo/ui/components/Badge"
 import { Button } from "@repo/ui/components/Button"
 import { Field } from "@repo/ui/components/Field"
@@ -21,6 +22,7 @@ import { useForm, useStore } from "@tanstack/react-form"
 import { match } from "ts-pattern"
 import { z } from "zod"
 
+import { GENERIC_ERROR_MESSAGE } from "~/lib/action-result"
 import {
   EXPIRY_AFTER_ISSUE_ERROR,
   isExpiryAfterIssue,
@@ -51,6 +53,51 @@ type SlugStatus =
   | { kind: "available" }
   | { kind: "unavailable"; reason: "taken" | "reserved"; suggestion?: string }
   | { kind: "format-error" }
+  | { kind: "check-failed"; message: string }
+
+type CheckedSlug = {
+  slug: string
+  status: SlugStatus
+}
+
+const toSlugStatus = (result: CheckSlugAvailabilityResult): SlugStatus =>
+  match<CheckSlugAvailabilityResult, SlugStatus>(result)
+    .with({ status: "error" }, ({ message }) => ({
+      kind: "check-failed",
+      message,
+    }))
+    .with({ data: { available: true } }, () => ({ kind: "available" }))
+    .with({ data: { reason: "format" } }, () => ({ kind: "format-error" }))
+    .with({ status: "success" }, ({ data }) => ({
+      kind: "unavailable",
+      reason: data.reason === "reserved" ? "reserved" : "taken",
+      suggestion: data.suggestion,
+    }))
+    .exhaustive()
+
+const slugStatusFor = ({
+  checked,
+  slug,
+}: {
+  checked: CheckedSlug | null
+  slug: string
+}): SlugStatus => {
+  if (slug.length === 0) {
+    return { kind: "idle" }
+  }
+  if (validateSlugFormat(slug) !== null) {
+    return { kind: "format-error" }
+  }
+  return checked?.slug === slug ? checked.status : { kind: "checking" }
+}
+
+type OnboardingFormValues = {
+  expiresAt: string
+  issuedAt: string
+  licenseNumber: string
+  licenseOption: LicenseOptionValue | ""
+  slug: string
+}
 
 const SLUG_DEBOUNCE_MS = 400
 
@@ -73,7 +120,7 @@ export const OnboardingFormView = ({
   onSubmit,
 }: OnboardingFormViewProps): React.JSX.Element => {
   const [step, setStep] = useState<Step>(1)
-  const [slugStatus, setSlugStatus] = useState<SlugStatus>({ kind: "idle" })
+  const [checkedSlug, setCheckedSlug] = useState<CheckedSlug | null>(null)
 
   const { clearServerError, serverError, submit } = useActionForm<
     CompleteOnboardingData,
@@ -85,10 +132,13 @@ export const OnboardingFormView = ({
         code === "SLUG_RESERVED" ||
         code === "SLUG_INVALID"
       ) {
-        setSlugStatus({
-          kind: "unavailable",
-          reason: code === "SLUG_RESERVED" ? "reserved" : "taken",
-          suggestion,
+        setCheckedSlug({
+          slug: form.getFieldValue("slug"),
+          status: {
+            kind: "unavailable",
+            reason: code === "SLUG_RESERVED" ? "reserved" : "taken",
+            suggestion,
+          },
         })
         setStep(1)
         return true
@@ -100,25 +150,23 @@ export const OnboardingFormView = ({
     },
   })
 
+  const defaultValues: OnboardingFormValues = {
+    expiresAt: "",
+    issuedAt: "",
+    licenseNumber: "",
+    licenseOption: "",
+    slug: formatSlug(initialSlug),
+  }
+
   const form = useForm({
-    defaultValues: {
-      expiresAt: "",
-      issuedAt: "",
-      licenseNumber: "",
-      licenseOption: "" as LicenseOptionValue | "",
-      slug: formatSlug(initialSlug),
-    },
+    defaultValues,
     validators: { onChange: onboardingSchema },
     onSubmit: async ({ value }) => {
-      await submit(() =>
-        onSubmit({
-          expiresAt: value.expiresAt,
-          issuedAt: value.issuedAt,
-          licenseNumber: value.licenseNumber,
-          licenseOption: value.licenseOption as LicenseOptionValue,
-          slug: value.slug,
-        })
-      )
+      const parsed = onboardingSchema.safeParse(value)
+      if (!parsed.success) {
+        return
+      }
+      await submit(() => onSubmit(parsed.data))
     },
   })
 
@@ -127,48 +175,40 @@ export const OnboardingFormView = ({
     form.store,
     (state) => state.values.licenseOption
   )
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const slugStatus = slugStatusFor({ checked: checkedSlug, slug })
+
+  const checkSlug = useCallback(
+    async (slugToCheck: string): Promise<void> => {
+      try {
+        const result = await onCheckSlug(slugToCheck)
+        setCheckedSlug({ slug: slugToCheck, status: toSlugStatus(result) })
+      } catch (cause) {
+        captureException(cause)
+        setCheckedSlug({
+          slug: slugToCheck,
+          status: { kind: "check-failed", message: GENERIC_ERROR_MESSAGE },
+        })
+      }
+    },
+    [onCheckSlug]
+  )
 
   useEffect(() => {
-    if (debounceRef.current) {
-      clearTimeout(debounceRef.current)
-    }
-    if (slug.length === 0) {
-      setSlugStatus({ kind: "idle" })
+    if (slug.length === 0 || validateSlugFormat(slug) !== null) {
       return
     }
-    if (validateSlugFormat(slug) !== null) {
-      setSlugStatus({ kind: "format-error" })
-      return
-    }
-    setSlugStatus({ kind: "checking" })
-    debounceRef.current = setTimeout(() => {
-      onCheckSlug(slug).then((result) => {
-        if (result.status !== "success") {
-          setSlugStatus({ kind: "idle" })
-          return
-        }
-        if (result.data.available) {
-          setSlugStatus({ kind: "available" })
-          return
-        }
-        if (result.data.reason === "format") {
-          setSlugStatus({ kind: "format-error" })
-          return
-        }
-        setSlugStatus({
-          kind: "unavailable",
-          reason: result.data.reason ?? "taken",
-          suggestion: result.data.suggestion,
-        })
-      })
+    const timer = setTimeout(() => {
+      void checkSlug(slug)
     }, SLUG_DEBOUNCE_MS)
     return () => {
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current)
-      }
+      clearTimeout(timer)
     }
-  }, [slug, onCheckSlug])
+  }, [slug, checkSlug])
+
+  const retrySlugCheck = (): void => {
+    setCheckedSlug(null)
+    void checkSlug(slug)
+  }
 
   const acceptSuggestion = (suggestion: string): void => {
     form.setFieldValue("slug", formatSlug(suggestion))
@@ -258,7 +298,7 @@ export const OnboardingFormView = ({
             goNext()
             return
           }
-          form.handleSubmit()
+          void form.handleSubmit()
         }}
       >
         {step === 1 && (
@@ -287,6 +327,7 @@ export const OnboardingFormView = ({
                 />
                 <SlugStatusLine
                   onAcceptSuggestion={acceptSuggestion}
+                  onRetry={retrySlugCheck}
                   status={slugStatus}
                 />
               </Field>
@@ -308,9 +349,7 @@ export const OnboardingFormView = ({
                 <Select
                   aria-label="State and license type"
                   id="licenseOption"
-                  onValueChange={(value) =>
-                    field.handleChange(value as LicenseOptionValue)
-                  }
+                  onValueChange={field.handleChange}
                   options={LICENSE_OPTIONS}
                   placeholder="Select…"
                   value={field.state.value}
@@ -479,16 +518,34 @@ const StepProgress = ({
 
 type SlugStatusLineProps = {
   onAcceptSuggestion: (suggestion: string) => void
+  onRetry: () => void
   status: SlugStatus
 }
 
 const SlugStatusLine = ({
   onAcceptSuggestion,
+  onRetry,
   status,
 }: SlugStatusLineProps): React.JSX.Element | null =>
   match(status)
     .with({ kind: "idle" }, () => null)
     .with({ kind: "format-error" }, () => null)
+    .with({ kind: "check-failed" }, ({ message }) => (
+      <p
+        aria-live="polite"
+        className="text-body-sm text-destructive font-sans"
+        role="alert"
+      >
+        {message}{" "}
+        <button
+          className="cursor-pointer underline"
+          onClick={onRetry}
+          type="button"
+        >
+          Check again
+        </button>
+      </p>
+    ))
     .with({ kind: "checking" }, () => (
       <p aria-live="polite" className="text-body-sm text-text-muted font-sans">
         Checking availability…

@@ -9,7 +9,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { act, cleanup, renderHook } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { useActionForm } from "./use-action-form"
+const { captureException } = vi.hoisted(() => ({ captureException: vi.fn() }))
+
+vi.mock("@repo/logger/observability", () => ({ captureException }))
+
+const { useActionForm } = await import("./use-action-form")
 
 afterEach(() => {
   cleanup()
@@ -66,6 +70,25 @@ describe("useActionForm", () => {
     })
 
     expect(result.current.serverError).toBe("Nope.")
+    expect(onSuccess).not.toHaveBeenCalled()
+  })
+
+  it("surfaces a generic message when the action never reaches the server", async () => {
+    const { wrapper } = buildWrapper()
+    const cause = new TypeError("Failed to fetch")
+    const onSuccess = vi.fn()
+    const { result } = renderHook(() => useActionForm<Data>({ onSuccess }), {
+      wrapper,
+    })
+
+    await act(async () => {
+      await result.current.submit(() => Promise.reject(cause))
+    })
+
+    expect(result.current.serverError).toBe(
+      "Something went wrong. Please try again."
+    )
+    expect(captureException).toHaveBeenCalledWith(cause)
     expect(onSuccess).not.toHaveBeenCalled()
   })
 

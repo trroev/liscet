@@ -5,7 +5,7 @@ import "@testing-library/jest-dom/vitest"
 import type { CheckSlugAvailabilityResult } from "../../lib/types"
 
 import { renderWithProviders, userEvent } from "@repo/testing/render"
-import { cleanup, screen, waitFor } from "@testing-library/react"
+import { act, cleanup, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { OnboardingFormView } from "./onboarding-form.view"
@@ -68,6 +68,78 @@ describe("OnboardingFormView", () => {
 
     await user.click(continueButton)
     expect(screen.getByLabelText("State and license type")).toBeInTheDocument()
+  })
+
+  it.each<{
+    name: string
+    failure: () => Promise<CheckSlugAvailabilityResult>
+  }>([
+    {
+      failure: () => Promise.reject(new TypeError("Failed to fetch")),
+      name: "never reaches the server",
+    },
+    {
+      failure: () =>
+        Promise.resolve({
+          message: "Something went wrong. Please try again.",
+          status: "error",
+        }),
+      name: "returns an error",
+    },
+  ])("offers another check when the slug check $name", async ({ failure }) => {
+    const user = userEvent.setup()
+    const onCheckSlug = vi
+      .fn<(slug: string) => Promise<CheckSlugAvailabilityResult>>()
+      .mockImplementationOnce(failure)
+      .mockImplementation(availableSlug)
+    renderWithProviders(
+      <OnboardingFormView
+        initialSlug="trevor-mathiak"
+        onCheckSlug={onCheckSlug}
+        onNavigate={vi.fn()}
+        onSubmit={vi.fn()}
+      />
+    )
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Something went wrong. Please try again."
+    )
+    expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled()
+
+    await user.click(screen.getByRole("button", { name: "Check again" }))
+
+    expect(await screen.findByText("Available.")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Continue" })).toBeEnabled()
+  })
+
+  it("ignores a slow answer about a slug that has since changed", async () => {
+    const user = userEvent.setup()
+    let answerFirst: (result: CheckSlugAvailabilityResult) => void = vi.fn()
+    const firstAnswer = new Promise<CheckSlugAvailabilityResult>((resolve) => {
+      answerFirst = resolve
+    })
+    const onCheckSlug = vi
+      .fn<(slug: string) => Promise<CheckSlugAvailabilityResult>>()
+      .mockReturnValueOnce(firstAnswer)
+      .mockReturnValue(new Promise(() => undefined))
+    renderWithProviders(
+      <OnboardingFormView
+        initialSlug="first"
+        onCheckSlug={onCheckSlug}
+        onNavigate={vi.fn()}
+        onSubmit={vi.fn()}
+      />
+    )
+    await waitFor(() => expect(onCheckSlug).toHaveBeenCalledWith("first"))
+
+    await user.type(screen.getByLabelText("Account URL"), "-second")
+    await act(async () => {
+      answerFirst({ data: { available: true }, status: "success" })
+      await firstAnswer
+    })
+
+    expect(screen.queryByText("Available.")).not.toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled()
   })
 
   it("can navigate back from the license step to the URL step", async () => {

@@ -5,10 +5,27 @@ import type { ActionResult } from "./action-result"
 
 import { useCallback, useState } from "react"
 
+import { captureException } from "@repo/logger/observability"
 import { useQueryClient } from "@tanstack/react-query"
-import { match } from "ts-pattern"
 
-type ActionError<TResult> = Extract<TResult, { status: "error" }>
+import { GENERIC_ERROR_MESSAGE } from "./action-result"
+
+type ActionError<TResult> = TResult & { status: "error" }
+
+const isActionError = <TResult extends ActionResult<unknown>>(
+  result: TResult
+): result is ActionError<TResult> => result.status === "error"
+
+const runAction = async <TResult,>(
+  action: () => Promise<TResult>
+): Promise<TResult | null> => {
+  try {
+    return await action()
+  } catch (cause) {
+    captureException(cause)
+    return null
+  }
+}
 
 export type UseActionFormOptions<
   TData,
@@ -54,25 +71,28 @@ export const useActionForm = <
   const submit = useCallback(
     async (action: () => Promise<TResult>): Promise<void> => {
       setServerError(undefined)
-      const result: ActionResult<TData> = await action()
-      await match(result)
-        .with({ status: "error" }, (error): void => {
-          const handled = onError?.(error as ActionError<TResult>)
-          if (handled !== true) {
-            setServerError(error.message)
-          }
-        })
-        .with({ status: "success" }, async ({ data }): Promise<void> => {
-          if (queryKeys?.length) {
-            await Promise.all(
-              queryKeys.map((queryKey) =>
-                queryClient.invalidateQueries({ queryKey })
-              )
-            )
-          }
-          await onSuccess?.(data)
-        })
-        .exhaustive()
+      const result = await runAction(action)
+      if (result === null) {
+        setServerError(GENERIC_ERROR_MESSAGE)
+        return
+      }
+      if (isActionError(result)) {
+        if (onError?.(result) !== true) {
+          setServerError(result.message)
+        }
+        return
+      }
+      if (result.status !== "success") {
+        return
+      }
+      if (queryKeys?.length) {
+        await Promise.all(
+          queryKeys.map((queryKey) =>
+            queryClient.invalidateQueries({ queryKey })
+          )
+        )
+      }
+      await onSuccess?.(result.data)
     },
     [onError, onSuccess, queryClient, queryKeys]
   )

@@ -6,9 +6,11 @@ import { unstable_rethrow } from "next/navigation"
 
 import { captureException } from "@sentry/nextjs"
 
+import { GENERIC_ERROR_MESSAGE } from "./action-result"
+
 export const INTERNAL_ERROR_RESULT = {
   code: "INTERNAL_ERROR",
-  message: "Something went wrong. Please try again.",
+  message: GENERIC_ERROR_MESSAGE,
   status: "error",
 } as const
 
