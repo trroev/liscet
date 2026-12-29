@@ -11,19 +11,16 @@ export type SelectOption<TValue extends string = string> = {
   label: string
 }
 
-export type SelectProps<TValue extends string = string> = Omit<
-  BaseSelect.Root.Props<TValue>,
-  "onValueChange"
-> & {
-  onValueChange?: (value: TValue) => void
-  placeholder?: string
-  error?: string
-  options: readonly SelectOption<TValue>[]
-  className?: string
-  id?: string
-  triggerClassName?: string
-  "aria-label"?: string
-}
+export type SelectProps<TValue extends string = string> =
+  BaseSelect.Root.Props<TValue> & {
+    placeholder?: string
+    error?: string
+    options: readonly SelectOption<TValue>[]
+    className?: string
+    id?: string
+    triggerClassName?: string
+    "aria-label"?: string
+  }
 
 export const Select = <TValue extends string>({
   className,
@@ -33,20 +30,12 @@ export const Select = <TValue extends string>({
   options,
   id,
   "aria-label": ariaLabel,
-  onValueChange,
   ...props
 }: SelectProps<TValue>) => {
   const errorId = error && id ? `${id}-error` : undefined
   return (
     <div className={cn("w-full", className)}>
-      <BaseSelect.Root
-        {...props}
-        onValueChange={(value) => {
-          if (value !== null) {
-            onValueChange?.(value)
-          }
-        }}
-      >
+      <BaseSelect.Root {...props}>
         <BaseSelect.Trigger
           aria-describedby={errorId}
           aria-invalid={error ? "true" : undefined}

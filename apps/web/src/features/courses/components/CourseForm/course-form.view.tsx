@@ -162,7 +162,7 @@ export const CourseFormView = ({
             <Select
               aria-label="Approving body (optional)"
               id="approvingBody"
-              onValueChange={field.handleChange}
+              onValueChange={(value) => field.handleChange(value ?? "")}
               options={APPROVING_BODY_OPTIONS}
               placeholder={NO_APPROVING_BODY_LABEL}
               value={field.state.value}
@@ -213,7 +213,7 @@ export const CourseFormView = ({
             <Select
               aria-label="Format"
               id="format"
-              onValueChange={field.handleChange}
+              onValueChange={(value) => field.handleChange(value ?? "")}
               options={COURSE_FORMAT_OPTIONS}
               placeholder="Select…"
               value={field.state.value}

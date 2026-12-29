@@ -73,21 +73,23 @@ describe("useActionForm", () => {
     expect(onSuccess).not.toHaveBeenCalled()
   })
 
-  it("surfaces a generic message when the action never reaches the server", async () => {
-    const { wrapper } = buildWrapper()
+  it("asks the user to check, and refreshes the data, when no answer comes back", async () => {
+    const { invalidateSpy, wrapper } = buildWrapper()
     const cause = new TypeError("Failed to fetch")
     const onSuccess = vi.fn()
-    const { result } = renderHook(() => useActionForm<Data>({ onSuccess }), {
-      wrapper,
-    })
+    const { result } = renderHook(
+      () => useActionForm<Data>({ onSuccess, queryKeys: [["a"]] }),
+      { wrapper }
+    )
 
     await act(async () => {
       await result.current.submit(() => Promise.reject(cause))
     })
 
     expect(result.current.serverError).toBe(
-      "Something went wrong. Please try again."
+      "We didn't get an answer, so this may or may not have saved. Check before trying again."
     )
+    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["a"] })
     expect(captureException).toHaveBeenCalledWith(cause)
     expect(onSuccess).not.toHaveBeenCalled()
   })

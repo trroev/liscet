@@ -142,6 +142,72 @@ describe("OnboardingFormView", () => {
     expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled()
   })
 
+  it("keeps the current slug's answer when an older one arrives after it", async () => {
+    const user = userEvent.setup()
+    let answerFirst: (result: CheckSlugAvailabilityResult) => void = vi.fn()
+    const firstAnswer = new Promise<CheckSlugAvailabilityResult>((resolve) => {
+      answerFirst = resolve
+    })
+    const onCheckSlug = vi
+      .fn<(slug: string) => Promise<CheckSlugAvailabilityResult>>()
+      .mockReturnValueOnce(firstAnswer)
+      .mockImplementation(availableSlug)
+    renderWithProviders(
+      <OnboardingFormView
+        initialSlug="first"
+        onCheckSlug={onCheckSlug}
+        onNavigate={vi.fn()}
+        onSubmit={vi.fn()}
+      />
+    )
+    await waitFor(() => expect(onCheckSlug).toHaveBeenCalledWith("first"))
+    await user.type(screen.getByLabelText("Account URL"), "-second")
+    expect(await screen.findByText("Available.")).toBeInTheDocument()
+
+    await act(async () => {
+      answerFirst({
+        data: { available: false, reason: "taken" },
+        status: "success",
+      })
+      await firstAnswer
+    })
+
+    expect(screen.getByText("Available.")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Continue" })).toBeEnabled()
+  })
+
+  it("returns to the URL step with a suggestion when the slug is taken on submit", async () => {
+    const user = userEvent.setup()
+    renderWithProviders(
+      <OnboardingFormView
+        initialSlug="trevor-mathiak"
+        onCheckSlug={availableSlug}
+        onNavigate={vi.fn()}
+        onSubmit={() =>
+          Promise.resolve({
+            code: "SLUG_TAKEN",
+            message: "That slug is taken.",
+            status: "error",
+            suggestion: "trevor-mathiak-2",
+          })
+        }
+      />
+    )
+    expect(await screen.findByText("Available.")).toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Continue" }))
+    await user.click(screen.getByLabelText("State and license type"))
+    await user.keyboard("{ArrowDown}{Enter}")
+    await user.click(screen.getByRole("button", { name: "Continue" }))
+    await user.type(screen.getByLabelText("License number"), "L-1")
+    await user.type(screen.getByLabelText("Issue date"), "2025-01-01")
+    await user.type(screen.getByLabelText("Expiration date"), "2027-01-01")
+    await user.click(screen.getByRole("button", { name: "Finish" }))
+
+    expect(await screen.findByText("trevor-mathiak-2")).toBeInTheDocument()
+    expect(screen.getByRole("alert")).toHaveTextContent("That slug is taken.")
+    expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled()
+  })
+
   it("can navigate back from the license step to the URL step", async () => {
     const user = userEvent.setup()
     renderWithProviders(

@@ -8,7 +8,7 @@ import { useCallback, useState } from "react"
 import { captureException } from "@repo/logger/observability"
 import { useQueryClient } from "@tanstack/react-query"
 
-import { GENERIC_ERROR_MESSAGE } from "./action-result"
+import { UNCONFIRMED_ACTION_MESSAGE } from "./action-result"
 
 type ActionError<TResult> = TResult & { status: "error" }
 
@@ -68,12 +68,21 @@ export const useActionForm = <
     setServerError(undefined)
   }, [])
 
+  const refreshQueries = useCallback(async (): Promise<void> => {
+    await Promise.all(
+      (queryKeys ?? []).map((queryKey) =>
+        queryClient.invalidateQueries({ queryKey })
+      )
+    )
+  }, [queryClient, queryKeys])
+
   const submit = useCallback(
     async (action: () => Promise<TResult>): Promise<void> => {
       setServerError(undefined)
       const result = await runAction(action)
       if (result === null) {
-        setServerError(GENERIC_ERROR_MESSAGE)
+        setServerError(UNCONFIRMED_ACTION_MESSAGE)
+        await refreshQueries()
         return
       }
       if (isActionError(result)) {
@@ -85,16 +94,10 @@ export const useActionForm = <
       if (result.status !== "success") {
         return
       }
-      if (queryKeys?.length) {
-        await Promise.all(
-          queryKeys.map((queryKey) =>
-            queryClient.invalidateQueries({ queryKey })
-          )
-        )
-      }
+      await refreshQueries()
       await onSuccess?.(result.data)
     },
-    [onError, onSuccess, queryClient, queryKeys]
+    [onError, onSuccess, refreshQueries]
   )
 
   return { clearServerError, serverError, submit }

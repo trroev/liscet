@@ -9,7 +9,7 @@ import type {
 } from "../../lib/types"
 
 import Link from "next/link"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import { captureException } from "@repo/logger/observability"
 import { Badge } from "@repo/ui/components/Badge"
@@ -121,6 +121,7 @@ export const OnboardingFormView = ({
 }: OnboardingFormViewProps): React.JSX.Element => {
   const [step, setStep] = useState<Step>(1)
   const [checkedSlug, setCheckedSlug] = useState<CheckedSlug | null>(null)
+  const submittedSlugRef = useRef("")
 
   const { clearServerError, serverError, submit } = useActionForm<
     CompleteOnboardingData,
@@ -132,8 +133,8 @@ export const OnboardingFormView = ({
         code === "SLUG_RESERVED" ||
         code === "SLUG_INVALID"
       ) {
-        setCheckedSlug({
-          slug: form.getFieldValue("slug"),
+        recordSlugStatus({
+          slug: submittedSlugRef.current,
           status: {
             kind: "unavailable",
             reason: code === "SLUG_RESERVED" ? "reserved" : "taken",
@@ -166,6 +167,7 @@ export const OnboardingFormView = ({
       if (!parsed.success) {
         return
       }
+      submittedSlugRef.current = parsed.data.slug
       await submit(() => onSubmit(parsed.data))
     },
   })
@@ -177,20 +179,29 @@ export const OnboardingFormView = ({
   )
   const slugStatus = slugStatusFor({ checked: checkedSlug, slug })
 
+  const recordSlugStatus = useCallback(
+    (answer: CheckedSlug): void => {
+      if (form.getFieldValue("slug") === answer.slug) {
+        setCheckedSlug(answer)
+      }
+    },
+    [form]
+  )
+
   const checkSlug = useCallback(
     async (slugToCheck: string): Promise<void> => {
       try {
         const result = await onCheckSlug(slugToCheck)
-        setCheckedSlug({ slug: slugToCheck, status: toSlugStatus(result) })
+        recordSlugStatus({ slug: slugToCheck, status: toSlugStatus(result) })
       } catch (cause) {
         captureException(cause)
-        setCheckedSlug({
+        recordSlugStatus({
           slug: slugToCheck,
           status: { kind: "check-failed", message: GENERIC_ERROR_MESSAGE },
         })
       }
     },
-    [onCheckSlug]
+    [onCheckSlug, recordSlugStatus]
   )
 
   useEffect(() => {
@@ -349,7 +360,7 @@ export const OnboardingFormView = ({
                 <Select
                   aria-label="State and license type"
                   id="licenseOption"
-                  onValueChange={field.handleChange}
+                  onValueChange={(value) => field.handleChange(value ?? "")}
                   options={LICENSE_OPTIONS}
                   placeholder="Select…"
                   value={field.state.value}

@@ -103,7 +103,7 @@ export const AddLicenseForm = ({
             <Select
               aria-label="State and license type"
               id="add-license-option"
-              onValueChange={field.handleChange}
+              onValueChange={(value) => field.handleChange(value ?? "")}
               options={options}
               placeholder="Select…"
               value={field.state.value}

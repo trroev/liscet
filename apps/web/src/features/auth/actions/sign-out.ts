@@ -2,19 +2,14 @@
 
 import "server-only"
 
-import type { ActionResult } from "~/lib/action-result"
-
 import { revalidatePath } from "next/cache"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
-import { serverAction } from "~/lib/server-action"
 import { auth } from "../auth.server"
 
-const signOutImpl = async (): Promise<ActionResult<void>> => {
+export const signOutAction = async (): Promise<void> => {
   await auth.api.signOut({ headers: await headers() })
   revalidatePath("/", "layout")
   redirect("/")
 }
-
-export const signOutAction = serverAction(signOutImpl)
