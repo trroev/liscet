@@ -1,1 +1,1 @@
-export * from "./user-menu"
+export { UserMenu, type UserMenuProps } from "./user-menu"
