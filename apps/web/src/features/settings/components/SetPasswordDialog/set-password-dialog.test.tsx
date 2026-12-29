@@ -89,6 +89,25 @@ describe("SetPasswordDialog", () => {
     expect(nav.refresh).not.toHaveBeenCalled()
   })
 
+  it("should refresh the route but stay open when no answer comes back", async () => {
+    setPassword.mockRejectedValueOnce(new TypeError("Failed to fetch"))
+    const user = userEvent.setup()
+    renderWithProviders(<SetPasswordDialog />)
+
+    const dialog = await openDialog(user)
+    await fillAndSubmit({
+      user,
+      dialog,
+      newPassword: "hunter2222",
+      confirmPassword: "hunter2222",
+    })
+
+    expect(await dialog.findByRole("alert")).toHaveTextContent(
+      "Check before trying again."
+    )
+    expect(nav.refresh).toHaveBeenCalledOnce()
+  })
+
   it("should set the password, close the dialog and refresh the route", async () => {
     setPassword.mockResolvedValueOnce({ status: "success", data: undefined })
     const user = userEvent.setup()

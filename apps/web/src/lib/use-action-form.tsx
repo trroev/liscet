@@ -37,6 +37,7 @@ export type UseActionFormOptions<
    * `false` / nothing to fall through to it.
    */
   onError?: (error: ActionError<TResult>) => boolean | undefined
+  onNoAnswer?: () => void
   onSuccess?: (data: TData) => void | Promise<void>
   queryKeys?: readonly QueryKey[]
 }
@@ -55,6 +56,7 @@ export const useActionForm = <
   TResult extends ActionResult<TData> = ActionResult<TData>,
 >({
   onError,
+  onNoAnswer,
   onSuccess,
   queryKeys,
 }: UseActionFormOptions<TData, TResult> = {}): UseActionForm<
@@ -82,7 +84,8 @@ export const useActionForm = <
       const result = await runAction(action)
       if (result === null) {
         setServerError(UNCONFIRMED_ACTION_MESSAGE)
-        await refreshQueries()
+        onNoAnswer?.()
+        void refreshQueries()
         return
       }
       if (isActionError(result)) {
@@ -97,7 +100,7 @@ export const useActionForm = <
       await refreshQueries()
       await onSuccess?.(result.data)
     },
-    [onError, onSuccess, refreshQueries]
+    [onError, onNoAnswer, onSuccess, refreshQueries]
   )
 
   return { clearServerError, serverError, submit }

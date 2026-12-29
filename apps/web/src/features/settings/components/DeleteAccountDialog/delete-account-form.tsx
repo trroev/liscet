@@ -26,14 +26,17 @@ export type DeleteAccountFormProps = {
   email: string
   hasPassword: boolean
   onDeleted: VoidFunction
+  onNoAnswer: VoidFunction
 }
 
 export const DeleteAccountForm = ({
   email,
   hasPassword,
   onDeleted,
+  onNoAnswer,
 }: DeleteAccountFormProps) => {
   const { serverError, submit } = useActionForm<DeleteAccountData>({
+    onNoAnswer,
     onSuccess: () => {
       onDeleted()
       toast.success("Account scheduled for deletion", {

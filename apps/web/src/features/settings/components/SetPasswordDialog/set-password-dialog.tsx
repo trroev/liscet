@@ -30,7 +30,14 @@ export const SetPasswordDialog = () => {
             Add a password so you can also sign in with your email. You&apos;ll
             still be able to continue with Google.
           </Dialog.Description>
-          {isOpen ? <SetPasswordForm onSet={handleSet} /> : null}
+          {isOpen ? (
+            <SetPasswordForm
+              onNoAnswer={() => {
+                router.refresh()
+              }}
+              onSet={handleSet}
+            />
+          ) : null}
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
