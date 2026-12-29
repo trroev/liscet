@@ -13,3 +13,6 @@ export const RULE_SETS = {
 } as const satisfies Record<string, RuleSet>
 
 export type RuleSetKey = keyof typeof RULE_SETS
+
+export const isRuleSetKey = (key: string): key is RuleSetKey =>
+  Object.hasOwn(RULE_SETS, key)

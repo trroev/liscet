@@ -2,8 +2,7 @@
 
 import "@testing-library/jest-dom/vitest"
 
-import type { User } from "@repo/auth"
-
+import { buildUser } from "@repo/testing/factories"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
@@ -28,11 +27,7 @@ const TestUser = ({ label }: { label: string }) => {
   )
 }
 
-const initialUser = {
-  id: "user-1",
-  name: "Alice",
-  email: "alice@example.com",
-} as unknown as User
+const initialUser = buildUser({ name: "Alice" })
 
 afterEach(() => {
   cleanup()

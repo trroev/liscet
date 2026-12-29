@@ -11,10 +11,11 @@ import { server } from "./index"
 // imports — capture `globalThis.AbortController`. `transferableAbortController`
 // is the only public Node API that hands back a native instance, so we read the
 // constructors off it.
-const NativeAbortController = transferableAbortController()
-  .constructor as typeof AbortController
-const NativeAbortSignal = new NativeAbortController().signal
-  .constructor as typeof AbortSignal
+const native = transferableAbortController()
+// biome-ignore lint/nursery/noUnsafeTypeAssertion: TypeScript types every instance's constructor as Function, and this one is always AbortController
+const NativeAbortController = native.constructor as typeof AbortController
+// biome-ignore lint/nursery/noUnsafeTypeAssertion: TypeScript types every instance's constructor as Function, and this one is always AbortSignal
+const NativeAbortSignal = native.signal.constructor as typeof AbortSignal
 globalThis.AbortController = NativeAbortController
 globalThis.AbortSignal = NativeAbortSignal
 

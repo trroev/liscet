@@ -17,12 +17,10 @@ type EvaluateCourseArgs = {
   readonly evaluatedAt: Date
 }
 
-const KNOWN_CATEGORIES: ReadonlySet<SubjectCategory> = new Set(
-  SUBJECT_CATEGORIES
-)
+const KNOWN_CATEGORIES: ReadonlySet<string> = new Set(SUBJECT_CATEGORIES)
 
 const isKnownCategory = (tag: string): tag is SubjectCategory =>
-  KNOWN_CATEGORIES.has(tag as SubjectCategory)
+  KNOWN_CATEGORIES.has(tag)
 
 /**
  * Decide whether a single completed course earns credit toward a license under

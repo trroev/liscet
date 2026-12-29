@@ -1,1 +1,1 @@
-export * from "./mobile-nav"
+export { MobileNav, type MobileNavProps } from "./mobile-nav"

@@ -16,13 +16,18 @@ vi.mock("@repo/db/practitioner", () => ({ forPractitioner }))
 
 const { buildDataExport } = await import("./build-data-export")
 
-const practitioner = {
+const practitioner: Practitioner = {
+  createdAt: new Date("2025-01-01T00:00:00.000Z"),
+  deletedAt: null,
   email: "u@e.co",
+  emailVerified: true,
   id: "user-1",
+  image: null,
   name: "Pat",
   slug: "pat",
   timezone: "America/New_York",
-} as Practitioner
+  updatedAt: new Date("2025-01-01T00:00:00.000Z"),
+}
 
 const license: License = {
   coTelehealthRegistrationExpiresAt: new Date("2027-06-30T12:00:00.000Z"),

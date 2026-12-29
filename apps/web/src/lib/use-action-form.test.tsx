@@ -9,7 +9,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { act, cleanup, renderHook } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { useActionForm } from "./use-action-form"
+const { captureException } = vi.hoisted(() => ({ captureException: vi.fn() }))
+
+vi.mock("@repo/logger/observability", () => ({ captureException }))
+
+const { useActionForm } = await import("./use-action-form")
 
 afterEach(() => {
   cleanup()
@@ -66,6 +70,27 @@ describe("useActionForm", () => {
     })
 
     expect(result.current.serverError).toBe("Nope.")
+    expect(onSuccess).not.toHaveBeenCalled()
+  })
+
+  it("asks the user to check, and refreshes the data, when no answer comes back", async () => {
+    const { invalidateSpy, wrapper } = buildWrapper()
+    const cause = new TypeError("Failed to fetch")
+    const onSuccess = vi.fn()
+    const { result } = renderHook(
+      () => useActionForm<Data>({ onSuccess, queryKeys: [["a"]] }),
+      { wrapper }
+    )
+
+    await act(async () => {
+      await result.current.submit(() => Promise.reject(cause))
+    })
+
+    expect(result.current.serverError).toBe(
+      "We didn't get an answer, so this may or may not have saved. Refresh the page to check before trying again."
+    )
+    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["a"] })
+    expect(captureException).toHaveBeenCalledWith(cause)
     expect(onSuccess).not.toHaveBeenCalled()
   })
 

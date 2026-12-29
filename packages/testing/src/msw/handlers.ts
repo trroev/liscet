@@ -43,7 +43,8 @@ export const captureAuthRequestBodies = ({
   const bodies: Record<string, unknown>[] = []
   server.events.on("request:start", async ({ request }) => {
     if (request.url.endsWith(`${AUTH_BASE}/${path}`)) {
-      bodies.push((await request.clone().json()) as Record<string, unknown>)
+      const body: Record<string, unknown> = await request.clone().json()
+      bodies.push(body)
     }
   })
   return bodies

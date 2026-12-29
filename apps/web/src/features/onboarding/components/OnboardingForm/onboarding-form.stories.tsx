@@ -37,6 +37,9 @@ const reservedSlug =
       status: "success",
     })
 
+const failedCheck = (): Promise<CheckSlugAvailabilityResult> =>
+  Promise.reject(new TypeError("Failed to fetch"))
+
 const meta = preview.meta({
   args: {
     onCheckSlug: availableSlug,
@@ -70,4 +73,8 @@ export const SlugTaken = meta.story({
 
 export const SlugReserved = meta.story({
   args: { initialSlug: "admin", onCheckSlug: reservedSlug("admin-2") },
+})
+
+export const SlugCheckFailed = meta.story({
+  args: { initialSlug: "trevor-mathiak", onCheckSlug: failedCheck },
 })

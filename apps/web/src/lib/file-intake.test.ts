@@ -2,13 +2,16 @@ import { describe, expect, it } from "vitest"
 
 import { fileIntake } from "./file-intake"
 
-const makeFile = (
-  name: string,
-  type: string,
-  bytes: number,
-  contents: BlobPart = "x"
-): File => {
-  const file = new File([contents], name, { type })
+const makeFile = ({
+  bytes,
+  name,
+  type,
+}: Readonly<{
+  bytes: number
+  name: string
+  type: string
+}>): File => {
+  const file = new File(["x"], name, { type })
   Object.defineProperty(file, "size", { value: bytes })
   return file
 }
@@ -32,7 +35,7 @@ const firstError = (result: {
 describe("fileIntake", () => {
   it("accepts a file within the size limit and allowlist", () => {
     const result = certificateSchema.safeParse(
-      makeFile("cert.pdf", "application/pdf", 2048)
+      makeFile({ name: "cert.pdf", type: "application/pdf", bytes: 2048 })
     )
     expect(result.success).toBe(true)
   })
@@ -44,14 +47,16 @@ describe("fileIntake", () => {
   })
 
   it("rejects empty files", () => {
-    const result = avatarSchema.safeParse(makeFile("empty.png", "image/png", 0))
+    const result = avatarSchema.safeParse(
+      makeFile({ name: "empty.png", type: "image/png", bytes: 0 })
+    )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe("Provide a valid avatar image.")
   })
 
   it("rejects oversized files with the configured ceiling", () => {
     const result = avatarSchema.safeParse(
-      makeFile("big.jpg", "image/jpeg", 6 * 1024 * 1024)
+      makeFile({ name: "big.jpg", type: "image/jpeg", bytes: 6 * 1024 * 1024 })
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe("Avatar must be under 5 MB.")
@@ -59,7 +64,7 @@ describe("fileIntake", () => {
 
   it("rejects disallowed mime types", () => {
     const result = avatarSchema.safeParse(
-      makeFile("evil.gif", "image/gif", 1024)
+      makeFile({ name: "evil.gif", type: "image/gif", bytes: 1024 })
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe(
@@ -69,7 +74,7 @@ describe("fileIntake", () => {
 
   it("derives a 'file' noun and pdf-inclusive list when not image-only", () => {
     const result = certificateSchema.safeParse(
-      makeFile("evil.gif", "image/gif", 1024)
+      makeFile({ name: "evil.gif", type: "image/gif", bytes: 1024 })
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe(
@@ -79,7 +84,11 @@ describe("fileIntake", () => {
 
   it("interpolates the configured ceiling for the certificate label", () => {
     const result = certificateSchema.safeParse(
-      makeFile("big.pdf", "application/pdf", 11 * 1024 * 1024)
+      makeFile({
+        name: "big.pdf",
+        type: "application/pdf",
+        bytes: 11 * 1024 * 1024,
+      })
     )
     expect(result.success).toBe(false)
     expect(firstError(result)).toBe("Certificate must be under 10 MB.")

@@ -5,7 +5,7 @@ import type { CourseFormValues } from "./types"
 import { SUBJECT_CATEGORIES } from "@repo/rules-engine/types/RuleSet"
 
 const isSubjectCategory = (value: string): value is SubjectCategory =>
-  (SUBJECT_CATEGORIES as readonly string[]).includes(value)
+  SUBJECT_CATEGORIES.some((category) => category === value)
 
 /**
  * Prefills the course form from a saved Course. Free-form tags logged before

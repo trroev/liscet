@@ -1,6 +1,5 @@
 "use client"
 
-import type { CSSProperties } from "react"
 import type { ToasterProps } from "sonner"
 
 import { useTheme } from "next-themes"
@@ -59,6 +58,14 @@ const toastStatusStyles = `
 }
 `
 
+const toasterStyle: NonNullable<ToasterProps["style"]> &
+  Readonly<Record<`--${string}`, string>> = {
+  "--normal-bg": "var(--semantic-surface)",
+  "--normal-text": "var(--semantic-text-primary)",
+  "--normal-border": "var(--semantic-border)",
+  "--toast-duration": `${DURATION_MS}ms`,
+}
+
 export const Toaster = ({ ...props }: ToasterProps) => {
   const { resolvedTheme } = useTheme()
 
@@ -70,15 +77,8 @@ export const Toaster = ({ ...props }: ToasterProps) => {
         duration={DURATION_MS}
         offset={{ bottom: "5rem", right: "1rem" }}
         position="bottom-right"
-        style={
-          {
-            "--normal-bg": "var(--semantic-surface)",
-            "--normal-text": "var(--semantic-text-primary)",
-            "--normal-border": "var(--semantic-border)",
-            "--toast-duration": `${DURATION_MS}ms`,
-          } as CSSProperties
-        }
-        theme={resolvedTheme as ToasterProps["theme"]}
+        style={toasterStyle}
+        theme={resolvedTheme === "dark" ? "dark" : "light"}
         toastOptions={{
           classNames: {
             toast: "font-sans rounded-lg shadow-lg",

@@ -30,6 +30,20 @@ const addLicenseSchema = z
   .object(licenseFields)
   .refine(isExpiryAfterIssue, EXPIRY_AFTER_ISSUE_ERROR)
 
+type AddLicenseFormValues = {
+  expiresAt: string
+  issuedAt: string
+  licenseNumber: string
+  licenseOption: LicenseOptionValue | ""
+}
+
+const EMPTY_VALUES: AddLicenseFormValues = {
+  expiresAt: "",
+  issuedAt: "",
+  licenseNumber: "",
+  licenseOption: "",
+}
+
 export type AddLicenseFormProps = {
   heldLicenses: readonly Pick<LicenseView, "licenseType" | "state">[]
   onAdded: () => void
@@ -55,22 +69,14 @@ export const AddLicenseForm = ({
   })
 
   const form = useForm({
-    defaultValues: {
-      expiresAt: "",
-      issuedAt: "",
-      licenseNumber: "",
-      licenseOption: "" as LicenseOptionValue | "",
-    },
+    defaultValues: EMPTY_VALUES,
     validators: { onChange: addLicenseSchema },
     onSubmit: async ({ value }) => {
-      await submit(() =>
-        addLicense({
-          expiresAt: value.expiresAt,
-          issuedAt: value.issuedAt,
-          licenseNumber: value.licenseNumber,
-          licenseOption: value.licenseOption as LicenseOptionValue,
-        })
-      )
+      const parsed = addLicenseSchema.safeParse(value)
+      if (!parsed.success) {
+        return
+      }
+      await submit(() => addLicense(parsed.data))
     },
   })
 
@@ -81,7 +87,7 @@ export const AddLicenseForm = ({
       onSubmit={(event) => {
         event.preventDefault()
         event.stopPropagation()
-        form.handleSubmit()
+        void form.handleSubmit()
       }}
     >
       <form.Field name="licenseOption">
@@ -97,9 +103,7 @@ export const AddLicenseForm = ({
             <Select
               aria-label="State and license type"
               id="add-license-option"
-              onValueChange={(value) =>
-                field.handleChange(value as LicenseOptionValue)
-              }
+              onValueChange={(value) => field.handleChange(value ?? "")}
               options={options}
               placeholder="Select…"
               value={field.state.value}

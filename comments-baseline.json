@@ -4,8 +4,6 @@
   "apps/e2e/src/fixtures/provision-db.ts": 5,
   "apps/e2e/src/fixtures/test-env.ts": 3,
   "apps/e2e/src/page-objects/site-header.ts": 1,
-  "apps/storybook/src/base-email-layout.stories.tsx": 1,
-  "apps/storybook/src/category-shortfall-email.stories.tsx": 1,
   "apps/storybook/src/tokens.tsx": 1,
   "apps/web/src/app/(frontend)/opengraph-image.tsx": 1,
   "apps/web/src/features/auth/components/ResetPasswordForm/reset-password-form.tsx": 2,

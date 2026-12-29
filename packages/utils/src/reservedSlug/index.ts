@@ -16,4 +16,4 @@ export const RESERVED_SLUGS = [
 ] as const satisfies readonly string[]
 
 export const isReservedSlug = (value: string): boolean =>
-  (RESERVED_SLUGS as readonly string[]).includes(value)
+  RESERVED_SLUGS.some((slug) => slug === value)

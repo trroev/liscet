@@ -6,19 +6,16 @@ export type FileIntakeConfig = {
   readonly label: string
 }
 
-const MIME_LABELS = {
+const MIME_LABELS: Readonly<Partial<Record<string, string>>> = {
   "application/pdf": "PDF",
   "image/jpeg": "JPEG",
   "image/png": "PNG",
   "image/webp": "WebP",
-} as const satisfies Record<string, string>
+}
 
 const describeMimeType = (mimeType: string): string => {
-  if (mimeType in MIME_LABELS) {
-    return MIME_LABELS[mimeType as keyof typeof MIME_LABELS]
-  }
   const [, subtype] = mimeType.split("/")
-  return (subtype ?? mimeType).toUpperCase()
+  return MIME_LABELS[mimeType] ?? (subtype ?? mimeType).toUpperCase()
 }
 
 const formatList = (items: readonly string[]): string => {

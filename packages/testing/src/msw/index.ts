@@ -4,4 +4,14 @@ export const server = setupServer()
 
 export { HttpResponse, http } from "msw"
 
-export * from "./handlers"
+export {
+  authErrorHandler,
+  authGetSessionHandler,
+  authSignInHandler,
+  authSignInSocialHandler,
+  authSignOutHandler,
+  authSignUpHandler,
+  captureAuthRequestBodies,
+  type SessionPayload,
+  type SocialSignInPayload,
+} from "./handlers"

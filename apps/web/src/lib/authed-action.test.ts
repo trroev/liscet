@@ -69,7 +69,8 @@ describe("authedAction", () => {
     const handler = vi.fn()
     const action = authedAction(z.object({ n: z.number() }), handler)
 
-    const result = await action({ n: "nope" } as never)
+    // @ts-expect-error -- a client can send any value, whatever the type allows
+    const result = await action({ n: "nope" })
 
     expect(result).toMatchObject({ code: "INVALID_INPUT", status: "error" })
     expect(handler).not.toHaveBeenCalled()

@@ -1,10 +1,9 @@
 import type { ReconcileSummary } from "@repo/db/evaluation"
-import type { RuleSetKey } from "@repo/rules-engine/rule-sets"
 
 import { db } from "@repo/db/client"
 import { licenseIdsForRuleSet, recreditLicense } from "@repo/db/evaluation"
 import { createLogger } from "@repo/logger"
-import { RULE_SETS } from "@repo/rules-engine/rule-sets"
+import { isRuleSetKey, RULE_SETS } from "@repo/rules-engine/rule-sets"
 
 const log = createLogger({ name: "scripts.reevaluate" })
 
@@ -98,12 +97,12 @@ const recredit = async ({
 
 async function reevaluate(args: CliArgs): Promise<void> {
   const key = `${args.state}-${args.licenseType}`
-  if (!(key in RULE_SETS)) {
+  if (!isRuleSetKey(key)) {
     throw new Error(
       `No rule set found for "${key}". Known: ${Object.keys(RULE_SETS).join(", ")}`
     )
   }
-  const ruleSet = RULE_SETS[key as RuleSetKey]
+  const ruleSet = RULE_SETS[key]
   if (ruleSet.version !== args.toVersion) {
     throw new Error(
       `--to-version=${args.toVersion} does not match the deployed ${key} rule set (version ${ruleSet.version}). Deploy the intended rule set first.`

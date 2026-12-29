@@ -1,1 +1,1 @@
-export * from "./mobile-auth"
+export { MobileAuth, type MobileAuthProps } from "./mobile-auth"

@@ -1,50 +1,10 @@
 import type { CategoryShortfall } from "@repo/emails/templates/CategoryShortfall"
 import type { ReactElement } from "react"
 
-import { useEffect, useState } from "react"
-
-import { render } from "@react-email/render"
 import { CategoryShortfallEmail } from "@repo/emails/templates/CategoryShortfall"
 import { preview } from "@repo/ui/storybook/preview"
 
-const frameStyle = {
-  backgroundColor: "#ffffff",
-  border: "1px solid #e5e7eb",
-  borderRadius: "8px",
-  height: "640px",
-  width: "640px",
-} as const
-
-/**
- * Renders an email element to its final HTML string and isolates it in an
- * iframe. Email templates emit a full `<html>` document, so mounting them
- * directly in the Storybook canvas would nest documents; the iframe keeps the
- * preview faithful to what a recipient's client receives.
- */
-const EmailFrame = ({ email }: { email: ReactElement }): ReactElement => {
-  const [markup, setMarkup] = useState("")
-
-  useEffect(() => {
-    let active = true
-    render(email).then((html) => {
-      if (active) {
-        setMarkup(html)
-      }
-    })
-    return () => {
-      active = false
-    }
-  }, [email])
-
-  return (
-    <iframe
-      sandbox=""
-      srcDoc={markup}
-      style={frameStyle}
-      title="Email preview"
-    />
-  )
-}
+import { EmailFrame } from "./email-frame"
 
 type CategoryShortfallPreviewProps = {
   readonly practitionerName: string

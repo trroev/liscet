@@ -20,15 +20,11 @@ const activeRenewalThreshold = (
     return null
   }
 
-  const candidates = RENEWAL_THRESHOLDS.filter(
-    (threshold) => threshold >= daysRemaining
+  return (
+    RENEWAL_THRESHOLDS.filter((threshold) => threshold >= daysRemaining).at(
+      -1
+    ) ?? null
   )
-
-  if (candidates.length === 0) {
-    return null
-  }
-
-  return Math.min(...candidates) as RenewalThreshold
 }
 
 const renewalNotificationType = (

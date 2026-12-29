@@ -85,29 +85,23 @@ describe("requestDataExport", () => {
 
     expect(result).toEqual({ status: "success", data: undefined })
     expect(put).toHaveBeenCalledTimes(1)
-    const [pathname, , putOptions] = put.mock.calls[0] as [
-      string,
-      string,
+    expect(put).toHaveBeenCalledWith(
+      "data-exports/practitioner-1/export.json",
+      expect.any(String),
       {
-        access: string
-        addRandomSuffix: boolean
-        contentType: string
-        token: string
-      },
-    ]
-    expect(pathname).toBe("data-exports/practitioner-1/export.json")
-    expect(putOptions).toEqual({
-      access: "private",
-      addRandomSuffix: true,
-      contentType: "application/json",
-      token: "private-blob-token",
-    })
+        access: "private",
+        addRandomSuffix: true,
+        contentType: "application/json",
+        token: "private-blob-token",
+      }
+    )
 
     expect(sendEmail).toHaveBeenCalledTimes(1)
-    const [emailArgs] = sendEmail.mock.calls[0] as [
-      { subject: string; to: string },
-    ]
-    expect(emailArgs.to).toBe("u@e.co")
-    expect(emailArgs.subject).toBe("Your Liscet data export")
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: "Your Liscet data export",
+        to: "u@e.co",
+      })
+    )
   })
 })

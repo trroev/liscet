@@ -46,11 +46,13 @@ export function authedAction(
   schemaOrHandler: z.ZodType | AuthedHandler<unknown, unknown>,
   maybeHandler?: AuthedHandler<unknown, unknown>
 ): (input: unknown) => Promise<unknown> {
-  const schema = maybeHandler ? (schemaOrHandler as z.ZodType) : null
-  const handler = (maybeHandler ?? schemaOrHandler) as AuthedHandler<
-    unknown,
-    unknown
-  >
+  const [schema, handler] =
+    typeof schemaOrHandler === "function"
+      ? [null, schemaOrHandler]
+      : [schemaOrHandler, maybeHandler]
+  if (handler === undefined) {
+    throw new TypeError("authedAction needs a handler")
+  }
 
   return (input: unknown): Promise<unknown> =>
     withErrorPolicy(async () => {

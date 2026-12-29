@@ -87,6 +87,21 @@ describe("DeleteAccountDialog", () => {
     })
   })
 
+  it("should stay open and leave the refresh to the Practitioner when no answer comes back", async () => {
+    deleteAccount.mockRejectedValueOnce(new TypeError("Failed to fetch"))
+    const user = userEvent.setup()
+    renderWithProviders(<DeleteAccountDialog email="u@e.co" hasPassword />)
+
+    const dialog = await openDialog(user)
+    await user.type(dialog.getByLabelText("Password"), "hunter22")
+    await user.click(dialog.getByRole("button", { name: "Delete account" }))
+
+    expect(await dialog.findByRole("alert")).toHaveTextContent(
+      "Refresh the page to check before trying again."
+    )
+    expect(nav.refresh).not.toHaveBeenCalled()
+  })
+
   it("should confirm with the account email when the Practitioner has no password", async () => {
     deleteAccount.mockResolvedValueOnce({
       status: "success",

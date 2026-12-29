@@ -41,7 +41,7 @@ type PostgresError = Readonly<{
 const isSlugConflict = (error: unknown): boolean => {
   let current: unknown = error
   while (typeof current === "object" && current !== null) {
-    const { code, constraint, message, cause } = current as PostgresError
+    const { code, constraint, message, cause }: PostgresError = current
     if (
       code === UNIQUE_VIOLATION &&
       (constraint === SLUG_UNIQUE_INDEX ||

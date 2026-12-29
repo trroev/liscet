@@ -1,5 +1,3 @@
-import type { ProgressSummary } from "@repo/rules-engine/types/ProgressSummary"
-
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const activeLicenses = vi.fn()
@@ -19,7 +17,7 @@ vi.mock("@repo/db/evaluation", () => ({ summarizeLicenseFromRows }))
 
 const { getDashboardData } = await import("./get-dashboard-data")
 
-const SUMMARY = { isComplete: false } as ProgressSummary
+const SUMMARY = { isComplete: false }
 const TODAY = new Date("2026-06-11T00:00:00.000Z")
 
 const license = {

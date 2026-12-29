@@ -124,7 +124,16 @@ const registeredLicense = (registration: {
 
 const summaryWith = (
   categoryProgress: ProgressSummary["categoryProgress"]
-): ProgressSummary => ({ categoryProgress }) as ProgressSummary
+): ProgressSummary => ({
+  approvingBodyCapProgress: [],
+  categoryProgress,
+  formatConstraintProgress: [],
+  isComplete: false,
+  renewsAt: EXPIRES_IN_90D,
+  requiredHours: 36,
+  specialRequirementProgress: [],
+  totalCreditedHours: 0,
+})
 
 type Logged = (notificationType: string) => boolean
 

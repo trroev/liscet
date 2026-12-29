@@ -4,7 +4,7 @@ Judgement calls a reviewer checks in a diff. Anything mechanical is already enfo
 
 ## TypeScript
 
-Biome already rejects `interface`, `enum`, `Array<T>` and `ReadonlyArray<T>`, generic parameters without a `T` prefix (`Item` instead of `TItem`), value imports used only as types, default exports outside App Router files, and `@ts-ignore`. Check the rest by eye:
+Biome already rejects `interface`, `enum`, `Array<T>` and `ReadonlyArray<T>`, generic parameters without a `T` prefix (`Item` instead of `TItem`), value imports used only as types, default exports outside App Router files, `export *`, casts TypeScript can't check, effects that set state straight away, environment variables missing from `turbo.json`, promises nobody handles, functions with more than three parameters, and `@ts-ignore`. Check the rest by eye:
 
 - `readonly` on props, parameters and data that is not mutated.
 - Booleans named with `is` / `has` / `should` / `can`.
@@ -12,6 +12,7 @@ Biome already rejects `interface`, `enum`, `Array<T>` and `ReadonlyArray<T>`, ge
 - `as const satisfies` for constant objects and lookup tables.
 - A closed list of values that several modules share is declared once, as an `as const satisfies` array. Types, `pgEnum`s, schemas and options derive from it, and per-value data is a map checked with `satisfies Record<TheUnion, …>`. A subset with its own meaning, such as a Rule Set's `acceptedFormats`, stays its own list.
 - `null` means "deliberately empty"; `undefined` means "not provided".
+- A promise is marked `void` only when something else handles its failure, and a failure a Practitioner needs to know about reaches the screen.
 - Functions with more than one parameter take a single object argument, even when an issue's acceptance criteria show a positional signature.
 - Branching on a union uses ts-pattern `match(...).exhaustive()` rather than `switch` or chained `if`/`else`. Install it per package (`pnpm add ts-pattern --filter <package>`).
 
