@@ -48,9 +48,6 @@ export const DeleteAccountDialog = ({
               email={email}
               hasPassword={hasPassword}
               onDeleted={handleDeleted}
-              onNoAnswer={() => {
-                router.refresh()
-              }}
             />
           ) : null}
         </Dialog.Popup>

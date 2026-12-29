@@ -108,7 +108,6 @@ export type OnboardingFormViewProps = {
   initialSlug?: string
   onCheckSlug: (slug: string) => Promise<CheckSlugAvailabilityResult>
   onNavigate: (path: string) => void
-  onNoAnswer?: () => void
   onSubmit: (
     input: CompleteOnboardingInput
   ) => Promise<CompleteOnboardingResult>
@@ -118,7 +117,6 @@ export const OnboardingFormView = ({
   initialSlug = "",
   onCheckSlug,
   onNavigate,
-  onNoAnswer,
   onSubmit,
 }: OnboardingFormViewProps): React.JSX.Element => {
   const [step, setStep] = useState<Step>(1)
@@ -148,7 +146,6 @@ export const OnboardingFormView = ({
       }
       return false
     },
-    onNoAnswer,
     onSuccess: ({ userSlug }) => {
       onNavigate(`/${userSlug}`)
     },

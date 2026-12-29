@@ -33,9 +33,6 @@ export const OnboardingForm = ({
       onNavigate={(path) => {
         router.push(path)
       }}
-      onNoAnswer={() => {
-        router.refresh()
-      }}
       onSubmit={onSubmit}
     />
   )

@@ -13,16 +13,11 @@ import { useActionForm } from "~/lib/use-action-form"
 import { setPassword } from "../../actions/set-password"
 
 export type SetPasswordFormProps = {
-  onNoAnswer: VoidFunction
   onSet: VoidFunction
 }
 
-export const SetPasswordForm = ({
-  onNoAnswer,
-  onSet,
-}: SetPasswordFormProps) => {
+export const SetPasswordForm = ({ onSet }: SetPasswordFormProps) => {
   const { serverError, submit } = useActionForm({
-    onNoAnswer,
     onSuccess: () => {
       onSet()
       toast.success("Password set", {

@@ -75,11 +75,10 @@ describe("useActionForm", () => {
 
   it("asks the user to check, and refreshes the data, when no answer comes back", async () => {
     const { invalidateSpy, wrapper } = buildWrapper()
-    const onNoAnswer = vi.fn()
     const cause = new TypeError("Failed to fetch")
     const onSuccess = vi.fn()
     const { result } = renderHook(
-      () => useActionForm<Data>({ onNoAnswer, onSuccess, queryKeys: [["a"]] }),
+      () => useActionForm<Data>({ onSuccess, queryKeys: [["a"]] }),
       { wrapper }
     )
 
@@ -88,10 +87,9 @@ describe("useActionForm", () => {
     })
 
     expect(result.current.serverError).toBe(
-      "We didn't get an answer, so this may or may not have saved. Check before trying again."
+      "We didn't get an answer, so this may or may not have saved. Refresh the page to check before trying again."
     )
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["a"] })
-    expect(onNoAnswer).toHaveBeenCalledOnce()
     expect(captureException).toHaveBeenCalledWith(cause)
     expect(onSuccess).not.toHaveBeenCalled()
   })
