@@ -1,10 +1,7 @@
 "use client"
 
 import type { CourseSuggestions } from "@repo/db/types/CourseSuggestions"
-import type {
-  ApprovingBody,
-  CourseFormat,
-} from "@repo/rules-engine/types/RuleSet"
+import type { ApprovingBody } from "@repo/rules-engine/types/RuleSet"
 import type {
   CourseFormValues,
   EditCourseInput,
@@ -113,7 +110,7 @@ export const CourseFormView = ({
       onSubmit={(event) => {
         event.preventDefault()
         event.stopPropagation()
-        form.handleSubmit()
+        void form.handleSubmit()
       }}
     >
       <form.Field name="title">
@@ -165,9 +162,7 @@ export const CourseFormView = ({
             <Select
               aria-label="Approving body (optional)"
               id="approvingBody"
-              onValueChange={(value) =>
-                field.handleChange(value as ApprovingBody | "")
-              }
+              onValueChange={field.handleChange}
               options={APPROVING_BODY_OPTIONS}
               placeholder={NO_APPROVING_BODY_LABEL}
               value={field.state.value}
@@ -218,9 +213,7 @@ export const CourseFormView = ({
             <Select
               aria-label="Format"
               id="format"
-              onValueChange={(value) =>
-                field.handleChange(value as CourseFormat)
-              }
+              onValueChange={field.handleChange}
               options={COURSE_FORMAT_OPTIONS}
               placeholder="Select…"
               value={field.state.value}

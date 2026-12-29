@@ -6,22 +6,26 @@ import { Select as BaseSelect } from "@base-ui/react/select"
 import { RiArrowDownSLine } from "@remixicon/react"
 import { cn } from "@repo/ui/utils/cn"
 
-export type SelectOption = {
-  value: string
+export type SelectOption<TValue extends string = string> = {
+  value: TValue
   label: string
 }
 
-export type SelectProps = React.ComponentProps<typeof BaseSelect.Root> & {
+export type SelectProps<TValue extends string = string> = Omit<
+  BaseSelect.Root.Props<TValue>,
+  "onValueChange"
+> & {
+  onValueChange?: (value: TValue) => void
   placeholder?: string
   error?: string
-  options: readonly SelectOption[]
+  options: readonly SelectOption<TValue>[]
   className?: string
   id?: string
   triggerClassName?: string
   "aria-label"?: string
 }
 
-export const Select = ({
+export const Select = <TValue extends string>({
   className,
   triggerClassName,
   placeholder = "Select…",
@@ -29,12 +33,20 @@ export const Select = ({
   options,
   id,
   "aria-label": ariaLabel,
+  onValueChange,
   ...props
-}: SelectProps) => {
+}: SelectProps<TValue>) => {
   const errorId = error && id ? `${id}-error` : undefined
   return (
     <div className={cn("w-full", className)}>
-      <BaseSelect.Root {...props}>
+      <BaseSelect.Root
+        {...props}
+        onValueChange={(value) => {
+          if (value !== null) {
+            onValueChange?.(value)
+          }
+        }}
+      >
         <BaseSelect.Trigger
           aria-describedby={errorId}
           aria-invalid={error ? "true" : undefined}
