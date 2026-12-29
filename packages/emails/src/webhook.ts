@@ -32,7 +32,7 @@ type SuppressionEventType = (typeof SUPPRESSION_EVENT_TYPES)[number]
 const isSuppressionEvent = (
   event: ResendWebhookEvent
 ): event is ResendWebhookEvent & { type: SuppressionEventType } =>
-  (SUPPRESSION_EVENT_TYPES as readonly string[]).includes(event.type)
+  SUPPRESSION_EVENT_TYPES.some((type) => type === event.type)
 
 const verifyResendWebhook = ({
   headers,

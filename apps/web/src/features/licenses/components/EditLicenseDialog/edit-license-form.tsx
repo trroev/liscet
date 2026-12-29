@@ -57,7 +57,7 @@ export const EditLicenseForm = ({
       onSubmit={(event) => {
         event.preventDefault()
         event.stopPropagation()
-        form.handleSubmit()
+        void form.handleSubmit()
       }}
     >
       <form.Field name="expiresAt">

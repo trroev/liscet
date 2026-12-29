@@ -4,7 +4,7 @@ import type {
   RuleSetState,
 } from "@repo/rules-engine/types/RuleSet"
 
-import { RULE_SETS } from "@repo/rules-engine/rule-sets"
+import { isRuleSetKey, RULE_SETS } from "@repo/rules-engine/rule-sets"
 
 import { formatLicenseLabel } from "~/lib/license-label"
 
@@ -16,9 +16,6 @@ export type LicenseOption = {
   readonly state: RuleSetState
   readonly value: LicenseOptionValue
 }
-
-const isRuleSetKey = (key: string): key is LicenseOptionValue =>
-  Object.hasOwn(RULE_SETS, key)
 
 const toLicenseOption = (value: LicenseOptionValue): LicenseOption => {
   const { licenseType, state } = RULE_SETS[value]

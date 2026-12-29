@@ -36,7 +36,7 @@ type UseSessionResult = {
 export const useSession = (): UseSessionResult => {
   const { initialUser } = useContext(SessionContext)
   const { data, isPending } = authClient.useSession()
-  const clientUser = (data?.user as User | null | undefined) ?? null
+  const clientUser = data?.user ?? null
   const user = isPending ? initialUser : clientUser
 
   return {

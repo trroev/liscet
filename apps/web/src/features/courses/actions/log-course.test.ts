@@ -22,13 +22,16 @@ vi.mock("@sentry/nextjs", () => ({ captureException: vi.fn() }))
 
 const { logCourse } = await import("./log-course")
 
-const makeFile = (
-  name: string,
-  type: string,
-  bytes: number,
-  contents: BlobPart = "x"
-): File => {
-  const file = new File([contents], name, { type })
+const makeFile = ({
+  bytes,
+  name,
+  type,
+}: Readonly<{
+  bytes: number
+  name: string
+  type: string
+}>): File => {
+  const file = new File(["x"], name, { type })
   Object.defineProperty(file, "size", { value: bytes })
   return file
 }
@@ -128,7 +131,10 @@ describe("logCourse", () => {
   it("privately uploads and links a certificate", async () => {
     stubViewer()
     const formData = validFormData()
-    formData.set("certificate", makeFile("cert.pdf", "application/pdf", 2048))
+    formData.set(
+      "certificate",
+      makeFile({ name: "cert.pdf", type: "application/pdf", bytes: 2048 })
+    )
 
     await logCourse(formData)
 
@@ -147,7 +153,10 @@ describe("logCourse", () => {
     stubViewer()
     saveCourse.mockRejectedValueOnce(new Error("evaluation failed"))
     const formData = validFormData()
-    formData.set("certificate", makeFile("cert.pdf", "application/pdf", 2048))
+    formData.set(
+      "certificate",
+      makeFile({ name: "cert.pdf", type: "application/pdf", bytes: 2048 })
+    )
 
     const result = await logCourse(formData)
 
@@ -160,7 +169,10 @@ describe("logCourse", () => {
   it("rejects a disallowed certificate mime type without creating a course", async () => {
     stubViewer()
     const formData = validFormData()
-    formData.set("certificate", makeFile("cert.gif", "image/gif", 2048))
+    formData.set(
+      "certificate",
+      makeFile({ name: "cert.gif", type: "image/gif", bytes: 2048 })
+    )
 
     const result = await logCourse(formData)
 
@@ -174,7 +186,11 @@ describe("logCourse", () => {
     const formData = validFormData()
     formData.set(
       "certificate",
-      makeFile("cert.pdf", "application/pdf", 11 * 1024 * 1024)
+      makeFile({
+        name: "cert.pdf",
+        type: "application/pdf",
+        bytes: 11 * 1024 * 1024,
+      })
     )
 
     const result = await logCourse(formData)

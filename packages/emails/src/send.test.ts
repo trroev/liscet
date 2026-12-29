@@ -67,7 +67,8 @@ describe("sendEmail", () => {
   it("rejects a payload whose react field is not an element", async () => {
     await expect(
       sendEmail({
-        react: "nope" as never,
+        // @ts-expect-error -- checks the runtime validation behind the type
+        react: "nope",
         subject: "Hi",
         to: "user@example.com",
       })

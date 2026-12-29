@@ -28,7 +28,7 @@ class TestCaptureTransport extends BaseTransport<Console> {
     this.entries.push({
       level: logLevel,
       messages: [...messages],
-      data: hasData ? (data as Record<string, unknown>) : undefined,
+      data: hasData ? data : undefined,
     })
     return [...messages]
   }
@@ -87,9 +87,10 @@ describe("buildRootLogger", () => {
     expect(data.authorization).toBe("[REDACTED]")
     expect(data.cookie).toBe("[REDACTED]")
     expect(data.secret).toBe("[REDACTED]")
-    const nested = data.nested as Record<string, unknown>
-    expect(nested.password).toBe("[REDACTED]")
-    expect(nested.token).toBe("[REDACTED]")
+    expect(data.nested).toEqual({
+      password: "[REDACTED]",
+      token: "[REDACTED]",
+    })
   })
 
   it("captures the message in JSON-serializable shape", () => {

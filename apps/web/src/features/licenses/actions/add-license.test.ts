@@ -67,7 +67,8 @@ describe("addLicense", () => {
 
     const result = await addLicense({
       ...validInput,
-      licenseOption: "TX-LPC" as AddLicenseInput["licenseOption"],
+      // @ts-expect-error -- a client can send any string, whatever the type allows
+      licenseOption: "TX-LPC",
     })
 
     expect(result).toEqual({

@@ -24,5 +24,5 @@ export const buildUser = (overrides?: Partial<AuthUser>): AuthUser => {
     createdAt: new Date(FIXED_DATE),
     updatedAt: new Date(FIXED_DATE),
     ...overrides,
-  } as AuthUser
+  }
 }

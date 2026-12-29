@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 
 import { RiComputerLine, RiMoonLine, RiSunLine } from "@remixicon/react"
 import { Menu } from "@repo/ui/components/Menu"
@@ -17,7 +17,7 @@ const THEMES = ["light", "dark", "system"] as const satisfies readonly (
 type Theme = (typeof THEMES)[number]
 
 const isTheme = (value: string): value is Theme =>
-  (THEMES as readonly string[]).includes(value)
+  THEMES.some((theme) => theme === value)
 
 const triggerClass = cn(
   "text-text-secondary inline-flex size-10 items-center justify-center rounded-md",
@@ -25,26 +25,29 @@ const triggerClass = cn(
   "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2"
 )
 
+const subscribeToNothing = () => () => undefined
+
 export const ThemeToggle = (): React.JSX.Element => {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const isHydrated = useSyncExternalStore(
+    subscribeToNothing,
+    (): boolean => true,
+    (): boolean => false
+  )
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const current: Theme = mounted && theme && isTheme(theme) ? theme : "system"
-
-  const TriggerIcon = match(current)
-    .with("light", () => RiSunLine)
-    .with("dark", () => RiMoonLine)
-    .with("system", () => RiComputerLine)
-    .exhaustive()
+  const current: Theme =
+    isHydrated && theme && isTheme(theme) ? theme : "system"
 
   return (
     <Menu.Root>
       <Menu.Trigger aria-label="Change theme" className={triggerClass}>
-        <TriggerIcon aria-hidden className="size-4" />
+        {match(current)
+          .with("light", () => <RiSunLine aria-hidden className="size-4" />)
+          .with("dark", () => <RiMoonLine aria-hidden className="size-4" />)
+          .with("system", () => (
+            <RiComputerLine aria-hidden className="size-4" />
+          ))
+          .exhaustive()}
       </Menu.Trigger>
       <Menu.Content align="end" sideOffset={8}>
         <Menu.RadioGroup

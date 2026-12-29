@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth"
 import { memoryAdapter } from "better-auth/adapters/memory"
 import { APIError } from "better-auth/api"
-import { describe, expect, it } from "vitest"
+import { assert, describe, expect, it } from "vitest"
 
 import { friendlyOAuthErrorMessage, GENERIC_AUTH_ERROR_MESSAGE } from "./errors"
 import { parseSignupAllowlist, signupAllowlist } from "./signup-allowlist"
@@ -44,9 +44,8 @@ describe("signupAllowlist", () => {
       (cause: unknown) => cause
     )
 
-    expect(error).toBeInstanceOf(APIError)
-    const { message } = error as APIError
-    const oauthErrorCode = message.split(" ").join("_")
+    assert(error instanceof APIError)
+    const oauthErrorCode = error.message.split(" ").join("_")
     expect(friendlyOAuthErrorMessage({ code: oauthErrorCode })).not.toBe(
       GENERIC_AUTH_ERROR_MESSAGE
     )

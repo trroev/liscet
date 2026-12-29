@@ -24,20 +24,6 @@
       "turborepo": "recommended"
     },
     "rules": {
-      "complexity": {
-        "useMaxParams": "off"
-      },
-      "nursery": {
-        "noFloatingPromises": "off",
-        "noUnsafeTypeAssertion": "off",
-        "useReactCompiler": "off"
-      },
-      "performance": {
-        "noReExportAll": "off"
-      },
-      "suspicious": {
-        "noUndeclaredEnvVars": "off"
-      },
       "a11y": {
         "noLabelWithoutControl": {
           "level": "error",

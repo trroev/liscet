@@ -41,7 +41,7 @@ export const SetPasswordForm = ({ onSet }: SetPasswordFormProps) => {
       onSubmit={(e) => {
         e.preventDefault()
         e.stopPropagation()
-        form.handleSubmit()
+        void form.handleSubmit()
       }}
     >
       <form.Field name="newPassword">

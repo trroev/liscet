@@ -11,10 +11,12 @@ export type AuthResult<TData> =
   | { status: "ok"; data: TData }
   | { status: "error"; code: string; friendlyMessage: string }
 
-type BetterAuthResponse<TData> = {
-  data: TData | null
-  error: { code?: string; message?: string; status?: number } | null
-}
+type BetterAuthResponse<TData> =
+  | { data: TData; error: null }
+  | {
+      data: null
+      error: { code?: string; message?: string; status?: number }
+    }
 
 const toAuthResult = async <TData>(
   request: Promise<BetterAuthResponse<TData>>
@@ -31,7 +33,7 @@ const toAuthResult = async <TData>(
         }),
       }
     }
-    return { status: "ok", data: data as TData }
+    return { status: "ok", data }
   } catch (cause) {
     captureException(cause)
     return {

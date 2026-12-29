@@ -6,8 +6,8 @@ import { SettingsNav } from "./settings-nav"
 
 // @vitest-environment jsdom
 
-const nav = vi.hoisted(() => ({
-  selectedSegment: null as string | null,
+const nav = vi.hoisted((): { selectedSegment: string | null } => ({
+  selectedSegment: null,
 }))
 
 vi.mock("next/navigation", () => ({
